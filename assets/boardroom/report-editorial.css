@@ -24,3 +24,15 @@ body.boardroom-report main{max-width:1200px;padding:32px 24px;}
 }
 @media screen and (max-width:760px){.boardroom-report main{padding:20px 16px}.boardroom-report .report-sidebar{border-right:0;padding:0 0 16px;margin-bottom:24px}.boardroom-report .report-article{max-width:none}}
 @media print{.boardroom-report .report-heading{background:transparent!important;position:static;max-width:none;margin:0}.boardroom-report .article-title-cursor{display:none}}
+.report-article .research-table{overflow-x:auto;margin:1.2rem 0;max-width:100%}.report-article .research-table table{font-size:.88em;line-height:1.5}.report-article .research-table th,.report-article .research-table td{vertical-align:top;overflow-wrap:anywhere}.report-article .research-table thead th{color:#8ee6af}.report-article .research-figure{margin:1.5rem 0;break-inside:avoid}.report-article .research-figure img{display:block;width:100%;height:auto;border:1px solid #355c46;border-radius:8px}.report-article .research-figure figcaption{font-size:.8em;color:#a5bcb0;margin-top:.5rem}.report-article code{overflow-wrap:anywhere}@media print{.report-article .research-table{overflow:visible}.report-article .research-table thead th,.report-article .research-figure figcaption{color:#17231b!important}.report-article .research-table tr{break-inside:avoid}}
+.report-cooperation{margin:24px 0;padding:16px;background:#09130f;border:1px solid #294437;border-radius:8px}.report-cooperation svg{width:100%;height:auto;display:block}.report-cooperation figcaption{font-size:13px;color:#a5c7b7;text-align:center} @media print{.report-cooperation{break-inside:avoid;print-color-adjust:exact}}
+.report-ai{margin:24px 0;padding:20px;border:1px solid #426f5b;border-radius:8px}.report-ai-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.report-ai-actions a{padding:10px 18px;border:1px solid #426f5b;border-radius:6px;text-decoration:none}.report-ai textarea{width:100%;font:inherit;background:#09130f;color:#dcebe3}
+
+/* Figure hierarchy: hero unchanged; conceptual figures subordinate to technical architecture. */
+.report-article .report-cooperation{box-sizing:border-box;width:64%;max-width:510px;margin:1.25rem auto;padding:12px;break-inside:avoid}
+.report-article .report-cooperation figcaption{font-size:.78rem;line-height:1.5;margin-top:.35rem}
+.report-article .research-figure.credential-options{width:88%;margin:1.25rem auto}
+.report-article .research-figure.lifecycle-flow{width:94%;margin:1.25rem auto}
+.report-article .research-figure.solution-architecture,.report-article .example-architecture{width:100%;box-sizing:border-box;margin:1.5rem 0}
+@media screen and (max-width:600px){.report-article .report-cooperation,.report-article .research-figure.credential-options,.report-article .research-figure.lifecycle-flow{width:100%}.report-article .research-figure{overflow-x:auto}.report-article .research-figure img{min-width:480px}}
+@media print{.report-article .report-cooperation{width:70%;print-color-adjust:exact}.report-article .research-figure img{min-width:0}}
