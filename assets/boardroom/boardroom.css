@@ -315,3 +315,7 @@ body[data-view]:not([data-view=map]) #workspaceStage{display:none!important}body
 
 /* Shared icon-only workspace navigation */
 .nav-line #navBack,.nav-line #navHelp,.nav-line #navMap:not([hidden]){display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;padding:0;border:1px solid #355649;border-radius:5px;text-decoration:none;color:#a4e4bf;background:transparent}.nav-line button svg{width:19px;height:19px;display:block;pointer-events:none}.nav-line #navMap[hidden]{display:none}.nav-line button:hover:not(:disabled){background:#183a29}.nav-line button:focus-visible{outline:2px solid #80cfa8;outline-offset:2px}
+
+/* 2.1.28: constellation is an Orbit overlay, not a separate view. */
+.constellation-dim{opacity:.35}
+#tools .relationship-toggle:has(input:checked){background:#173b2b;color:#b9f7d0;outline:1px solid #79cba0}
