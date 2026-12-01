@@ -9,3 +9,4 @@
 #raw-dialog [hidden]{display:none!important}
 @media(max-width:650px){#raw-dialog .dialog-head{flex-wrap:wrap;gap:8px}.json-view-switch{margin-left:0}}
 :host{font:14px system-ui,sans-serif} #raw-dialog{margin:auto} #raw-dialog button:focus-visible,#json-tree:focus-visible{outline:2px solid #85dfb6;outline-offset:2px} #json-status{font-size:12px;color:#b9f6d5} #json-status:empty{display:none} @media(max-width:600px){#raw-dialog{width:100vw;max-width:100vw;height:95dvh;max-height:95dvh} .json-toolbar input{min-width:120px}}
+.ec-json-loading{color-scheme:dark;background:#081113;color:#8cddbc;border:1px solid #386b59;border-radius:10px;padding:24px;font:14px ui-monospace,Menlo,monospace}.ec-json-loading::backdrop{background:#000c}

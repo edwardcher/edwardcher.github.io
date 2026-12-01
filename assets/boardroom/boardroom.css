@@ -364,3 +364,51 @@ body[data-view="compare"] #workspaceAnalysis>#matrix{max-width:960px;margin-inli
 
 /* Semantic focus and research relationship marks */
 .focus-icons{display:flex;gap:10px;align-items:center;margin:0 0 8px}.focus-icons .compare-capability-icon{color:#75ce97;width:30px;height:30px;margin:0}.snapshot-constellation{display:block;width:100px;height:42px;color:#79cda4}.snapshot-constellation svg{width:100%;height:100%}
+
+.forget-workspace{display:grid;gap:5px;margin:12px 0}.forget-workspace button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#203b2e;border:1px solid #527b65;border-radius:6px;padding:8px;color:inherit;cursor:pointer}.forget-workspace small{color:#a9bdb2;font-size:11px}.forget-workspace button:focus-visible{outline:2px solid #75ce97;outline-offset:2px}
+
+/* Workspace reset: secondary emerald action */
+.forget-workspace button:hover:not(:disabled){background:#294b39;border-color:#79b395}
+.forget-workspace button:active:not(:disabled){background:#193226}
+.forget-workspace button:disabled{opacity:.5;cursor:not-allowed}
+
+#workspaceLeft .forget-workspace button{background:#203b2e;border-color:#527b65}#workspaceLeft .forget-workspace button:hover:not(:disabled){background:#294b39}#workspaceLeft .forget-workspace button:active:not(:disabled){background:#193226}
+
+/* v2.1.50: scoped workspace confirmation */
+#forgetWorkspaceDialog{box-sizing:border-box;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;padding:0;overflow:auto;background:#0d1b17;color:#e2e8e5;border:1px solid #426653;border-radius:12px;box-shadow:0 24px 80px #0009;font:inherit;text-align:left;}
+#forgetWorkspaceDialog::backdrop{background:rgba(0,8,5,.72);}
+#forgetWorkspaceDialog .forget-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;background:#142b23;border-bottom:1px solid #345344;color:#91cdb0;font-size:.8rem;letter-spacing:.04em;}
+#forgetWorkspaceDialog .forget-body{padding:20px;}
+#forgetWorkspaceDialog h2{margin:0 0 14px;color:#e2e8e5;font-size:1.4rem;}
+#forgetWorkspaceDialog p{margin:0 0 16px;color:#c4d4cc;line-height:1.55;}
+#forgetWorkspaceDialog .forget-note{padding:12px;background:#192820;border-radius:6px;font-size:.9rem;}
+#forgetWorkspaceDialog .forget-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding-top:16px;border-top:1px solid #345344;}
+#forgetWorkspaceDialog button{padding:10px 14px;border:1px solid #426653;border-radius:6px;background:#14251e;color:#e2e8e5;cursor:pointer;font:inherit;}
+#forgetWorkspaceDialog button:hover{background:#203b2e;}
+#forgetWorkspaceDialog button:focus-visible{outline:2px solid #a3d8bc;outline-offset:3px;}
+#forgetWorkspaceDialog #forgetWorkspaceConfirm{background:#39201f;border-color:#935653;color:#ffaaaa;}
+#forgetWorkspaceDialog #forgetWorkspaceConfirm:hover{background:#502b29;}
+#forgetWorkspaceDialog #forgetWorkspaceError{color:#ffaaaa;}
+
+/* Registry-driven research disclosure */
+.research-home details.research-snapshots{padding:14px 16px;margin:0 0 24px;border:1px solid #30463b;border-radius:10px;background:#101914}.research-snapshots>summary{cursor:pointer;color:#dce8e0;font-size:1.1rem;font-weight:600}.research-snapshots>summary::marker{color:#83c9a8}.research-snapshots>summary small{margin-left:12px;color:#a8cbbb;font-size:.85rem;font-weight:400}.research-snapshots[open]>summary{margin-bottom:16px}.research-snapshots .snapshot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.research-snapshots .snapshot-link{min-width:0}.research-snapshots>summary:focus-visible{outline:2px solid #83c9a8;outline-offset:4px}
+
+.provisioning-json{white-space:pre-wrap;overflow-wrap:anywhere;max-height:28rem;overflow:auto;padding:1rem;background:#0b1510;border:1px solid #345344;border-radius:.5rem;font-size:.85rem}
+
+.baseline-json-links{display:grid;gap:6px;margin-top:10px}.baseline-json-links button{text-align:left;font-size:12px}
+
+#workspaceLeft .baseline-json-links{display:block;margin:10px 0 0;padding:8px 0 0;border:0;border-top:1px solid #294237;background:transparent;border-radius:0}#workspaceLeft .baseline-json-links summary{color:#82c7a6;font-size:12px;cursor:pointer}#workspaceLeft .baseline-json-links small{display:block;margin:6px 0;font-size:11px;color:#9eb8aa}#workspaceLeft .baseline-json-links button{display:block;width:100%;min-height:30px;padding:5px 2px;text-align:left;background:transparent;border:0;color:#b8d8ca;font-size:12px}#workspaceLeft .baseline-json-links button::before{content:"{ } ";color:#82c7a6}#workspaceLeft .baseline-json-links button:hover,#workspaceLeft .baseline-json-links button:focus-visible{background:#142b21;color:#dceee5}
+
+#matrix .compare-flag{color:#8fe0b3}#matrix .compare-neutral{color:#a7b5ae}
+
+/* 2.1.61: bounded research preview, responsive to available panel width. */
+.research-snapshots{container-type:inline-size}
+.research-snapshots .snapshot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.research-home .snapshot-link{padding:14px;gap:8px}
+.research-home .snapshot-link h3,.research-home .snapshot-link p{margin:0;overflow-wrap:anywhere}
+.snapshot-identities{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.snapshot-identity{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:32px;padding:0 7px;border:1px solid #416555;border-radius:5px;background:#172b23;color:#bce5d2;font:600 12px monospace}
+.snapshot-times{color:#83c9a8}
+@container (max-width:850px){.research-snapshots .snapshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:500px){.research-snapshots .snapshot-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.research-snapshots .snapshot-grid{grid-template-columns:minmax(0,1fr)}}

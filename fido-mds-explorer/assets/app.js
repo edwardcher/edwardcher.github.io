@@ -322,3 +322,5 @@ function showAaguidNotice(d){
 $('aaguid-notice-ok').onclick=()=>$('aaguid-notice').close();
 $('aaguid-notice-x').onclick=()=>$('aaguid-notice').close();
 $('aaguid-notice').addEventListener('click',e=>{if(e.target===$('aaguid-notice'))$('aaguid-notice').close()});
+
+;(()=>{const menu=document.querySelector('.mds-menu');if(!menu)return;menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false;});document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});})();

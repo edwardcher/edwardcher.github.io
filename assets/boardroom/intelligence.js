@@ -19,7 +19,7 @@
   if(project.findings===undefined)return;
   if(!Array.isArray(project.findings)||project.findings.length>2000)throw Error('Invalid findings');
   const ids=new Set(project.vendors.map(v=>v.id));
-  for(const f of project.findings){if(!f||!ids.has(f.vendor)||!Number.isInteger(f.initiative)||f.initiative<0||f.initiative>3||!roles.includes(f.role)||!['analyst','technical','private'].includes(f.kind)||!['supports','contradicts'].includes(f.polarity)||!['origin','statement','source','date'].every(k=>typeof f[k]==='string'&&f[k].length>0&&f[k].length<=1000)||!/^https:\/\/[a-z0-9.-]+(?:\/[^\s]*)?$/i.test(f.source))throw Error('Invalid finding');}
+  for(const f of project.findings){if(!f||!ids.has(f.vendor)||!Number.isInteger(f.initiative)||f.initiative<0||f.initiative>4||!roles.includes(f.role)||!['analyst','technical','private'].includes(f.kind)||!['supports','contradicts'].includes(f.polarity)||!['origin','statement','source','date'].every(k=>typeof f[k]==='string'&&f[k].length>0&&f[k].length<=1000)||!/^https:\/\/[a-z0-9.-]+(?:\/[^\s]*)?$/i.test(f.source))throw Error('Invalid finding');}
  }
  const api={assess,validate,modes}; if(typeof module!=='undefined')module.exports=api;else root.BoardroomIntelligence=Object.freeze(api);
 })(typeof globalThis!=='undefined'?globalThis:this);

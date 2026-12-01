@@ -13,9 +13,10 @@
         1,
         1,
         1,
+        1,
         1
       ],
-      "portfolio": "Crescendo \u00b7 DigitalPersona \u00b7 HID Approve \u00b7 HID Risk Management Solution",
+      "portfolio": "Crescendo · DigitalPersona · HID Approve · HID Risk Management Solution",
       "impression": "Convergence candidate for organisations seeking fewer separate credentials.",
       "due_diligence": "Validate badge compatibility, credential lifecycle, recovery and reader estate.",
       "id": "hid",
@@ -34,7 +35,7 @@
       ],
       "technical_evidence": [
         {
-          "product": "Crescendo \u00b7 DigitalPersona \u00b7 HID Approve",
+          "product": "Crescendo · DigitalPersona · HID Approve",
           "source": "https://hidglobal.com",
           "status": "editorial product mapping; vendor documentation not reviewed",
           "protocols": []
@@ -62,9 +63,10 @@
         1,
         1,
         1,
+        0,
         0
       ],
-      "portfolio": "Microsoft Entra ID \u00b7 Windows Hello for Business",
+      "portfolio": "Microsoft Entra ID · Windows Hello for Business",
       "impression": "Natural candidate for Entra-centric estates.",
       "due_diligence": "Check licensing, hybrid dependencies and non-Microsoft application coverage.",
       "id": "microsoft",
@@ -82,7 +84,7 @@
       ],
       "technical_evidence": [
         {
-          "product": "Microsoft Entra ID \u00b7 Windows Hello for Business",
+          "product": "Microsoft Entra ID · Windows Hello for Business",
           "source": "https://microsoft.com",
           "status": "editorial product mapping; vendor documentation not reviewed",
           "protocols": []
@@ -110,9 +112,10 @@
         1,
         0,
         1,
+        0,
         0
       ],
-      "portfolio": "Okta Workforce Identity \u00b7 FastPass",
+      "portfolio": "Okta Workforce Identity · FastPass",
       "impression": "Broad workforce and customer identity platform candidate.",
       "due_diligence": "Validate recovery, federation dependencies and migration cost.",
       "id": "okta",
@@ -129,7 +132,7 @@
       ],
       "technical_evidence": [
         {
-          "product": "Okta Workforce Identity \u00b7 FastPass",
+          "product": "Okta Workforce Identity · FastPass",
           "source": "https://okta.com",
           "status": "editorial product mapping; vendor documentation not reviewed",
           "protocols": []
@@ -157,9 +160,10 @@
         1,
         1,
         1,
+        1,
         0
       ],
-      "portfolio": "SafeNet authentication \u00b7 Luna HSM",
+      "portfolio": "SafeNet authentication · Luna HSM",
       "impression": "Candidate for cryptographic assurance and regulated environments.",
       "due_diligence": "Check deployment model, key custody and integration effort.",
       "id": "thales",
@@ -177,7 +181,7 @@
       ],
       "technical_evidence": [
         {
-          "product": "SafeNet authentication \u00b7 Luna HSM",
+          "product": "SafeNet authentication · Luna HSM",
           "source": "https://thalesgroup.com",
           "status": "editorial product mapping; vendor documentation not reviewed",
           "protocols": []
@@ -205,6 +209,7 @@
         1,
         0,
         1,
+        0,
         0
       ],
       "portfolio": "IBM Verify",
@@ -252,11 +257,12 @@
         1,
         0,
         1,
-        0
+        1,
+        1
       ],
-      "portfolio": "PingFederate \u00b7 PingOne",
+      "portfolio": "PingFederate · PingOne MFA · DaVinci · Protect",
       "impression": "Candidate for heterogeneous federation and orchestration.",
-      "due_diligence": "Check integration scope and migration dependencies.",
+      "due_diligence": "Candidate relevance only: validate transaction binding, factor independence, payment fraud data and exemption controls.",
       "id": "ping-identity",
       "description": "Federation and enterprise identity services.",
       "research_refs": [
@@ -268,13 +274,26 @@
       "architecture_roles": [
         "platform",
         "federation",
-        "auth"
+        "auth",
+        "risk"
       ],
       "technical_evidence": [
         {
-          "product": "PingFederate \u00b7 PingOne",
+          "product": "PingFederate · PingOne",
           "source": "https://pingidentity.com",
           "status": "editorial product mapping; vendor documentation not reviewed",
+          "protocols": []
+        },
+        {
+          "product": "PingOne MFA",
+          "source": "https://developer.pingidentity.com/pingone-api/mfa/index.html",
+          "status": "vendor documentation reviewed; candidate mapping, not compliance validation",
+          "protocols": []
+        },
+        {
+          "product": "PingOne Protect",
+          "source": "https://docs.pingidentity.com/connectors/p1_protect_connector.html",
+          "status": "vendor documentation reviewed; transaction risk suitability unverified",
           "protocols": []
         }
       ],
@@ -300,6 +319,7 @@
         1,
         0,
         1,
+        0,
         0
       ],
       "portfolio": "HYPR Authenticate",
@@ -346,6 +366,7 @@
         1,
         0,
         1,
+        0,
         0
       ],
       "portfolio": "BlockID",
@@ -392,6 +413,7 @@
         1,
         0,
         1,
+        0,
         0
       ],
       "portfolio": "Device-bound authentication",
@@ -438,6 +460,7 @@
         1,
         1,
         1,
+        0,
         0
       ],
       "portfolio": "YubiKey",
@@ -475,9 +498,10 @@
         1,
         0,
         1,
+        1,
         0
       ],
-      "portfolio": "OneSpan authentication \u00b7 transaction signing",
+      "portfolio": "OneSpan authentication · transaction signing",
       "impression": "Candidate for transaction-centric banking security.",
       "due_diligence": "Validate transaction binding, mobile integration and current listing.",
       "id": "onespan",
@@ -494,7 +518,7 @@
       ],
       "technical_evidence": [
         {
-          "product": "OneSpan authentication \u00b7 transaction signing",
+          "product": "OneSpan authentication · transaction signing",
           "source": "https://onespan.com",
           "status": "editorial product mapping; vendor documentation not reviewed",
           "protocols": []
@@ -522,9 +546,10 @@
         1,
         0,
         1,
+        0,
         0
       ],
-      "portfolio": "RSA ID Plus \u00b7 SecurID",
+      "portfolio": "RSA ID Plus · SecurID",
       "impression": "Candidate for established enterprise MFA estates.",
       "due_diligence": "Validate phishing resistance, migration and recovery.",
       "id": "rsa",
@@ -540,7 +565,7 @@
       ],
       "technical_evidence": [
         {
-          "product": "RSA ID Plus \u00b7 SecurID",
+          "product": "RSA ID Plus · SecurID",
           "source": "https://rsa.com",
           "status": "editorial product mapping; vendor documentation not reviewed",
           "protocols": []
@@ -568,6 +593,7 @@
         1,
         0,
         1,
+        0,
         0
       ],
       "portfolio": "Cisco Duo",
@@ -612,9 +638,10 @@
         1,
         0,
         1,
+        0,
         0
       ],
-      "portfolio": "Privileged access management \u00b7 identity security",
+      "portfolio": "Privileged access management · identity security",
       "impression": "Candidate where privileged identity is central to the initiative.",
       "due_diligence": "Validate workforce versus privileged scope and current ownership.",
       "id": "cyberark",
@@ -631,7 +658,7 @@
       ],
       "technical_evidence": [
         {
-          "product": "Privileged access management \u00b7 identity security",
+          "product": "Privileged access management · identity security",
           "source": "https://cyberark.com",
           "status": "editorial product mapping; vendor documentation not reviewed",
           "protocols": []
@@ -647,6 +674,7 @@
       "domain": "threatmark.com",
       "evidence": "E",
       "initiatives": [
+        0,
         0,
         0,
         0,
@@ -681,6 +709,7 @@
         0,
         0,
         0,
+        0,
         1
       ],
       "portfolio": "RiskOps",
@@ -709,6 +738,7 @@
       "domain": "biocatch.com",
       "evidence": "E",
       "initiatives": [
+        0,
         0,
         0,
         0,
@@ -743,6 +773,7 @@
         0,
         0,
         0,
+        0,
         1
       ],
       "portfolio": "ARIC Risk Hub",
@@ -771,6 +802,7 @@
       "domain": "sift.com",
       "evidence": "E",
       "initiatives": [
+        0,
         0,
         0,
         0,
@@ -805,6 +837,7 @@
         0,
         0,
         0,
+        0,
         1
       ],
       "portfolio": "Fraud prevention",
@@ -835,6 +868,7 @@
       "initiatives": [
         0,
         1,
+        0,
         0,
         0
       ],
@@ -867,6 +901,7 @@
         0,
         1,
         0,
+        0,
         0
       ],
       "portfolio": "Access control and biometrics",
@@ -897,6 +932,7 @@
       "initiatives": [
         0,
         1,
+        0,
         0,
         0
       ],
@@ -941,22 +977,13 @@
     "Passwordless",
     "Converged Access",
     "MFA",
-    "Real-Time Risk Intelligence"
+    "PSD2 and SCA",
+    "PSD3 and TRA"
   ],
   "status": "Existing catalog mapped to public report contents; initiative flags remain editorial",
   "organisation": "Your organisation",
   "initiative": 0,
   "research_reports": [
-    {
-      "publisher": "KuppingerCole",
-      "title": "Passwordless Authentication for Enterprises",
-      "edition": "2026-03-10",
-      "status": "Public table of contents inspected; existing catalog mapped; full report not accessed",
-      "url": "https://www.kuppingercole.com/research/lc80894/passwordless-authentication-for-enterprises",
-      "id": "kc-lc80894-2026",
-      "scope": "Enterprise passwordless authentication",
-      "access": "Public contents; subscription full report"
-    },
     {
       "publisher": "GigaOm",
       "title": "Radar for Identity and Access Management v1.0",
@@ -992,6 +1019,17 @@
       "edition": "Not selected",
       "status": "Publisher reference only; no report imported",
       "url": "https://www.gartner.com/en"
+    },
+    {
+      "publisher": "KuppingerCole",
+      "title": "Passwordless Authentication for Enterprises",
+      "edition": "2026-03-10",
+      "status": "Public table of contents mapped; full report not accessed",
+      "url": "https://www.kuppingercole.com/research/lc80894/passwordless-authentication-for-enterprises",
+      "id": "kc-lc80894-2026",
+      "scope": "Enterprise passwordless authentication",
+      "access": "Public contents; subscription full report",
+      "access_mode": "anonymous public source"
     }
   ],
   "market_snapshots": [
@@ -1062,6 +1100,19 @@
       },
       {
         "roles": [
+          "auth",
+          "credential",
+          "transaction signing",
+          "key protection",
+          "risk"
+        ],
+        "core": [
+          "auth",
+          "transaction signing"
+        ]
+      },
+      {
+        "roles": [
           "risk",
           "auth",
           "endpoint",
@@ -1075,5 +1126,458 @@
     ],
     "status": "Editorial role proxy; not verified product capabilities or analyst scores"
   },
-  "findings": []
+  "findings": [],
+  "initiative_ids": [
+    "passwordless",
+    "converged-access",
+    "mfa",
+    "psd2-sca",
+    "psd3-tra"
+  ],
+  "provisioning": {
+    "schema_version": 1,
+    "source": {
+      "publisher": "KuppingerCole",
+      "title": "Passwordless Authentication for Enterprises",
+      "edition": "2026-03-10",
+      "status": "Public table of contents mapped; full report not accessed",
+      "url": "https://www.kuppingercole.com/research/lc80894/passwordless-authentication-for-enterprises",
+      "id": "kc-lc80894-2026",
+      "scope": "Enterprise passwordless authentication",
+      "access": "Public contents; subscription full report",
+      "access_mode": "anonymous public source"
+    },
+    "input_kind": "public HTML table of contents",
+    "input_sha256": "09dd37a13b5fda012a6a2a1834cbbc21d723886d830cae23483346539d7a1fa3",
+    "companies": [
+      {
+        "company_id": "1kosmos",
+        "name": "1Kosmos",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "company_id": "beyond-identity",
+        "name": "Beyond Identity",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "company_id": "cisco",
+        "name": "Cisco",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "company_id": "cyberark",
+        "name": "CyberArk",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "company_id": "hid",
+        "name": "HID",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "company_id": "hypr",
+        "name": "HYPR",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "company_id": "ibm",
+        "name": "IBM",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "company_id": "microsoft",
+        "name": "Microsoft",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "company_id": "okta",
+        "name": "Okta",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "company_id": "onespan",
+        "name": "OneSpan",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "company_id": "ping-identity",
+        "name": "Ping Identity",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "company_id": "rsa",
+        "name": "RSA",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "company_id": "thales",
+        "name": "Thales",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "company_id": "yubico",
+        "name": "Yubico",
+        "section": "Vendors to Watch"
+      }
+    ],
+    "source_companies": [
+      {
+        "name": "1Kosmos",
+        "product": "1Kosmos",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "Badge",
+        "product": "Badge",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "Beyond Identity",
+        "product": "Secure Access",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "Broadcom",
+        "product": "Security Services Platform, SiteMinder, and VIP",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "cidaas",
+        "product": "cidaas",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "Cisco",
+        "product": "Duo",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "CyberArk",
+        "product": "CyberArk Identity Security Platform",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "Descope",
+        "product": "Descope",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "Exostar",
+        "product": "Access One",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "HID",
+        "product": "Authentication Platform",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "HYPR",
+        "product": "Identity Assurance Platform",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "IBM",
+        "product": "IBM Verify",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "IDEE",
+        "product": "AuthN",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "JumpCloud",
+        "product": "JumpCloud Platform",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "LoginRadius",
+        "product": "LoginRadius",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "ManageEngine",
+        "product": "AD360",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "Microsoft",
+        "product": "Entra ID & Windows Hello for Business",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "Okta",
+        "product": "Okta",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "One Identity",
+        "product": "OneLogin",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "OneSpan",
+        "product": "OneSpan",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "Ping Identity",
+        "product": "The Ping Identity Platform",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "Pointsharp",
+        "product": "Pointsharp Access Management",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "Relock",
+        "product": "Relock Invisible MFA",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "RSA Security LLC",
+        "product": "RSA ID Plus",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "SecureAuth",
+        "product": "SecureAuth IAM",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "Thales",
+        "product": "SafeNet Trusted Access",
+        "section": "Product/Vendor evaluation"
+      },
+      {
+        "name": "Authsignal",
+        "product": null,
+        "section": "Vendors to Watch"
+      },
+      {
+        "name": "Axiad",
+        "product": null,
+        "section": "Vendors to Watch"
+      },
+      {
+        "name": "Entrust",
+        "product": null,
+        "section": "Vendors to Watch"
+      },
+      {
+        "name": "Identité",
+        "product": null,
+        "section": "Vendors to Watch"
+      },
+      {
+        "name": "Infinipoint",
+        "product": null,
+        "section": "Vendors to Watch"
+      },
+      {
+        "name": "IRU Identity",
+        "product": null,
+        "section": "Vendors to Watch"
+      },
+      {
+        "name": "Keyless Technologies",
+        "product": null,
+        "section": "Vendors to Watch"
+      },
+      {
+        "name": "OpenText",
+        "product": null,
+        "section": "Vendors to Watch"
+      },
+      {
+        "name": "OwnID",
+        "product": null,
+        "section": "Vendors to Watch"
+      },
+      {
+        "name": "SAASPASS",
+        "product": null,
+        "section": "Vendors to Watch"
+      },
+      {
+        "name": "Secfense",
+        "product": null,
+        "section": "Vendors to Watch"
+      },
+      {
+        "name": "Systola",
+        "product": null,
+        "section": "Vendors to Watch"
+      },
+      {
+        "name": "Yubico",
+        "product": null,
+        "section": "Vendors to Watch"
+      }
+    ],
+    "reconciliation": {
+      "added": [],
+      "removed": [],
+      "retained": [
+        "1kosmos",
+        "beyond-identity",
+        "cisco",
+        "cyberark",
+        "hid",
+        "hypr",
+        "ibm",
+        "microsoft",
+        "okta",
+        "onespan",
+        "ping-identity",
+        "rsa",
+        "thales",
+        "yubico"
+      ],
+      "unresolved": [
+        {
+          "name": "Badge",
+          "product": "Badge",
+          "section": "Product/Vendor evaluation"
+        },
+        {
+          "name": "Broadcom",
+          "product": "Security Services Platform, SiteMinder, and VIP",
+          "section": "Product/Vendor evaluation"
+        },
+        {
+          "name": "cidaas",
+          "product": "cidaas",
+          "section": "Product/Vendor evaluation"
+        },
+        {
+          "name": "Descope",
+          "product": "Descope",
+          "section": "Product/Vendor evaluation"
+        },
+        {
+          "name": "Exostar",
+          "product": "Access One",
+          "section": "Product/Vendor evaluation"
+        },
+        {
+          "name": "IDEE",
+          "product": "AuthN",
+          "section": "Product/Vendor evaluation"
+        },
+        {
+          "name": "JumpCloud",
+          "product": "JumpCloud Platform",
+          "section": "Product/Vendor evaluation"
+        },
+        {
+          "name": "LoginRadius",
+          "product": "LoginRadius",
+          "section": "Product/Vendor evaluation"
+        },
+        {
+          "name": "ManageEngine",
+          "product": "AD360",
+          "section": "Product/Vendor evaluation"
+        },
+        {
+          "name": "One Identity",
+          "product": "OneLogin",
+          "section": "Product/Vendor evaluation"
+        },
+        {
+          "name": "Pointsharp",
+          "product": "Pointsharp Access Management",
+          "section": "Product/Vendor evaluation"
+        },
+        {
+          "name": "Relock",
+          "product": "Relock Invisible MFA",
+          "section": "Product/Vendor evaluation"
+        },
+        {
+          "name": "SecureAuth",
+          "product": "SecureAuth IAM",
+          "section": "Product/Vendor evaluation"
+        },
+        {
+          "name": "Authsignal",
+          "product": null,
+          "section": "Vendors to Watch"
+        },
+        {
+          "name": "Axiad",
+          "product": null,
+          "section": "Vendors to Watch"
+        },
+        {
+          "name": "Entrust",
+          "product": null,
+          "section": "Vendors to Watch"
+        },
+        {
+          "name": "Identité",
+          "product": null,
+          "section": "Vendors to Watch"
+        },
+        {
+          "name": "Infinipoint",
+          "product": null,
+          "section": "Vendors to Watch"
+        },
+        {
+          "name": "IRU Identity",
+          "product": null,
+          "section": "Vendors to Watch"
+        },
+        {
+          "name": "Keyless Technologies",
+          "product": null,
+          "section": "Vendors to Watch"
+        },
+        {
+          "name": "OpenText",
+          "product": null,
+          "section": "Vendors to Watch"
+        },
+        {
+          "name": "OwnID",
+          "product": null,
+          "section": "Vendors to Watch"
+        },
+        {
+          "name": "SAASPASS",
+          "product": null,
+          "section": "Vendors to Watch"
+        },
+        {
+          "name": "Secfense",
+          "product": null,
+          "section": "Vendors to Watch"
+        },
+        {
+          "name": "Systola",
+          "product": null,
+          "section": "Vendors to Watch"
+        }
+      ]
+    },
+    "adjustments": {
+      "supplementary_companies": [
+        "ThreatMark",
+        "Feedzai",
+        "BioCatch",
+        "Featurespace",
+        "Sift",
+        "SEON",
+        "Identiv",
+        "Suprema",
+        "Axis Communications"
+      ]
+    },
+    "limitations": "TOC membership only; new companies require verified catalogue properties before appearing in the ecosystem."
+  }
 }

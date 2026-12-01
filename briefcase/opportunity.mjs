@@ -7,3 +7,5 @@ export const opportunities=[
 ];
 export const opportunity=s=>({...opportunities[s.t],...s.opportunity});
 export function validateOpportunity(v){if(v===undefined)return;if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!['headline','problem','transformation'].includes(k)))throw Error('Invalid opportunity');for(const [k,x] of Object.entries(v))if(typeof x!=='string'||!x.trim()||x.length>(k==='headline'?100:400))throw Error('Invalid opportunity narrative');}
+
+opportunities.push({headline:'Evaluate payment risk before authorisation.',problem:'Static rules and reactive fraud review may miss account takeover and manipulated payments. Risk scoring alone does not establish eligibility for SCA exemptions.',transformation:'Combine device, session and transaction intelligence with bank-owned decision policy, step-up SCA and transaction signing where applicable. Validate fraud outcomes, false positives, privacy and regulatory scope.'});

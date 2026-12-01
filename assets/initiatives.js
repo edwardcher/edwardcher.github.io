@@ -1,0 +1,2 @@
+/* Stable identifiers; legacy numeric slots retained for compatibility. */
+(function(g){g.EdwardcherInitiatives=Object.freeze([{"id": "passwordless", "name": "Passwordless", "domain": "Enterprise"}, {"id": "converged-access", "name": "Converged Access", "domain": "Enterprise"}, {"id": "mfa", "name": "MFA", "domain": "Enterprise"}, {"id": "psd2-sca", "name": "PSD2 and SCA", "domain": "Banking"}, {"id": "psd3-tra", "name": "PSD3 and TRA", "domain": "Banking"}].map(Object.freeze));})(globalThis);

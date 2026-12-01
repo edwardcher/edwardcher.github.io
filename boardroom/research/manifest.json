@@ -5,12 +5,12 @@
       "hid",
       "yubico"
     ],
-    "title": "HID \u00d7 Yubico",
-    "initiative": "passwordless",
+    "title": "HID × Yubico",
+    "initiative": "generic",
     "publication_status": "private-staging",
-    "report_file": "AI-analysis-Passwordless-HID-Yubico-2026-11-28.html",
-    "content_origin": "regenerated illustrative draft",
-    "sha256": "a9fc56c5320c4b60cd53290d1c60edaf958b1f53fcd462224d62962008307a35"
+    "report_file": "hid--yubico-comparative-2026-12-01.html",
+    "content_origin": "AI-generated vendor-document research draft",
+    "sha256": "833e07a72add975e6f53fb4fc4594f81f82d5aa38dafccafb877ed989de1492c"
   },
   {
     "id": "hid--thales",
@@ -18,12 +18,12 @@
       "hid",
       "thales"
     ],
-    "title": "HID \u00d7 Thales",
-    "initiative": "passwordless",
+    "title": "HID × Thales",
+    "initiative": "generic",
     "publication_status": "private-staging",
-    "report_file": "AI-analysis-Passwordless-HID-Thales-2026-11-28.html",
-    "content_origin": "regenerated illustrative draft",
-    "sha256": "943e239888c7a8a5cb630f87e774ee357c8fe59a67033472c29d511046431b5e"
+    "report_file": "hid--thales-comparative-2026-12-01.html",
+    "content_origin": "AI-generated vendor-document research draft",
+    "sha256": "7fad7afbcc8aea6adc2d8ef798100fadbd38eb1edf51dd543476a949b623b891"
   },
   {
     "id": "hid--microsoft",
@@ -31,11 +31,50 @@
       "hid",
       "microsoft"
     ],
-    "title": "HID \u00d7 Microsoft",
-    "initiative": "passwordless",
+    "title": "HID × Microsoft",
+    "initiative": "generic",
     "publication_status": "private-staging",
-    "report_file": "AI-analysis-Passwordless-HID-Microsoft-2026-11-28.html",
-    "content_origin": "regenerated illustrative draft",
-    "sha256": "8b1034359d463ea7e88881ad586105f4ce2a267464e0a7393d6948e8cf52137d"
+    "report_file": "hid--microsoft-comparative-2026-12-01.html",
+    "content_origin": "AI-generated vendor-document research draft",
+    "sha256": "e185f344ea42216de7a9076454829edb75ad85c556f97a792374bd9f9bf5e38e"
+  },
+  {
+    "id": "hid--hypr",
+    "companies": [
+      "hid",
+      "hypr"
+    ],
+    "title": "HID × HYPR",
+    "initiative": "generic",
+    "publication_status": "private-staging",
+    "report_file": "hid--hypr-comparative-2026-12-01.html",
+    "content_origin": "AI-generated vendor-document research draft",
+    "sha256": "4e4228b0a913c2ed2416413060e9a00342df54854a4ab349a4e4469ac53e7d94"
+  },
+  {
+    "id": "hid--ping-identity",
+    "companies": [
+      "hid",
+      "ping-identity"
+    ],
+    "title": "HID × Ping Identity",
+    "initiative": "generic",
+    "publication_status": "private-staging",
+    "report_file": "hid--ping-identity-comparative-2026-12-01.html",
+    "content_origin": "AI-generated vendor-document research draft",
+    "sha256": "ef6f154ed810ed49134ae528348f45eaa0b5538101f6d50d8c15a38dd7a3cee3"
+  },
+  {
+    "id": "hid--okta",
+    "companies": [
+      "hid",
+      "okta"
+    ],
+    "title": "HID × Okta",
+    "initiative": "generic",
+    "publication_status": "private-staging",
+    "report_file": "hid--okta-comparative-2026-12-01.html",
+    "content_origin": "AI-generated vendor-document research draft",
+    "sha256": "aacb928e6c27f639e4bb4ff46b0423e885600e27067e9b1b8877c7f7aa0fb85f"
   }
 ]

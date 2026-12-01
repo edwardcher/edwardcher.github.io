@@ -1,13 +1,14 @@
 /* Edwardcher.online — read-only JSON Inspector, adapted from FIDO MDS Explorer. */
 (() => {
   'use strict';
-  const stylesheet = new URL('json-inspector.css', document.currentScript.src).href;
+  const stylesheet = new URL('json-inspector.css?v=2.1.58', document.currentScript.src).href;
   let instance;
   function create() {
     const host = document.createElement('div');
     document.body.append(host);
     const root = host.attachShadow({mode:'open'});
     const link = document.createElement('link'); link.rel='stylesheet'; link.href=stylesheet;
+    const ready = new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=()=>reject(new Error('JSON theme failed to load'));});
     root.append(link);
     const template = document.createElement('template');
     template.innerHTML = `<dialog id="raw-dialog" class="ec-json-inspector" aria-label="JSON Inspector"><div class="dialog-head"><h2 id="json-title">JSON Inspector</h2><div class="json-view-switch" role="group" aria-label="JSON display mode"><button id="json-view-tree" class="active" aria-pressed="true">Explorer</button><button id="json-view-raw" aria-pressed="false">Raw JSON</button></div><button id="close-raw" aria-label="Close">✕</button></div><div class="json-toolbar" id="json-toolbar"><input id="json-search" type="search" placeholder="Search keys, values or paths… (/)" aria-label="Search JSON fields"><span id="json-count" aria-live="polite"></span><button id="json-prev" title="Previous match (N)">↑</button><button id="json-next" title="Next match (n)">↓</button><button id="json-expand" title="Expand all nodes">Expand</button><button id="json-collapse" title="Collapse to top level">Collapse</button></div><div id="json-tree" role="tree" aria-label="Navigable JSON tree" tabindex="0"></div><pre id="json-raw" tabindex="0" aria-label="Read-only raw JSON" hidden></pre><div class="json-footer"><span id="json-path">$</span><button id="copy-path">Copy path</button><button id="copy-value">Copy value</button><button id="copy-raw">Copy full JSON</button></div><p class="json-help" id="json-help"><kbd>j</kbd>/<kbd>k</kbd> move · <kbd>h</kbd>/<kbd>l</kbd> collapse/expand · <kbd>Enter</kbd> toggle · <kbd>/</kbd> search · <kbd>n</kbd>/<kbd>N</kbd> matches · <kbd>g</kbd>/<kbd>G</kbd> first/last · <kbd>Esc</kbd> close</p><span id="json-status" role="status"></span></dialog>`;
@@ -79,7 +80,7 @@ $('raw-dialog').addEventListener('keydown',e=>{
 });
 
 
-    return {open(data,title){
+    return {ready,open(data,title){
       const snapshot=JSON.parse(JSON.stringify(data));
       $('json-title').textContent=title || 'JSON Inspector';
       $('json-status').textContent='';
@@ -87,6 +88,11 @@ $('raw-dialog').addEventListener('keydown',e=>{
     }};
   }
   window.EdwardcherJSONInspector = Object.freeze({open(data,title){
-    instance ||= create(); instance.open(data,title);
+    instance ||= create();
+    const loading=document.createElement('dialog');
+    loading.className='ec-json-loading'; loading.addEventListener('keydown',e=>e.stopPropagation()); loading.textContent='> Loading JSON Navigator…';
+    document.body.append(loading); loading.showModal();
+    instance.ready.then(()=>{if(!loading.open)return;loading.close();instance.open(data,title);}).catch(()=>{loading.textContent='JSON Navigator theme could not load. Press Esc to close and retry.';instance=null;});
+    loading.addEventListener('close',()=>loading.remove(),{once:true});
   }});
 })();
