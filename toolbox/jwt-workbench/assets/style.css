@@ -312,3 +312,6 @@
   outline-offset:1px;
   box-shadow:0 0 12px rgba(238,255,242,.13);
 }
+
+/* 2.1.70: approved quiet JWT masthead and contextual help. */
+.jwt-hero-identity{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:18px}.jwt-hero-identity strong{font:600 17px/1.4 system-ui,sans-serif;color:#edf5f1}.jwt-hero-identity .privacy{display:inline-flex;align-items:center;gap:8px;font:700 11px/1.5 ui-monospace,Menlo,monospace;color:#42eca0;letter-spacing:.09em}.ec-unified-header.topbar .ec-app-menu{margin-left:auto!important}.ec-unified-header.topbar .ec-app-menu nav{width:260px}.ec-unified-header.topbar .ec-app-menu nav a#shortcuts{display:flex!important;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #344840;border-radius:0 0 5px 5px;padding-top:13px!important}.ec-app-menu #shortcuts kbd{font:inherit;color:#a8bdb2;white-space:nowrap}.jwt-hero-identity .led{flex:none}
