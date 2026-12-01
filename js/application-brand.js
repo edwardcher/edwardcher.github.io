@@ -6,7 +6,8 @@ const menus=()=>[...document.querySelectorAll('.ec-app-menu')].filter(m=>m.getCl
 let lastG=0;
 function close(m){m.open=false;m.querySelector('summary').focus();lastG=0;}
 function open(m){m.open=true;m.querySelector('nav a')?.focus();lastG=0;}
-document.addEventListener('click',e=>{for(const m of menus())if(m.open&&(!m.contains(e.target)||e.target.closest('.ec-app-menu a')))m.open=false;});
+document.addEventListener('pointerdown',e=>{for(const m of document.querySelectorAll('.ec-app-menu[open]'))if(!m.contains(e.target))m.open=false;},true);
+document.addEventListener('click',e=>{for(const m of document.querySelectorAll('.ec-app-menu[open]'))if(!m.contains(e.target)||e.target.closest?.('.ec-app-menu a'))m.open=false;},true);
 document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||editing(e)||document.querySelector('dialog[open],[aria-modal="true"]:not([hidden])'))return;
  const all=menus(),m=all.find(x=>x.open);if(!all.length)return;
@@ -25,8 +26,8 @@ document.addEventListener('keydown',e=>{
  if(handled){e.preventDefault();e.stopImmediatePropagation();}
 },true);
 // Reading shortcuts only on tools without a page-level Vim navigation model.
-if(/^\/(toolbox\/browser-footprint|security-key-lab)\/?$/.test(location.pathname)){
- let g=0;document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||editing(e)||e.target.closest?.('button,a,summary,pre,dialog')||document.querySelector('dialog[open],.ec-app-menu[open]'))return;
- if(e.key!=='g')g=0;switch(e.key){case 'j':window.scrollBy(0,100);break;case 'k':window.scrollBy(0,-100);break;case 'G':window.scrollTo(0,document.documentElement.scrollHeight);break;case 'g':if(!e.repeat&&g&&performance.now()-g<600){window.scrollTo(0,0);g=0;}else if(!e.repeat)g=performance.now();break;default:return;}e.preventDefault();});
+if(/^\/(toolbox\/browser-footprint|security-key-lab|labs\/behavioural-footprint)\/?$/.test(location.pathname)){
+ let g=0;document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.isComposing||e.metaKey||e.altKey||editing(e)||e.target.closest?.('#exercise,dialog')|| (e.ctrlKey&&!['d','u'].includes(e.key))||document.querySelector('dialog[open],.ec-app-menu[open]'))return;
+ if(e.key!=='g')g=0;switch(e.key){case 'd':if(!e.ctrlKey)return;window.scrollBy(0,innerHeight/2);break;case 'u':if(!e.ctrlKey)return;window.scrollBy(0,-innerHeight/2);break;case 'j':window.scrollBy(0,100);break;case 'k':window.scrollBy(0,-100);break;case 'G':window.scrollTo(0,document.documentElement.scrollHeight);break;case 'g':if(!e.repeat&&g&&performance.now()-g<600){window.scrollTo(0,0);g=0;}else if(!e.repeat)g=performance.now();break;default:return;}e.preventDefault();});
 }
 })();

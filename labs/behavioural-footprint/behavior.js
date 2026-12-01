@@ -32,7 +32,7 @@ function selectSentence(id){sentenceId=id;phrase=sentences[id];el("sentencechoic
 let samples=[],active=false,target=0,last=null,result=null,timer=null,revision=0,phase="idle",typing=null;
 const targets=[...area.querySelectorAll('.targets button')];
 function profile(){return {schemaVersion:5,sentenceId,inputMode:'desktop',exercise:'guided-phrase-and-targets',samples};}
-async function render(){const rev=++revision;el("shufflephrase").disabled=active||samples.length>0;el("sentence-note").textContent=active||samples.length>0?"Sentence locked for consistent training. Reset to try another.":"Different sentence. Same keyboard. Still you?";el('maturity').textContent=`${samples.length} / 3`;el('trainingmeter').style.width=`${samples.length/3*100}%`;el('quality').textContent=last?`${quality(last)}%`:'—';el('consistency').textContent=result?`${result.score}%`:'—';el('exportprofile').disabled=samples.length!==3||active;el('train').hidden=active;el('train').textContent=samples.length===3?'Start comparison →':samples.length?'Continue training →':'Discover my interaction patterns →';el('profiledigest').textContent='Not established';if(samples.length===3){try{const h=await digest(profile());if(rev===revision){el('profiledigest').textContent=h.slice(0,16)+'…';el('profiledigest').title=h;}}catch{if(rev===revision)el('profiledigest').textContent='Secure context required';}}}
+async function render(){const rev=++revision;updateStages();el("shufflephrase").disabled=active||samples.length>0;el("sentence-note").textContent=active||samples.length>0?"Sentence locked for consistent training. Reset to try another.":"Different sentence. Same keyboard. Still you?";el('maturity').textContent=`${samples.length} / 3`;el('trainingmeter').style.width=`${samples.length/3*100}%`;el('quality').textContent=last?`${quality(last)}%`:'—';el('consistency').textContent=result?`${result.score}%`:'—';el('exportprofile').disabled=samples.length!==3||active;el('train').hidden=active;el('train').textContent=samples.length===3?'Start comparison →':samples.length?'Continue training →':'Discover my interaction patterns →';el('profiledigest').textContent='Not established';if(samples.length===3){try{const h=await digest(profile());if(rev===revision){el('profiledigest').textContent=h.slice(0,16)+'…';el('profiledigest').title=h;}}catch{if(rev===revision)el('profiledigest').textContent='Secure context required';}}}
 function start(){
   active=true; phase='typing'; target=0; typing=null; area.hidden=false;
   el('typingstep').hidden=false; el('pointerstep').hidden=true;
@@ -88,7 +88,7 @@ el('finishround').onclick=()=>{
   if(!active||phase!=='pointer'||target!==4)return;const s=combined();if(!validSample(s))return;
   clearInterval(timer);collector.stop();last=s;active=false;phase='idle';area.hidden=true;
   if(samples.length<3){samples.push(last);el('behaviorstatus').textContent=samples.length===3?'Baseline established. Start a comparison to see how closely a new round matches.':`Round ${samples.length} complete. Continue when ready.`;}else{result=compare(samples,last);el('behaviorstatus').textContent='Comparison complete · descriptive consistency only';}
-  render();document.dispatchEvent(new CustomEvent('bf-behavior',{detail:{samples:samples.length}}));if(samples.length===3)openAnalysis();
+  render();document.dispatchEvent(new CustomEvent('bf-behavior',{detail:{samples:samples.length}}));
 };
 el('train').onclick=start;el('resetbehavior').onclick=()=>{clearInterval(timer);collector.stop();active=false;samples=[];last=result=null;area.hidden=true;el('practice').value='';el('behaviorstatus').textContent='Ready to learn your interaction patterns.';render();document.dispatchEvent(new CustomEvent('bf-behavior',{detail:{samples:0}}));};
 function analysisView(view){for(const name of ['overview','method'])el('analysis-'+name).hidden=name!==view;document.querySelectorAll('[data-analysis]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.analysis===view)));if(view==='method')replayMethod();}
@@ -101,3 +101,23 @@ el('shufflephrase').onclick=()=>{if(!active&&!samples.length){selectSentence((se
 selectSentence(Math.floor(Math.random()*sentences.length));render();
 
 export async function contextualBaseline(){return samples.length===3&&!active?await digest(profile()):null;}
+// Actual training vectors and current held-out sample, rendered without dependencies.
+function drawVectors(){
+ const host=el('vectorchart'), values=el('vectorvalues');
+ const points=samples.map((s,i)=>({...s,label:`Training ${i+1}`,test:false}));
+ if(result&&last)points.push({...last,label:'Comparison',test:true});
+ values.textContent=JSON.stringify({training:samples.map(({interval,speed})=>[interval,speed]),comparison:result&&last?[last.interval,last.speed]:null,model: samples.length===3? ['interval','speed'].map(metric=>{const a=samples.map(s=>s[metric]).sort((a,b)=>a-b);return {metric,median:a[1],mad:a.map(v=>Math.abs(v-a[1])).sort((a,b)=>a-b)[1]};}):null},null,2);
+ if(!points.length){host.textContent='Complete a round to populate the feature space.';return;}
+ const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 640 300');svg.setAttribute('role','img');svg.setAttribute('aria-label','Training vectors and held-out comparison');
+ const add=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text)n.textContent=text;svg.append(n);return n;};
+ const xmax=Math.max(1,...points.map(p=>p.interval))*1.25,ymax=Math.max(1,...points.map(p=>p.speed))*1.25;
+ const x=v=>75+v/xmax*530,y=v=>245-v/ymax*210;
+ for(let i=0;i<=4;i++){const f=i/4;add('path',{d:`M75 ${y(f*ymax)}H605 M${x(f*xmax)} 35V245`,stroke:'#30564a',fill:'none'});add('text',{x:65,y:y(f*ymax)+4,fill:'#aac9be','text-anchor':'end','font-size':11},String(Math.round(f*ymax)));add('text',{x:x(f*xmax),y:262,fill:'#aac9be','text-anchor':'middle','font-size':11},String(Math.round(f*xmax)));}
+ add('text',{x:75,y:18,fill:'#aac9be','font-size':12},'Pointer speed (px/s)');add('text',{x:340,y:290,fill:'#aac9be','text-anchor':'middle','font-size':12},'Key interval (ms)');
+ points.forEach(p=>{const n=add('circle',{cx:x(p.interval),cy:y(p.speed),r:6,fill:p.test?'#e8b76b':'#65e6ae',class:'vector-point'});const title=document.createElementNS(ns,'title');title.textContent=p.label;n.append(title);});
+ host.replaceChildren(svg);const legend=document.createElement('p');legend.textContent='Green: training · Amber: held-out comparison';host.append(legend);
+}
+document.addEventListener('bf-behavior',drawVectors);drawVectors();
+
+function updateStages(){const ready=samples.length===3;const stages=[...document.querySelectorAll('.lab-stage')];const current=ready?2:active?0:samples.length?1:0;stages.forEach((b,i)=>{if(i===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});stages[0].querySelector('.stage-state').textContent=active?'Capturing…':'Ready';stages[1].querySelector('.stage-state').textContent=`${samples.length} / 3 samples`;stages[2].querySelector('.stage-state').textContent=result?'Compared':ready?'Ready':'Awaiting baseline';el('evaluate-start').disabled=!ready||active;el('evaluation-state').textContent=ready?'Compare a fresh round without changing the training baseline.':'Complete three training rounds to enable evaluation.';el('evaluation-result').textContent=result?`Descriptive consistency: ${result.score}% (not identity probability)`:'—';}
+document.querySelectorAll('.lab-stage').forEach(b=>b.onclick=()=>el(b.getAttribute('aria-controls')).scrollIntoView({block:'start'}));el('evaluate-start').onclick=()=>{if(samples.length===3&&!active){el('behavior').scrollIntoView();start();}};updateStages();
