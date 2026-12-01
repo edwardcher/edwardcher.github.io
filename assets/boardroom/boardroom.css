@@ -412,3 +412,6 @@ body[data-view="compare"] #workspaceAnalysis>#matrix{max-width:960px;margin-inli
 @container (max-width:850px){.research-snapshots .snapshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container (max-width:500px){.research-snapshots .snapshot-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.research-snapshots .snapshot-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Portrait scene composition; projector remains at the original normalized anchor. */
+#scene.portrait-room:not(.space):before{background-image:url("cinematic-room-portrait.svg?v=2.1.80")!important}

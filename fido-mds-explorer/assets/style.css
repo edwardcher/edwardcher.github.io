@@ -261,3 +261,34 @@ img[src$="hid-crescendo-cards.png"],img[src$="hid-crescendo-keys.png"]{mix-blend
 .stage-heading.carousel-navigation .carousel-controls button:is(#shuffle,#prev,#next):hover{background:rgba(72,239,154,.09)}
 .stage-heading.carousel-navigation .carousel-controls button:is(#shuffle,#prev,#next):focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .stage-heading.carousel-navigation .carousel-controls button:disabled{opacity:.35;cursor:default}
+
+/* Phone layout: keep the deck perspective, let its surrounding content flow. */
+.mobile-carousel-hint{display:none}
+@media(max-width:700px){
+ .vim-tip,.ec-menu-keys,.json-help{display:none!important}
+ .stage{height:auto!important;overflow:visible;padding-bottom:8px}
+ .deck{height:342px!important;overflow:hidden}
+ .device-card{height:316px;padding:13px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+ .device-card .vendor{min-height:27px;flex:none}
+ .device-card .device-art{height:98px;min-height:0;flex:1 1 98px}
+ .device-card .device-art img{max-height:100%;max-width:100%;object-fit:contain}
+ .device-card h3{flex:none;font-size:14px;line-height:1.22;margin:5px 0}
+ .device-card .type{flex:none}
+ .device-card .verification-signals{max-height:none;overflow:visible;flex:none;gap:3px;margin:5px 0 2px}
+ .device-card .verification-signal{font-size:9px;padding:2px 4px;gap:3px}
+ .device-card .verification-signal svg{flex:none;width:12px;height:12px}
+ .device-card .badges{flex:none;margin-top:6px}
+ .stage-heading.carousel-navigation{padding:0 4px 4px;gap:4px;flex-wrap:nowrap}
+ .carousel-navigation .carousel-controls{gap:0;flex:none}
+ .carousel-navigation .desktop-carousel-hint{display:none}
+ .carousel-navigation .mobile-carousel-hint{display:inline;font-size:11px}
+ .deck-foot{gap:8px;padding:0 8px 8px;text-align:center;overflow-wrap:anywhere}
+ .mobile-detail-open{max-width:100%;flex:none}
+ .workspace footer{display:flex;flex-direction:column;gap:5px;margin:12px 5px max(15px,env(safe-area-inset-bottom));line-height:1.5}
+ .top.ec-unified-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;gap:8px!important;padding-top:max(10px,env(safe-area-inset-top))!important}
+ .top.ec-unified-header>.brand{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;min-width:0}
+ .top.ec-unified-header>.brand>strong{border:0;padding:0}
+ .top.ec-unified-header .ec-unified-brand{white-space:normal;max-width:100%}
+ .top.ec-unified-header .ec-unified-brand small{white-space:normal}
+ .top.ec-unified-header .ec-unified-search{margin:0!important}
+}

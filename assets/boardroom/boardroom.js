@@ -31,13 +31,22 @@
         if(droidExtract!==null && (extraction>=1 || matchMedia("(prefers-reduced-motion: reduce)").matches)){droidDone=true;return;}
         const u=droidElapsed/14000;
         if(u>=1 && droidExtract===null){droidDue=now+encounterDelay(90,180);droidElapsed=0;droidLast=null;return;}
-        ctx.save(); ctx.scale(W/400,H/400);
-        // Walk in front of chair backs, with a generous visible hit area.
+        const portrait=W/H<.85;
+        ctx.save();
+        // Walk behind chair backs; clip the sprite where foreground furniture occludes it.
         const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const dx=droidExtract!==null?droidPosition.x:reduced?350:-15+430*u,dy=droidExtract!==null?droidPosition.y:218+(reduced?0:Math.sin(u*60)*.35);
+        const dx=droidExtract!==null?droidPosition.x:reduced?350:-15+430*u,dy=droidExtract!==null?droidPosition.y:239+(reduced?0:Math.sin(u*60)*.35);
         droidPosition={x:dx,y:dy};
         if(droidExtract===null && dx>=0 && dx<=400)droidHit={x:dx*W/400,y:dy*H/400};
-        ctx.translate(dx,dy);
+        const screenY=(portrait?305+(dy-305)*.55:dy)*H/400;
+        if(droidHit){droidHit.y=screenY-(portrait?W:H)*12/400;}
+        // Chair silhouettes are defined by the room SVG in normalized coordinates.
+        const roomY=y=>(portrait?305+(y-305)*.55:y)*H/400;
+        ctx.beginPath();ctx.rect(0,0,W,H);
+        for(const x of [65,120,175,230,285])ctx.rect(x*W/400,roomY(228),44*W/400,roomY(295)-roomY(228));
+        ctx.clip('evenodd');
+        ctx.translate(dx*W/400,screenY);
+        ctx.scale(W/400,portrait?W/400:H/400);
         if(droidExtract!==null){ctx.save();ctx.strokeStyle='#bceaff';ctx.globalAlpha=Math.sin(Math.PI*extraction)*.8;ctx.beginPath();ctx.ellipse(0,13,15,3,0,0,Math.PI*2);ctx.stroke();for(let i=0;i<32;i++){const x=(i*17%29)-14,y=14-((i*13+extraction*90)%50);ctx.fillStyle='#d5f4ff';ctx.fillRect(x,y,1,2);}ctx.restore();ctx.globalAlpha=1-extraction;}
         ctx.scale(.72,1);
         ctx.fillStyle='#879ba5';ctx.beginPath();ctx.ellipse(0,12,12,2,0,0,Math.PI*2);ctx.fill();
@@ -51,7 +60,7 @@
     }
     let W, H, az = .35, tilt = .18, zoom = 1, panX = 0, panY = 0, t = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, selected = null, track = null, items = [], nodes = [], last = 0;
     const palette = ['#46e99a', '#a8ffd1', '#37b879', '#d9ffe6', '#79dba4'];
-    function resize() { let r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+    function resize() { let r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; $("scene").classList.toggle("portrait-room", H>0 && W/H<.85); c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
     new ResizeObserver(resize).observe(c);
     resize();
     const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
