@@ -469,7 +469,7 @@ document.addEventListener('keydown',e=>{
  if(!microscope.open||microRawDialog.open||e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.target.closest('input,textarea,select,[contenteditable]')){if(e.key==='Escape'&&e.target===$('microSearch')){$('microSearch').blur();$('microTree').focus();e.preventDefault();e.stopImmediatePropagation();}return;}
  if(['[',']','ArrowLeft','ArrowRight'].includes(e.key)){microscopeIndex=(microscopeIndex+(['[','ArrowLeft'].includes(e.key)?-1:1)+microscopeEntries.length)%microscopeEntries.length;microRender();e.preventDefault();e.stopImmediatePropagation();return;}
- if(e.key==='/'){$('microSearch').focus();e.preventDefault();e.stopImmediatePropagation();return;}
+ if(e.key==='s'){$('microSearch').focus();e.preventDefault();e.stopImmediatePropagation();return;}
  if(e.key==='g'){if(microPendingG){microPendingG=false;microMove(-microVisible.length);}else microPendingG=true;e.preventDefault();e.stopImmediatePropagation();return;}
  microPendingG=false;
  if(e.key==='G')microMove(microVisible.length);
@@ -509,7 +509,7 @@ $('shortcuts').onclick=()=>openShortcutHelp();document.addEventListener('keydown
  const current=tabs.findIndex(id=>$(id).classList.contains('active'));
  page(tabs[(current+(e.key==='['?-1:1)+tabs.length)%tabs.length]);
  e.preventDefault();
- }else if(e.key==='?'){openShortcutHelp();e.preventDefault();}else if(e.key==='/'){page('inspect');$('tokenInput').focus();e.preventDefault();}else if(/^[1-5]$/.test(e.key)&&!$('journeys').classList.contains('active')){page(['inspect','diagnose','journeys','provider','reference'][Number(e.key)-1]);}else if($('journeys').classList.contains('active')&&['j','k'].includes(e.key)){activeStep=Math.min(journeys[activeJourney].steps.length-1,Math.max(0,activeStep+(e.key==='j'?1:-1)));drawJourney();e.preventDefault();}});
+ }else if(e.key==='?'){openShortcutHelp();e.preventDefault();}else if(e.key==='s'){page('inspect');$('tokenInput').focus();e.preventDefault();}else if(/^[1-5]$/.test(e.key)&&!$('journeys').classList.contains('active')){page(['inspect','diagnose','journeys','provider','reference'][Number(e.key)-1]);}else if($('journeys').classList.contains('active')&&['j','k'].includes(e.key)){activeStep=Math.min(journeys[activeJourney].steps.length-1,Math.max(0,activeStep+(e.key==='j'?1:-1)));drawJourney();e.preventDefault();}});
 
 // Linked JSON navigator: values are rendered with textContent, never injected as HTML.
 let jsonData=null,jsonRoot='payload',jsonExpanded=new Set(['$']),jsonSelected=null,jsonQuery='',jsonVisible=[];
@@ -557,7 +557,7 @@ document.addEventListener('keydown',e=>{
   // Active JSON Navigator owns its Vim shortcuts, even when focus remains on the tab or document.
   // Inputs, textareas, and selects are excluded above so normal typing always wins.
   if(e.key==='Escape'){jsonVimPendingG=false;jEl('jsonTree').focus({preventScroll:true});e.preventDefault();e.stopImmediatePropagation();return;}
-  if(e.key==='/'){jsonVimPendingG=false;jEl('jsonSearch').focus();e.preventDefault();e.stopImmediatePropagation();return;}
+  if(e.key==='s'){jsonVimPendingG=false;jEl('jsonSearch').focus();e.preventDefault();e.stopImmediatePropagation();return;}
   if(e.key==='?'){jsonVimPendingG=false;openShortcutHelp();e.preventDefault();e.stopImmediatePropagation();return;}
   if(e.key==='g'){if(jsonVimPendingG){jsonVimPendingG=false;jsonSelectAt(0);}else jsonVimPendingG=true;e.preventDefault();e.stopImmediatePropagation();return;}
   jsonVimPendingG=false;

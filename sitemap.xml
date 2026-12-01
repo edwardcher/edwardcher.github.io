@@ -60,6 +60,9 @@
         <loc>https://edwardcher.online/hello/</loc>
     </url>
     <url>
+        <loc>https://edwardcher.online/help/</loc>
+    </url>
+    <url>
         <loc>https://edwardcher.online/identity/</loc>
     </url>
     <url>
@@ -91,6 +94,9 @@
     </url>
     <url>
         <loc>https://edwardcher.online/resume/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/search/</loc>
     </url>
     <url>
         <loc>https://edwardcher.online/tags/</loc>

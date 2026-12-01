@@ -46,7 +46,7 @@ function setJsonMode(mode){
  const raw=mode==='raw';
  $('json-tree').hidden=raw;$('json-raw').hidden=!raw;$('json-toolbar').hidden=raw;
  $('json-path').hidden=raw;$('copy-path').hidden=raw;$('copy-value').hidden=raw;
- $('json-help').textContent=raw?'Raw JSON · read-only · select text or copy the complete document · Esc closes':'j/k move · h/l collapse/expand · Enter toggle · / search · n/N matches · g/G first/last · Esc close';
+ $('json-help').textContent=raw?'Raw JSON · read-only · select text or copy the complete document · Esc closes':'j/k move · h/l collapse/expand · Enter toggle · s search · n/N matches · g/G first/last · Esc close';
  $('json-view-tree').classList.toggle('active',!raw);$('json-view-raw').classList.toggle('active',raw);
  $('json-view-tree').setAttribute('aria-pressed',String(!raw));$('json-view-raw').setAttribute('aria-pressed',String(raw));
  (raw?$('json-raw'):$('json-tree')).focus();
@@ -66,7 +66,7 @@ $('raw-dialog').addEventListener('keydown',e=>{
  if(e.target===$('json-search')){if(e.key==='Enter'){e.preventDefault();jsonStepMatch(e.shiftKey?-1:1);$('json-tree').focus()}return}
  if(e.target.closest('button'))return;
  const at=jsonVisible.indexOf(jsonActive),node=jsonNodes[jsonActive];let handled=true;
- switch(e.key){case '/':$('json-search').focus();$('json-search').select();break;
+ switch(e.key){case 's':$('json-search').focus();$('json-search').select();break;
  case 'j':case 'ArrowDown':jsonFocus(jsonVisible[Math.min(at+1,jsonVisible.length-1)]);break;
  case 'k':case 'ArrowUp':jsonFocus(jsonVisible[Math.max(0,at-1)]);break;
  case 'l':case 'ArrowRight':if(node.children.length){if(jsonCollapsed.has(node.id)){jsonCollapsed.delete(node.id);jsonRender()}else jsonFocus(node.children[0])}break;

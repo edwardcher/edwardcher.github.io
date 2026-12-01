@@ -319,3 +319,48 @@ body[data-view]:not([data-view=map]) #workspaceStage{display:none!important}body
 /* 2.1.28: constellation is an Orbit overlay, not a separate view. */
 .constellation-dim{opacity:.35}
 #tools .relationship-toggle:has(input:checked){background:#173b2b;color:#b9f7d0;outline:1px solid #79cba0}
+
+/* 2.1.30 — compact monochrome comparison; workspace owns vertical scrolling. */
+body[data-view="compare"] #workspaceAnalysis{background:#000;flex:1 1 0;min-height:0;max-height:none;overflow:auto;overscroll-behavior-y:contain}
+#matrix{background:#000;border:0;box-shadow:none;width:100%;box-sizing:border-box;max-width:760px;margin:0 auto;padding:12px 16px 24px;color:#f2f2f2;overflow:visible}
+#matrix:has(.compare-count-3){max-width:980px}
+#matrix .compare-head{border-color:#333}#matrix .compare-kicker,#matrix .compare-caveat{color:#b8b8b8}
+#matrix .compare-selectors{position:static;background:#000;gap:8px}
+#matrix .compare-selectors select{height:38px;min-height:38px}
+#matrix .compare-diff{margin:10px 0 14px}
+#matrix .compare-scroll{background:#000;border:0;box-shadow:none;max-width:none;max-height:none;overflow:visible}
+#matrix .compare-scroll table{display:block;min-width:0;width:100%;border:0}
+#matrix thead,#matrix tbody,#matrix tfoot{display:block;width:100%}
+#matrix thead{position:sticky;top:0;z-index:3;background:#000;border-bottom:1px solid #444}
+#matrix tr{display:flex;flex-wrap:wrap;align-items:stretch;width:100%}
+#matrix th,#matrix td,#matrix tr.compare-different td,#matrix tr.compare-same td,#matrix tr.compare-different th,#matrix tr.compare-group th{display:block;background:transparent;color:#f2f2f2;border:0!important;box-shadow:none;text-align:left!important;min-width:0;overflow-wrap:anywhere;line-height:1.4!important}
+#matrix thead th:first-child{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;padding:0!important}
+#matrix thead th:not(:first-child),#matrix td{flex:1 1 0;padding:10px 14px 14px!important;font-size:15px!important}
+#matrix tbody th:first-child,#matrix tfoot th:first-child{flex:0 0 100%;width:100%;padding:10px 14px 0!important;color:#bdbdbd;font-size:12px!important;letter-spacing:.025em}
+#matrix tr.compare-group th:first-child{padding-top:18px!important;padding-bottom:7px!important;border-bottom:1px solid #333!important;color:#f2f2f2;font-size:18px!important;letter-spacing:0}
+#matrix .compare-company-link{color:#f2f2f2;text-decoration:none;font-size:24px;font-weight:700}
+#matrix .compare-company-link:hover{color:#32dc91}#matrix thead small{color:#bdbdbd}
+#matrix .compare-capability-icon{display:block;width:30px;height:30px;color:#f2f2f2;margin:0 0 7px}
+#matrix .compare-value{color:#f2f2f2}#matrix .compare-status-icon,#matrix .compare-flag,#matrix .compare-neutral,#matrix .compare-missing{color:#ddd}
+#matrix .compare-evidence{color:#32dc91}#matrix .compare-learn{background:#32dc91;color:#07130c;border:0;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:650;font-size:14px;cursor:pointer}
+#matrix .compare-learn:hover{background:#83edb6}#matrix tfoot{border-top:1px solid #333;margin-top:12px;padding-bottom:12px}
+#matrix .compare-scroll:focus-visible{outline:1px solid #83edb6}
+@media(max-width:900px){body[data-view="compare"] #workspace{overflow:auto}body[data-view="compare"] #workspaceAnalysis{flex:none;overflow:visible}#matrix thead{position:static}}
+@media(max-width:600px){#matrix{padding:8px}#matrix .compare-count-3{overflow-x:auto}#matrix .compare-count-3 table{min-width:540px}#matrix thead th:not(:first-child),#matrix td{padding:8px!important;font-size:14px!important}#matrix tbody th:first-child,#matrix tfoot th:first-child{padding-inline:8px!important}#matrix .compare-learn{padding-inline:12px}}
+
+/* Compact compare: keep navigation fixed, let analysis scroll. */
+@media(min-width:901px){body[data-view="compare"] #workspaceCenter{min-height:0;overflow:hidden}body[data-view="compare"] #workspaceAnalysis{min-height:0;overflow-y:auto;overflow-x:hidden}}
+#matrix .compare-capability-icon{width:26px;height:26px;margin-bottom:5px}#matrix thead th:not(:first-child),#matrix td{padding-top:7px!important;padding-bottom:9px!important}
+
+/* 2.1.34: balanced comparison and keyboard focus */
+body[data-view="compare"] #workspaceAnalysis>#matrix{max-width:960px;margin-inline:auto!important;width:100%;}body[data-view="compare"] #workspaceAnalysis>#matrix:has(.compare-count-3){max-width:1200px;}#matrix thead,#matrix thead tr,#matrix thead th{background:#000!important;}#matrix thead{z-index:8;isolation:isolate;}#matrix .compare-scroll{isolation:isolate;}#labels .keyboard-planet{outline:2px solid #fff;outline-offset:3px;z-index:10;opacity:1!important;}#workspace :focus-visible,#planetDialog :focus-visible{outline:2px solid #a4e4bf;outline-offset:3px;}#profileKeyboardHelp{color:#b5cbbf;font-size:13px;}
+
+/* 2.1.38 contextual navigation */
+#navNext{color:#a3c8b5;font-size:13px;border-top:1px solid #294438;padding-top:10px;margin-top:10px}#keyboardHelp{color:#a3c8b5;font-size:13px;padding:10px 0 0}#keyboardHelp[hidden]{display:none}#navHelp{border-color:transparent}#matrix .compare-selectors label{position:relative;padding-right:0}#matrix .compare-selectors label:has(.compare-remove) select{width:calc(100% - 34px)}#matrix .compare-remove{position:absolute;right:0;bottom:0;width:30px;height:38px;padding:0;border:0;background:transparent;color:#b5cbbf;font-size:20px}#matrix .compare-remove:hover,#matrix .compare-remove:focus-visible{color:white;background:#263c32}
+
+/* 2.1.40: explicit keyboard focus on research action */
+#matrix .ai-read:focus{outline:2px solid #83edb6;outline-offset:4px;}
+#labels[inert] .tag{outline:none!important;}
+
+/* Semantic focus and research relationship marks */
+.focus-icons{display:flex;gap:10px;align-items:center;margin:0 0 8px}.focus-icons .compare-capability-icon{color:#75ce97;width:30px;height:30px;margin:0}.snapshot-constellation{display:block;width:100px;height:42px;color:#79cda4}.snapshot-constellation svg{width:100%;height:100%}
