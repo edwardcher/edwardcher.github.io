@@ -20,7 +20,7 @@ function assertWebAuthnContext(){
  if(!window.isSecureContext)throw new DOMException('WebAuthn requires HTTPS, localhost, or a trustworthy loopback origin. Current origin: '+location.origin,'SecurityError');
  if(!navigator.credentials?.create||!navigator.credentials?.get)throw new DOMException('WebAuthn is unavailable in this browser or context.','NotSupportedError');
  if(window.top!==window.self){
-  try{if(window.top.location.origin!==location.origin)throw new DOMException('Cross-origin iframe: open the lab directly in a tab at '+location.origin+'/security-key-lab/','SecurityError');}
+  try{if(window.top.location.origin!==location.origin)throw new DOMException('Cross-origin iframe: open the lab directly in a tab at '+location.origin+'/toolbox/security-key-test/','SecurityError');}
   catch(e){throw new DOMException('Embedded cross-origin context: open the lab directly in a tab.','SecurityError');}
  }
 }
@@ -105,7 +105,7 @@ function renderAuthenticatorDetails(record){
  for(const [label,value] of rows){const box=document.createElement('div'),small=document.createElement('small'),strong=document.createElement('strong');small.textContent=label;strong.textContent=value;box.append(small,strong);facts.append(box)}
  const link=$('authenticator-mds-link'),fallback=$('authenticator-no-aaguid');
  link.hidden=!record.aaguid;fallback.hidden=true;
- if(record.aaguid)link.href='/fido-mds-explorer/?aaguid='+encodeURIComponent(record.aaguid);
+ if(record.aaguid)link.href='/toolbox/fido-mds-explorer/?aaguid='+encodeURIComponent(record.aaguid);
  link.textContent='Find matching AAGUID in FIDO MDS ↗';
 }
 function clientData(buffer,type,challenge){const d=JSON.parse(td.decode(buffer));if(d.type!==type)throw Error('Unexpected WebAuthn operation');if(d.challenge!==b64(challenge))throw Error('Challenge mismatch');if(d.origin!==location.origin)throw Error('Origin mismatch');if(d.crossOrigin===true)throw Error('Cross-origin request rejected');return d}
@@ -168,7 +168,7 @@ function guidance(error,operation){
  if(name==='NotAllowedError')return {title:operation==='registration'?'Registration not completed':'Authentication not completed',next:'You may have cancelled the browser prompt, the request may have timed out, or the browser may have blocked it. To test a physical key, select “Use Security Key” instead of “Scan QR Code”, present your key or Crescendo card, and follow the browser prompts. The browser does not reliably reveal the exact cause.'};
  if(name==='NotAllowedError'&&operation==='discoverable authentication')return {title:'Discoverable sign-in was not completed by the browser',next:'If Safari reports an incorrect PIN or the PIN insertion cursor moves without typing, stop retrying to avoid PIN lockout. Keep the NFC card steady, dismiss the system prompt, and try a fresh ceremony once. If it persists, compare a USB reader or another browser. The lab cannot read PIN input or diagnose CTAP PIN status from WebAuthn.'};
  if(name==='NotFoundError')return {title:'No matching authenticator or credential was available to the browser',next:'Check USB-C connection or NFC positioning and confirm the card/key supports FIDO2. This does not prove that no hardware is physically connected.'};
- if(name==='SecurityError')return {title:'This browser context cannot complete WebAuthn',next:message+' Local testing: run `zola serve` and open http://localhost:1111/security-key-lab/ in its own tab. Production: use https://edwardcher.online/security-key-lab/. Enroll separately for each RP ID.'};
+ if(name==='SecurityError')return {title:'This browser context cannot complete WebAuthn',next:message+' Local testing: run `zola serve` and open http://localhost:1111/security-key-lab/ in its own tab. Production: use https://edwardcher.online/toolbox/security-key-test/. Enroll separately for each RP ID.'};
  if(name==='InvalidStateError'&&operation==='registration')return {title:'Credential may already exist on this key',next:'The browser did not create a new credential. If this is the previously enrolled key/card, choose Authenticate. To enroll another key/card, present that different device when prompted. The browser does not disclose which excluded credential caused the error.'};
  if(name==='NotSupportedError')return {title:'The browser or authenticator does not support the requested configuration',next:'Try a supported FIDO2 key and compatible browser. Review algorithm and authenticator preference settings.'};
  if(name==='AbortError')return {title:'The WebAuthn request was interrupted',next:'Retry the operation and complete the browser prompt.'};

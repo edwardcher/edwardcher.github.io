@@ -26,7 +26,7 @@ document.addEventListener('keydown',e=>{
  if(handled){e.preventDefault();e.stopImmediatePropagation();}
 },true);
 // Reading shortcuts only on tools without a page-level Vim navigation model.
-if(/^\/(toolbox\/browser-footprint|security-key-lab|labs\/behavioural-footprint)\/?$/.test(location.pathname)){
+if(/^\/(toolbox\/browser-footprint|toolbox\/security-key-test|labs\/behavioral-stroke)\/?$/.test(location.pathname)){
  let g=0;document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.isComposing||e.metaKey||e.altKey||editing(e)||e.target.closest?.('#exercise,dialog')|| (e.ctrlKey&&!['d','u'].includes(e.key))||document.querySelector('dialog[open],.ec-app-menu[open]'))return;
  if(e.key!=='g')g=0;switch(e.key){case 'd':if(!e.ctrlKey)return;window.scrollBy(0,innerHeight/2);break;case 'u':if(!e.ctrlKey)return;window.scrollBy(0,-innerHeight/2);break;case 'j':window.scrollBy(0,100);break;case 'k':window.scrollBy(0,-100);break;case 'G':window.scrollTo(0,document.documentElement.scrollHeight);break;case 'g':if(!e.repeat&&g&&performance.now()-g<600){window.scrollTo(0,0);g=0;}else if(!e.repeat)g=performance.now();break;default:return;}e.preventDefault();});
 }
