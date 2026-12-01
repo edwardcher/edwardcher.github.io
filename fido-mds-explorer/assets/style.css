@@ -217,43 +217,29 @@ img[src$="hid-crescendo-cards.png"],img[src$="hid-crescendo-keys.png"]{mix-blend
 
 /* Housekeeping: open verification and certification layouts */
 .uv-option{display:block}.uv-operator{display:block;text-align:center;margin:8px 0}.uv-combination{min-width:0}.uv-group-label{font-size:11px;color:#a6b8b5;margin:8px 0}.uv-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px 8px}.uv-chip{border:0;background:none;border-radius:0;display:flex;flex-direction:column;justify-content:flex-start;text-align:center;gap:6px;padding:6px 2px;min-width:0;overflow-wrap:anywhere}.uv-chip svg{width:28px;height:28px}.assurance-tile{border:0;background:none;padding:10px 3px;gap:7px}.assurance-icon svg{width:28px;height:28px;display:block}.assurance-grid{gap:10px}.assurance-evidence{margin-top:14px}
-/* 2.1.65: full-width introduction and balanced action row. */
-.workspace>.intro{display:block}.workspace>.intro>div{max-width:none}.workspace>.ec-mds-actionbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}.ec-mds-actionbar .mode{order:-1;margin:0;min-height:44px;padding:3px 5px;box-sizing:border-box}.ec-mds-actionbar .selection-trigger{min-height:44px;padding:8px 12px;box-sizing:border-box;margin-left:auto}.ec-mds-actionbar .mode button{min-height:36px}.ec-mds-actionbar .mode>span{padding-left:5px}@media(max-width:700px){.ec-mds-actionbar .selection-trigger{margin-left:0}}
+/* Responsive workspace toolbar: independent of legacy toolbar and filter selectors. */
+.workspace>.intro{display:block}.workspace>.intro>div{max-width:none}
+.mds-workbench{container-type:inline-size;display:grid;gap:8px;background:#0d1a1c;border-radius:12px;padding:12px;margin:12px 0;min-width:0}
+.mds-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.mds-workbench .search{min-width:0;height:44px;border-radius:8px;padding:0 10px;background:transparent;border:1px solid #40565a;font-size:20px}
+.mds-workbench .search input{min-width:0;height:42px;font-size:14px}
+.mds-workbench .selection-trigger{height:44px;min-height:44px;margin:0;padding:0 12px;border-radius:8px;background:transparent;gap:8px}
+.mds-filter-grid{display:grid;gap:8px;min-width:0}
+.mds-types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.mds-types button,.mds-discover-row button{height:40px;padding:0 4px;border:0;border-radius:8px;background:#152427;font-size:13px;white-space:nowrap;min-width:0}
+.mds-types button.active,.mds-discover-row button.selected{background:var(--green);color:#061511;font-weight:650}
+.mds-types .filter-count{font-size:10px;display:block;line-height:1.1}
+.mds-select-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mds-select-grid label{min-width:0;display:block}
+.mds-select-grid select{width:100%;height:40px;margin:0;padding:0 8px;border:1px solid #40565a;border-radius:8px;background:#0d1a1c;font-size:13px;text-overflow:ellipsis}
+.mds-discover-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #304744;padding-top:10px;margin-top:6px}
+.mds-discover-row .mode{display:flex;border:0;padding:0;margin:0;gap:8px;background:none}
+.mds-discover-row button{padding:0 12px}
+@container (max-width:480px){.mds-workbench .search kbd{display:none}.mds-types button{font-size:11px}.mds-select-grid select{font-size:11px;padding:0 3px}}
+@media(max-width:700px){.mds-workbench{padding:8px}.mds-workbench .search input{font-size:16px}.mds-discover-row .mode{display:none!important}}
 
-/* 2.1.67: compact control group, consistent heights, no distant selection action. */
-@media(min-width:701px){.workspace>.ec-mds-actionbar{justify-content:flex-start;gap:8px;margin:10px 0}.ec-mds-actionbar .selection-trigger{margin-left:0;min-height:42px;height:42px}.ec-mds-actionbar .mode{min-height:42px;height:42px}.ec-mds-actionbar .mode button{min-height:34px;height:34px}.workspace>.filters{margin-top:8px}.toolbar .sort select{min-height:42px}.toolbar .sort{display:flex;align-items:center;gap:8px}}
-
-/* 2.1.71: one responsive control surface; carousel and reference drawer unchanged. */
-.mds-controls{--control-border:#40565a;--control-bg:#152327;--control-radius:8px;display:grid;gap:12px;margin:12px 0 16px;min-width:0}
-.mds-controls .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:0}
-.mds-controls .toolbar .search{width:auto;min-width:0;height:44px;min-height:44px;box-sizing:border-box;border-radius:var(--control-radius);border:1px solid var(--control-border);box-shadow:none;padding:0 12px}
-.mds-controls .search input{min-width:0;height:42px}
-.mds-controls .selection-trigger{height:44px;min-height:44px;margin:0;border-radius:var(--control-radius);padding:0 12px;box-sizing:border-box}
-.mds-filter-panel{border:1px solid var(--control-border);border-radius:var(--control-radius);padding:10px;min-width:0}
-.mds-controls .filters{display:grid!important;gap:10px;margin:0;min-width:0}
-.mds-types,.mds-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
-.mds-options{border-top:1px solid var(--control-border);padding-top:10px}
-.mds-types button,.mds-options>label,.mds-options .mode button{height:40px;min-height:40px;box-sizing:border-box;border:1px solid var(--control-border);border-radius:var(--control-radius);background:var(--control-bg);margin:0;font-size:12px;line-height:1.2}
-.mds-types button{padding:0 12px;white-space:nowrap}
-.mds-options>label{display:flex;align-items:center;gap:6px;padding:0 9px;white-space:nowrap;min-width:0;color:var(--muted)}
-.mds-options select{border:0;background:transparent;color:inherit;height:38px;min-width:0;margin:0;padding:0 4px;font-size:12px;max-width:100%}
-.mds-options .mode{display:flex;gap:8px;border:0;background:none;padding:0;margin:0 0 0 auto;width:auto;align-items:center}
-.mds-options .mode>span{padding:0 2px;font-size:12px}
-.mds-options .mode button{padding:0 12px}
-.mds-controls .mobile-tools{display:none}
-.mds-controls button:focus-visible,.mds-controls select:focus-visible,.mds-controls .search:focus-within{outline:2px solid var(--green);outline-offset:2px}
-@media(max-width:700px){
- .mds-controls .selection-label,.mds-controls .search kbd{display:none}
- .mds-controls .selection-trigger{padding:0 10px;gap:6px}
- .mds-controls .toolbar .search input{font-size:16px}
- .mds-controls .filters{display:grid!important;margin:0}
- .mds-types{gap:8px}
- .mds-types button{flex:1 0 auto;padding:0 9px}
- .mds-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .mds-options>label{justify-content:space-between;overflow:hidden}
- .mds-options>label.sort{grid-column:1/-1}
- .mds-options select{flex:1;min-width:0;text-overflow:ellipsis}
- /* Existing mobile carousel-only mode: do not expose an unsupported hybrid stream. */
- .mds-options .mode{display:none!important}
-}
-.mds-controls .mds-types button.active,.mds-controls .mode button.selected{background:var(--green);color:#061511;border-color:var(--green);font-weight:750}
+/* Category icon enhancement: preserve the approved 40px grid geometry. */
+.mds-types .mds-type-label{display:flex;align-items:center;justify-content:center;gap:5px;line-height:16px}
+.mds-types .mds-type-label svg{width:16px;height:16px;flex:0 0 16px;opacity:.85}
+@container (max-width:480px){.mds-types .mds-type-label{gap:2px}.mds-types .mds-type-label svg{width:12px;height:12px;flex-basis:12px}}
+@container (max-width:340px){.mds-types .mds-type-label svg{display:none}}
