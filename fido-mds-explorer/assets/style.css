@@ -253,3 +253,11 @@ img[src$="hid-crescendo-cards.png"],img[src$="hid-crescendo-keys.png"]{mix-blend
 .carousel-navigation .carousel-controls{display:flex;align-items:center;gap:6px;margin-left:auto}
 .carousel-navigation .carousel-controls button{margin-left:0}
 .carousel-navigation small{margin-left:0}
+
+/* Lightweight carousel media controls; keep touch targets and keyboard focus. */
+.stage-heading.carousel-navigation .carousel-controls button:is(#shuffle,#prev,#next){display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;border:0;background:transparent;color:var(--green);border-radius:8px;box-shadow:none;flex:0 0 44px}
+.carousel-navigation .carousel-controls button svg{width:20px;height:20px;pointer-events:none}
+.carousel-navigation .carousel-controls #shuffle svg{width:18px;height:18px}
+.stage-heading.carousel-navigation .carousel-controls button:is(#shuffle,#prev,#next):hover{background:rgba(72,239,154,.09)}
+.stage-heading.carousel-navigation .carousel-controls button:is(#shuffle,#prev,#next):focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.stage-heading.carousel-navigation .carousel-controls button:disabled{opacity:.35;cursor:default}
