@@ -58,8 +58,8 @@
 </div>
 
 <h1>JWT++ Debugging. Beyond Decoding.<span class="article-title-cursor" aria-hidden="true"></span></h1><p class="summary">Why I built JWT++ Debugger: a practical JWT and OpenID Connect workbench that helps you inspect tokens, analyze claims, review configuration, and identify the next troubleshooting step.</p>
-
-<div class="post-body"><h2 id="when-decoding-isnt-enough">Understanding JWT trust</h2>
+<figure class="article-opening-visual"><img src="/assets/articles/jwt-workbench-opening.svg" alt="Token inspection, configuration review and application validation." width="720" height="230" decoding="async"><figcaption>Decoding is only the first step; configuration, cryptographic evidence and application policy matter.</figcaption></figure>
+<div class="post-body"><p><span id="when-decoding-isnt-enough"></span></p>
 <p>There is no shortage of JWT decoders. Most do a good job of splitting a token into its header, payload, and signature, making the claims readable within seconds.</p>
 <p>The challenge usually comes afterward.</p>
 <p>A decoded token might look perfectly reasonable, yet authentication or authorization still fails. Is the issuer correct? Does the audience match the application? Has the token expired? Is the signing key available through the expected JWKS endpoint? Or is the problem somewhere in the OAuth 2.0 or OpenID Connect flow?</p>
@@ -71,14 +71,10 @@
 <p>I also wanted to retain something from my Terminal First approach. The interface remains straightforward for occasional users, while Vim-style keyboard navigation provides a faster workflow for those who prefer it.</p>
 <p>The result is a practical browser-based workbench designed to reduce unnecessary switching between tools and make the next troubleshooting step easier to identify.</p>
 <h2 id="try-jwt-debugger">Try JWT++ Debugger</h2>
-<p>For a quick look, use the embedded application below. For a larger workspace, launch it in its own tab.</p>
-<div class="jwtpp-embed-shell" style="position:relative;display:block;width:100%;margin:20px 0;min-height:650px;">
-  <a href="/toolbox/jwt-workbench/" target="_blank" rel="noopener noreferrer" aria-label="Launch JWT++ Debugger in a new tab" title="Launch JWT++ Debugger" style="position:absolute;z-index:10;top:12px;right:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 13px;border:1px solid #58b889;border-radius:7px;background:#081c17;color:#e1ffe9;font-size:12px;line-height:1.2;text-decoration:none;box-sizing:border-box;">↗ Launch full page</a>
-  <iframe src="/toolbox/jwt-workbench/" title="JWT++ Debugger — interactive JWT and OpenID Connect workbench" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:760px;max-height:85vh;min-height:650px;border:1px solid #294737;border-radius:10px;background:#08100c;box-sizing:border-box;"></iframe>
-</div>
+<p><a href="/toolbox/jwt-workbench/">Open JWT++ Debugger →</a></p>
 <p>JWT++ is a diagnostic workbench, not a substitute for application-side token validation. Use test or sanitized credentials when investigating authentication flows.</p>
 </div>
-<nav class="reading-end signature-nav" aria-label="Article navigation"><div class="article-neighbors"><a href="https://edwardcher.online/identity/edwardcher-fido-mds-explorer/"><small>← Previous article</small><strong>My FIDO MDS Explorer</strong></a><a href="https://edwardcher.online/identity/online-fingerprinting/"><small>Next article →</small><strong>How much can a website learn about you without you ever signing in?</strong></a></div><div class="signature-actions"><a href="/identity/">← Identity</a><a href="/">⌂ Home</a><a href="#site-top">↑ Back to top</a></div></nav>
+<nav class="reading-end signature-nav" aria-label="Article navigation"><div class="article-neighbors"><a href="https://edwardcher.online/identity/edwardcher-fido-mds-explorer/"><small>← Previous article</small><strong>My FIDO MDS Explorer</strong></a><a href="https://edwardcher.online/identity/online-fingerprinting/"><small>Next article →</small><strong>How much can a website learn about you without you ever signing in?</strong></a></div><div class="signature-actions"><a href="/toolbox/jwt-workbench/">← JWT++ Debugger</a><a href="/identity/">← Identity</a><a href="/">⌂ Home</a><a href="#site-top">↑ Back to top</a></div></nav>
 <div id="reading-progress" aria-hidden="true"></div>
 </article>
 

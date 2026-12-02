@@ -58,9 +58,9 @@
 </div>
 
 <h1>How much can a website learn about you without you ever signing in?<span class="article-title-cursor" aria-hidden="true"></span></h1><p class="summary">Explore browser fingerprinting, device signals, network context and the limits of identity attribution.</p>
-
+<figure class="article-opening-visual"><img src="/assets/articles/browser-footprint-opening.svg" alt="Browser signals feed observation and correlation; authentication requires independent evidence." width="720" height="230" decoding="async"><figcaption>Browser observations can inform risk decisions, but cannot establish identity on their own.</figcaption></figure>
 <div class="post-body"><p>We tend to associate identity with signing in. Yet a website can begin learning about a visitor long before an authentication ceremony takes place. The question is not simply whether a website knows your name, but whether it can recognize your browser again and associate observations with earlier activity.</p>
-<p><a href="/toolbox/browser-footprint/">Explore your Browser Footprint</a> to inspect the signals discussed here, including their live values and the APIs used to obtain them.</p>
+<p>I built Browser Footprint to make those observations visible, including the APIs behind them and the limits of what they can tell us.</p>
 <h2 id="from-observation-to-recognition">From observation to recognition</h2>
 <p>An HTTP request already reveals information to the receiving service, including the apparent source IP address and request headers. JavaScript adds another layer: display dimensions, language preferences, time zone, reported platform and hardware concurrency. Some browsers deliberately reduce or withhold these values to limit fingerprinting.</p>
 <p>Individually, these observations are often unremarkable. Their combination can be more distinctive. A fingerprinting implementation normalizes selected values and may hash them into a compact identifier. Hashing does not create additional identifying information, however. Two browsers with identical inputs produce the same hash, while a configuration change can produce a different hash for the same browser.</p>
@@ -75,7 +75,8 @@
 <p>These distinctions matter when designing risk-based authentication: intelligence can inform a decision, but should not silently replace the evidence needed to establish trust.</p>
 <h2 id="a-living-browser-api-reference">A living browser API reference</h2>
 <p>Browser Footprint makes the collection process visible. Expand each observation to inspect its source expression, raw value and limitations. The particle portrait represents the available signals, not your actual appearance. Local analysis is the default; network lookup and remembering visits are optional.</p>
-<p>More advanced backend capabilities are coming soon. The aim is to make the boundary between observation, correlation and verified identity clearer as the tool evolves.</p>
+<p>Backend risk intelligence is a separate area of exploration. The aim is to make the boundary between observation, correlation and verified identity clearer as the tool evolves.</p>
+<p><a href="/toolbox/browser-footprint/">Explore your Browser Footprint →</a></p>
 <h3 id="references">References</h3>
 <ul>
 <li><a rel="external" href="https://developer.mozilla.org/en-US/docs/Glossary/Fingerprinting">MDN — Browser fingerprinting</a></li>
@@ -83,7 +84,7 @@
 <li><a rel="external" href="https://www.w3.org/TR/webauthn-3/">W3C — Web Authentication</a></li>
 </ul>
 </div>
-<nav class="reading-end signature-nav" aria-label="Article navigation"><div class="article-neighbors"><a href="https://edwardcher.online/identity/jwtpp-debugging-beyond-decoding/"><small>← Previous article</small><strong>JWT++ Debugging. Beyond Decoding.</strong></a><a href="https://edwardcher.online/identity/even-your-mouse-has-a-personality/"><small>Next article →</small><strong>Even Your Mouse Has a Personality</strong></a></div><div class="signature-actions"><a href="/identity/">← Identity</a><a href="/">⌂ Home</a><a href="#site-top">↑ Back to top</a></div></nav>
+<nav class="reading-end signature-nav" aria-label="Article navigation"><div class="article-neighbors"><a href="https://edwardcher.online/identity/jwtpp-debugging-beyond-decoding/"><small>← Previous article</small><strong>JWT++ Debugging. Beyond Decoding.</strong></a><a href="https://edwardcher.online/identity/even-your-mouse-has-a-personality/"><small>Next article →</small><strong>Even Your Mouse Has a Personality</strong></a></div><div class="signature-actions"><a href="/toolbox/browser-footprint/">← Browser Footprint</a><a href="/identity/">← Identity</a><a href="/">⌂ Home</a><a href="#site-top">↑ Back to top</a></div></nav>
 <div id="reading-progress" aria-hidden="true"></div>
 </article>
 
