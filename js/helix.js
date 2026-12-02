@@ -11,12 +11,14 @@
     const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(devicePixelRatio || 1, 2);
     w = rect.width; h = rect.height;
+    if (w < 1 || h < 1) return;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   const render = () => {
+    if (w < 1 || h < 1) return;
     ctx.clearRect(0, 0, w, h);
-    const count = 17, radius = Math.min(w * .22, 92), center = w * .26;
+    const count = Math.max(2, Math.min(17, Math.floor(h / 32))), radius = Math.min(w * .22, 92), center = w * .26;
     const pitch = h / (count - 1);
     for (let i = 0; i < count; i++) {
       const y = i * pitch, phase = i * .37 + frame;
@@ -30,7 +32,7 @@
       }
       if (true) {
         const word = words[i % words.length];
-        const fontSize = i % 4 === 0 ? 20 : 18;
+        const fontSize = Math.min(i % 4 === 0 ? 20 : 18, pitch * .65);
         ctx.font = `${i % 4 === 0 ? 'bold ' : ''}${fontSize}px ui-monospace, Menlo, monospace`;
         ctx.textAlign = 'left';
         const x = center + radius + 14;
@@ -42,13 +44,18 @@
           size -= 1;
           ctx.font = `${i % 4 === 0 ? 'bold ' : ''}${size}px ui-monospace, Menlo, monospace`;
         }
-        ctx.fillText(word, x, y + 5);
+        if (ctx.measureText(word).width <= available) ctx.fillText(word, x, y + 5);
       }
     }
   };
   const tick = () => { frame += .012; render(); raf = requestAnimationFrame(tick); };
   const update = () => { cancelAnimationFrame(raf); resize(); if (reduced.matches) render(); else tick(); };
   window.addEventListener('resize', update, { passive:true });
+  // Layout can settle after the deferred script (fonts, responsive layout, Safari restore).
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(update).observe(canvas);
+  window.addEventListener('pageshow', update);
+  window.addEventListener('load', update, { once:true });
+  document.fonts?.ready.then(update);
   reduced.addEventListener?.('change', update);
   fetch(canvas.dataset.wordsUrl || '/wordcloud.json').then(r => { if (!r.ok) throw Error('no vocabulary'); return r.json(); })
     .then(data => { if (Array.isArray(data.words) && data.words.length) { words = data.words.slice(0, 32); if (reduced.matches) render(); } })

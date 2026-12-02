@@ -51,3 +51,9 @@
 
 /* Programmatic reading-container focus is not a control focus indicator. */
 [data-focus-manual]:focus,[data-focus-reader]:focus{outline:none}
+
+/* Original Move / Find / Focus marks, shared by help dialog and guide. */
+.experience-pillars section{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-width:0}.experience-pillars .pillar-mark{display:block;width:64px;height:64px;color:#79efba;flex:none;margin:0 auto 5px}.experience-pillars section p{margin:0}.experience-pillars section p:last-child{min-height:2.6em}.signature-help .experience-pillars section p{margin:0}@media(max-width:520px){.experience-pillars section,.signature-help .experience-pillars section{display:grid;grid-template-columns:48px minmax(0,1fr) auto;text-align:left;gap:3px 10px}.experience-pillars .pillar-mark{width:44px;height:44px;grid-row:1/3;margin:0}.experience-pillars section p:last-child,.signature-help .experience-pillars p:last-child{grid-column:2/-1;min-height:0}.experience-pillars section strong{grid-column:2}.experience-pillars section p:nth-child(3){grid-column:3;grid-row:1}}
+
+/* 135 Reader status and reading rhythm */
+.focus-reader .focus-status progress{flex:0 1 100px;margin-left:auto}.focus-reader .focus-section{min-width:0;white-space:nowrap}.focus-reader .article-reading .post-body{line-height:1.8}.focus-reader .post-body h2{margin-top:2.2em}.focus-reader .post-body pre{overflow-x:auto;max-width:100%}.focus-reader .post-body img,.focus-reader .post-body svg{max-width:100%;height:auto}@media(max-width:600px){.focus-reader .focus-section{display:none}}

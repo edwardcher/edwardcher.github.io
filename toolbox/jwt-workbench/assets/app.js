@@ -575,8 +575,9 @@ document.addEventListener('keydown',e=>{
 
 // Contextual keyboard help: native modal dialog preserves page, selection and scroll.
 let shortcutReturnFocus=null;
-function shortcutHelpOpen(){return !!document.getElementById('shortcutHelpDialog')?.open;}
+function shortcutHelpOpen(){return !!document.querySelector('#shortcutHelpDialog[open],.ec-quick-help[open]');}
 function openShortcutHelp(){
+ if(window.EdwardcherOpenHelp){window.EdwardcherOpenHelp();return;}
  const d=document.getElementById('shortcutHelpDialog');if(!d||d.open)return;
  shortcutReturnFocus=document.activeElement;d.showModal();
 }

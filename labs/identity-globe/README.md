@@ -1,6 +1,6 @@
 # Identity Exposure Observatory — integrated application
 
-Source: user-supplied `index(1).html`, copied into `static/toolbox/identity-globe/index.html` without modifying application logic.
+Source: user-supplied `index(1).html`, copied into `static/labs/identity-globe/index.html` without modifying application logic.
 
 The Zola article at `content/identity/identity-globe.md` embeds the app using a relative URL, with a separate wide-screen link. The article stylesheet contains a full-bleed iframe wrapper.
 

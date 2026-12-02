@@ -20,3 +20,5 @@
 .signature-help .signature-body dl{grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:8px 12px;margin:12px 0 20px;align-items:start}
 .signature-help .signature-body dd{overflow-wrap:anywhere}
 @media(max-width:520px){.signature-help{width:calc(100% - 20px)}.signature-help .signature-body .experience-pillars{grid-template-columns:1fr;gap:8px}.signature-help .experience-pillars section{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}.signature-help .experience-pillars p{margin:0}.signature-help .experience-pillars p:last-child{grid-column:1/-1}.signature-help .signature-body dl{grid-template-columns:minmax(0,6.5rem) minmax(0,1fr);font-size:.85rem}.signature-help .signature-bar button{min-width:44px;min-height:44px}}
+
+.signature-help .signature-bar button:focus-visible{outline:1px solid #79efba;outline-offset:1px;box-shadow:none}
