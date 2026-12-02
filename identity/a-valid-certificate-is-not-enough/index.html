@@ -33,7 +33,7 @@
   <meta name="theme-color" content="#0a0f12">
   <title>A Valid Certificate Is Not Enough | Edwardcher</title>
   <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=128">
-  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=136">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=142">
   <link rel="alternate" type="application/atom+xml" title="Posts" href="https://edwardcher.online/atom.xml">
   <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=125">
   <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=124">
@@ -58,6 +58,7 @@
 </div>
 
 <h1>A Valid Certificate Is Not Enough<span class="article-title-cursor" aria-hidden="true"></span></h1><p class="summary">Understanding the difference between cryptographic validity, identity assurance and trust.</p>
+<figure class="article-opening-visual"><img src="/assets/articles/certificate-flow-142.svg" alt="Trust anchor, issuing CA and end-entity certificate connected by issuer signatures" width="720" height="230" decoding="async"><figcaption>Issuer signatures establish cryptographic relationships. Trust depends on an independently configured anchor, purpose and policy.</figcaption></figure>
 <div class="post-body"><p>A certificate can be perfectly valid and still be the wrong certificate.</p>
 <p>Anyone who has spent enough time troubleshooting public key infrastructure will probably recognise this situation. The certificate has not expired. The signature looks fine. The issuing authority appears familiar. Yet the application refuses to authenticate the user, establish a connection or accept a digital signature.</p>
 <p>At this point, someone usually opens a certificate viewer. We inspect the subject, issuer, validity period and perhaps a few extensions. Everything appears reasonable. So why doesn’t it work?</p>
@@ -95,7 +96,6 @@
 <p>The certificate is part of the architecture, not the architecture itself.</p>
 <h2 id="follow-the-chain-but-question-the-anchor">Follow the chain, but question the anchor</h2>
 <p>Certificate chains are another area where assumptions can lead us in the wrong direction. It is tempting to look at the issuer and subject names, see that they appear to match and conclude that the chain is correct. Names are not sufficient.</p>
-<figure class="article-figure"><img src="/assets/articles/certificate-chain.svg" alt="An independently configured trust anchor, issuing CA and end-entity certificate linked by signatures; policy and purpose remain separate questions." loading="lazy" decoding="async"><figcaption>A verified signature is necessary for issued certificates, but does not independently establish trust in a certificate path.</figcaption></figure>
 <p>The signatures must be verified using the appropriate issuer public keys. Applicable constraints, validity periods, key usages, critical extensions and certificate policies must also be evaluated. Most importantly, the path must terminate at a trust anchor accepted by the relying environment.</p>
 <p>A root certificate does not become trusted simply because it was included in a certificate bundle. Trust anchors are established independently through configuration, policy or another trusted provisioning mechanism.</p>
 <p>This is particularly relevant when troubleshooting private PKI deployments, where two applications running on the same machine may use entirely different trust stores.</p>

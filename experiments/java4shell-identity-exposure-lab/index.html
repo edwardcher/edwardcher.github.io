@@ -33,7 +33,7 @@
   <meta name="theme-color" content="#0a0f12">
   <title>Java4Shell Lab: JVM Exposure Triage and Executive Reporting | Edwardcher</title>
   <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=128">
-  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=136">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=142">
   <link rel="alternate" type="application/atom+xml" title="Posts" href="https://edwardcher.online/atom.xml">
   <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=125">
   <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=124">
@@ -58,6 +58,7 @@
 </div>
 
 <h1>Java4Shell Lab: JVM Exposure Triage and Executive Reporting<span class="article-title-cursor" aria-hidden="true"></span></h1><p class="summary">A terminal-first Java4Shell assessment for authorized pentesters: runtime inventory, AVX-512 prerequisites, identity-risk analysis and management-ready reporting.</p>
+
 <div class="post-body"><h2 id="objective">Objective</h2>
 <p>This is a <strong>local, read-only triage</strong>, not a remote exploit. It helps an authorized pentester or platform engineer determine whether a host has Java4Shell’s <strong>hardware prerequisites</strong>, capture the default Java runtime’s details, and produce a structured report. It deliberately avoids malformed Base64 payloads that could crash or corrupt a JVM.</p>
 <pre><code data-lang="text">$ python3 scripts/java4shell_assess.py --out java4shell-report

@@ -33,7 +33,7 @@
   <meta name="theme-color" content="#0a0f12">
   <title>Java4Shell: When a JVM Vulnerability Threatens Identity and Access | Edwardcher</title>
   <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=128">
-  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=136">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=142">
   <link rel="alternate" type="application/atom+xml" title="Posts" href="https://edwardcher.online/atom.xml">
   <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=125">
   <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=124">
@@ -58,6 +58,7 @@
 </div>
 
 <h1>Java4Shell: When a JVM Vulnerability Threatens Identity and Access<span class="article-title-cursor" aria-hidden="true"></span></h1><p class="summary">Why the 2026 OpenJDK Base64 memory-corruption vulnerability matters to authentication, workload identity and credential exposure.</p>
+
 <div class="post-body"><h2 id="the-authentication-boundary-starts-inside-the-runtime">The authentication boundary starts inside the runtime</h2>
 <p>Java4Shell (<strong>CVE-2026-114938</strong>) was disclosed in November 2026. Unlike the 2022 Spring4Shell data-binding vulnerability, this flaw is in the <strong>OpenJDK HotSpot JVM’s accelerated Base64 decoder</strong>. The reported bug is an out-of-bounds heap write involving an AVX-512 VBMI optimized decoding path. Exploitability requires an affected runtime, suitable x86-64 hardware, and a reachable decoding path. A Java installation alone is not proof of exposure.</p>
 <pre><code data-lang="text">[unauthenticated request]
