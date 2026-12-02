@@ -415,3 +415,21 @@ body[data-view="compare"] #workspaceAnalysis>#matrix{max-width:960px;margin-inli
 
 /* Portrait scene composition; projector remains at the original normalized anchor. */
 #scene.portrait-room:not(.space):before{background-image:url("cinematic-room-portrait.svg?v=2.1.80")!important}
+
+/* Initiative-first sidebar: research and workspace utilities are secondary. */
+#workspaceLeft .sidebar-evidence{margin-top:18px;border-top:1px solid #294237;padding-top:12px}
+#workspaceLeft .sidebar-evidence .research-baseline{margin:0;padding:0;border:0}
+#workspaceLeft .sidebar-evidence .research-baseline h2{font-size:16px;margin:8px 0 4px}
+#workspaceLeft .sidebar-evidence .research-baseline p{font-size:12px;margin:5px 0}
+#workspaceLeft .sidebar-evidence details:not(.baseline-json-links),#workspaceLeft .support-footer details{background:transparent;border:0;border-radius:0;margin:5px 0;padding:0}
+#workspaceLeft .sidebar-evidence details summary,#workspaceLeft .support-footer details summary{font-size:12px;min-height:30px;padding:6px 0;gap:6px;color:#a3c6b6;cursor:pointer}
+#workspaceLeft .sidebar-evidence .utility-icon,#workspaceLeft .support-footer .utility-icon{width:15px;height:15px}
+#workspaceLeft .sidebar-evidence .utility-body{padding:6px 0;font-size:12px}
+#workspaceLeft .support-footer{margin-top:12px;border-top:1px solid #294237;padding-top:8px}
+#tools .speed-field{display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}
+#tools .speed-field input{width:76px;min-width:0}
+#tools .speed-field svg{width:16px;height:16px}
+
+/* Rendering stability: canvas intrinsic dimensions must not drive layout. */
+#scene > #c{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;display:block;border:0;padding:0;box-sizing:border-box;transform:none}
+#planetCanvas{contain:size;object-fit:fill;border:0;padding:0}

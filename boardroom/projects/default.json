@@ -1029,7 +1029,7 @@
       "id": "kc-lc80894-2026",
       "scope": "Enterprise passwordless authentication",
       "access": "Public contents; subscription full report",
-      "access_mode": "local snapshot or transcription"
+      "access_mode": "anonymous public source"
     }
   ],
   "market_snapshots": [
@@ -1145,10 +1145,10 @@
       "id": "kc-lc80894-2026",
       "scope": "Enterprise passwordless authentication",
       "access": "Public contents; subscription full report",
-      "access_mode": "local snapshot or transcription"
+      "access_mode": "anonymous public source"
     },
-    "input_kind": "recorded public HTML TOC transcription",
-    "input_sha256": "96ed5f119dba57f55f3756b193fbf928d6e16dc462bca4e7d7495126c017c99a",
+    "input_kind": "public HTML table of contents",
+    "input_sha256": "5b482d513be73954c7444ec57358650122cf899c2e27143769b04ec875abd242",
     "companies": [
       {
         "company_id": "1kosmos",
@@ -1224,132 +1224,132 @@
     "source_companies": [
       {
         "name": "1Kosmos",
-        "product": null,
+        "product": "1Kosmos",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "Badge",
-        "product": null,
+        "product": "Badge",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "Beyond Identity",
-        "product": null,
+        "product": "Secure Access",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "Broadcom",
-        "product": null,
+        "product": "Security Services Platform, SiteMinder, and VIP",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "cidaas",
-        "product": null,
+        "product": "cidaas",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "Cisco",
-        "product": null,
+        "product": "Duo",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "CyberArk",
-        "product": null,
+        "product": "CyberArk Identity Security Platform",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "Descope",
-        "product": null,
+        "product": "Descope",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "Exostar",
-        "product": null,
+        "product": "Access One",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "HID",
-        "product": null,
+        "product": "Authentication Platform",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "HYPR",
-        "product": null,
+        "product": "Identity Assurance Platform",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "IBM",
-        "product": null,
+        "product": "IBM Verify",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "IDEE",
-        "product": null,
+        "product": "AuthN",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "JumpCloud",
-        "product": null,
+        "product": "JumpCloud Platform",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "LoginRadius",
-        "product": null,
+        "product": "LoginRadius",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "ManageEngine",
-        "product": null,
+        "product": "AD360",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "Microsoft",
-        "product": null,
+        "product": "Entra ID & Windows Hello for Business",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "Okta",
-        "product": null,
+        "product": "Okta",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "One Identity",
-        "product": null,
+        "product": "OneLogin",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "OneSpan",
-        "product": null,
+        "product": "OneSpan",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "Ping Identity",
-        "product": null,
+        "product": "The Ping Identity Platform",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "Pointsharp",
-        "product": null,
+        "product": "Pointsharp Access Management",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "Relock",
-        "product": null,
+        "product": "Relock Invisible MFA",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "RSA Security LLC",
-        "product": null,
+        "product": "RSA ID Plus",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "SecureAuth",
-        "product": null,
+        "product": "SecureAuth IAM",
         "section": "Product/Vendor evaluation"
       },
       {
         "name": "Thales",
-        "product": null,
+        "product": "SafeNet Trusted Access",
         "section": "Product/Vendor evaluation"
       },
       {
@@ -1440,67 +1440,67 @@
       "unresolved": [
         {
           "name": "Badge",
-          "product": null,
+          "product": "Badge",
           "section": "Product/Vendor evaluation"
         },
         {
           "name": "Broadcom",
-          "product": null,
+          "product": "Security Services Platform, SiteMinder, and VIP",
           "section": "Product/Vendor evaluation"
         },
         {
           "name": "cidaas",
-          "product": null,
+          "product": "cidaas",
           "section": "Product/Vendor evaluation"
         },
         {
           "name": "Descope",
-          "product": null,
+          "product": "Descope",
           "section": "Product/Vendor evaluation"
         },
         {
           "name": "Exostar",
-          "product": null,
+          "product": "Access One",
           "section": "Product/Vendor evaluation"
         },
         {
           "name": "IDEE",
-          "product": null,
+          "product": "AuthN",
           "section": "Product/Vendor evaluation"
         },
         {
           "name": "JumpCloud",
-          "product": null,
+          "product": "JumpCloud Platform",
           "section": "Product/Vendor evaluation"
         },
         {
           "name": "LoginRadius",
-          "product": null,
+          "product": "LoginRadius",
           "section": "Product/Vendor evaluation"
         },
         {
           "name": "ManageEngine",
-          "product": null,
+          "product": "AD360",
           "section": "Product/Vendor evaluation"
         },
         {
           "name": "One Identity",
-          "product": null,
+          "product": "OneLogin",
           "section": "Product/Vendor evaluation"
         },
         {
           "name": "Pointsharp",
-          "product": null,
+          "product": "Pointsharp Access Management",
           "section": "Product/Vendor evaluation"
         },
         {
           "name": "Relock",
-          "product": null,
+          "product": "Relock Invisible MFA",
           "section": "Product/Vendor evaluation"
         },
         {
           "name": "SecureAuth",
-          "product": null,
+          "product": "SecureAuth IAM",
           "section": "Product/Vendor evaluation"
         },
         {
