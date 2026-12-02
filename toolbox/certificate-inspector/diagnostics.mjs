@@ -1,16 +1,16 @@
 export const extension=(c,o)=>c.extensions.find(e=>e.oid===o);
-export const profiles=['Windows Smart Card Logon','TLS Server Authentication','Mutual TLS / Client Authentication','Code Signing','Certificate Authority'];
+export const profiles=['Windows Smart Card Logon','TLS Server Authentication','Code Signing','Certificate Authority'];
 export function diagnose(c,profile,hostname='',now=Date.now()){
  const rows=[],add=(label,state,evidence)=>rows.push({label,state,evidence}),check=(label,ok,evidence)=>add(label,ok?'pass':'review',evidence);
  const ku=extension(c,'2.5.29.15'),eku=extension(c,'2.5.29.37'),san=extension(c,'2.5.29.17'),bc=extension(c,'2.5.29.19');
  const usage=(e,k,label)=>check(label,e?.decoded&&Array.isArray(e.value)&&e.value.includes(k),e?.decoded?JSON.stringify(e.value):'Absent or not decoded; policy dependent');
  check('Validity interval',now>=Date.parse(c.notBefore)&&now<=Date.parse(c.notAfter),`${c.notBefore} — ${c.notAfter}`);
- if(profile===profiles[4]){check('CA basic constraints',bc?.decoded&&bc.value.ca===true,JSON.stringify(bc?.value??null));usage(ku,'keyCertSign','Certificate signing usage');}
+ if(profile===profiles[3]){check('CA basic constraints',bc?.decoded&&bc.value.ca===true,JSON.stringify(bc?.value??null));usage(ku,'keyCertSign','Certificate signing usage');}
  else {usage(ku,'digitalSignature','Digital signature usage');usage(eku,({'Windows Smart Card Logon':'Smart card logon','TLS Server Authentication':'TLS server','Mutual TLS / Client Authentication':'TLS client','Code Signing':'Code signing'})[profile],'Purpose EKU');}
  if(profile===profiles[0]){usage(eku,'TLS client','Client authentication EKU');check('UPN identity',san?.decoded&&san.value.some(x=>x.type==='otherName'&&x.value.startsWith('UPN: ')),JSON.stringify(san?.value??null));add('NTAuth and strong AD mapping','unknown','Requires domain evidence; UPN alone is not strong mapping.');}
  if(profile===profiles[1]){const dns=san?.decoded?san.value.filter(x=>x.type==='DNS').map(x=>x.value.toLowerCase()):[];check('DNS SAN',dns.length>0,dns.join(', ')||'No DNS SAN decoded');if(hostname){let h=hostname.toLowerCase().replace(/\.$/,'');check('DNS name match (basic)',dns.some(d=>d===h||(d.startsWith('*.')&&h.split('.').length===d.split('.').length&&h.endsWith(d.slice(1)))),h+' · DNS only; not full RFC hostname validation');}else add('DNS name match','unknown','Enter a hostname to compare.');}
- if(profile===profiles[2])add('Client identity mapping','unknown','Requires relying-party configuration.');
- if(profile===profiles[3])add('Timestamp and signed artifact','unknown','Not supplied.');
+ 
+ if(profile===profiles[2])add('Timestamp and signed artifact','unknown','Not supplied.');
  add('Trust path and revocation','unknown','Not validated by purpose checks.');return rows;
 }
 export function compare(a,b){const fields=['subject','issuer','serial','notBefore','notAfter','key','keyBits','curve','signature','fingerprint','spkiFingerprint'];let rows=fields.map(k=>({field:k,before:a[k]??null,after:b[k]??null}));for(const o of new Set([...a.extensions,...b.extensions].map(e=>e.oid))){let x=extension(a,o),y=extension(b,o);rows.push({field:(x||y).name+' ('+o+')',before:x??null,after:y??null});}return rows.map(r=>({...r,changed:JSON.stringify(r.before)!==JSON.stringify(r.after)}));}
