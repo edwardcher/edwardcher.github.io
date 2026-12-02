@@ -3,26 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Why I built the FIDO MDS Explorer, and how authenticator metadata informs digital trust and enterprise acceptance policy.">
+  <meta name="description" content="From raw metadata to meaningful engineering decisions: why I built the FIDO MDS Explorer.">
   
   
   
   <link rel="canonical" href="https://edwardcher.online/identity/edwardcher-fido-mds-explorer/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Edwardcher">
-  <meta property="og:title" content="Beyond FIDO Certification: Understanding Authenticator Trust | Edwardcher">
-  <meta property="og:description" content="Why I built the FIDO MDS Explorer, and how authenticator metadata informs digital trust and enterprise acceptance policy.">
+  <meta property="og:title" content="Beyond the AAGUID: Making Sense of FIDO Authenticator Assurance | Edwardcher">
+  <meta property="og:description" content="From raw metadata to meaningful engineering decisions: why I built the FIDO MDS Explorer.">
   <meta property="og:url" content="https://edwardcher.online/identity/edwardcher-fido-mds-explorer/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Beyond FIDO Certification: Understanding Authenticator Trust | Edwardcher">
-  <meta name="twitter:description" content="Why I built the FIDO MDS Explorer, and how authenticator metadata informs digital trust and enterprise acceptance policy.">
+  <meta name="twitter:title" content="Beyond the AAGUID: Making Sense of FIDO Authenticator Assurance | Edwardcher">
+  <meta name="twitter:description" content="From raw metadata to meaningful engineering decisions: why I built the FIDO MDS Explorer.">
   
   
   <script type="application/ld+json">{
     "@context":"https://schema.org", "@type":"BlogPosting",
     "@id":"https://edwardcher.online/identity/edwardcher-fido-mds-explorer/#article",
-    "headline":"Beyond FIDO Certification: Understanding Authenticator Trust",
-    "description":"Why I built the FIDO MDS Explorer, and how authenticator metadata informs digital trust and enterprise acceptance policy.",
+    "headline":"Beyond the AAGUID: Making Sense of FIDO Authenticator Assurance",
+    "description":"From raw metadata to meaningful engineering decisions: why I built the FIDO MDS Explorer.",
     "url":"https://edwardcher.online/identity/edwardcher-fido-mds-explorer/",
     
     "author":{"@id":"https://edwardcher.online/#person"},
@@ -31,7 +31,7 @@
   }</script>
   
   <meta name="theme-color" content="#0a0f12">
-  <title>Beyond FIDO Certification: Understanding Authenticator Trust | Edwardcher</title>
+  <title>Beyond the AAGUID: Making Sense of FIDO Authenticator Assurance | Edwardcher</title>
   <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=128">
   <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
   <link rel="alternate" type="application/atom+xml" title="Posts" href="https://edwardcher.online/atom.xml">
@@ -57,43 +57,66 @@
 
 </div>
 
-<h1>Beyond FIDO Certification: Understanding Authenticator Trust<span class="article-title-cursor" aria-hidden="true"></span></h1><p class="summary">Why I built the FIDO MDS Explorer, and how authenticator metadata informs digital trust and enterprise acceptance policy.</p>
+<h1>Beyond the AAGUID: Making Sense of FIDO Authenticator Assurance<span class="article-title-cursor" aria-hidden="true"></span></h1><p class="summary">From raw metadata to meaningful engineering decisions: why I built the FIDO MDS Explorer.</p>
 <figure class="article-opening-visual"><img src="/assets/articles/mds-trust-opening.svg" alt="Metadata and registration evidence inform relying-party policy" width="720" height="230" decoding="async"><figcaption>Metadata describes an authenticator model. Registration evidence and relying-party policy determine how that information can be used.</figcaption></figure>
-<div class="post-body"><p>Passwordless authentication changes the way we establish trust, but it does not remove the need to decide what we trust.</p>
-<p>When discussing FIDO adoption with an enterprise, I find it useful to separate two questions: can a user authenticate successfully, and does the authenticator satisfy the organisation’s assurance requirements? The first is a protocol question. The second involves architecture, policy and operational risk.</p>
-<h2 id="know-your-authenticator">Know your authenticator</h2>
-<p>The FIDO Metadata Service (MDS) provides structured information about authenticator models. Rather than relying solely on a product name or a marketing description, architects can examine declared capabilities and associated status information.</p>
-<table><thead><tr><th>Evidence</th><th>What it helps us understand</th></tr></thead><tbody>
-<tr><td>AAGUID</td><td>Authenticator model identifier, not a unique device identity</td></tr>
-<tr><td>Key protection</td><td>Declared mechanisms for protecting credential keys</td></tr>
-<tr><td>User verification</td><td>Supported methods for verifying the user locally</td></tr>
-<tr><td>Attestation information</td><td>Evidence that may help establish authenticator provenance</td></tr>
-<tr><td>Status reports</td><td>Certification and reported security or lifecycle changes</td></tr>
+<div class="post-body"><p>Passwordless authentication changes how we establish trust. It does not remove the need to decide what we trust.</p>
+<p>When I look at an enterprise passwordless architecture, I like to start with a question that sounds deceptively simple: which authenticators should we accept, and why? Getting a successful WebAuthn registration is one thing. Establishing that the credential meets the assurance requirements of a privileged workforce is another.</p>
+<p>I could start with a spreadsheet of product names. Or I could start with the evidence. I prefer the latter, although the evidence does not always arrive in a particularly friendly format.</p>
+<p>That is the problem I chose to explore with the FIDO MDS Explorer.</p>
+<h2 id="01-identify-the-problem">01. Identify the problem</h2>
+<p>The FIDO Metadata Service (MDS) publishes structured information about authenticator models. It is a useful starting point for understanding capabilities, certification and reported security status. But reading a large metadata catalog is not the same as making an architectural decision.</p>
+<p>Consider an enterprise moving privileged users from passwords and OTP to phishing-resistant authentication. It wants to understand which authenticators support hardware-protected keys, which verification methods are available, and what certification evidence applies. It also needs a way to revisit those decisions when the evidence changes.</p>
+<p>The challenge is not a shortage of JSON. It is the gap between the data we have and the decision we need to make.</p>
+<h2 id="02-understand-the-evidence">02. Understand the evidence</h2>
+<p>Before designing a solution, I separate the questions. A product name, an AAGUID, a certification label and a successful authentication are not interchangeable evidence.</p>
+<table><thead><tr><th>Evidence</th><th>What it tells us</th></tr></thead><tbody>
+<tr><td>AAGUID</td><td>Model identifier, not an individual device identity</td></tr>
+<tr><td>Key protection</td><td>Declared credential-key protection mechanisms</td></tr>
+<tr><td>User verification</td><td>Supported methods, not proof of the method used in a ceremony</td></tr>
+<tr><td>Attestation</td><td>Potential cryptographic evidence of authenticator provenance</td></tr>
+<tr><td>Certification</td><td>Evaluation within a defined product and certification scope</td></tr>
+<tr><td>Status reports</td><td>Reported security and lifecycle changes</td></tr>
 </tbody></table>
-<p>These properties are not interchangeable. A biometric capability does not necessarily mean that every authentication used biometrics. Hardware-backed key protection does not independently establish that a particular device is managed by the enterprise.</p>
-<h2 id="establish-provenance-before-applying-policy">Establish provenance before applying policy</h2>
-<p>The official MDS distributes metadata through a signed blob. A relying party consuming it should validate its signature and trust chain according to the specification, enforce freshness and handle updates securely. Simply downloading JSON is not equivalent to establishing its provenance.</p>
-<p>During WebAuthn registration, attestation evidence, where available and requested, can help associate an authenticator with a model and its metadata. An AAGUID alone is not cryptographic proof of provenance. Attestation may be absent or anonymised for privacy, and the relying party must decide what evidence is necessary for its use case.</p>
-<p>At authentication time, the relying party still needs to validate the assertion, challenge, origin, RP ID and relevant flags. Metadata cannot perform these checks on its behalf.</p>
-<h2 id="certification-is-not-permanent-assurance">Certification is not permanent assurance</h2>
-<p>Certification is valuable evidence about a defined product and evaluation scope. It is not a guarantee that every deployment remains secure indefinitely. Status reports may change as vulnerabilities are discovered or products evolve. A sound policy therefore considers the applicable status, its effective date and scope, rather than treating the presence of a certification label as a permanent approval.</p>
-<p>This is particularly important when designing a credential lifecycle. An organisation needs a process for reviewing changes, assessing affected credentials and deciding whether to restrict new enrolment, migrate users or take other proportionate action. Abruptly blocking authenticators without a recovery plan can create its own operational risk.</p>
-<h2 id="from-metadata-to-acceptance-policy">From metadata to acceptance policy</h2>
-<p>A consumer service may prioritise broad passkey compatibility and low friction. A privileged workforce environment may require stronger evidence of key protection, device-bound credentials or attestation. Neither policy should be inferred from a single metadata field.</p>
-<p>Start with the operation being protected, define the required assurance, identify evidence that can actually be verified, and test the resulting policy against real registration, authentication and recovery journeys. A model allowlist can be useful, but it does not identify an individual device or replace credential lifecycle management. Synced and device-bound credential requirements also need evidence appropriate to the deployment; metadata alone cannot establish the state of a particular credential.</p>
-<h2 id="why-i-built-the-explorer">Why I built the Explorer</h2>
-<p>I wanted a practical way to navigate the metadata without starting from raw JSON. The Explorer makes it easier to browse manufacturers and products, inspect AAGUIDs and capabilities, examine records and organise selections for reference or export. It includes metadata from different manufacturers, including HID Crescendo products.</p>
-<p>The selection exports are reference material, not policy changes. For example, an AAGUID list can inform an identity-provider configuration, but compatibility, existing restrictions and the intended acceptance policy must be reviewed before applying it.</p>
-<p>The Explorer uses a bundled snapshot, refreshed through site releases. It does not fetch or verify live metadata in the browser. Consult the official service for current information and validate evidence independently before making policy decisions. This is an independent project, not an official FIDO Alliance service.</p>
-<h2 id="further-reading">Further reading</h2>
+<p>An AAGUID by itself is not cryptographic proof of provenance. Attestation, when available and verified, can help bind registration evidence to an authenticator model. Privacy-preserving or absent attestation may limit what a relying party can establish.</p>
+<p>Certification also needs context. FIDO certification, FIPS validation and Common Criteria evaluation have different scopes. A secure-element evaluation is not automatically an evaluation of the complete authenticator. I would not combine these labels into a single assurance score without a defensible policy and evidence model.</p>
+<h2 id="03-architect-the-solution">03. Architect the solution</h2>
+<p>My approach was to separate the exploration experience from the trust decision. I wanted to make the metadata easier to navigate without pretending that a browser catalog could replace a relying party or a credential governance platform.</p>
+<p><img src="/assets/articles/mds-engineering-workflow.svg" alt="Engineering workflow from metadata to candidate selection and independent policy validation" /></p>
+<p>The design follows a few practical principles. Keep the original record accessible. Make model identifiers searchable. Present capabilities in a way that can be compared. Keep manufacturer-supplied evidence distinguishable from MDS-reported evidence. Make selections portable, but never mistake an exported list for an approved policy.</p>
+<p>The Explorer uses a bundled catalog and a browser-based interface. The snapshot is not a verified live MDS feed. A production ingestion pipeline would need to verify the signed BLOB and its trust chain according to the MDS specification, enforce freshness and handle updates securely. That is a separate responsibility, not something the visual interface can establish by displaying a green label.</p>
+<p>I also wanted the interface to be approachable. A security architect should be able to inspect the raw record; someone evaluating products should not have to learn the structure of JSON before asking a useful question. Life is too short to spend it looking for a missing curly brace.</p>
+<h2 id="04-put-the-architecture-to-work">04. Put the architecture to work</h2>
+<p>Take a concrete example from the bundled 21 November 2026 snapshot (BLOB 303). Search for <strong>HID Crescendo 4000</strong>. Two entries with that exact product name have distinct identifiers:</p>
+<ul>
+<li><code>0b8b05a4-ebd4-4b0b-8f5f-33d7b6e606ab</code></li>
+<li><code>2a55aee6-27cb-42c0-bc6e-04efe999e88a</code></li>
+</ul>
+<p>Both records report NFC transport, hardware and secure-element key protection, FIDO L1 and a FIDO-certified status in this snapshot. This is an observation of the bundled records, not an independent certification verification or a claim about every configuration sold under that name.</p>
+<p><img src="/assets/articles/mds-model-evidence.svg" alt="Two records with the same product name and different AAGUIDs" /></p>
+<p>Here is how I would investigate a candidate for a workforce policy:</p>
+<ol>
+<li>Search by product or vendor, then inspect the exact AAGUID rather than relying on the display name.</li>
+<li>Review capabilities, certification and status. Open the raw metadata to inspect the underlying declarations, including verification-method combinations.</li>
+<li>Distinguish MDS evidence from manufacturer documentation. Confirm that any external certification applies to the intended model and configuration.</li>
+<li>Add the relevant records to a selection and export the candidate identifiers for architectural review.</li>
+<li>Outside the Explorer, verify current official evidence and test the intended registration and authentication policy in the actual relying-party environment.</li>
+</ol>
+<p>The last step matters. A model allowlist cannot prove that a particular credential is device-bound, that a device is enterprise-managed, or that a specific user verification method was performed. Those requirements need appropriate registration evidence, credential properties and runtime checks.</p>
+<p>For a real deployment I would also test recovery, replacement and exception handling. A policy that works perfectly during a demonstration but locks out legitimate users during a migration is not a finished architecture.</p>
+<h2 id="05-reflect-on-the-outcome">05. Reflect on the outcome</h2>
+<p>The Explorer makes the investigation easier to repeat. It gives architects a way to move from a product question to inspectable evidence and a portable candidate selection. It does not approve authenticators, validate WebAuthn ceremonies or establish production trust.</p>
+<p>At authentication time, the relying party must still validate the assertion, challenge, origin, RP ID binding and required flags. Credential lifecycle management must account for changing status reports, policy exceptions and migration paths. A consumer service and a privileged workforce may reasonably arrive at different acceptance policies.</p>
+<p>The bundled snapshot used in the example has a stated next-update date of 1 December 2026; it should not be treated as current evidence without checking the official service. The Explorer does not independently verify the BLOB signature or certificate chain. It is an independent personal project, not an official FIDO Alliance service.</p>
+<p>For me, this is the useful part of building a tool: taking a difficult question, making the evidence accessible and leaving the decision with the people and systems responsible for it.</p>
+<p>Metadata helps us understand the authenticator. Trust still depends on how the credential is enrolled, verified, governed and used.</p>
+<h2 id="references">References</h2>
 <ul>
 <li><a rel="external" href="https://fidoalliance.org/metadata/">FIDO Alliance Metadata Service</a></li>
 <li><a rel="external" href="https://fidoalliance.org/specifications/">FIDO Alliance specifications</a></li>
 <li><a rel="external" href="https://www.w3.org/TR/webauthn-2/">W3C Web Authentication Level 2</a></li>
 </ul>
-<p>Metadata helps us understand the authenticator. Trust still depends on how the credential is enrolled, verified, governed and used.</p>
 </div>
-<section class="article-practice" aria-label="Put it into practice"><img src="/assets/articles/thumbnails/fido-mds-explorer.svg" alt="" width="72" height="60" loading="lazy"><div><small>PUT IT INTO PRACTICE</small><h2>FIDO MDS Explorer</h2><p>Explore authenticator metadata and examine the evidence for yourself.</p><a href="/fido-mds-explorer/">Open FIDO MDS Explorer →</a></div></section>
+<section class="article-practice" aria-label="Put it into practice"><img src="/assets/articles/thumbnails/fido-mds-explorer.svg" alt="" width="72" height="60" loading="lazy"><div><small>PUT IT INTO PRACTICE</small><h2>FIDO MDS Explorer</h2><p>Try the investigation yourself: search a model, inspect its evidence and build a candidate selection.</p><a href="/fido-mds-explorer/">Open FIDO MDS Explorer →</a></div></section>
 <nav class="reading-end signature-nav" aria-label="Article navigation"><div class="article-neighbors"><a href="https://edwardcher.online/identity/security-key-enrollment-browser-ux/"><small>← Previous article</small><strong>Making Security-Key Enrollment Less Painful in Modern Browsers</strong></a><a href="https://edwardcher.online/identity/jwtpp-debugging-beyond-decoding/"><small>Next article →</small><strong>JWT++ Debugging. Beyond Decoding.</strong></a></div><div class="signature-actions"><a href="/identity/">← Identity</a><a href="/">⌂ Home</a><a href="#site-top">↑ Back to top</a></div></nav>
 <div id="reading-progress" aria-hidden="true"></div>
 </article>

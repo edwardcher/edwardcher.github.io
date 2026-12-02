@@ -292,3 +292,6 @@ img[src$="hid-crescendo-cards.png"],img[src$="hid-crescendo-keys.png"]{mix-blend
  .top.ec-unified-header .ec-unified-brand small{white-space:normal}
  .top.ec-unified-header .ec-unified-search{margin:0!important}
 }
+
+/* Editorial content remains in the workspace, independent of the details column. */
+.workspace .intro a,.workspace .intro a:visited{color:#79efba;text-underline-offset:3px}.workspace .ec-minted-footer{display:block;margin:0;padding:15px 0 18px}.workspace .mds-editorial-bridge{margin-top:2rem}html.edwardcher-embedded .workspace .intro a{display:none}
