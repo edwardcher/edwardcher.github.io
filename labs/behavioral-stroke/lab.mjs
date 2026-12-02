@@ -42,7 +42,7 @@ function showResult(t){$('login-capture').hidden=true;$('login-result').hidden=f
 
 // Page-level shortcuts; native Enter activates the focused next action.
 const help=$('keyboard-help');
-$('keyboard-help-open').onclick=()=>{if(!help.open)help.showModal()};
+$('keyboard-help-open').onclick=()=>{if(!help.open){document.querySelector('.ec-app-menu').open=false;help.showModal()}};
 $('keyboard-help-close').onclick=()=>help.close();
 let resultG=0;
 document.addEventListener('keydown',e=>{

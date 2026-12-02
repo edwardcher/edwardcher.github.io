@@ -42,3 +42,5 @@ main.wrap > .header-actions .toolbox-panel{left:0;right:auto;width:min(340px,cal
 .ec-shell a.ec-brand,.ec-shell a.ec-brand:hover,.ec-shell a.ec-brand:visited,.ec-shell a.ec-brand:active,.ec-shell a.ec-brand *{text-decoration:none}.ec-shell a.ec-brand:focus-visible{outline:2px solid #91e6b6;outline-offset:4px}
 
 .ec-shell.ec-standalone.ec-workspace{padding-inline:16px;min-height:60px}
+
+.ec-footer-line>span{color:#cce9d8;font-family:ui-monospace,Menlo,monospace}

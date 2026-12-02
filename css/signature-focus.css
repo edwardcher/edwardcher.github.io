@@ -1,0 +1,53 @@
+.experience-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:1rem 0}.experience-pillars section{padding:.8rem;border:1px solid #345348;border-radius:8px;background:#101d18}.experience-pillars strong{color:#79efba}.experience-pillars p{font-size:.85rem;line-height:1.5;margin:.5rem 0 0}.focus-launch{border:1px solid #426b58;background:#14271e;color:#9ce6bf;border-radius:6px;padding:.55rem .8rem;margin:.8rem 0;cursor:pointer}.focus-status[hidden], [data-focus-toggle][hidden]{display:none!important}.signature-focus body{background:#090e0c;padding-bottom:5rem}.signature-focus body>header,.signature-focus main>.ec-footer,.signature-focus main>.signature-nav,.focus-reader .article-path,.focus-reader .reading-end,.focus-reader .focus-launch,.focus-reader #reading-progress{display:none!important}.signature-focus main.wrap{width:100%;max-width:none;margin:0;padding:0 clamp(16px,5vw,64px)}.focus-reader .article-reading.post-page{max-width:78ch;margin:0 auto;padding-top:2rem}.focus-reader .article-reading.post-page>h1{font-family:system-ui,sans-serif;max-width:none}.focus-reader .article-reading .post-body{max-width:none}.focus-status{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:.8rem;background:#101d18;border-top:1px solid #345348;padding:.65rem max(12px,env(safe-area-inset-right)) calc(.65rem + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));color:#a9c6b7;font:12px ui-monospace,Menlo,monospace}.focus-mode{color:#79efba}.focus-status progress{flex:1;min-width:20px;height:5px;accent-color:#79efba}.focus-status button{background:#172b22;color:#bce9d1;border:1px solid #416353;border-radius:5px;padding:.5rem;cursor:pointer}.focus-manual body{background:#090b0a}.focus-manual .man-shell{max-width:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}.focus-manual .man-toolbar{display:none}.focus-manual .man-paper{max-width:96ch;margin:auto;padding:clamp(12px,3vw,36px) 0;font:15px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d4d4d4}.focus-manual .man-content h2,.focus-manual .man-content th{color:#e6c36e}.focus-manual .man-content :is(p,ul,li){color:#d4d4d4}.focus-manual .man-content pre{background:#101410}.focus-manual .man-content a{color:#79efba}.focus-manual .man-topline,.focus-manual .man-bottomline{color:#a7b2aa}.focus-manual .man-content{overflow-wrap:anywhere}.focus-manual .man-content pre{overflow-wrap:normal}.signature-focus :is(h2,h3){scroll-margin-top:1rem}@media(max-width:600px){.experience-pillars{grid-template-columns:1fr}.focus-status{gap:.45rem;font-size:10px}.focus-status button{min-height:40px}.focus-manual .man-paper{font-size:13px}.focus-manual .man-topline span:nth-child(2){display:none}}
+
+/* Manual Focus: terminal palette, scoped to the profile only. */
+.focus-manual{color-scheme:dark;--manual-green:#00d36a;--manual-bright:#58ed78;--manual-red:#ff706b;--manual-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.focus-manual body{background:#000;color:var(--manual-green)}
+.focus-manual main.wrap{padding-inline:clamp(8px,1.5vw,24px)}
+.focus-manual .man-paper{max-width:none;padding:12px 0 24px;font:15px/1.4 var(--manual-font);color:var(--manual-green)}
+.focus-manual .man-content{max-width:none;font:inherit;color:inherit}
+.focus-manual .man-command{display:none}
+.focus-manual .man-topline,.focus-manual .man-bottomline{color:var(--manual-green);font:inherit;letter-spacing:0}
+.focus-manual .man-topline{margin-bottom:1.4em}
+.focus-manual .man-content h2{font:700 1em/1.4 var(--manual-font);color:var(--manual-red);letter-spacing:0;margin:1.3em 0 .2em}
+.focus-manual .man-content h2:first-child{margin-top:0}
+.focus-manual .man-content :is(p,ul,ol,li,td){color:var(--manual-green)}
+.focus-manual .man-content :is(p,ul,ol,pre,table){margin-left:clamp(1em,4vw,3em);margin-bottom:1em}
+.focus-manual .man-content :is(strong,b,em){color:var(--manual-bright)}
+.focus-manual .man-content h2+ p strong:first-child,.focus-manual .man-content td:first-child code{color:var(--manual-red)}
+.focus-manual .man-content a,.focus-manual .man-bottomline a{color:var(--manual-bright)}
+.focus-manual .man-content pre{background:transparent;border:0;padding:0;color:var(--manual-bright);font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.focus-manual .man-content code{color:var(--manual-bright);font:inherit;background:transparent}
+.focus-manual .man-content table{width:calc(100% - clamp(1em,4vw,3em))}
+.focus-manual .man-content th{color:var(--manual-red)}
+.focus-manual .man-content :is(th,td){border-color:#17351f}
+.focus-manual .focus-status{background:#000;border-color:#21452e;color:var(--manual-green)}
+.focus-manual .focus-status :is(.focus-mode,button){color:var(--manual-green)}
+.focus-manual .focus-status button{background:#08130a;border-color:#28583a}
+.focus-manual .focus-status progress{accent-color:var(--manual-green)}
+@media(max-width:600px){.focus-manual .man-paper{font-size:13px;line-height:1.5}.focus-manual .man-content :is(p,ul,ol,pre,table){margin-left:1em}.focus-manual .man-content table{width:calc(100% - 1em)}}
+
+/* Opt-in manual pager: normal profile styles remain untouched. */
+.focus-manual .focus-launch,.focus-manual .man-bottomline{display:none!important}
+.focus-manual .man-shell{outline:none}
+.focus-manual .focus-status{border:0;font-family:var(--manual-font)}
+.focus-manual .focus-status::before{content:": ▌";white-space:nowrap;color:var(--manual-green)}
+.focus-manual .focus-status button{border-radius:0;background:#000}
+
+/* v2.1.124: borderless reader and responsive terminal measure. */
+.focus-reader .article-reading.post-page{box-sizing:border-box;width:100%;max-width:860px;margin-inline:auto;padding:clamp(36px,7vh,88px) clamp(16px,3vw,40px) 40px;border:0;box-shadow:none;background:transparent;outline:none}
+.focus-reader .article-reading.post-page:focus{outline:none}
+.focus-reader .article-reading .post-body{font-size:clamp(17px,1.3vw,20px);line-height:1.75;overflow-wrap:anywhere}
+.focus-reader .article-reading .post-body :is(h2,h3,h4){font-family:system-ui,sans-serif;border:0;padding:0;letter-spacing:-.015em;line-height:1.35}
+.focus-reader .article-reading .post-body :is(h2,h3)::before{display:none}
+.focus-reader .article-reading.post-page>h1{font-size:clamp(28px,3.5vw,46px);line-height:1.2}
+.focus-reader main.wrap{padding-inline:0}
+.focus-manual main.wrap{padding-inline:clamp(12px,6vw,100px)}
+.focus-manual .man-paper{max-width:120ch;width:100%;box-sizing:border-box}
+.focus-manual .man-content table{display:block;overflow-x:auto;max-width:100%}
+.focus-status button{flex-shrink:0}
+@media(max-width:900px){.focus-manual main.wrap{padding-inline:24px}}
+@media(max-width:600px){.focus-manual main.wrap{padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}.focus-manual .man-paper{font-size:13px}.focus-manual .man-topline{gap:8px;flex-wrap:wrap}.focus-status .focus-mode{max-width:35%;overflow-wrap:anywhere}.focus-reader .article-reading.post-page{padding-inline:20px}.focus-status button{min-height:44px}}
+
+/* Programmatic reading-container focus is not a control focus indicator. */
+[data-focus-manual]:focus,[data-focus-reader]:focus{outline:none}

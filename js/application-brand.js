@@ -5,15 +5,15 @@ const editing=e=>e.target.closest?.('input,textarea,select,[contenteditable],[ro
 const menus=()=>[...document.querySelectorAll('.ec-app-menu')].filter(m=>m.getClientRects().length);
 let lastG=0;
 function close(m){m.open=false;m.querySelector('summary').focus();lastG=0;}
-function open(m){m.open=true;m.querySelector('nav a')?.focus();lastG=0;}
+function open(m){m.open=true;m.querySelector('nav a,nav button')?.focus();lastG=0;}
 document.addEventListener('pointerdown',e=>{for(const m of document.querySelectorAll('.ec-app-menu[open]'))if(!m.contains(e.target))m.open=false;},true);
-document.addEventListener('click',e=>{for(const m of document.querySelectorAll('.ec-app-menu[open]'))if(!m.contains(e.target)||e.target.closest?.('.ec-app-menu a'))m.open=false;},true);
+document.addEventListener('click',e=>{for(const m of document.querySelectorAll('.ec-app-menu[open]'))if(!m.contains(e.target)||e.target.closest?.('.ec-app-menu a,.ec-app-menu button'))m.open=false;},true);
 document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||editing(e)||document.querySelector('dialog[open],[aria-modal="true"]:not([hidden])'))return;
  const all=menus(),m=all.find(x=>x.open);if(!all.length)return;
  const key=e.key;let handled=true;
  if(key==='m'&&!e.repeat){m?close(m):open(all[0]);}
- else if(m){const links=[...m.querySelectorAll('nav a')],i=links.indexOf(document.activeElement);if(key!=='g')lastG=0;
+ else if(m){const links=[...m.querySelectorAll('nav a,nav button')],i=links.indexOf(document.activeElement);if(key!=='g')lastG=0;
  if(['Escape','h'].includes(key))close(m);
  else if(['j','k','ArrowDown','ArrowUp'].includes(key)){const step=['j','ArrowDown'].includes(key)?1:-1;links[i<0?(step>0?0:links.length-1):(i+step+links.length)%links.length]?.focus();}
  else if(key==='G')links.at(-1)?.focus();

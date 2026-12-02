@@ -6,3 +6,17 @@
 .article-neighbors{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.article-neighbors a{display:flex;flex-direction:column;gap:6px;max-width:48%;margin-bottom:18px}.article-neighbors small{color:#80dfb4}@media(max-width:520px){.article-neighbors a{max-width:100%}}
 
 .signature-body .workspace-label{flex-basis:100%;font-size:.75rem;letter-spacing:.08em;color:#a5c4b8}.signature-body nav a{display:inline-flex;align-items:center;gap:6px;min-height:36px;text-decoration:none}.signature-body nav a[aria-current]{color:#d9ffe9;text-decoration:underline;text-underline-offset:4px}.signature-body nav a:hover{text-decoration:underline}
+
+/* Compact navigation help; independent of Reader and Manual presentation. */
+.signature-help{box-sizing:border-box;width:min(720px,calc(100% - 32px));max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain}
+.signature-help .signature-bar{position:sticky;top:0;z-index:2}
+.signature-help .signature-body{padding:clamp(16px,3vw,24px);font-size:.9rem;line-height:1.5}
+.signature-help .signature-body .experience-pillars{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.signature-help .experience-pillars section{min-width:0;padding:12px}
+.signature-help .experience-pillars p{margin:.45rem 0 0;overflow-wrap:normal}
+.signature-help .experience-focus-note{font-size:.85rem;margin:.65rem 0}
+.signature-help [data-focus-toggle]{font:inherit;color:#a4f1cc;background:#142d25;border:1px solid #416d5b;border-radius:6px;padding:8px 12px;min-height:44px;cursor:pointer}
+.signature-help .signature-shortcut-heading{font-size:.85rem;color:#a5c4b8;letter-spacing:.06em;text-transform:uppercase;border-top:1px solid #31594b;padding-top:16px;margin:20px 0 12px}
+.signature-help .signature-body dl{grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:8px 12px;margin:12px 0 20px;align-items:start}
+.signature-help .signature-body dd{overflow-wrap:anywhere}
+@media(max-width:520px){.signature-help{width:calc(100% - 20px)}.signature-help .signature-body .experience-pillars{grid-template-columns:1fr;gap:8px}.signature-help .experience-pillars section{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}.signature-help .experience-pillars p{margin:0}.signature-help .experience-pillars p:last-child{grid-column:1/-1}.signature-help .signature-body dl{grid-template-columns:minmax(0,6.5rem) minmax(0,1fr);font-size:.85rem}.signature-help .signature-bar button{min-width:44px;min-height:44px}}

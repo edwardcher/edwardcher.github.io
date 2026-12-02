@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Understanding the difference between cryptographic validity, identity assurance and trust.">
+  
+  
+  
+  <link rel="canonical" href="https://edwardcher.online/identity/a-valid-certificate-is-not-enough/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Edwardcher">
+  <meta property="og:title" content="A Valid Certificate Is Not Enough | Edwardcher">
+  <meta property="og:description" content="Understanding the difference between cryptographic validity, identity assurance and trust.">
+  <meta property="og:url" content="https://edwardcher.online/identity/a-valid-certificate-is-not-enough/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="A Valid Certificate Is Not Enough | Edwardcher">
+  <meta name="twitter:description" content="Understanding the difference between cryptographic validity, identity assurance and trust.">
+  
+  
+  <script type="application/ld+json">{
+    "@context":"https://schema.org", "@type":"BlogPosting",
+    "@id":"https://edwardcher.online/identity/a-valid-certificate-is-not-enough/#article",
+    "headline":"A Valid Certificate Is Not Enough",
+    "description":"Understanding the difference between cryptographic validity, identity assurance and trust.",
+    "url":"https://edwardcher.online/identity/a-valid-certificate-is-not-enough/",
+    
+    "author":{"@id":"https://edwardcher.online/#person"},
+    "publisher":{"@id":"https://edwardcher.online/#person"},
+    "isPartOf":{"@id":"https://edwardcher.online/#website"}
+  }</script>
+  
+  <meta name="theme-color" content="#0a0f12">
+  <title>A Valid Certificate Is Not Enough | Edwardcher</title>
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=128">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=article-topics-1">
+  <link rel="alternate" type="application/atom+xml" title="Posts" href="https://edwardcher.online/atom.xml">
+  <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=125">
+  <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=124">
+<link rel="stylesheet" href="/css/site-search.css?v=3">
+<link rel="stylesheet" href="/css/signature-focus.css?v=126">
+</head>
+<body id="site-top">
+<header class="ec-shell"><div class="wrap nav">
+  <a class="brand ec-brand" href="/" aria-label="Edwardcher Online home"><span class="ec-wordmark">&gt; Edwardcher™<span aria-hidden="true">▌</span></span><small>Strategic thinking. Pragmatic engineering.</small></a>
+  
+<button type="button" data-site-search aria-label="Search website" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="ss-key">/</span></button><nav class="ec-platforms" aria-label="Edwardcher platforms"><a href="/" aria-current="page"><strong>Online</strong></a><a href="/systems/"><strong>Systems</strong></a></nav></div></header>
+<main class="wrap">
+<article class="post-page article-reading" data-focus-reader>
+
+
+
+<nav class="reading-nav article-path" aria-label="Breadcrumb"><a class="terminal-home" href="https://edwardcher.online" aria-label="Home" title="Home">~</a><a class="article-section-link" href="/identity/" aria-label="Identity">/identity</a></nav>
+<div class="post-meta article-topics">
+<span class="article-topic">PKI</span><span class="article-topic">Digital Trust</span>
+
+</div>
+
+<h1>A Valid Certificate Is Not Enough<span class="article-title-cursor" aria-hidden="true"></span></h1><p class="summary">Understanding the difference between cryptographic validity, identity assurance and trust.</p>
+<div class="post-body"><p>A certificate can be perfectly valid and still be the wrong certificate.</p>
+<p>Anyone who has spent enough time troubleshooting public key infrastructure will probably recognise this situation. The certificate has not expired. The signature looks fine. The issuing authority appears familiar. Yet the application refuses to authenticate the user, establish a connection or accept a digital signature.</p>
+<p>At this point, someone usually opens a certificate viewer. We inspect the subject, issuer, validity period and perhaps a few extensions. Everything appears reasonable. So why doesn’t it work?</p>
+<p>The problem is often not the certificate itself, but the assumptions surrounding it.</p>
+<h2 id="what-does-a-certificate-actually-tell-us">What does a certificate actually tell us?</h2>
+<p>An X.509 certificate associates a public key with information about a subject. A certificate authority signs that information under a particular issuance process and policy. The certificate provides a structured set of assertions:</p>
+<ul>
+<li>The subject and issuing authority.</li>
+<li>The public key and its algorithm.</li>
+<li>The validity period.</li>
+<li>The intended or permitted uses of the key.</li>
+<li>Alternative subject identifiers.</li>
+<li>Certificate policies and constraints.</li>
+<li>References to revocation and issuer information.</li>
+</ul>
+<p>Reading these assertions is not the same as establishing whether we should trust them. We still need to determine whether the issuer was authorised to make the claim, whether the certificate is appropriate for the intended purpose and whether the party presenting it can demonstrate control of the corresponding private key.</p>
+<h2 id="the-many-meanings-of-valid">The many meanings of valid</h2>
+<p>One of the difficulties with certificate troubleshooting is the word <em>valid</em>. It is often used to describe several different properties.</p>
+<table><thead><tr><th>Question</th><th>What we are actually evaluating</th></tr></thead><tbody>
+<tr><td>Can I read the certificate?</td><td>Encoding and structure</td></tr>
+<tr><td>Is it within its validity period?</td><td>Temporal validity</td></tr>
+<tr><td>Does the issuer’s signature verify?</td><td>Cryptographic integrity</td></tr>
+<tr><td>Can I establish a path to a trusted authority?</td><td>Certificate path validation</td></tr>
+<tr><td>Is it suitable for this operation?</td><td>Purpose and policy</td></tr>
+<tr><td>Has it been revoked?</td><td>Certificate status</td></tr>
+<tr><td>Does it identify the expected party?</td><td>Identity binding</td></tr>
+<tr><td>Does the presenter control the private key?</td><td>Proof of possession</td></tr>
+</tbody></table>
+<p>Passing one of these checks does not automatically imply passing the others. A self-signed certificate can have a mathematically correct signature. That does not make it trusted. An unexpired certificate may have been revoked. A certificate issued by a trusted authority may be intended for a different purpose. And possessing a copy of someone’s public certificate does not establish possession of their private key.</p>
+<h2 id="start-with-what-you-are-trying-to-achieve">Start with what you are trying to achieve</h2>
+<p>When investigating certificate problems, I prefer to start with the operation that is failing rather than immediately examining every available extension. Is the certificate being used for TLS server authentication? Mutual TLS? Windows smart card logon? Code signing? Certificate issuance?</p>
+<p>Consider a certificate intended for Windows smart card authentication. The certificate may contain an appropriate public key, a valid signature and an acceptable validity period. Yet successful authentication also depends on how the environment establishes the relationship between that certificate and a directory identity.</p>
+<p>Certificate usage, account mapping, issuing authority trust, applicable NTAuth configuration, revocation policy and the availability of the corresponding private key may all matter. Modern Windows environments also impose stronger requirements on certificate-to-account mapping. The presence of a familiar user principal name alone does not establish that those requirements have been satisfied.</p>
+<p>The same principle applies to mutual TLS. A client certificate can be cryptographically valid, but the receiving application still needs to decide which issuing authorities it trusts, how it maps the certificate to an identity and what that identity is authorised to do.</p>
+<p>The certificate is part of the architecture, not the architecture itself.</p>
+<h2 id="follow-the-chain-but-question-the-anchor">Follow the chain, but question the anchor</h2>
+<p>Certificate chains are another area where assumptions can lead us in the wrong direction. It is tempting to look at the issuer and subject names, see that they appear to match and conclude that the chain is correct. Names are not sufficient.</p>
+<figure class="article-figure"><img src="/assets/articles/certificate-chain.svg" alt="An independently configured trust anchor, issuing CA and end-entity certificate linked by signatures; policy and purpose remain separate questions." loading="lazy" decoding="async"><figcaption>A verified signature is necessary for issued certificates, but does not independently establish trust in a certificate path.</figcaption></figure>
+<p>The signatures must be verified using the appropriate issuer public keys. Applicable constraints, validity periods, key usages, critical extensions and certificate policies must also be evaluated. Most importantly, the path must terminate at a trust anchor accepted by the relying environment.</p>
+<p>A root certificate does not become trusted simply because it was included in a certificate bundle. Trust anchors are established independently through configuration, policy or another trusted provisioning mechanism.</p>
+<p>This is particularly relevant when troubleshooting private PKI deployments, where two applications running on the same machine may use entirely different trust stores.</p>
+<h2 id="when-certificates-change">When certificates change</h2>
+<p>Certificate renewal is often treated as a routine operational task. But replacing a certificate can change more than its expiration date. A renewal may introduce a different public key, issuing authority, signature algorithm, subject identifier, policy or extension.</p>
+<p>Some of those changes are intentional. Others can create compatibility problems that only become apparent when the certificate is deployed. A certificate fingerprint will normally change when a certificate is reissued. Comparing the public key independently can help establish whether the key has changed as well.</p>
+<p>The question is not simply whether the certificates are different. It is whether the differences matter to the system that relies on them.</p>
+<h2 id="the-certificate-and-the-container">The certificate and the container</h2>
+<p>A public X.509 certificate is not normally confidential, although its contents may reveal personal or organisational information. A PKCS#12 container, commonly encountered as a <code>.p12</code> or <code>.pfx</code> file, may contain certificates, private keys and additional information.</p>
+<p>A password-protected container is not simply an encrypted public certificate. It may hold the very private key upon which the identity’s security depends. Passwords, private keys and decrypted material must therefore be handled carefully. They should not become incidental data in application logs, analytics or exported diagnostic reports.</p>
+<p>Local processing reduces unnecessary exposure, but it does not eliminate every risk associated with handling sensitive cryptographic material. Prefer public-only files for production credentials. The environment in which the inspection takes place still matters.</p>
+<h2 id="i-still-use-openssl">I still use OpenSSL</h2>
+<p>There is something reassuring about being able to inspect a certificate directly from the terminal.</p>
+<pre><code data-lang="bash">openssl x509 -in certificate.pem -noout -text
+</code></pre>
+<p>To inspect its SHA-256 fingerprint:</p>
+<pre><code data-lang="bash">openssl x509 -in certificate.pem \
+  -noout -fingerprint -sha256
+</code></pre>
+<p>To investigate a certificate path using an explicitly supplied trust anchor and intermediate certificate:</p>
+<pre><code data-lang="bash">openssl verify \
+  -CAfile root.pem \
+  -untrusted intermediate.pem \
+  certificate.pem
+</code></pre>
+<p>These commands remain useful because they are explicit, reproducible and easy to incorporate into a troubleshooting workflow. But there is a difference between obtaining the information and understanding which information matters.</p>
+<p>That is the problem I wanted to explore with Certificate Trust Inspector.</p>
+<h2 id="from-inspection-to-investigation">From inspection to investigation</h2>
+<p>Rather than treating certificate inspection as a single operation, I find it useful to think of it as a progression.</p>
+<figure class="article-figure"><img src="/assets/articles/trust-decision.svg" alt="Five investigation questions: structure, cryptography, trust path, purpose and environment." loading="lazy" decoding="async"><figcaption>Evidence informs policy; policy informs the decision. Unknown checks must remain unknown.</figcaption></figure>
+<p>Sometimes the missing evidence is another certificate. Sometimes it is an external trust configuration, an identity mapping, a revocation response or confirmation that the corresponding private key is accessible.</p>
+<p>A useful investigation should make those gaps visible instead of quietly treating unknown information as a successful check.</p>
+<p>A browser-based inspection tool must acknowledge its boundaries. It cannot automatically reproduce every operating system trust decision, inspect an enterprise directory configuration or establish the current revocation status of every certificate. The current experiment verifies selected signatures and examines available evidence; it does not perform full path validation or revocation checking.</p>
+<h2 id="try-it-yourself">Try it yourself</h2>
+<p><a href="/labs/certificate-inspector/">Open Certificate Trust Inspector →</a></p>
+<p>Start with a public certificate or a demonstration certificate chain. Consider what the certificate tells you, what can be independently verified and what depends on the environment in which it will be used. If you are investigating a renewal, consider what changed and whether those changes affect the intended operation.</p>
+<p>The objective is not to replace OpenSSL, enterprise PKI platforms or the trust mechanisms already implemented by operating systems and applications. It is to make the investigation easier to reason about.</p>
+<p><strong>A certificate is evidence. Trust is the decision we make after evaluating that evidence.</strong></p>
+</div>
+<nav class="reading-end signature-nav" aria-label="Article navigation"><div class="article-neighbors"><a href="https://edwardcher.online/identity/even-your-mouse-has-a-personality/"><small>← Previous article</small><strong>Even Your Mouse Has a Personality</strong></a></div><div class="signature-actions"><a href="/identity/">← Identity</a><a href="/">⌂ Home</a><a href="#site-top">↑ Back to top</a></div></nav>
+<div id="reading-progress" aria-hidden="true"></div>
+</article>
+
+<footer class="ec-footer"><div class="ec-footer-line"><strong>© 2026 Edwardcher™</strong><a href="/help/">Help &amp; navigation</a><span>Built with Rust · Helix · Zola · Markdown · Git</span></div><p>An independent personal initiative. Views expressed are personal and do not represent my employer. Content and tools are provided for informational and evaluation purposes, subject to applicable licenses and service agreements.</p><p>Third-party trademarks belong to their respective owners.</p></footer>
+</main>
+<script src="https://edwardcher.online/js/helix.js" defer></script>
+
+<script src="/js/home-menus.js?v=128" defer></script>
+<dialog id="reading-dialog" class="signature-help" aria-labelledby="signature-title">
+  <div class="signature-bar"><span> &gt; edwardcher.online / help</span><form method="dialog"><button aria-label="Close navigation help" autofocus>×</button></form></div>
+  <div class="signature-body"><p class="signature-kicker">TERMINAL FIRST / NAVIGATION</p><h2 id="signature-title">Navigate your way.</h2><p>Move. Find. Focus. Use the keyboard when you want to move faster.</p><div class="experience-pillars" aria-label="Three experience pillars">
+  <section><strong>01 / Move.</strong><p><kbd>j</kbd> / <kbd>k</kbd></p><p>Navigate with Vim.</p></section>
+  <section><strong>02 / Find.</strong><p><kbd>/</kbd></p><p>Alfred-inspired search.</p></section>
+  <section><strong>03 / Focus.</strong><p><kbd>z</kbd></p><p>Immerse yourself.</p></section>
+</div>
+<p class="experience-focus-note">Reader · <code>less</code> / Manual · <code>man</code>. Focus is optional on Writing articles and the <a href="/resume/">profile</a>.</p>
+<button type="button" data-focus-toggle hidden>⛶ Toggle Focus <kbd>z</kbd></button>
+  <h3 class="signature-shortcut-heading">Keyboard shortcuts</h3><dl><dt><kbd>z</kbd></dt><dd>Toggle Focus on supported pages</dd><dt><kbd>q</kbd></dt><dd>Quit Focus</dd><dt><kbd>n</kbd> / <kbd>N</kbd></dt><dd>Next / previous heading in Focus</dd><dt><kbd>Space</kbd></dt><dd>Page down in Focus; Shift+Space pages up</dd><dt><kbd>Ctrl+C</kbd></dt><dd>Quit Manual Focus when no text is selected</dd><dt><kbd>/</kbd></dt><dd>Signature Search · Readline editing</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Scroll down / up; select applications in open Toolbox or Briefcase</dd><dt><kbd>Ctrl+D</kbd></dt><dd>Scroll down half a page</dd><dt><kbd>Ctrl+U</kbd></dt><dd>Scroll up half a page</dd><dt><kbd>g</kbd> <kbd>g</kbd></dt><dd>Beginning of page</dd><dt><kbd>G</kbd></dt><dd>End of page</dd><dt><kbd>h</kbd></dt><dd>Home</dd><dt><kbd>f</kbd></dt><dd>Toggle link selection</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next / previous control in link mode</dd><dt><kbd>l</kbd> / <kbd>Enter</kbd></dt><dd>Open selected link or control</dd><dt><kbd>Tab</kbd></dt><dd>Standard keyboard navigation</dd><dt><kbd>?</kbd></dt><dd>Navigation help</dd><dt><kbd>q</kbd></dt><dd>Close help</dd><dt><kbd>Esc</kbd></dt><dd>Close menu or help / exit link mode; otherwise exit Focus</dd></dl>
+  <nav aria-label="Quick destinations"><span class="workspace-label">QUICK NAVIGATION / WORKSPACES</span><a href="/" data-workspace="1"><kbd>1</kbd> Home</a><a href="/blog/" data-workspace="2"><kbd>2</kbd> Writing</a><a href="/identity/" data-workspace="3"><kbd>3</kbd> Identity</a><a href="/experiments/" data-workspace="4"><kbd>4</kbd> Experiments</a><a href="/resume/" data-workspace="5"><kbd>5</kbd> Profile</a></nav><p><a href="/developer-resources/">Developer resources · reusable UI components</a></p><p class="signature-note"><a href="/help/">Full user guide →</a> · Keyboard shortcuts are optional. Standard browser navigation always works.</p></div>
+</dialog>
+
+<script src="https://edwardcher.online/js/vim-scroll.js" defer></script><script src="https://edwardcher.online/js/reading-navigation.js?v=2" defer></script>
+<dialog id="site-search" aria-label="Signature Search"><div class="ss-line"><span class="ss-prompt" aria-hidden="true">❯</span><input type="text" role="combobox" aria-label="Jump or search" aria-autocomplete="list" aria-expanded="true" aria-controls="ss-options" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Go anywhere…"><button type="button" class="ss-close" aria-label="Close search">esc</button></div><p role="status" aria-live="polite"></p><div id="ss-options" role="listbox" aria-label="Search results"></div><div class="ss-footer"><span>^P ^N Navigate · ↵ Open · ^G Close</span><button type="button" class="ss-all" hidden>View all results →</button></div></dialog>
+
+<script src="/js/site-search.js?v=2.1.118" defer></script>
+<script src="/js/signature-focus.js?v=126" defer></script>
+</body></html>

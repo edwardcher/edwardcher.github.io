@@ -32,12 +32,13 @@
   
   <meta name="theme-color" content="#0a0f12">
   <title>Making Security-Key Enrollment Less Painful in Modern Browsers | Edwardcher</title>
-  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=editorial-2">
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=128">
   <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=article-topics-1">
   <link rel="alternate" type="application/atom+xml" title="Posts" href="https://edwardcher.online/atom.xml">
-  <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=1">
-  <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=terminal-home-1">
+  <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=125">
+  <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=124">
 <link rel="stylesheet" href="/css/site-search.css?v=3">
+<link rel="stylesheet" href="/css/signature-focus.css?v=126">
 </head>
 <body id="site-top">
 <header class="ec-shell"><div class="wrap nav">
@@ -45,7 +46,7 @@
   
 <button type="button" data-site-search aria-label="Search website" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="ss-key">/</span></button><nav class="ec-platforms" aria-label="Edwardcher platforms"><a href="/" aria-current="page"><strong>Online</strong></a><a href="/systems/"><strong>Systems</strong></a></nav></div></header>
 <main class="wrap">
-<article class="post-page article-reading">
+<article class="post-page article-reading" data-focus-reader>
 
 
 
@@ -121,34 +122,23 @@
 </main>
 <script src="https://edwardcher.online/js/helix.js" defer></script>
 
-<script>
-(() => {
-  document.querySelectorAll('.home-toolbox').forEach(toolbox => {
-  document.addEventListener('pointerdown', (event) => {
-    if (toolbox.open && !toolbox.contains(event.target)) toolbox.open = false;
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && toolbox.open) {
-      toolbox.open = false;
-      toolbox.querySelector('summary')?.focus();
-    }
-  });
-  toolbox.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => { toolbox.open = false; });
-  });
-  toolbox.addEventListener('toggle', () => { if (toolbox.open) document.querySelectorAll('.home-toolbox').forEach(other => { if (other !== toolbox) other.open = false; }); });
-  });
-})();
-</script>
+<script src="/js/home-menus.js?v=128" defer></script>
 <dialog id="reading-dialog" class="signature-help" aria-labelledby="signature-title">
   <div class="signature-bar"><span> &gt; edwardcher.online / help</span><form method="dialog"><button aria-label="Close navigation help" autofocus>×</button></form></div>
-  <div class="signature-body"><p class="signature-kicker">TERMINAL FIRST / NAVIGATION</p><h2 id="signature-title">Navigate your way.</h2><p>Read naturally. Use the keyboard when you want to move faster.</p>
-  <dl><dt><kbd>/</kbd></dt><dd>Signature Search · Readline editing</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Scroll down / up</dd><dt><kbd>Ctrl+D</kbd></dt><dd>Scroll down half a page</dd><dt><kbd>Ctrl+U</kbd></dt><dd>Scroll up half a page</dd><dt><kbd>g</kbd> <kbd>g</kbd></dt><dd>Beginning of page</dd><dt><kbd>G</kbd></dt><dd>End of page</dd><dt><kbd>h</kbd></dt><dd>Home</dd><dt><kbd>f</kbd></dt><dd>Toggle link selection</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next / previous control in link mode</dd><dt><kbd>l</kbd> / <kbd>Enter</kbd></dt><dd>Open selected link or control</dd><dt><kbd>Tab</kbd></dt><dd>Standard keyboard navigation</dd><dt><kbd>?</kbd></dt><dd>Navigation help</dd><dt><kbd>q</kbd></dt><dd>Close help</dd><dt><kbd>Esc</kbd></dt><dd>Close help / exit link mode</dd></dl>
+  <div class="signature-body"><p class="signature-kicker">TERMINAL FIRST / NAVIGATION</p><h2 id="signature-title">Navigate your way.</h2><p>Move. Find. Focus. Use the keyboard when you want to move faster.</p><div class="experience-pillars" aria-label="Three experience pillars">
+  <section><strong>01 / Move.</strong><p><kbd>j</kbd> / <kbd>k</kbd></p><p>Navigate with Vim.</p></section>
+  <section><strong>02 / Find.</strong><p><kbd>/</kbd></p><p>Alfred-inspired search.</p></section>
+  <section><strong>03 / Focus.</strong><p><kbd>z</kbd></p><p>Immerse yourself.</p></section>
+</div>
+<p class="experience-focus-note">Reader · <code>less</code> / Manual · <code>man</code>. Focus is optional on Writing articles and the <a href="/resume/">profile</a>.</p>
+<button type="button" data-focus-toggle hidden>⛶ Toggle Focus <kbd>z</kbd></button>
+  <h3 class="signature-shortcut-heading">Keyboard shortcuts</h3><dl><dt><kbd>z</kbd></dt><dd>Toggle Focus on supported pages</dd><dt><kbd>q</kbd></dt><dd>Quit Focus</dd><dt><kbd>n</kbd> / <kbd>N</kbd></dt><dd>Next / previous heading in Focus</dd><dt><kbd>Space</kbd></dt><dd>Page down in Focus; Shift+Space pages up</dd><dt><kbd>Ctrl+C</kbd></dt><dd>Quit Manual Focus when no text is selected</dd><dt><kbd>/</kbd></dt><dd>Signature Search · Readline editing</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Scroll down / up; select applications in open Toolbox or Briefcase</dd><dt><kbd>Ctrl+D</kbd></dt><dd>Scroll down half a page</dd><dt><kbd>Ctrl+U</kbd></dt><dd>Scroll up half a page</dd><dt><kbd>g</kbd> <kbd>g</kbd></dt><dd>Beginning of page</dd><dt><kbd>G</kbd></dt><dd>End of page</dd><dt><kbd>h</kbd></dt><dd>Home</dd><dt><kbd>f</kbd></dt><dd>Toggle link selection</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next / previous control in link mode</dd><dt><kbd>l</kbd> / <kbd>Enter</kbd></dt><dd>Open selected link or control</dd><dt><kbd>Tab</kbd></dt><dd>Standard keyboard navigation</dd><dt><kbd>?</kbd></dt><dd>Navigation help</dd><dt><kbd>q</kbd></dt><dd>Close help</dd><dt><kbd>Esc</kbd></dt><dd>Close menu or help / exit link mode; otherwise exit Focus</dd></dl>
   <nav aria-label="Quick destinations"><span class="workspace-label">QUICK NAVIGATION / WORKSPACES</span><a href="/" data-workspace="1"><kbd>1</kbd> Home</a><a href="/blog/" data-workspace="2"><kbd>2</kbd> Writing</a><a href="/identity/" data-workspace="3"><kbd>3</kbd> Identity</a><a href="/experiments/" data-workspace="4"><kbd>4</kbd> Experiments</a><a href="/resume/" data-workspace="5"><kbd>5</kbd> Profile</a></nav><p><a href="/developer-resources/">Developer resources · reusable UI components</a></p><p class="signature-note"><a href="/help/">Full user guide →</a> · Keyboard shortcuts are optional. Standard browser navigation always works.</p></div>
 </dialog>
 
 <script src="https://edwardcher.online/js/vim-scroll.js" defer></script><script src="https://edwardcher.online/js/reading-navigation.js?v=2" defer></script>
 <dialog id="site-search" aria-label="Signature Search"><div class="ss-line"><span class="ss-prompt" aria-hidden="true">❯</span><input type="text" role="combobox" aria-label="Jump or search" aria-autocomplete="list" aria-expanded="true" aria-controls="ss-options" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Go anywhere…"><button type="button" class="ss-close" aria-label="Close search">esc</button></div><p role="status" aria-live="polite"></p><div id="ss-options" role="listbox" aria-label="Search results"></div><div class="ss-footer"><span>^P ^N Navigate · ↵ Open · ^G Close</span><button type="button" class="ss-all" hidden>View all results →</button></div></dialog>
 
-<script src="/js/site-search.js?v=2.1.109" defer></script>
+<script src="/js/site-search.js?v=2.1.118" defer></script>
+<script src="/js/signature-focus.js?v=126" defer></script>
 </body></html>

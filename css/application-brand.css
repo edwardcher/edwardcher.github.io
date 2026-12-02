@@ -41,3 +41,6 @@ html.ec-app-embedded .ec-unified-header>.brand>strong,html.ec-app-embedded .ec-u
 .ec-unified-header details.ec-app-menu>summary::before,.ec-unified-header details.ec-app-menu>summary::after{content:none!important;display:none!important}
 .ec-unified-header details.ec-app-menu>summary{list-style:none!important}
 .ec-unified-header details.ec-app-menu>summary::marker{content:""}
+
+/* Keep application disclosure above local hero stacking contexts. */
+.ec-unified-header:has(.ec-app-menu[open]){position:relative;z-index:1000;overflow:visible!important}

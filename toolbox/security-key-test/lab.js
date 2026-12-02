@@ -105,7 +105,7 @@ function renderAuthenticatorDetails(record){
  for(const [label,value] of rows){const box=document.createElement('div'),small=document.createElement('small'),strong=document.createElement('strong');small.textContent=label;strong.textContent=value;box.append(small,strong);facts.append(box)}
  const link=$('authenticator-mds-link'),fallback=$('authenticator-no-aaguid');
  link.hidden=!record.aaguid;fallback.hidden=true;
- if(record.aaguid)link.href='/toolbox/fido-mds-explorer/?aaguid='+encodeURIComponent(record.aaguid);
+ if(record.aaguid)link.href='/fido-mds-explorer/?aaguid='+encodeURIComponent(record.aaguid);
  link.textContent='Find matching AAGUID in FIDO MDS ↗';
 }
 function clientData(buffer,type,challenge){const d=JSON.parse(td.decode(buffer));if(d.type!==type)throw Error('Unexpected WebAuthn operation');if(d.challenge!==b64(challenge))throw Error('Challenge mismatch');if(d.origin!==location.origin)throw Error('Origin mismatch');if(d.crossOrigin===true)throw Error('Cross-origin request rejected');return d}

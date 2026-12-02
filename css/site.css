@@ -224,3 +224,7 @@ header{position:relative;z-index:50}
 @media(prefers-reduced-motion:reduce){#portfolio .workbench-card{transition:none}}
 
 
+
+/* Home disclosure focus: card selection, not an oversized trigger frame. */
+.header-actions > .home-toolbox > summary:focus-visible { outline: 0; text-decoration: underline; text-underline-offset: 5px; box-shadow: none; }
+.home-toolbox .toolbox-entry:focus-visible { outline: 0; border-color: var(--accent); background: #0e2a20; color: var(--accent); }
