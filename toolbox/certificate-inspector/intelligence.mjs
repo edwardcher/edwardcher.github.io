@@ -1,3 +1,4 @@
+import {ctAssessment,CT_OID} from './ct.mjs?v=158';
 // Local, deterministic operational inference. No network or trust verdict.
 export function intelligence(c,{links=[],selected=0,now=Date.now(),hostname='',profile='',days=30}={}){
  const ext=o=>c.extensions.find(e=>e.oid===o), val=o=>ext(o)?.decoded?ext(o).value:null;
@@ -18,5 +19,11 @@ export function intelligence(c,{links=[],selected=0,now=Date.now(),hostname='',p
  if(aia?.some(x=>x.method==='OCSP'||x.method==='CA Issuers')||crl?.some(x=>x.uris?.length))add('network','conditional','Restricted-network validation dependency','Issuer or revocation service locations are advertised.','Clients relying on retrieval or online status may fail or stall when those services are unreachable. HTTP alone is not a defect.','Check intermediate delivery and relying-party revocation behavior.');
  const dns=san?.filter(x=>x.type==='DNS').map(x=>x.value.toLowerCase())||[];
  if(profile==='TLS Server Authentication'&&hostname&&san!==null){const h=hostname.toLowerCase().replace(/\.$/,'');if(!dns.some(d=>d===h||(d.startsWith('*.')&&h.split('.').length===d.split('.').length&&h.endsWith(d.slice(1)))))add('name','review','DNS hostname mismatch',hostname+' vs '+dns.join(', '),'DNS-name validation may reject this endpoint (IP SAN matching not evaluated).','Use a covered DNS name or reissue.');}
+ if(eku?.includes('TLS server')||ext(CT_OID)){
+ const ct=ctAssessment(c);
+ if(ct.malformed)add('ct-malformed','review','SCT extension cannot be decoded','Embedded SCT parsing failed.','Malformed or unsupported SCT encoding may prevent CT validation.','Inspect original bytes and obtain the client error.');
+ else if(ct.margin!==null&&ct.margin<0)add('ct-count','review','Embedded SCT count insufficient for Apple policy',`${ct.distinct} distinct embedded logs; ${ct.required} required for ${ct.lifetime} days.`,'Publicly trusted Apple TLS clients may reject the certificate unless qualifying handshake SCTs satisfy the alternative policy.','Check actual TLS handshake and platform CT policy.');
+ else if(ct.margin===0)add('ct-margin','review','No embedded SCT redundancy',`${ct.distinct} distinct embedded logs; ${ct.required} required for ${ct.lifetime} days.`,'If one embedded SCT is ineligible, the embedded count alone cannot satisfy Apple policy.','Check log eligibility, signatures, operator diversity and handshake SCT delivery.');
+ }
  return out.sort((a,b)=>['issue','review','conditional','unknown'].indexOf(a.level)-['issue','review','conditional','unknown'].indexOf(b.level));
 }
