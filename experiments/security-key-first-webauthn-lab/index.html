@@ -33,7 +33,7 @@
   <meta name="theme-color" content="#0a0f12">
   <title>Security-Key-First WebAuthn Lab | Edwardcher</title>
   <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=128">
-  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=142">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
   <link rel="alternate" type="application/atom+xml" title="Posts" href="https://edwardcher.online/atom.xml">
   <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=125">
   <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=124">
@@ -65,9 +65,9 @@
 <p>For the most reliable experience, <strong><a href="/toolbox/security-key-test/">launch the standalone security-key lab</a></strong>. Embedded WebAuthn may be restricted by browser policies, especially in Safari. Enroll and authenticate on the same origin and browser profile; the local credential registry is not synchronized between Safari and Chrome.</p>
 <p><strong>Important:</strong> This is a local cryptographic demonstration, <strong>not production authentication</strong>. Credentials and public keys are stored in this browser’s local storage, registration attestation is not verified by a trusted server, and challenges are generated client-side. Browser-local state can be altered by anyone controlling the browser. Do not use the demo to protect an account, issue trusted credentials or establish enterprise assurance.</p>
 <div class="security-key-lab-embed">
-  <iframe title="Security-Key-First WebAuthn Lab" src="/toolbox/security-key-test/" loading="lazy" allow="publickey-credentials-create *; publickey-credentials-get *" style="display:block;width:100%;min-height:720px;border:1px solid rgba(76,208,170,.35);border-radius:12px;background:#090f13"></iframe>
+  <iframe title="Security-Key-First WebAuthn Lab" src="/toolbox/security-key-test/" loading="lazy" allow="publickey-credentials-create 'self'; publickey-credentials-get 'self'" style="display:block;width:100%;min-height:720px;border:1px solid rgba(76,208,170,.35);border-radius:12px;background:#090f13"></iframe>
 </div>
-<p><a href="/toolbox/security-key-test/"><strong>Open the lab in its own window</strong></a></p>
+<p><a href="/toolbox/security-key-test/"><strong>Open the standalone lab</strong></a></p>
 <h2 id="test-plan">Test plan</h2>
 <ol>
 <li>Open the standalone lab on HTTPS (or <code>http://localhost</code> for local development).</li>
@@ -80,6 +80,7 @@
 <h2 id="limitations">Limitations</h2>
 <p>The browser chooses its own dialogs. A smart card needs a functioning FIDO2 application and reader path; PIV/PKI alone is insufficient. The demo cannot attest that a particular physical card model was used. Clearing browser storage removes the local registration record but <strong>does not erase the credential from the security key</strong>.</p>
 </div>
+
 <nav class="reading-end signature-nav" aria-label="Article navigation"><div class="article-neighbors"><a href="https://edwardcher.online/experiments/helix-hurl-rust-hid-fido-lab/"><small>← Previous article</small><strong>Helix, Hurl, and Rust: A Terminal-First Approach to API Testing</strong></a><a href="https://edwardcher.online/experiments/helix-editing-api-workflow/"><small>Next article →</small><strong>Helix: Making Editing Fun Again</strong></a></div><div class="signature-actions"><a href="/experiments/">← Experiments</a><a href="/">⌂ Home</a><a href="#site-top">↑ Back to top</a></div></nav>
 <div id="reading-progress" aria-hidden="true"></div>
 </article>
@@ -105,6 +106,6 @@
 <script src="https://edwardcher.online/js/vim-scroll.js" defer></script><script src="https://edwardcher.online/js/reading-navigation.js?v=2" defer></script>
 <dialog id="site-search" aria-label="Signature Search"><div class="ss-line"><span class="ss-prompt" aria-hidden="true">❯</span><input type="text" role="combobox" aria-label="Jump or search" aria-autocomplete="list" aria-expanded="true" aria-controls="ss-options" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Go anywhere…"><button type="button" class="ss-close" aria-label="Close search">esc</button></div><p role="status" aria-live="polite"></p><div id="ss-options" role="listbox" aria-label="Search results"></div><div class="ss-footer"><span>^P ^N Navigate · ↵ Open · ^G Close</span><button type="button" class="ss-all" hidden>View all results →</button></div></dialog>
 
-<script src="/js/site-search.js?v=2.1.118" defer></script>
+<script src="/js/site-search.js?v=2.1.147" defer></script>
 <script src="/js/signature-focus.js?v=138" defer></script>
 </body></html>

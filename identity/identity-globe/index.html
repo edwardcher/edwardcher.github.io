@@ -33,7 +33,7 @@
   <meta name="theme-color" content="#0a0f12">
   <title>Identity Globe: From Threat Signals to Business Priorities | Edwardcher</title>
   <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=128">
-  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=142">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
   <link rel="alternate" type="application/atom+xml" title="Posts" href="https://edwardcher.online/atom.xml">
   <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=125">
   <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=124">
@@ -80,18 +80,7 @@ Source confidence        Business dependency        Allocate effort
 <p>The point is not to turn public reporting into an automatic risk score. It is to make <strong>evidence, uncertainty, and the next security decision</strong> visible together. A high-priority marker is a modeled signal for investigation, not proof that a company or country has suffered a confirmed compromise.</p>
 <h2 id="explore-the-identity-exposure-observatory">Explore the Identity Exposure Observatory</h2>
 <p>The working proof of concept below uses a standalone HTML and Canvas application. Its source selector includes <strong>Have I Been Pwned</strong>, <strong>MyRecon</strong>, and <strong>Ransomwhere</strong>, with an aggregate view. MyRecon can overlap with HIBP, while Ransomwhere includes extortion claims that are not necessarily independently verified. Availability depends on whether each external endpoint permits browser requests; the dashboard reports source status rather than fabricating live records.</p>
-<p>The Observatory is embedded at a width close to the article text for comfortable reading. The application can scroll within its frame when needed. For detailed analysis, use <strong>Open in new window</strong> or <strong>View full screen</strong> to give the globe and analyst panels more space.</p>
-<div class="identity-observatory-workspace" id="identity-observatory-workspace">
-  <div class="identity-observatory-toolbar" aria-label="Observatory display options">
-    <span class="identity-observatory-caption">IDENTITY EXPOSURE OBSERVATORY / LIVE PoC</span>
-    <div class="identity-observatory-actions">
-      <a class="identity-observatory-action" href="/labs/identity-globe/" target="_blank" rel="noopener noreferrer" title="Open Observatory in a separate browser tab">↗ Open in new window</a>
-      <button class="identity-observatory-action" type="button" onclick="(function(b){var p=b.closest('.identity-observatory-workspace');if(document.fullscreenElement){document.exitFullscreen();}else if(p.requestFullscreen){p.requestFullscreen();}})(this)" title="Toggle browser full screen">⛶ View full screen</button>
-    </div>
-  </div>
-  <iframe src="/labs/identity-globe/" title="Identity Exposure Observatory — interactive globe and intelligence workbench" loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe>
-</div>
-<p class="identity-observatory-hint">The embedded preview is intentionally compact. Open it in a new window or full screen for a larger workspace. For smaller screens, the standalone window is recommended.</p>
+<p><a href="/labs/identity-globe/"><strong>Open the Identity Exposure Observatory →</strong></a> to explore the live-source experiment in its standalone workspace.</p>
 <p><em>Interactive proof of concept · Live public-source requests · No sensitive credentials ingested · Best experienced on desktop.</em></p>
 <h2 id="reading-the-signals-responsibly">Reading the signals responsibly</h2>
 <p>The globe’s geographic pins represent <strong>locations associated with reports</strong>, not the origin of an attack or the physical location of stolen data. The priority indicators are modeled rather than independently verified. The source cards can help explain a report, but an inferred credential category must not be presented as a confirmed exposure.</p>
@@ -99,6 +88,7 @@ Source confidence        Business dependency        Allocate effort
 <p>This is also where the connection to <a href="https://edwardcher.online/identity/password-is-a-vulnerability/">The Password Is a Vulnerability. Cryptography Is the Patch.</a> becomes practical: public reports may help us identify where reusable secrets remain an urgent liability, while <strong>FIDO2 passkeys, device-bound authenticators, PKI, and sound credential lifecycle controls</strong> help reduce particular paths to compromise. None eliminates the need for detection, incident response, or careful validation.</p>
 <p><em>This application is an exploratory intelligence interface, not an authoritative incident database or an automated enterprise risk assessment.</em></p>
 </div>
+
 <nav class="reading-end signature-nav" aria-label="Article navigation"><div class="article-neighbors"><a href="https://edwardcher.online/identity/password-is-a-vulnerability/"><small>← Previous article</small><strong>The Password Is a Vulnerability. Cryptography Is the Patch.</strong></a><a href="https://edwardcher.online/identity/java4shell-identity-compromise/"><small>Next article →</small><strong>Java4Shell: When a JVM Vulnerability Threatens Identity and Access</strong></a></div><div class="signature-actions"><a href="/identity/">← Identity</a><a href="/">⌂ Home</a><a href="#site-top">↑ Back to top</a></div></nav>
 <div id="reading-progress" aria-hidden="true"></div>
 </article>
@@ -124,6 +114,6 @@ Source confidence        Business dependency        Allocate effort
 <script src="https://edwardcher.online/js/vim-scroll.js" defer></script><script src="https://edwardcher.online/js/reading-navigation.js?v=2" defer></script>
 <dialog id="site-search" aria-label="Signature Search"><div class="ss-line"><span class="ss-prompt" aria-hidden="true">❯</span><input type="text" role="combobox" aria-label="Jump or search" aria-autocomplete="list" aria-expanded="true" aria-controls="ss-options" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Go anywhere…"><button type="button" class="ss-close" aria-label="Close search">esc</button></div><p role="status" aria-live="polite"></p><div id="ss-options" role="listbox" aria-label="Search results"></div><div class="ss-footer"><span>^P ^N Navigate · ↵ Open · ^G Close</span><button type="button" class="ss-all" hidden>View all results →</button></div></dialog>
 
-<script src="/js/site-search.js?v=2.1.118" defer></script>
+<script src="/js/site-search.js?v=2.1.147" defer></script>
 <script src="/js/signature-focus.js?v=138" defer></script>
 </body></html>

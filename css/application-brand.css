@@ -44,3 +44,6 @@ html.ec-app-embedded .ec-unified-header>.brand>strong,html.ec-app-embedded .ec-u
 
 /* Keep application disclosure above local hero stacking contexts. */
 .ec-unified-header:has(.ec-app-menu[open]){position:relative;z-index:1000;overflow:visible!important}
+
+/* Embedded experiments: retain local controls and security disclosures. */
+html.ec-app-embedded .ec-editorial-bridge,html.ec-app-embedded .ec-minted-footer,html.ec-app-embedded .ec-minted-disclosure,html.ec-app-embedded .ec-app-menu,html.ec-app-embedded .edwardcher-return,html.ec-app-embedded .mds-nav-home{display:none!important}

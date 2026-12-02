@@ -438,9 +438,9 @@ Reports:
 &lt;p&gt;For the most reliable experience, &lt;strong&gt;&lt;a href=&quot;/toolbox/security-key-test/&quot;&gt;launch the standalone security-key lab&lt;/a&gt;&lt;/strong&gt;. Embedded WebAuthn may be restricted by browser policies, especially in Safari. Enroll and authenticate on the same origin and browser profile; the local credential registry is not synchronized between Safari and Chrome.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Important:&lt;/strong&gt; This is a local cryptographic demonstration, &lt;strong&gt;not production authentication&lt;/strong&gt;. Credentials and public keys are stored in this browser’s local storage, registration attestation is not verified by a trusted server, and challenges are generated client-side. Browser-local state can be altered by anyone controlling the browser. Do not use the demo to protect an account, issue trusted credentials or establish enterprise assurance.&lt;/p&gt;
 &lt;div class=&quot;security-key-lab-embed&quot;&gt;
-  &lt;iframe title=&quot;Security-Key-First WebAuthn Lab&quot; src=&quot;/toolbox/security-key-test/&quot; loading=&quot;lazy&quot; allow=&quot;publickey-credentials-create *; publickey-credentials-get *&quot; style=&quot;display:block;width:100%;min-height:720px;border:1px solid rgba(76,208,170,.35);border-radius:12px;background:#090f13&quot;&gt;&lt;/iframe&gt;
+  &lt;iframe title=&quot;Security-Key-First WebAuthn Lab&quot; src=&quot;/toolbox/security-key-test/&quot; loading=&quot;lazy&quot; allow=&quot;publickey-credentials-create &#39;self&#39;; publickey-credentials-get &#39;self&#39;&quot; style=&quot;display:block;width:100%;min-height:720px;border:1px solid rgba(76,208,170,.35);border-radius:12px;background:#090f13&quot;&gt;&lt;/iframe&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;a href=&quot;/toolbox/security-key-test/&quot;&gt;&lt;strong&gt;Open the lab in its own window&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;/toolbox/security-key-test/&quot;&gt;&lt;strong&gt;Open the standalone lab&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id=&quot;test-plan&quot;&gt;Test plan&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;Open the standalone lab on HTTPS (or &lt;code&gt;http://localhost&lt;/code&gt; for local development).&lt;/li&gt;

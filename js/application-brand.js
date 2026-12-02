@@ -1,6 +1,13 @@
 // Presentation only; never use embedding as access control.
 if(window.self!==window.top||new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('ec-app-embedded');
 (()=>{
+// Embedded experiments must never navigate their own frame to another document.
+if(window.self!==window.top){
+ const isolate=()=>{for(const a of document.querySelectorAll('a[href]')){const href=a.getAttribute('href');if(!href||href.startsWith('#')||a.hasAttribute('download'))continue;const url=new URL(href,location.href);if(!['http:','https:'].includes(url.protocol))continue;a.target='_blank';a.rel='noopener noreferrer';}};
+ document.addEventListener('DOMContentLoaded',()=>{isolate();new MutationObserver(isolate).observe(document.body,{childList:true,subtree:true});});
+ document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||a.hasAttribute('download')||a.getAttribute('href').startsWith('#'))return;const url=new URL(a.href,location.href);if(['http:','https:'].includes(url.protocol)){a.target='_blank';a.rel='noopener noreferrer';}},true);
+ return; // No global application navigation shortcuts in an experiment frame.
+}
 const editing=e=>e.target.closest?.('input,textarea,select,[contenteditable],[role="textbox"]');
 const menus=()=>[...document.querySelectorAll('.ec-app-menu')].filter(m=>m.getClientRects().length);
 let lastG=0;
