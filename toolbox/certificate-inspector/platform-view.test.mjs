@@ -1,0 +1,2 @@
+import assert from 'node:assert/strict';import {platformDigest} from './platform-view.mjs';
+const a={required:3,distinct:2,rows:[{logID:'a'},{logID:'a'},{logID:'b',excluded:true}]};const d=platformDigest(a,['Signature verified','Signature verified','Signature verified']);assert.equal(d.verified,1);assert.equal(d.shortfall,true);assert.equal(d.platforms[0].status,'Potential shortfall');assert.equal(d.platforms[1].status,'Unverified');assert.equal(platformDigest({...a,distinct:3}).platforms[0].status,'Unverified');console.log('Platform digest tests passed');
