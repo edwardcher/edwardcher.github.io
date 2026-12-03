@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {collectionCommand,observation,differences} from './perspectives.mjs';
+test('command validates hostname',()=>{assert.match(collectionCommand('auth.example.com'),/-servername auth.example.com/);for(const h of ['a.com;id','https://a.com','a.com:443','-a.com'])assert.throws(()=>collectionCommand(h));});
+test('same bundle and different leaf',async()=>{const a=await observation(readFileSync(new URL('samples/complete-chain.pem',import.meta.url),'utf8'));const b=await observation(readFileSync(new URL('samples/self-signed.pem',import.meta.url),'utf8'));assert.equal(differences(a,a).length,0);assert.ok(differences(a,b).some(x=>x[0]==='Leaf fingerprint'));});

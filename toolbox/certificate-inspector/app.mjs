@@ -1,3 +1,4 @@
+import {mountPerspectives} from './perspectives.mjs?v=183';
 import {renderChain} from './chain-view.mjs?v=179';
 import {renderCompliance} from './compliance.mjs?v=182';
 import {inspectView,renderIntelligence,renderCTSummary,renderCT} from './inspect-view.mjs?v=182';
@@ -38,3 +39,5 @@ document.addEventListener('click',e=>{if(!sampleMenu.contains(e.target))sampleMe
 const requested=new URLSearchParams(location.search).get('sample');loadDemo(Object.hasOwn(samples,requested)?requested:'complete-chain',false);
 
 $('add-issuer').onchange=async()=>{const f=$('add-issuer').files[0];$('add-issuer').value='';if(!f)return;try{if(f.size>1048576)throw Error('File too large');await run(new Uint8Array(await f.arrayBuffer()),false,false,true);}catch(e){$('status').textContent=e.message;}};
+
+mountPerspectives(document.getElementById('perspectives'));
