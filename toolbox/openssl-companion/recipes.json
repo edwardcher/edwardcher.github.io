@@ -1,0 +1,321 @@
+[
+  {
+    "id": "collect",
+    "category": "Discover",
+    "title": "Retrieve server certificates",
+    "command": "openssl s_client -connect {host}:443 -servername {host} -showcerts </dev/null",
+    "story": "It works on my machine. The production duck requests a second opinion.",
+    "meaning": "Shows the certificates sent by the server, not a verified chain.",
+    "fixture": "",
+    "warning": "Connects to the specified endpoint; use an authorised target."
+  },
+  {
+    "id": "extract",
+    "category": "Discover",
+    "title": "Extract first certificate",
+    "command": "openssl x509 -in complete-chain.pem -out leaf-copy.pem",
+    "story": "One duck at a time.",
+    "meaning": "Writes the first PEM certificate to leaf-copy.pem.",
+    "fixture": "complete-chain.pem",
+    "warning": "Overwrites leaf-copy.pem if present.",
+    "example": "(No console output; output file created.)"
+  },
+  {
+    "id": "subject",
+    "category": "Inspect",
+    "title": "Inspect subject and issuer",
+    "command": "openssl x509 -in leaf.pem -noout -subject -issuer",
+    "story": "Who signed off on this duck?",
+    "meaning": "Subject identifies the certificate; issuer names its claimed signer.",
+    "fixture": "leaf.pem",
+    "warning": "",
+    "example": "subject=C=SG, O=The Duck Trust Corporation, CN=never-trust-a-duck.example\nissuer=C=SG, O=The Duck Trust Corporation, CN=Bureau of Questionable Certificates"
+  },
+  {
+    "id": "dates",
+    "category": "Inspect",
+    "title": "Inspect validity dates",
+    "command": "openssl x509 -in leaf.pem -noout -dates",
+    "story": "Apparently, certificates don't renew themselves.",
+    "meaning": "Displays notBefore and notAfter, not a trust verdict.",
+    "fixture": "leaf.pem",
+    "warning": "",
+    "example": "notBefore=Jan  1 00:00:00 2025 GMT\nnotAfter=Jan  1 00:00:00 2030 GMT"
+  },
+  {
+    "id": "expiry",
+    "category": "Inspect",
+    "title": "Check expiry within 30 days",
+    "command": "openssl x509 -in leaf.pem -noout -checkend 2592000",
+    "story": "Thirty days to get your ducks in a row.",
+    "meaning": "Exit status zero means it will not expire within the interval.",
+    "fixture": "leaf.pem",
+    "warning": "",
+    "example": "Certificate will not expire"
+  },
+  {
+    "id": "fingerprint",
+    "category": "Inspect",
+    "title": "Calculate SHA-256 fingerprint",
+    "command": "openssl x509 -in leaf.pem -noout -fingerprint -sha256",
+    "story": "No two ducks should share this identity card.",
+    "meaning": "Digest of the encoded certificate; compare with independently obtained evidence.",
+    "fixture": "leaf.pem",
+    "warning": "",
+    "example": "sha256 Fingerprint=57:F9:D2:75:46:DC:E3:04:03:A7:23:C0:8A:6A:47:01:80:84:AC:11:45:4B:A9:D9:D6:3D:91:00:8A:33:DF:FE"
+  },
+  {
+    "id": "san",
+    "category": "Inspect",
+    "title": "Inspect alternative names",
+    "command": "openssl x509 -in leaf.pem -noout -ext subjectAltName",
+    "story": "Wrong pond. Right duck.",
+    "meaning": "Lists names bound to the certificate.",
+    "fixture": "leaf.pem",
+    "warning": "",
+    "example": "X509v3 Subject Alternative Name: \n    DNS:never-trust-a-duck.example"
+  },
+  {
+    "id": "usage",
+    "category": "Inspect",
+    "title": "Inspect key usage",
+    "command": "openssl x509 -in leaf.pem -noout -ext keyUsage,extendedKeyUsage",
+    "story": "The duck with the wrong job description.",
+    "meaning": "Shows permitted key operations and extended purposes.",
+    "fixture": "leaf.pem",
+    "warning": "",
+    "example": "X509v3 Key Usage: critical\n    Digital Signature, Key Encipherment\nX509v3 Extended Key Usage: \n    TLS Web Server Authentication"
+  },
+  {
+    "id": "verify",
+    "category": "Verify",
+    "title": "Verify supplied chain",
+    "command": "openssl verify -CAfile root.pem -untrusted intermediate.pem leaf.pem",
+    "story": "Even ducks need a trust anchor.",
+    "meaning": "Expected: leaf.pem: OK for the supplied valid fixture at an appropriate date.",
+    "fixture": "leaf.pem",
+    "warning": "",
+    "example": "leaf.pem: OK"
+  },
+  {
+    "id": "missing",
+    "category": "Verify",
+    "title": "Investigate missing intermediate",
+    "command": "openssl verify -CAfile root.pem leaf.pem",
+    "story": "We have an intermediate?",
+    "meaning": "Expected failure: unable to get local issuer certificate, unless another configured source supplies it.",
+    "fixture": "leaf.pem",
+    "warning": "",
+    "example": "C=SG, O=The Duck Trust Corporation, CN=never-trust-a-duck.example\nerror 20 at 0 depth lookup: unable to get local issuer certificate\nerror leaf.pem: verification failed"
+  },
+  {
+    "id": "hostname",
+    "category": "Verify",
+    "title": "Verify hostname",
+    "command": "openssl verify -CAfile root.pem -untrusted intermediate.pem -verify_hostname never-trust-a-duck.example leaf.pem",
+    "story": "The duck is at the correct pond. Probably.",
+    "meaning": "Checks chain and hostname against supplied trust material.",
+    "fixture": "leaf.pem",
+    "warning": "",
+    "example": "leaf.pem: OK"
+  },
+  {
+    "id": "chain",
+    "category": "Verify",
+    "title": "Display verified chain",
+    "command": "openssl verify -show_chain -CAfile root.pem -untrusted intermediate.pem leaf.pem",
+    "story": "Management wants an organisation chart.",
+    "meaning": "Displays the constructed chain after successful verification.",
+    "fixture": "leaf.pem",
+    "warning": "",
+    "example": "leaf.pem: OK\nChain:\ndepth=0: C=SG, O=The Duck Trust Corporation, CN=never-trust-a-duck.example (untrusted)\ndepth=1: C=SG, O=The Duck Trust Corporation, CN=Bureau of Questionable Certificates (untrusted)\ndepth=2: C=SG, O=The Duck Trust Corporation, CN=Department of Unquestionable Trust"
+  },
+  {
+    "id": "compare",
+    "category": "Compare",
+    "title": "Compare certificate fingerprints",
+    "command": "openssl x509 -in leaf.pem -noout -fingerprint -sha256",
+    "story": "New feathers. Same duck?",
+    "meaning": "Repeat for the second certificate; different fingerprints mean different encoded certificates.",
+    "fixture": "leaf.pem",
+    "warning": "",
+    "example": "sha256 Fingerprint=57:F9:D2:75:46:DC:E3:04:03:A7:23:C0:8A:6A:47:01:80:84:AC:11:45:4B:A9:D9:D6:3D:91:00:8A:33:DF:FE"
+  },
+  {
+    "id": "tls",
+    "category": "TLS diagnostics",
+    "title": "Inspect handshake summary",
+    "command": "openssl s_client -connect {host}:443 -servername {host} -brief </dev/null",
+    "story": "The ducks negotiate before they quack.",
+    "meaning": "Shows negotiated protocol and cipher, plus verification diagnostics.",
+    "fixture": "",
+    "warning": ""
+  },
+  {
+    "id": "alpn",
+    "category": "TLS diagnostics",
+    "title": "Inspect ALPN negotiation",
+    "command": "openssl s_client -connect {host}:443 -servername {host} -alpn h2,http/1.1 </dev/null",
+    "story": "Two ducks, one protocol.",
+    "meaning": "Look for ALPN protocol in output; no selection is also possible.",
+    "fixture": "",
+    "warning": ""
+  },
+  {
+    "id": "ct",
+    "category": "Transparency",
+    "title": "Inspect embedded SCT evidence",
+    "command": "openssl x509 -in ct-trouble.pem -noout -text",
+    "story": "The duck has a receipt.",
+    "meaning": "Look for SCT extension details. Presence is not signature or inclusion verification.",
+    "fixture": "ct-trouble.pem",
+    "warning": "",
+    "example": "Certificate:\n    Data:\n        Version: 3 (0x2)\n        Serial Number: 176 (0xb0)\n        Signature Algorithm: sha256WithRSAEncryption\n        Issuer: CN=ct-trouble.duck.example\n        Validity\n            Not Before: Nov 17 00:00:00 2026 GMT\n            Not After : May 20 00:00:00 2027 GMT\n        Subject: CN=ct-trouble.duck.example\n        Subject Public Key Info:\n            Public Key Algorithm: rsaEncryption\n                Public-Key: (2048 bit)\n                Modulus:\n                    00:aa:2c:7a:cf:5c:6b:dc:18:4e:f2:2e:94:14:0c:\n                    e2:c8:2f:e3:bb:c0:26:51:9b:b6:93:35:c7:1d:ff:\n                    12:69:6d:d2:b5:54:ca:02:37:68:6b:6e:6e:32:9f:\n                    a1:4d:6a:c6:ec:2b:2e:3d:5e:23:a2:ee:6b:a4:99:\n                    5c:bf:d6:80:a5:b6:e3:1d:03:6c:74:54:e4:7b:05:\n                    e8:a9:4d:e5:a4:7e:76:81:0d:f6:8d:b0:2a:f6:b2:\n                    f1:bf:c2:ae:75:23:43:38:8d:84:38:04:1c:37:1d:\n                    f1:7e:ad:91:82:31:a6:f9:52:a0:6c:02:57:3c:e9:\n                    ef:e0:12:f4:eb:f9:a9:57:1a:0b:33:5a:31:ed:2c:\n                    45:66:6a:03:48:54:b3:44:ab:92:40:d8:bf:c1:7d:\n                    26:6d:61:e6:71:a9:bd:89:dc:ad:de:a4:b8:59:51:\n                    3a:12:56:a4:73:60:ab:80:39:1e:21:07:7f:6d:56:\n                    79:5a:21:22:f0:71:ad:59:04:01:bd:7a:fa:03:da:\n                    33:bd:94:f9:53:bc:2f:52:97:91:d2:f3:9a:6b:90:\n                    a5:6d:7a:ef:5e:74:a4:55:41:33:c3:54:9f:77:ed:\n                    ee:db:1d:d6:24:3c:a5:73:00:b3:d9:cc:33:1c:09:\n                    fb:29:4d:8b:06:48:56:6b:bc:69:1e:e7:17:4f:e6:\n                    52:8b\n                Exponent: 65537 (0x10001)\n        X509v3 extensions:\n            X509v3 Basic Constraints: critical\n                CA:FALSE\n            X509v3 Subject Alternative Name: \n                DNS:ct-trouble.duck.example\n            X509v3 Extended Key Usage: \n                TLS Web Server Authentication\n            CT Precertificate SCTs: \n                Signed Certificate Timestamp:\n                    Version   : v1 (0x0)\n                    Log ID    : 42:42:42:42:42:42:42:42:42:42:42:42:42:42:42:42:\n                                42:42:42:42:42:4"
+  },
+  {
+    "id": "ctlive",
+    "category": "Transparency",
+    "title": "Request CT processing",
+    "command": "openssl s_client -connect {host}:443 -servername {host} -ct </dev/null",
+    "story": "I have a receipt. That doesn't mean my parcel has arrived.",
+    "meaning": "Requires CT-enabled OpenSSL and configured log keys for validation; not an inclusion proof.",
+    "fixture": "",
+    "warning": ""
+  },
+  {
+    "id": "ocsp",
+    "category": "Revocation",
+    "title": "Request stapled OCSP response",
+    "command": "openssl s_client -connect {host}:443 -servername {host} -status </dev/null",
+    "story": "Is this duck still employed?",
+    "meaning": "No stapled response does not establish revocation status.",
+    "fixture": "",
+    "warning": ""
+  },
+  {
+    "id": "ocspuri",
+    "category": "Revocation",
+    "title": "Find OCSP responder URI",
+    "command": "openssl x509 -in leaf.pem -noout -ocsp_uri",
+    "story": "Please contact Duck Resources.",
+    "meaning": "Prints advertised OCSP URI if present; does not contact it.",
+    "fixture": "leaf.pem",
+    "warning": "",
+    "example": "(No console output; output file created.)"
+  },
+  {
+    "id": "der",
+    "category": "Convert",
+    "title": "Convert PEM to DER",
+    "command": "openssl x509 -in leaf.pem -outform DER -out leaf.der",
+    "story": "Same duck, different packaging.",
+    "meaning": "Writes binary DER certificate.",
+    "fixture": "leaf.pem",
+    "warning": "Overwrites leaf.der if present.",
+    "example": "(No console output; output file created.)"
+  },
+  {
+    "id": "asn1",
+    "category": "ASN.1",
+    "title": "Explore ASN.1 structure",
+    "command": "openssl asn1parse -in leaf.pem -inform PEM -i",
+    "story": "Under the feathers.",
+    "meaning": "Shows offsets, nesting depths, tags and lengths.",
+    "fixture": "leaf.pem",
+    "warning": "",
+    "example": "0:d=0  hl=4 l= 995 cons: SEQUENCE          \n    4:d=1  hl=4 l= 715 cons:  SEQUENCE          \n    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]        \n   10:d=3  hl=2 l=   1 prim:    INTEGER           :02\n   13:d=2  hl=2 l=  20 prim:   INTEGER           :7B209B64B706E764A8A43D302AEAE8E18AA89C54\n   35:d=2  hl=2 l=  13 cons:   SEQUENCE          \n   37:d=3  hl=2 l=   9 prim:    OBJECT            :sha256WithRSAEncryption\n   48:d=3  hl=2 l=   0 prim:    NULL              \n   50:d=2  hl=2 l=  96 cons:   SEQUENCE          \n   52:d=3  hl=2 l=  11 cons:    SET               \n   54:d=4  hl=2 l=   9 cons:     SEQUENCE          \n   56:d=5  hl=2 l=   3 prim:      OBJECT            :countryName\n   61:d=5  hl=2 l=   2 prim:      PRINTABLESTRING   :SG\n   65:d=3  hl=2 l=  35 cons:    SET               \n   67:d=4  hl=2 l=  33 cons:     SEQUENCE          \n   69:d=5  hl=2 l=   3 prim:      OBJECT            :organizationName\n   74:d=5  hl=2 l=  26 prim:      UTF8STRING        :The Duck Trust Corporation\n  102:d=3  hl=2 l=  44 cons:    SET               \n  104:d=4  hl=2 l=  42 cons:     SEQUENCE          \n  106:d=5  hl=2 l=   3 prim:      OBJECT            :commonName\n  111:d=5  hl=2 l=  35 prim:      UTF8STRING        :Bureau of Questionable Certificates\n  148:d=2  hl=2 l=  30 cons:   SEQUENCE          \n  150:d=3  hl=2 l=  13 prim:    UTCTIME           :250101000000Z\n  165:d=3  hl=2 l=  13 prim:    UTCTIME           :300101000000Z\n  180:d=2  hl=2 l=  87 cons:   SEQUENCE          \n  182:d=3  hl=2 l=  11 cons:    SET               \n  184:d=4  hl=2 l=   9 cons:     SEQUENCE          \n  186:d=5  hl=2 l=   3 prim:      OBJECT            :countryName\n  191:d=5  hl=2 l=   2 prim:      PRINTABLESTRING   :SG\n  195:d=3  hl=2 l=  35 cons:    SET               \n  197:d=4  hl=2 l=  33 cons:     SEQUENCE          \n  199:d=5  hl=2 l=   3 prim:      OBJECT            :organizationName\n  204:d=5  hl=2 l=  26 prim:      UTF8STRING        :The Duck Trust Corporation\n  232:d=3  hl=2 l=  35 cons:    SET               \n  234:d=4  hl=2 l=  33 cons:     SEQUENCE          \n  236:d=5  hl=2 l=   3 prim:      OBJECT            :commonName\n  241:d=5  hl=2 l=  26 prim:      UTF8STRING        :never-trust-a-duck.example"
+  },
+  {
+    "id": "pubkey",
+    "category": "Keys & CSRs",
+    "title": "Extract public key",
+    "command": "openssl x509 -in leaf.pem -noout -pubkey",
+    "story": "Public feathers only.",
+    "meaning": "Outputs the public key in PEM format, not the private key.",
+    "fixture": "leaf.pem",
+    "warning": "",
+    "example": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3dk0o4QtlHc/IIxyf5JN\nz9q5V1XMI8oiVtumI8E+Ghf7Byyg9wUXvBetyElYxkqHxFf5cuZKF/QUzN9kdiI2\nb+QgaQ0kkE1FlD+BBH/nxCud1U4xGv1j7cEqARJLKlwjOFzb0B+Zdx3zcI71C/zf\nOiOdd9vMu+bFbNVsGqdLfAX3MPUl2WPPR9PKceX7YNe/D/jTqUpdntAnOIcdALrv\nH86RCjJ+1oiBjuXvguP1s5aCxUDb0rUYTg95BbyYn6Ay9dM6+/z70Q6Sb3sMIR4e\nxtqdXHGjeVCLtGUXD0IJtqJAhTczcFA8jSrS7xDHfV9MH10YutNc5euEHpV9OkmM\nRwIDAQAB\n-----END PUBLIC KEY-----"
+  },
+  {
+    "id": "network-perspectives",
+    "category": "Compare",
+    "title": "Compare certificates across networks",
+    "command": "openssl s_client -connect {host}:443 -servername {host} -showcerts </dev/null",
+    "story": "Same pond? Check the evidence.",
+    "meaning": "Collect public certificate bundles on two networks or compare two certificate versions deliberately.",
+    "warning": "Differences do not prove interception. Use the same hostname and record collection conditions.",
+    "fixture": ""
+  },
+  {
+    "id": "selfsigned",
+    "title": "Create a self-signed website certificate",
+    "category": "Build",
+    "command": "openssl req -x509 -newkey rsa:3072 -sha256 -days 365 -noenc -keyout server.key -out server.crt -subj \"/CN={host}\" -addext \"subjectAltName=DNS:{host}\" -addext \"basicConstraints=critical,CA:FALSE\" -addext \"keyUsage=critical,digitalSignature,keyEncipherment\" -addext \"extendedKeyUsage=serverAuth\"",
+    "meaning": "Generate a TLS key and certificate for controlled development. Set the DNS hostname before copying.",
+    "story": "You can sign your own certificate. You cannot sign your own reputation.",
+    "warning": "Run in a new private directory (umask 077). Overwrites output files; server.key is unencrypted. Self-signed certificates are not automatically trusted."
+  },
+  {
+    "id": "rootca",
+    "title": "Create a private root CA",
+    "category": "Build",
+    "command": "openssl req -x509 -newkey rsa:3072 -sha256 -days 3650 -keyout lab-root.key -out lab-root.pem -subj \"/CN=Duck Lab Root CA\" -addext \"basicConstraints=critical,CA:TRUE,pathlen:0\" -addext \"keyUsage=critical,keyCertSign,cRLSign\"",
+    "meaning": "Create an encrypted lab CA key and a root certificate for direct leaf issuance.",
+    "story": "Every pond needs a trust anchor.",
+    "warning": "Use a new private directory. Protect the private key and passphrase. This is a lab CA, not a production CA or an intermediate-issuing root."
+  },
+  {
+    "id": "signleaf",
+    "title": "Sign a website certificate with your CA",
+    "category": "Build",
+    "command": "printf '%s\\n' 'basicConstraints=critical,CA:FALSE' 'keyUsage=critical,digitalSignature,keyEncipherment' 'extendedKeyUsage=serverAuth' 'subjectAltName=DNS:{host}' > lab-leaf.ext\nopenssl x509 -req -in lab-server.csr -CA lab-root.pem -CAkey lab-root.key -CAcreateserial -days 90 -sha256 -extfile lab-leaf.ext -out lab-server.pem",
+    "meaning": "Issue a lab TLS leaf using the root CA and CSR recipes. Match the hostname to the CSR and validate the request before signing.",
+    "story": "The duck checks the request before stamping it.",
+    "warning": "Run in the same private lab directory. Overwrites extension and certificate output. Never blindly copy requested extensions."
+  },
+  {
+    "id": "labverify",
+    "title": "Verify your lab website certificate",
+    "category": "Build",
+    "command": "openssl verify -CAfile lab-root.pem -purpose sslserver -verify_hostname {host} lab-server.pem",
+    "meaning": "Verify the issued lab leaf against your explicit root and DNS name.",
+    "story": "Trust the pond you actually chose.",
+    "warning": "Success is scoped to this CA and OpenSSL policy; revocation is not checked."
+  },
+  {
+    "id": "fullinspect",
+    "title": "Inspect a certificate in full",
+    "category": "Inspect",
+    "command": "openssl x509 -in leaf.pem -noout -text",
+    "meaning": "Decode certificate fields and extensions.",
+    "story": "A duck reads the fine print.",
+    "warning": "Use public certificate files only."
+  },
+  {
+    "id": "genkey",
+    "title": "Create a private key",
+    "category": "Keys & CSRs",
+    "command": "openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -aes-256-cbc -out lab-server.key",
+    "meaning": "Generate an encrypted RSA private key for the lab CSR.",
+    "story": "Keep the key out of the pond.",
+    "warning": "Use a new private directory (umask 077). Overwrites the private key file; choose a strong passphrase."
+  },
+  {
+    "id": "gencsr",
+    "title": "Create a certificate signing request",
+    "category": "Keys & CSRs",
+    "command": "openssl req -new -key lab-server.key -out lab-server.csr -subj \"/CN={host}\" -addext \"subjectAltName=DNS:{host}\"",
+    "meaning": "Create a CSR using the lab private key.",
+    "story": "A request is not a certificate.",
+    "warning": "Keep the private key local. Review the CSR and requested identity before issuance."
+  },
+  {
+    "id": "p12export",
+    "title": "Export a PKCS#12 bundle",
+    "category": "Convert",
+    "command": "openssl pkcs12 -export -inkey lab-server.key -in lab-server.pem -certfile lab-root.pem -out lab-server.p12",
+    "meaning": "Bundle the issued lab certificate, private key and CA certificate.",
+    "story": "Some luggage needs a lock.",
+    "warning": "Contains a private key. Use a strong export password, protect the bundle, and never upload it to the browser."
+  }
+]

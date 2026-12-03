@@ -3,8 +3,8 @@ const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textConten
 export function renderChain(parent,{certs,links,selected,now,onAdd,onExplore}){
  const box=el('section','','inspect-card chain-journey');parent.append(box);
  const paths=chainEvidence(certs,links,selected,now),best=paths.find(x=>x.complete&&!x.issues.length)||paths.find(x=>x.complete)||paths[0];
- const head=el('div','','chain-heading');head.append(el('h3','Follow the trust'),el('small',`${certs.length} supplied · ${best?.path.length||0} on selected path`));box.append(head);
- box.append(el('strong',best?.complete?'Signature-linked chain supplied':'Issuer evidence incomplete','chain-outcome'));
+ const head=el('div','','chain-heading');head.append(el('h3','Supplied certificate path'),el('small',`${certs.length} supplied · ${best?.path.length||0} on selected path`));box.append(head);
+ box.append(el('strong',best?.path.length===1?(best.complete?'Self-signed certificate · trust not established':'Issuer chain not supplied'):best?.complete?'Signature-linked chain supplied':'Issuer evidence incomplete','chain-outcome'));
  const flow=el('ol','','chain-flow');for(const [depth,i] of (best?.path||[]).entries()){
  const c=certs[i],item=el('li'),role=depth===0?'Selected certificate':depth===best.path.length-1&&best.complete?'Self-signed root':'Issuer CA';
  if(depth)item.append(el('div','↑  Issuer signature verified','chain-link'));
