@@ -4,7 +4,7 @@ export function ctAssessment(c,{platform='apple',registry=null,excluded=[]}={}){
  const e=c.extensions.find(x=>x.oid===CT_OID),entries=e?.decoded?e.value.entries:[];
  const lifetime=Math.ceil((Date.parse(c.notAfter)-Date.parse(c.notBefore)+1)/86400000);
  const required=lifetime>0&&lifetime<=398?(lifetime<=180?2:3):null;
- const logs=new Map((registry?.operators||[]).flatMap(op=>(op.logs||[]).map(l=>[l.log_id,{name:l.description,operator:op.name}])));
+ const logs=new Map((registry?.operators||[]).flatMap(op=>(op.logs||[]).map(l=>[l.log_id,{name:l.description,operator:op.name,key:l.key,state:l.state}])));
  const rows=entries.map(s=>{const key=btoa(String.fromCharCode(...s.logID.split(':').map(x=>parseInt(x,16))));return {...s,...logs.get(key),excluded:excluded.includes(s.logID)};});
  const distinct=[...new Map(rows.filter(x=>!x.excluded).map(x=>[x.logID,x])).values()];
  const operators=new Map();for(const x of distinct)if(x.operator)operators.set(x.operator,(operators.get(x.operator)||0)+1);
