@@ -1,0 +1,3 @@
+/* Shared opt-in workspace materials. No global element overrides. */
+:root{--ec-window:linear-gradient(145deg,#203429,#111e17);--ec-control:linear-gradient(145deg,#263e30,#14241b);--ec-edge:#4d6e5b;--ec-active:#79e5ad;--ec-radius:12px}
+.ec-frame-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--ec-edge);color:var(--ec-active);font:12px ui-monospace,monospace}.ec-frame-header>div{display:flex;gap:4px}.ec-frame-header button{background:transparent;border:0;color:inherit;min-width:36px;min-height:36px;padding:4px;font-size:20px}.ec-frame-header button:focus-visible{outline:2px solid var(--ec-active)}
