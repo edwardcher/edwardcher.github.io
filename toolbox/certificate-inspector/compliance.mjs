@@ -1,5 +1,5 @@
 // Scoped offline preflight, not a CA audit or platform trust verdict.
-import {ctAssessment} from './ct.mjs?v=176';
+import {ctAssessment} from './ct.mjs?v=182';
 export const policyVersion='2026-12-03';
 export const limits=[['2018-03-01',825],['2020-09-01',398],['2026-03-15',200],['2027-03-15',100],['2029-03-15',47]];
 export function lifetimeLimit(t){return limits.filter(([d])=>t>=Date.parse(d)).at(-1)?.[1]??null;}

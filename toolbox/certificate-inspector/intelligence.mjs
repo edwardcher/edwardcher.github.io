@@ -1,4 +1,4 @@
-import {ctAssessment,CT_OID} from './ct.mjs?v=158';
+import {ctAssessment,CT_OID} from './ct.mjs?v=182';
 // Local, deterministic operational inference. No network or trust verdict.
 export function intelligence(c,{links=[],selected=0,now=Date.now(),hostname='',profile='',days=30}={}){
  const ext=o=>c.extensions.find(e=>e.oid===o), val=o=>ext(o)?.decoded?ext(o).value:null;
