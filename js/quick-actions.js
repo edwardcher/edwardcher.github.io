@@ -12,7 +12,7 @@ const configs={
 const config=configs[path];if(!config)return;
 const [name,actions]=config;const menu=document.querySelector('.ec-app-menu');if(!menu)return;
 const nav=menu.querySelector('nav');const legacy=nav.querySelector('#shortcuts,#keyboard-help-open')||document.querySelector('#shortcuts,#keyboard-help-open');
-const button=document.createElement('button');button.type='button';button.className='ec-menu-help';button.textContent='Help  ?';if(legacy){legacy.hidden=true;legacy.style.display='none';}nav.append(button);
+const button=document.createElement('button');button.type='button';button.className='ec-menu-help';button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6C9 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2v15"/></svg><span>Help</span><kbd>?</kbd>'; if(legacy){legacy.hidden=true;legacy.style.display='none';}nav.append(button);
 const dialog=document.createElement('dialog');dialog.className='ec-quick-help';dialog.setAttribute('aria-labelledby','ec-quick-title');
 const bar=document.createElement('header');bar.className='ec-help-bar';bar.textContent='Help';const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Close help');close.className='ec-quick-close';close.onclick=()=>dialog.close();bar.append(close);dialog.append(bar);
 const body=document.createElement('div');body.className='ec-help-body';dialog.append(body);

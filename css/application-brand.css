@@ -47,3 +47,5 @@ html.ec-app-embedded .ec-unified-header>.brand>strong,html.ec-app-embedded .ec-u
 
 /* Embedded experiments: retain local controls and security disclosures. */
 html.ec-app-embedded .ec-editorial-bridge,html.ec-app-embedded .ec-minted-footer,html.ec-app-embedded .ec-minted-disclosure,html.ec-app-embedded .ec-app-menu,html.ec-app-embedded .edwardcher-return,html.ec-app-embedded .mds-nav-home{display:none!important}
+
+.ec-app-menu nav button.ec-menu-help,.ec-app-menu nav button.ec-menu-help:hover{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid #35574b;border-radius:0;background:transparent;color:#a9c1b5;padding:12px 10px;margin-top:8px;text-align:left;font:inherit;cursor:pointer}.ec-menu-help svg{width:17px;height:17px}.ec-menu-help kbd{margin-left:auto;border:1px solid #426658;border-radius:5px;padding:2px 6px;font:12px monospace}.ec-menu-help:focus-visible{outline:2px solid #79e9bc}.ec-menu-help:hover span{color:#79e9bc}
