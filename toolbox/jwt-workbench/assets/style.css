@@ -336,3 +336,10 @@ main>.nav .navbtn.active{background:#123321;border-color:#287849;color:var(--gre
 
 /* Mobile reading rhythm: retain horizontal tab scrolling. */
 @media(max-width:760px){.nav .navbtn{font-size:14px;gap:8px}.nav .navicon{width:19px;height:19px}.nav .navicon svg{width:19px;height:19px}}
+
+/* 2.1.220 final: Inspector hero typography, scoped to JWT. */
+.jwt-hero-kicker{gap:14px}
+.jwt-hero-kicker .hero-mark{width:44px;height:44px;padding:6px;border-radius:10px}
+.jwt-hero-kicker .eyebrow{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.1em}
+.hero h1{font-family:system-ui,sans-serif;font-size:clamp(28px,4vw,46px);font-weight:700;line-height:1.15;letter-spacing:-.045em}
+@media(max-width:720px){.hero h1{font-size:clamp(28px,6vw,38px)}.jwt-hero-kicker .hero-mark{width:36px;height:36px}}
