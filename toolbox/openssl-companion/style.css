@@ -76,3 +76,5 @@ body{font-size:14px;line-height:1.55}main{max-width:1180px;padding:22px 24px}h1{
 .guide-keys{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;align-items:center;margin:16px 0}.guide-keys dd{margin:0}.guide-keys kbd{font:inherit;color:#79e9bc}#help .search-head form{margin:0}
 
 #help{background:#12251d;color:#e7f4ee;border:1px solid #35574b;border-radius:10px;padding:18px;max-width:calc(100vw - 32px);box-sizing:border-box}#help::backdrop{background:#06100caa}#help .guide-keys{display:grid;grid-template-columns:auto 1fr;gap:8px 16px}#help dd{margin:0}
+
+.mobile-guide{display:none}#quick-search input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green);box-shadow:none}@media(max-width:760px){.layout:not(.recipe-active)>#recipe{display:none}.layout.recipe-active>aside{display:none}.layout.recipe-active>.mobile-guide{display:block;justify-self:start;color:var(--green);background:transparent;border:1px solid #365c4c;border-radius:8px;padding:10px}.layout.recipe-active>#recipe{display:block;min-width:0}}

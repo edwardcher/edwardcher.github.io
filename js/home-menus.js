@@ -25,13 +25,14 @@
   document.addEventListener('pointerdown', event => {
     for (const menu of menus) if (menu.open && !menu.contains(event.target)) close(menu);
   });
+  let lastG=0;
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey || document.querySelector('dialog[open]')) return;
     const key = event.key;
     const focused = menus.find(menu => menu.contains(document.activeElement));
     const menu = focused?.open ? focused : menus.find(menu => menu.open);
     if (!menu) {
-      if (focused && document.activeElement === trigger(focused) && ['Enter',' ','j','k','ArrowDown','ArrowUp','l'].includes(key)) {
+      if (focused && document.activeElement === trigger(focused) && ['Enter',' ','j','k','ArrowDown','ArrowUp','o'].includes(key)) {
         event.preventDefault(); event.stopImmediatePropagation();
         focused.open = true;
         const items = entries(focused);
@@ -39,16 +40,20 @@
       }
       return;
     }
-    if (!['j','k','ArrowDown','ArrowUp','Enter','l','Escape','q'].includes(key)) return;
+    if (!['j','k','ArrowDown','ArrowUp','Enter','o','h','l','g','G','Escape','q','m'].includes(key)) return;
     if (event.target.closest?.('input,textarea,select,[contenteditable]')) return;
     event.preventDefault(); event.stopImmediatePropagation();
-    if (key === 'Escape' || key === 'q') { close(menu,true); return; }
+    if (key === 'Escape' || key === 'q' || key === 'm') { close(menu,true); return; }
     const items = entries(menu), current = document.activeElement, i = items.indexOf(current);
-    if (key === 'Enter' || key === 'l') {
+    if (key === 'Enter' || key === 'o') {
       if (current.matches?.('a') && menu.contains(current)) current.click();
       else items[0]?.focus({preventScroll:true});
       return;
     }
+    if (key === 'h' || key === 'l') return;
+    if (key === 'G') {items.at(-1)?.focus();lastG=0;return;}
+    if (key === 'g') {if(lastG&&performance.now()-lastG<600){items[0]?.focus();lastG=0;}else lastG=performance.now();return;}
+    lastG=0;
     const step = ['j','ArrowDown'].includes(key) ? 1 : -1;
     const next = items[i < 0 ? (step > 0 ? 0 : items.length-1) : (i+step+items.length)%items.length];
     next?.focus({preventScroll:true});

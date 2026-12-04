@@ -16,25 +16,27 @@ function open(m){m.open=true;m.querySelector('nav a,nav button')?.focus();lastG=
 document.addEventListener('pointerdown',e=>{for(const m of document.querySelectorAll('.ec-app-menu[open]'))if(!m.contains(e.target))m.open=false;},true);
 document.addEventListener('click',e=>{for(const m of document.querySelectorAll('.ec-app-menu[open]'))if(!m.contains(e.target)||e.target.closest?.('.ec-app-menu a,.ec-app-menu button'))m.open=false;},true);
 document.addEventListener('keydown',e=>{
- if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||editing(e)||document.querySelector('dialog[open],[aria-modal="true"]:not([hidden])'))return;
+ if(e.defaultPrevented||e.isComposing||e.metaKey||e.altKey||editing(e)||document.querySelector('dialog[open],[aria-modal="true"]:not([hidden])'))return;
  const all=menus(),m=all.find(x=>x.open);if(!all.length)return;
- const key=e.key;let handled=true;
+ const key=e.key;let handled=true;if(e.ctrlKey){if(m&&['d','u'].includes(key)){e.preventDefault();e.stopImmediatePropagation();}return;}
  if(key==='m'&&!e.repeat){m?close(m):open(all[0]);}
  else if(m){const links=[...m.querySelectorAll('nav a,nav button')],i=links.indexOf(document.activeElement);if(key!=='g')lastG=0;
- if(['Escape','h'].includes(key))close(m);
+ if(key==='Escape')close(m);
+ else if(['h','l'].includes(key)){} // Flat menu: navigation never activates a link.
  else if(['j','k','ArrowDown','ArrowUp'].includes(key)){const step=['j','ArrowDown'].includes(key)?1:-1;links[i<0?(step>0?0:links.length-1):(i+step+links.length)%links.length]?.focus();}
  else if(key==='G')links.at(-1)?.focus();
  else if(key==='g'){if(!e.repeat&&lastG&&performance.now()-lastG<600){links[0]?.focus();lastG=0;}else if(!e.repeat)lastG=performance.now();}
- else if(key==='l'||key==='Enter'){if(i>=0&&!e.repeat)links[i].click();else if(i<0)links[0]?.focus();}
+ else if(key==='o'||key==='Enter'){if(i>=0&&!e.repeat)links[i].click();else if(i<0)links[0]?.focus();}
  else if(key==='Tab'){m.open=false;handled=false;}
  else if(key==='/'){m.open=false;handled=false;}
- else handled=false;
+ else if(key==='?'){const help=m.querySelector('.ec-menu-help,#shortcuts,#keyboard-help-open');if(help){close(m);help.click();}else{close(m);handled=false;}}
+ else handled=true; // prevent application shortcuts leaking through an open menu
  }else handled=false;
  if(handled){e.preventDefault();e.stopImmediatePropagation();}
 },true);
 // Reading shortcuts only on tools without a page-level Vim navigation model.
-if(/^\/(toolbox\/browser-footprint|toolbox\/security-key-test|labs\/behavioral-stroke)\/?$/.test(location.pathname)){
- let g=0;document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.isComposing||e.metaKey||e.altKey||editing(e)||e.target.closest?.('#exercise,dialog')|| (e.ctrlKey&&!['d','u'].includes(e.key))||document.querySelector('dialog[open],.ec-app-menu[open]'))return;
+if(/^\/(toolbox\/browser-footprint|toolbox\/security-key-test|toolbox\/certificate-inspector|labs\/behavioral-stroke)\/?$/.test(location.pathname)){
+ let g=0;document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.isComposing||e.metaKey||e.altKey||editing(e)||e.target.closest?.('#exercise,dialog,.asn-explorer')|| (e.ctrlKey&&!['d','u'].includes(e.key))||document.querySelector('dialog[open],.ec-app-menu[open],.verdict-popover[open],.companion-menu[open],.sample-menu[open],.certificate-picker[open]'))return;
  if(e.key!=='g')g=0;switch(e.key){case 'd':if(!e.ctrlKey)return;window.scrollBy(0,innerHeight/2);break;case 'u':if(!e.ctrlKey)return;window.scrollBy(0,-innerHeight/2);break;case 'j':window.scrollBy(0,100);break;case 'k':window.scrollBy(0,-100);break;case 'G':window.scrollTo(0,document.documentElement.scrollHeight);break;case 'g':if(!e.repeat&&g&&performance.now()-g<600){window.scrollTo(0,0);g=0;}else if(!e.repeat)g=performance.now();break;default:return;}e.preventDefault();});
 }
 })();

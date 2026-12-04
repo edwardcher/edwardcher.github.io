@@ -4,3 +4,5 @@
 .ec-editorial-bridge.ec-editorial-compact{display:grid;grid-template-columns:minmax(0,1fr) clamp(90px,14vw,150px);align-items:center;gap:clamp(1rem,3vw,2rem);margin:2rem 0 1rem;padding:1.25rem 0}.ec-editorial-compact .ec-editorial-thumb{display:block;width:100%;height:auto;border:1px solid #345346;border-radius:10px}.ec-editorial-compact h2{max-width:55ch}.ec-editorial-compact p{margin:.4rem 0 .75rem}@media(max-width:480px){.ec-editorial-bridge.ec-editorial-compact{grid-template-columns:minmax(0,1fr) 64px;gap:.75rem}.ec-editorial-compact h2{font-size:1.15rem}}
 
 .mds-editorial-bridge{grid-column:1/-1;min-width:0}html.edwardcher-embedded .mds-editorial-bridge{display:none}
+
+.ec-editorial-bridge a{font:500 .875rem/1.5 ui-monospace,monospace;text-decoration:none;text-underline-offset:4px}.ec-editorial-bridge a:hover{text-decoration:underline}.ec-editorial-bridge a:focus-visible{outline:2px solid #79e9bc;outline-offset:4px}
