@@ -139,7 +139,7 @@ function apply(){const q=$('search').value.trim().toLowerCase(),lev=$('level').v
  const notice=$('filter-empty');if(notice){notice.hidden=list.length!==0;if(!list.length){notice.textContent=fips==='reported'?'No FIPS 140 certifications are established by this FIDO MDS catalog. FIPS validation must be checked separately against NIST CMVP.':lev==='L3'?'No exact FIDO L3 entries in this catalog. Try L3+ (a distinct reported level).':'No authenticators match these filters. Change or clear one or more filters.';}}
  renderDeck();renderRows();renderDetail();saveWorkspace();}
 
-function select(id){if(id!==state.selected)trackMds('authenticator.opened');state.selected=id;renderDeck();renderRows();renderDetail();saveWorkspace()}
+function select(id){const region=recordRegion(document.activeElement);if(id!==state.selected)trackMds('authenticator.opened');state.selected=id;renderDeck();renderRows();renderDetail();saveWorkspace();if(region)focusRecord(region)}
 // Hybrid list keyboard navigation follows the filtered order and keeps pagination in sync.
 function revealInPane(item,pane){if(!item||!pane)return;const a=item.getBoundingClientRect(),b=pane.getBoundingClientRect();if(pane.scrollHeight>pane.clientHeight){if(a.top<b.top)pane.scrollTop+=a.top-b.top;else if(a.bottom>b.bottom)pane.scrollTop+=a.bottom-b.bottom;}}
 function hybridJump(index){const items=state.filtered;if(!items.length)return;const i=Math.max(0,Math.min(items.length-1,index));state.page=Math.floor(i/pageSize);select(items[i].id);const row=$('rows').querySelector('tr.active');if(row)revealInPane(row,$('rows').closest('.table-scroll'));}
@@ -154,15 +154,15 @@ function renderDeck(){
   let j=idx+off;if(j<0||j>=list.length)continue;
   let d=list[j],key=d.id;visible.add(key);
   let b=Array.from(deck.children).find(n=>n.dataset.id===key);
-  if(!b){b=document.createElement('button');b.className='device-card';b.dataset.id=key;b.setAttribute('aria-label','Select '+d.name);if(productLink(d))b.title='Select authenticator. Official HID product information available in the details panel.';b.innerHTML=`<div class="vendor">${logo(d)||'<span class="vendor-unknown">Vendor not identified</span>'}</div><div class="device-art" aria-hidden="true">${visual(d)}</div><span class="selection-card-mark" aria-hidden="true">✓</span><h3 title="${esc(d.fullName||d.name)}">${esc(d.name)}</h3><div class="type">${esc(d.type)}</div>${signals(d)}<div class="badges"><span class="badge fido">${esc(d.fidoLevel||'FIDO level unknown')}</span></div>`;b.onclick=e=>{if(e.shiftKey){e.preventDefault();if(e.detail<=1)toggleSelection(d);return}if(isCompactMobile()&&state.selected===key)openMobileDetails();else select(key)};b.ondblclick=e=>{if(!e.shiftKey&&performance.now()>=suppressClickUntil&&!isCompactMobile()){e.preventDefault();openRecordJson(d)}};deck.append(b)}
+  if(!b){b=document.createElement('button');b.className='device-card';b.dataset.id=key;b.setAttribute('aria-label','Select '+d.name);if(productLink(d))b.title='Select authenticator. Official HID product information available in the details panel.';b.innerHTML=`<div class="vendor">${logo(d)||'<span class="vendor-unknown">Vendor not identified</span>'}</div><div class="device-art" aria-hidden="true">${visual(d)}</div><span class="selection-card-mark" aria-hidden="true">✓</span><h3 title="${esc(d.fullName||d.name)}">${esc(d.name)}</h3><div class="type">${esc(d.type)}</div>${signals(d)}<div class="badges"><span class="badge fido">${esc(d.fidoLevel||'FIDO level unknown')}</span></div>`;b.onclick=e=>{if(e.shiftKey){e.preventDefault();if(e.detail<=1)toggleSelection(d);return}if(isCompactMobile()&&state.selected===key)openMobileDetails();else {select(key);focusRecord('card')}};b.ondblclick=e=>{if(!e.shiftKey&&performance.now()>=suppressClickUntil&&!isCompactMobile()){e.preventDefault();openRecordJson(d,'card')}};deck.append(b)}
   b.classList.toggle('in-selection',!!safeAaguid(d)&&entraSelection.has(safeAaguid(d)));b.classList.toggle('center',off===0);b.tabIndex=off===0?0:-1;b.style.zIndex=String(10-Math.abs(off));b.style.opacity=String(Math.max(.3,1-Math.abs(off)*.18));b.style.pointerEvents='auto';
   const target=`translateX(calc(-50% + ${off*77}%)) rotateY(${-off*16}deg) scale(${1-Math.abs(off)*.12})`;if(!b.dataset.positioned){b.style.transform=`translateX(calc(-50% + ${(off+(off<0?-1:1))*77}%)) rotateY(${-off*18}deg) scale(.72)`;b.style.opacity='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transform=target;b.style.opacity=String(Math.max(.3,1-Math.abs(off)*.18))}));b.dataset.positioned='1'}else b.style.transform=target;
  }
  // Existing cards animate to their new positions; departing cards fade out before removal.
  Array.from(deck.children).filter(b=>!visible.has(b.dataset.id)).forEach(b=>{b.style.opacity='0';b.style.pointerEvents='none';b.tabIndex=-1;b.style.transform+=' scale(.8)';setTimeout(()=>{if(!visible.has(b.dataset.id))b.remove()},450)});
 }
-function openRecordJson(d){if(!d||document.querySelector("dialog[open]"))return;const origin=document.activeElement;const region=origin.closest("#deck")?"card":origin.closest("#rows")?"row":null;if(d.id!==state.selected)select(d.id);openJsonExplorer(d.raw||d,region?{region,id:d.id}:null)}
-function renderRows(){let list=state.filtered.slice(state.page*pageSize,(state.page+1)*pageSize);$('rows').innerHTML=list.map(d=>`<tr tabindex="${d.id===state.selected?0:-1}" data-id="${esc(d.id)}" class="${d.id===state.selected?'active':''} ${safeAaguid(d)&&entraSelection.has(safeAaguid(d))?'in-selection':''}"><td><strong>${esc(d.name)}</strong>${safeAaguid(d)&&entraSelection.has(safeAaguid(d))?' <span class="row-selection-mark" aria-label="In selection">✓</span>':''}<br><small>${esc(d.vendor)}</small></td><td>${esc(d.type)}</td><td>${esc(d.fidoLevel||'Unknown')}</td><td>${esc(displayedFips(d))}</td><td>${date(d.updated)}</td></tr>`).join('');$('rows').querySelectorAll('tr').forEach(r=>{r.onclick=e=>{const d=state.all.find(x=>x.id===r.dataset.id);if(e.shiftKey){if(e.detail<=1)toggleSelection(d);return}if(d.id!==state.selected)trackMds('authenticator.opened');state.selected=d.id;renderDeck();renderDetail();$('rows').querySelectorAll('tr').forEach(x=>{x.classList.toggle('active',x===r);x.tabIndex=x===r?0:-1});saveWorkspace()};r.ondblclick=e=>{if(!e.shiftKey)openRecordJson(state.all.find(x=>x.id===r.dataset.id))}});$('page-label').textContent=`Page ${state.page+1} of ${Math.max(1,Math.ceil(state.filtered.length/pageSize))}`;$('page-prev').disabled=state.page===0;$('page-next').disabled=(state.page+1)*pageSize>=state.filtered.length}
+function openRecordJson(d,regionHint=null){if(!d||document.querySelector("dialog[open]"))return;const origin=document.activeElement;const region=regionHint||recordRegion(origin);if(d.id!==state.selected)select(d.id);openJsonExplorer(d.raw||d,region?{region,id:d.id}:null)}
+function renderRows(){let list=state.filtered.slice(state.page*pageSize,(state.page+1)*pageSize);$('rows').innerHTML=list.map(d=>`<tr tabindex="${d.id===state.selected?0:-1}" data-id="${esc(d.id)}" class="${d.id===state.selected?'active':''} ${safeAaguid(d)&&entraSelection.has(safeAaguid(d))?'in-selection':''}"><td><strong>${esc(d.name)}</strong>${safeAaguid(d)&&entraSelection.has(safeAaguid(d))?' <span class="row-selection-mark" aria-label="In selection">✓</span>':''}<br><small>${esc(d.vendor)}</small></td><td>${esc(d.type)}</td><td>${esc(d.fidoLevel||'Unknown')}</td><td>${esc(displayedFips(d))}</td><td>${date(d.updated)}</td></tr>`).join('');$('rows').querySelectorAll('tr').forEach(r=>{r.onclick=e=>{const d=state.all.find(x=>x.id===r.dataset.id);if(e.shiftKey){if(e.detail<=1)toggleSelection(d);return}if(d.id!==state.selected)trackMds('authenticator.opened');state.selected=d.id;renderDeck();renderDetail();$('rows').querySelectorAll('tr').forEach(x=>{x.classList.toggle('active',x===r);x.tabIndex=x===r?0:-1});saveWorkspace();focusRecord('row')};r.ondblclick=e=>{if(!e.shiftKey)openRecordJson(state.all.find(x=>x.id===r.dataset.id),'row')}});$('page-label').textContent=`Page ${state.page+1} of ${Math.max(1,Math.ceil(state.filtered.length/pageSize))}`;$('page-prev').disabled=state.page===0;$('page-next').disabled=(state.page+1)*pageSize>=state.filtered.length}
 function row(k,v){return `<dl class="kv"><dt>${esc(k)}</dt><dd>${esc(v??'Not provided')}</dd></dl>`}
 // Prefer explicit CTAP transports; use MDS attachment hints only when absent.
 function reportsCardNfc(d){
@@ -218,23 +218,26 @@ $('search').addEventListener('keydown',e=>{
  (card||$('deck')).focus({preventScroll:true});
 });
 function explorerKeyboardBlocked(e){return e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented||e.isComposing||e.target.closest?.('input,select,textarea,[contenteditable]:not([contenteditable=false]),dialog')||document.querySelector('dialog[open]')||$('selection-drawer')?.classList.contains('open')}
+function recordRegion(el){return el?.closest?.('#deck')?'card':el?.closest?.('#rows tr')?'row':null}
 function focusRecord(region){
+ if(region==='row'&&state.view==='hybrid'&&!$('rows').querySelector('tr.active')){const i=state.filtered.findIndex(d=>d.id===state.selected);if(i>=0){state.page=Math.floor(i/pageSize);renderRows()}}
  const el=region==='row'?$('rows').querySelector('tr.active'):$('deck').querySelector('.center');
  if(el){el.focus({preventScroll:true});if(region==='row')revealInPane(el,$('rows').closest('.table-scroll'));}
- return !!el;
+ return !!el&&document.activeElement===el;
 }
 function focusDetails(){const target=isCompactMobile()?$('mobile-detail-open'):$('detail-content').querySelector('a,button:not([disabled])');if(target&&target.getClientRects().length){target.focus();return true}return false}
 document.addEventListener('keydown',e=>{
  if(explorerKeyboardBlocked(e))return;
  const card=e.target.closest('#deck'),row=e.target.closest('#rows tr');
  const region=card?'card':row?'row':null;
+ if(region&&((region==='card'&&e.key==='S')||(region==='row'&&e.key===' '&&!e.shiftKey))){e.preventDefault();hybridPendingG=false;if(e.repeat)return;const d=state.filtered.find(d=>d.id===(e.target.closest('[data-id]')?.dataset.id||state.selected));if(!d)return;const changed=toggleSelection(d);if(changed&&region==='row'){const i=state.filtered.findIndex(x=>x.id===d.id);hybridJump(i+1)}if(!document.querySelector('dialog[open]'))focusRecord(region);return}
  if(e.key==='Tab'&&region&&!e.shiftKey){
   if(region==='card'&&state.view==='hybrid'&&!$('stream').hidden&&state.filtered.length){const i=state.filtered.findIndex(d=>d.id===state.selected);if(i>=0){if(! $('rows').querySelector('tr.active'))hybridJump(i);if(focusRecord('row'))e.preventDefault()}return}
   if(focusDetails())e.preventDefault();return;
  }
  if(e.key==='Tab'&&e.shiftKey&&row){if(focusRecord('card'))e.preventDefault();return}
  if(e.key==='Tab'&&e.shiftKey&&(e.target===$('mobile-detail-open')||e.target===$('detail-content').querySelector('a,button:not([disabled])'))){if(state.view==='hybrid'&&state.filtered.length){const i=state.filtered.findIndex(d=>d.id===state.selected);if(i>=0&&!$('rows').querySelector('tr.active'))hybridJump(i);if(focusRecord('row'))e.preventDefault()}else if(focusRecord('card'))e.preventDefault();return}
- if(e.key==='Enter'&&region&&!e.shiftKey){const d=state.filtered.find(d=>d.id===(e.target.closest('[data-id]')?.dataset.id||state.selected));if(d){e.preventDefault();openRecordJson(d)}return}
+ if(e.key==='Enter'&&region&&!e.shiftKey){const d=state.filtered.find(d=>d.id===(e.target.closest('[data-id]')?.dataset.id||state.selected));if(d){e.preventDefault();openRecordJson(d,region)}return}
  if(!e.shiftKey&&['b','c'].includes(e.key)&&!document.querySelector('.ec-app-menu[open],.mds-menu[open]')){
   if(!state.filtered.length||(e.key==='b'&&(state.view!=='hybrid'||$('stream').hidden)))return;
   const i=state.filtered.findIndex(d=>d.id===state.selected);if(i<0)return;
@@ -243,7 +246,7 @@ document.addEventListener('keydown',e=>{
   if(focusRecord(region)){e.preventDefault();hybridPendingG=false;document.activeElement.scrollIntoView({block:'nearest',inline:'nearest'});}return;
  }
  if(e.key==='s'){e.preventDefault();hybridPendingG=false;$('search').focus();return}
- if(region==='card'&&['h','l','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();hybridPendingG=false;move(['h','ArrowLeft'].includes(e.key)?-1:1);focusRecord('card');return}
+ if(region==='card'&&['h','l','j','k','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();hybridPendingG=false;move(['h','k','ArrowLeft'].includes(e.key)?-1:1);focusRecord('card');return}
  if(state.view==='hybrid'&&['j','k','g','G','h','l'].includes(e.key)){
    e.preventDefault();
    if(e.key==='j')hybridStep(1);
@@ -297,8 +300,8 @@ function renderSelectionUI(){
  $('selection-items').innerHTML=count?entraItems().map(d=>`<div class="selection-item"><div class="selection-item-icon">${visual(d)}</div><div class="selection-item-body"><strong>${esc(d.name)}</strong><small>${esc(d.vendor)} · ${esc(d.type)}</small><code>${esc(safeAaguid(d))}</code></div><button class="selection-remove" data-selection-remove="${esc(safeAaguid(d))}" title="Remove from selection" aria-label="Remove ${esc(d.name)}">✕</button></div>`).join(''):'<div class="selection-empty"><div class="selection-empty-icon">▤</div><strong>No authenticators selected yet</strong><p>Browse the explorer and choose “Add to selection” on an authenticator to build a reference group.</p></div>';
  $('selection-items').querySelectorAll('[data-selection-remove]').forEach(b=>b.onclick=()=>{entraSelection.delete(b.dataset.selectionRemove);refreshSelection()});
 }
-function refreshSelection(){renderSelectionUI();renderDeck();renderRows();renderDetail();saveWorkspace()}
-function toggleSelection(d){const id=safeAaguid(d);if(!id){showAaguidNotice(d);return}if(entraSelection.has(id))entraSelection.delete(id);else if(entraSelection.size>=MAX_SELECTION){$('selection-limit').showModal();return}else entraSelection.set(id,d);refreshSelection()}
+function refreshSelection(){const region=recordRegion(document.activeElement);renderSelectionUI();renderDeck();renderRows();renderDetail();saveWorkspace();if(region)focusRecord(region)}
+function toggleSelection(d){const id=safeAaguid(d);if(!id){showAaguidNotice(d);return}if(entraSelection.has(id))entraSelection.delete(id);else if(entraSelection.size>=MAX_SELECTION){$('selection-limit').showModal();return}else entraSelection.set(id,d);refreshSelection();return true}
 function openSelectionDrawer(){$('selection-backdrop').hidden=false;$('selection-drawer').classList.add('open');$('selection-drawer').setAttribute('aria-hidden','false');renderSelectionUI()}
 function closeSelectionDrawer(){$('selection-backdrop').hidden=true;$('selection-drawer').classList.remove('open');$('selection-drawer').setAttribute('aria-hidden','true')}
 $('selection-open').onclick=openSelectionDrawer;$('selection-close').onclick=closeSelectionDrawer;$('selection-backdrop').onclick=closeSelectionDrawer;
