@@ -144,7 +144,7 @@ img[src$="hid-crescendo-cards.png"],img[src$="hid-crescendo-keys.png"]{mix-blend
  .intro h1{font-size:clamp(28px,7vw,34px);line-height:1.15}
  .intro p{font-size:13px;line-height:1.55}
  .intro-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
- .mode{display:none!important}
+ .mode{display:flex!important}
  .selection-trigger{min-height:40px}
  .toolbar{display:flex;flex-direction:column;gap:8px;margin-top:10px}
  .toolbar .search{width:100%;min-width:0;box-sizing:border-box;min-height:50px;border-color:#409d75;box-shadow:0 0 0 1px #23644855}
@@ -172,7 +172,7 @@ img[src$="hid-crescendo-cards.png"],img[src$="hid-crescendo-keys.png"]{mix-blend
  .deck-foot{display:flex;flex-direction:column;gap:9px;align-items:center}
  .desktop-navigation{display:none}
  .mobile-detail-open{display:block;border:1px solid #3dea9c;background:#144532;color:#d6ffe9;padding:11px 16px;border-radius:9px;font-weight:750;min-height:43px;cursor:pointer}
- #stream{display:none!important}
+ #stream[hidden]{display:none!important}
  #details{display:none;position:fixed;inset:0;z-index:26;overflow-y:auto;overscroll-behavior:contain;margin:0;border-radius:0;padding:14px 16px 35px;min-height:0;max-height:100dvh;background:#0b1518;box-sizing:border-box}
  body.mobile-detail-visible{overflow:hidden}
  body.mobile-detail-visible #details{display:block}
@@ -236,7 +236,7 @@ img[src$="hid-crescendo-cards.png"],img[src$="hid-crescendo-keys.png"]{mix-blend
 .mds-discover-row .mode{display:flex;border:0;padding:0;margin:0;gap:8px;background:none}
 .mds-discover-row button{padding:0 12px}
 @container (max-width:480px){.mds-workbench .search kbd{display:none}.mds-types button{font-size:11px}.mds-select-grid select{font-size:11px;padding:0 3px}}
-@media(max-width:700px){.mds-workbench{padding:8px}.mds-workbench .search input{font-size:16px}.mds-discover-row .mode{display:none!important}}
+@media(max-width:700px){.mds-workbench{padding:8px}.mds-workbench .search input{font-size:16px}.mds-discover-row .mode{display:flex!important}}
 
 /* Category icon enhancement; preserve the approved workspace grid. */
 .mds-types .mds-type-label{display:flex;align-items:center;justify-content:center;gap:4px;line-height:1.15}
@@ -295,3 +295,69 @@ img[src$="hid-crescendo-cards.png"],img[src$="hid-crescendo-keys.png"]{mix-blend
 
 /* Editorial content remains in the workspace, independent of the details column. */
 .workspace .intro a,.workspace .intro a:visited{color:#79efba;text-underline-offset:3px}.workspace .ec-minted-footer{display:block;margin:0;padding:15px 0 18px}.workspace .mds-editorial-bridge{margin-top:2rem}html.edwardcher-embedded .workspace .intro a{display:none}
+
+/* Chromium compatibility: native vertical pan, horizontal pointer gestures. */
+.deck{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
+.deck:active,.deck:active .device-card{cursor:grabbing}
+.deck img{-webkit-user-drag:none}
+/* Preserve the approved desktop details layout; pane navigation is handled locally. */
+
+#stream[hidden]{display:none!important}
+
+/* PRC: carousel geometry independent of pane mode; preserve card styling. */
+.stage{height:auto!important;overflow:visible;padding-bottom:8px}.deck{height:365px!important;overflow:hidden}.mds-discover-row{flex-wrap:wrap;gap:8px}.discover-label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#guide-open{font-size:12px;padding:5px 9px;color:var(--green);background:transparent}.developer-actions{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}.developer-actions summary{cursor:pointer;color:var(--green);padding:8px 0}.developer-actions .detail-actions{margin-top:8px}.overview-product-link{display:inline-block;margin-top:8px;color:var(--green);font-size:13px}#explorer-guide{width:min(680px,calc(100% - 24px));max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;background:#0b1619;color:#e3f4eb;border:1px solid #386b59;border-radius:14px;padding:20px}#explorer-guide::backdrop{background:#000b}#explorer-guide .dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}#explorer-guide h2{margin:0}#explorer-guide h3{color:var(--green);margin:20px 0 8px}#explorer-guide ol{padding-left:22px}#explorer-guide li{margin-bottom:9px}.guide-keys dt{font-weight:bold;margin-top:8px}.guide-keys dd{margin:3px 0 10px;color:#b4c9c2}.guide-keys kbd{border:1px solid #45665a;border-radius:4px;padding:1px 4px}button:disabled{cursor:default;opacity:.5}
+@media(max-width:700px){.deck{height:342px!important}.mds-discover-row .mode button{min-height:40px}.mds-discover-row .mode{display:flex!important}.stream:not([hidden]){display:block;min-width:0}.stream .table-scroll{max-width:100%;overflow:auto}}
+
+/* PRC guide: visible, keyboard accessible, no new navigation mode. */
+#guide-open{display:inline-flex;align-items:center;gap:6px;min-height:36px;border:1px solid #386b59;border-radius:8px;padding:6px 10px;white-space:nowrap}#guide-open svg{width:17px;height:17px;flex:none}#guide-open kbd{font:inherit;border:1px solid #45665a;border-radius:4px;padding:0 4px}#guide-open:focus-visible,#guide-close:focus-visible{outline:2px solid #79efba;outline-offset:3px}@media(pointer:coarse){#guide-open{min-height:44px}#guide-open kbd{display:none}}
+
+/* PRC03: aligned technical actions and scoped workspace controls. */
+.developer-actions .detail-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:1px solid var(--border);border-radius:9px;padding:10px}.developer-actions .detail-actions button{width:100%;min-height:44px;margin:0;white-space:normal}.developer-actions #copy-link{grid-column:1/-1;border:0;border-top:1px solid var(--border);border-radius:0;background:transparent;color:var(--green)}#reset-workspace{background:transparent;color:inherit;font-size:12px;border:0;padding:5px}#workspace-status,#json-copy-status{color:var(--green);font-size:12px}#json-copy-status:empty{display:none}#reset-dialog{max-width:min(420px,90vw);background:#101e20;color:#e3f4eb;border:1px solid #386b59;border-radius:12px;padding:20px}#reset-dialog::backdrop{background:#000b}
+
+/* PRC04: selection indicator only; carousel geometry unchanged. */
+.device-card .selection-card-mark{border-radius:6px;pointer-events:none}.device-card.in-selection:not(.center){border-color:var(--border)}
+#guide-open{font-size:14px;min-height:44px}.guide-toolbar{position:sticky;top:0;background:#0b1619;padding:8px 0;z-index:2}.guide-toolbar input{width:100%;box-sizing:border-box;padding:10px;background:#142629;color:inherit;border:1px solid #45665a;border-radius:6px}.guide-toolbar>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.guide-toolbar span{margin-right:auto}.guide-topic{border:1px solid #30483e;border-radius:8px;margin:8px 0}.guide-topic[hidden]{display:none}.guide-topic summary{padding:12px;cursor:pointer;color:var(--green);font-weight:600;min-height:44px;box-sizing:border-box}.guide-topic summary:focus-visible{outline:2px solid #79efba;outline-offset:-2px}.guide-content{padding:0 12px 12px}.guide-nav{font-size:12px;color:#91dfb3}@media(pointer:coarse){.guide-nav{display:none}}#selection-limit{background:#101e20;color:#e3f4eb;border:1px solid #d7ad59;border-radius:12px;padding:20px}#selection-limit::backdrop{background:#0009}
+
+/* PRC05: internal layout only; preserve carousel geometry. */
+.device-card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+.device-card .vendor,.device-card h3,.device-card .type,.device-card .badges{flex:none}
+.device-card .device-art{flex:1 1 138px;min-height:0;overflow:hidden;grid-template-rows:minmax(0,1fr)}
+.device-card .device-art img,.device-card .device-art svg{max-height:100%;max-width:100%;object-fit:contain}
+.device-card .verification-signals{flex:none;max-height:none;overflow:visible;gap:3px}
+.device-card .badges{margin-top:6px}
+#rows tr.in-selection{background:#16382e}#rows tr.in-selection.active{box-shadow:inset 3px 0 #48ef9a} .row-selection-mark{color:var(--green);font-weight:800}
+.deployment-note{margin:12px 0;padding:10px 12px;background:#142324;border:1px solid #30483e;border-radius:9px;color:#b6ccc4;font-size:12px}.deployment-note summary{cursor:pointer;font-weight:600}.deployment-note p{margin:8px 0}.deployment-note a{color:#83cdb3}
+#group-dialog{width:min(420px,92vw);background:#0c191b;color:#e3f4eb;border:1px solid #386b59;border-radius:14px;padding:22px}#group-dialog::backdrop{background:#000a}#group-dialog h2{margin:0}#group-dialog input{display:block;width:100%;margin-top:6px;background:#091113;color:#e3f4eb;border:1px solid #386451;border-radius:8px;padding:10px}#group-error{color:#e5b954}.group-actions{display:flex;justify-content:flex-end;gap:8px}
+#raw-dialog .dialog-head{gap:8px}.json-control-group{display:flex;gap:4px;border:1px solid #355a4e;border-radius:9px;padding:3px}.json-control-group button{min-height:34px}.json-view-switch{min-height:42px}.json-toolbar #json-count{margin-right:0}.json-toolbar input{min-width:120px}.json-toolbar{justify-content:flex-end}
+@media(min-width:760px){#raw-dialog .dialog-head,#raw-dialog .json-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto 104px 170px;gap:8px}#raw-dialog .dialog-head h2{grid-column:1/3}.json-view-switch{grid-column:3/5;grid-row:1;justify-self:start;margin:0}#close-raw{grid-column:4;grid-row:1;justify-self:end}.json-control-group{justify-content:stretch}.json-control-group button{flex:1}}
+
+/* PRC 06: guide-only icon and disclosure layout. */
+#explorer-guide .guide-topic summary{display:flex;align-items:center;gap:12px;list-style:none;border-radius:7px}
+#explorer-guide .guide-topic summary::-webkit-details-marker{display:none}
+#explorer-guide .guide-topic-icon{width:20px;height:20px;flex:0 0 20px;color:#72e9b5}
+#explorer-guide .guide-topic summary span{flex:1;min-width:0}
+#explorer-guide .guide-topic summary::after{content:"";width:7px;height:7px;border-right:2px solid #91b7aa;border-bottom:2px solid #91b7aa;transform:rotate(-45deg);margin-right:4px;flex-shrink:0}
+#explorer-guide .guide-topic[open]>summary::after{transform:rotate(45deg)}
+#explorer-guide .guide-topic[open]{background:#122422}
+#explorer-guide .guide-content a{color:#83cdb3;text-decoration:underline;overflow-wrap:anywhere}
+
+/* PRC09: independent guide scrolling. */
+#explorer-guide[open]{display:flex;flex-direction:column;overflow:hidden;gap:8px}
+#explorer-guide .dialog-head,#explorer-guide .guide-toolbar,#explorer-guide .guide-footer{flex:0 0 auto}
+#explorer-guide .guide-toolbar{position:static;z-index:auto;padding:0 0 8px}
+#explorer-guide .guide-topics{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding:8px}
+#explorer-guide .guide-footer{border-top:1px solid #30483e;padding-top:8px}
+#explorer-guide .guide-footer p{margin:0 0 4px}
+@media(max-height:480px){#explorer-guide[open]{padding:10px;gap:4px;max-height:96dvh}#explorer-guide .guide-footer{display:none}}
+
+/* PRC10: discoverable reset and contextual NFC guidance. */
+#reset-workspace{min-height:40px;padding:0 8px;color:#a8c4bc;background:transparent;border:1px solid transparent;border-radius:8px}
+#reset-workspace:hover,#reset-workspace:focus-visible{border-color:#52776c;color:var(--green)}
+.deployment-note summary{display:flex;align-items:center;gap:10px;min-height:44px;color:#72e9b5;list-style:none}
+.deployment-note summary::-webkit-details-marker{display:none}
+.deployment-note summary span{flex:1;min-width:0}
+.deployment-note summary small{display:block;color:#a8c4bc;font-size:11px;font-weight:400;margin-top:3px}
+.deployment-nfc{width:36px;height:36px;flex:0 0 36px;padding:6px;box-sizing:border-box;background:#1b3930;border-radius:7px}
+.deployment-chevron{width:16px;height:16px;flex:0 0 16px;transform:rotate(-90deg)}
+.deployment-note[open] .deployment-chevron{transform:none}
+.deployment-note[open] summary{border-bottom:1px solid #30483e;padding-bottom:8px;margin-bottom:10px}
