@@ -89,3 +89,25 @@
 .terminal-first-guide .stack-balanced .tree{padding:10px}
 .terminal-first-guide .inspect{padding:0 10px}}
 .terminal-first-guide{min-width:0;color:#dce5df}.terminal-first-guide figure{margin-inline:0}.terminal-first-guide pre{max-width:100%;white-space:pre;overflow-x:auto}.terminal-first-guide table{display:block;overflow-x:auto}.terminal-first-guide .schem-body{overflow-wrap:anywhere}.terminal-first-guide section{scroll-margin-top:5rem}
+/* Compact Workbench rhythm; scoped to avoid changing flagship layouts. */
+.terminal-first-guide section{margin:28px 0!important;padding:22px 0 0!important;border:0!important;border-top:1px solid #29483a!important}
+.terminal-first-guide section:after,.terminal-first-guide section:before{display:none!important}
+.terminal-first-guide .code{position:relative;background:#0b120e;border:1px solid #29483a;margin:12px 0;overflow:hidden}
+.terminal-first-guide .code pre,.terminal-first-guide .inspect .code pre{border:0;border-radius:0;background:transparent;margin:0;padding:14px 46px 14px 14px;white-space:pre;overflow-x:auto}
+.terminal-first-guide .copy-icon{position:absolute;top:5px;right:5px;z-index:1;background:#0b120e;border:0;color:#a6b9ad;min-width:36px;min-height:36px;display:flex;align-items:center;justify-content:center;gap:4px}
+.terminal-first-guide .copy-feedback{font-size:11px}.terminal-first-guide .inspect[open] summary{border:0;margin:0}.terminal-first-guide .inspect .code{border:1px solid #29483a;border-radius:4px;background:#0b120e}
+.terminal-first-guide .demo video{display:block;width:100%;height:auto;border:1px solid #29483a}.terminal-first-guide .flow{margin:18px 0;background:#080d0a;border:1px solid #29483a}.terminal-first-guide .flow-svg{display:block;width:min(100%,440px);height:auto;margin:12px auto;font-family:monospace}.terminal-first-guide .flow figcaption{padding:10px 16px;text-align:left}
+.terminal-first-guide .terminal{grid-template-columns:repeat(2,minmax(0,1fr));background:#080b09}.terminal-first-guide .tmux-bar{grid-column:1/-1;background:#111a15;color:#829e90;padding:8px 12px;font:12px monospace}.terminal-first-guide .pane-head{display:flex;justify-content:space-between;gap:8px;color:#829e90;font:12px monospace}.terminal-first-guide .terminal .pane{border:1px solid #26392e}.terminal-first-guide .terminal pre{background:transparent;border:0;border-radius:0;color:#c0cec5;padding:12px 0}.terminal-first-guide .see-also{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px 18px;font-size:.9em}.terminal-first-guide .see-also dt{font-family:monospace}.terminal-first-guide .see-also dd{margin:0;color:#a6b9ad}.terminal-first-guide .see-also a{text-decoration:none}.terminal-first-guide .see-also a:hover{text-decoration:underline}
+@media(max-width:600px){.terminal-first-guide .terminal,.terminal-first-guide .see-also{grid-template-columns:1fr}.terminal-first-guide .see-also dd{margin-bottom:8px}}
+/* Final scoped rhythm: one rule per section, no inherited heading gaps. */
+.article-reading .post-body .terminal-first-guide section{margin:1.25rem 0!important;padding:1rem 0 0!important;min-height:0}
+.article-reading .post-body .terminal-first-guide section>h2{font:650 clamp(1.12rem,2vw,1.35rem)/1.4 ui-monospace,Menlo,monospace;margin:0 0 .7rem!important;padding:0!important;border:0!important;letter-spacing:-.025em}
+.article-reading .post-body .terminal-first-guide section>h2::before{content:none}
+.article-reading .post-body .terminal-first-guide .see-also{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:.4rem 1rem;margin:.6rem 0;font:400 .85rem/1.55 ui-monospace,Menlo,monospace}
+.article-reading .post-body .terminal-first-guide .see-also :is(dt,dd){font:inherit;margin:0;overflow-wrap:anywhere}
+@media(max-width:600px){.article-reading .post-body .terminal-first-guide .see-also{grid-template-columns:1fr;gap:.15rem}.article-reading .post-body .terminal-first-guide .see-also dd{margin-bottom:.65rem}}
+
+.terminal-first-guide .terminal-eof .eof-label,.terminal-first-guide .eof-signature{font:400 .85rem/1.5 ui-monospace,Menlo,monospace;color:#829e90}.terminal-first-guide .terminal-eof .eof-punch{font-size:clamp(1.5rem,3vw,2.15rem);font-weight:650;line-height:1.25;color:#78dfb0;margin:1.25rem 0 .6rem}.terminal-first-guide .eof-punch span{display:block;font-size:.7em;font-weight:400;color:#a4bdb0;margin-top:.4rem}.terminal-first-guide .eof-signature{text-align:right}.terminal-first-guide .troubleshooting h3{font-size:1rem;margin:1rem 0 .35rem}.terminal-first-guide .lab-note{font-size:.85rem}
+
+html .terminal-first-guide .terminal-eof p.flagship-closing{font-size:1.05rem!important;font-weight:500!important;margin:1.2rem 0!important;padding:.35rem 0 .35rem .85rem!important;color:#a6d9c0!important;line-height:1.55!important}
+.terminal-first-guide .terminal-eof .flagship-closing span{font-size:.95em;margin-top:.15rem}.terminal-first-guide .terminal-eof .flagship-closing .eof-signature{font-size:.78rem;text-align:left;margin-top:.5rem;color:#829e90}

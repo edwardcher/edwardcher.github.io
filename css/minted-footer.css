@@ -3,3 +3,8 @@
 
 .ec-minted-footer .ec-minted-line>span{color:#cce9d8;font-weight:400}
 .ec-companion{display:block;text-align:center;margin:28px auto;font:400 15px/1.6 system-ui,sans-serif;letter-spacing:normal}.ec-companion a{color:#79efba;text-decoration:underline;text-underline-offset:3px;font:inherit}
+
+.ec-minted-footer p{max-width:none;width:auto;overflow-wrap:anywhere}.ec-minted-footer a,.ec-minted-footer a:visited{color:#79efba}.ec-minted-footer{min-width:0}
+
+.ec-minted-footer .ec-minted-signoff{justify-content:flex-end;margin-top:8px;color:#829e90;text-align:right}
+.ec-minted-footer .ec-minted-signoff>span{color:#829e90}

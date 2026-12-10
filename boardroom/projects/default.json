@@ -1,0 +1,704 @@
+{
+  "schema_version": 1,
+  "lenses": [
+    "Passwordless",
+    "Converged Access",
+    "MFA",
+    "PSD2 and SCA",
+    "PSD3 and TRA"
+  ],
+  "organisation": "Your organisation",
+  "initiative": 0,
+  "initiative_ids": [
+    "passwordless",
+    "converged-access",
+    "mfa",
+    "psd2-sca",
+    "psd3-tra"
+  ],
+  "positioning_model": {
+    "version": 1,
+    "axes": [
+      "Mapped role breadth within initiative",
+      "Mapped core role coverage"
+    ],
+    "threshold": 0.5,
+    "initiatives": [
+      {
+        "roles": [
+          "auth",
+          "platform",
+          "credential",
+          "proofing",
+          "endpoint",
+          "federation"
+        ],
+        "core": [
+          "auth",
+          "credential",
+          "endpoint",
+          "proofing"
+        ]
+      },
+      {
+        "roles": [
+          "physical",
+          "credential",
+          "auth",
+          "platform",
+          "endpoint",
+          "key protection"
+        ],
+        "core": [
+          "physical",
+          "credential",
+          "auth"
+        ]
+      },
+      {
+        "roles": [
+          "auth",
+          "platform",
+          "endpoint",
+          "credential",
+          "risk",
+          "transaction signing",
+          "privileged"
+        ],
+        "core": [
+          "auth",
+          "platform",
+          "endpoint"
+        ]
+      },
+      {
+        "roles": [
+          "auth",
+          "credential",
+          "transaction signing",
+          "key protection",
+          "risk"
+        ],
+        "core": [
+          "auth",
+          "transaction signing"
+        ]
+      },
+      {
+        "roles": [
+          "risk",
+          "auth",
+          "endpoint",
+          "platform"
+        ],
+        "core": [
+          "risk",
+          "auth"
+        ]
+      }
+    ],
+    "status": "Editorial role proxy; not verified product capabilities or analyst scores"
+  },
+  "source": "Independent editorial company directory; candidate mappings are unverified",
+  "date": "2026-12-10",
+  "status": "Exploratory directory; no analyst assessments",
+  "research_reports": [],
+  "findings": [],
+  "market_snapshots": [],
+  "vendors": [
+    {
+      "id": "hid",
+      "name": "HID",
+      "domain": "hidglobal.com",
+      "description": "Physical and logical access, credentials and authentication.",
+      "category": "Hardware / PKI",
+      "architecture_roles": [
+        "credential",
+        "physical",
+        "auth",
+        "risk"
+      ],
+      "initiatives": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "domain": "microsoft.com",
+      "description": "Enterprise identity and access through Microsoft Entra.",
+      "category": "Identity platform",
+      "architecture_roles": [
+        "platform",
+        "auth",
+        "endpoint"
+      ],
+      "initiatives": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "okta",
+      "name": "Okta",
+      "domain": "okta.com",
+      "description": "Workforce and customer identity platforms.",
+      "category": "Identity platform",
+      "architecture_roles": [
+        "platform",
+        "auth"
+      ],
+      "initiatives": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "thales",
+      "name": "Thales",
+      "domain": "thalesgroup.com",
+      "description": "Digital identity, authentication and cryptographic security.",
+      "category": "Hardware / PKI",
+      "architecture_roles": [
+        "credential",
+        "auth",
+        "key protection"
+      ],
+      "initiatives": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "ibm",
+      "name": "IBM",
+      "domain": "ibm.com",
+      "description": "Enterprise identity and access management.",
+      "category": "Identity platform",
+      "architecture_roles": [
+        "platform",
+        "auth"
+      ],
+      "initiatives": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "ping-identity",
+      "name": "Ping Identity",
+      "domain": "pingidentity.com",
+      "description": "Federation and enterprise identity services.",
+      "category": "Identity platform",
+      "architecture_roles": [
+        "platform",
+        "federation",
+        "auth",
+        "risk"
+      ],
+      "initiatives": [
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "hypr",
+      "name": "HYPR",
+      "domain": "hypr.com",
+      "description": "Passwordless workforce authentication.",
+      "category": "Passwordless specialist",
+      "architecture_roles": [
+        "auth",
+        "endpoint"
+      ],
+      "initiatives": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "1kosmos",
+      "name": "1Kosmos",
+      "domain": "1kosmos.com",
+      "description": "Identity verification and passwordless authentication.",
+      "category": "Passwordless specialist",
+      "architecture_roles": [
+        "proofing",
+        "auth"
+      ],
+      "initiatives": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "beyond-identity",
+      "name": "Beyond Identity",
+      "domain": "beyondidentity.com",
+      "description": "Device-bound passwordless authentication.",
+      "category": "Passwordless specialist",
+      "architecture_roles": [
+        "auth",
+        "endpoint"
+      ],
+      "initiatives": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "yubico",
+      "name": "Yubico",
+      "domain": "yubico.com",
+      "description": "Hardware security keys and authentication.",
+      "category": "Hardware / PKI",
+      "architecture_roles": [
+        "credential",
+        "auth"
+      ],
+      "initiatives": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "onespan",
+      "name": "OneSpan",
+      "domain": "onespan.com",
+      "description": "Digital transaction security and authentication.",
+      "category": "Authentication",
+      "architecture_roles": [
+        "auth",
+        "transaction signing"
+      ],
+      "initiatives": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "rsa",
+      "name": "RSA",
+      "domain": "rsa.com",
+      "description": "Enterprise authentication and identity security.",
+      "category": "Authentication",
+      "architecture_roles": [
+        "auth"
+      ],
+      "initiatives": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "cisco",
+      "name": "Cisco",
+      "domain": "cisco.com",
+      "description": "Duo multi-factor authentication and access security.",
+      "category": "Authentication",
+      "architecture_roles": [
+        "auth",
+        "endpoint"
+      ],
+      "initiatives": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "cyberark",
+      "name": "CyberArk",
+      "domain": "cyberark.com",
+      "description": "Identity security and privileged access management.",
+      "category": "Identity platform",
+      "architecture_roles": [
+        "privileged",
+        "auth"
+      ],
+      "initiatives": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "threatmark",
+      "name": "ThreatMark",
+      "domain": "threatmark.com",
+      "description": "Candidate for behavioural risk and fraud prevention research.",
+      "category": "Risk intelligence",
+      "architecture_roles": [
+        "risk"
+      ],
+      "initiatives": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "feedzai",
+      "name": "Feedzai",
+      "domain": "feedzai.com",
+      "description": "Candidate for initiative-specific product research.",
+      "category": "Risk intelligence",
+      "architecture_roles": [
+        "risk"
+      ],
+      "initiatives": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "bio-catch",
+      "name": "BioCatch",
+      "domain": "biocatch.com",
+      "description": "Candidate for initiative-specific product research.",
+      "category": "Risk intelligence",
+      "architecture_roles": [
+        "risk"
+      ],
+      "initiatives": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "featurespace",
+      "name": "Featurespace",
+      "domain": "featurespace.com",
+      "description": "Candidate for initiative-specific product research.",
+      "category": "Risk intelligence",
+      "architecture_roles": [
+        "risk"
+      ],
+      "initiatives": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "sift",
+      "name": "Sift",
+      "domain": "sift.com",
+      "description": "Candidate for initiative-specific product research.",
+      "category": "Risk intelligence",
+      "architecture_roles": [
+        "risk"
+      ],
+      "initiatives": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "seon",
+      "name": "SEON",
+      "domain": "seon.io",
+      "description": "Candidate for initiative-specific product research.",
+      "category": "Risk intelligence",
+      "architecture_roles": [
+        "risk"
+      ],
+      "initiatives": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "identiv",
+      "name": "Identiv",
+      "domain": "identiv.com",
+      "description": "Candidate for initiative-specific product research.",
+      "category": "Physical access",
+      "architecture_roles": [
+        "physical"
+      ],
+      "initiatives": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "suprema",
+      "name": "Suprema",
+      "domain": "supremainc.com",
+      "description": "Candidate for initiative-specific product research.",
+      "category": "Physical access",
+      "architecture_roles": [
+        "physical"
+      ],
+      "initiatives": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    },
+    {
+      "id": "axis",
+      "name": "Axis Communications",
+      "domain": "axis.com",
+      "description": "Candidate for initiative-specific product research.",
+      "category": "Physical access",
+      "architecture_roles": [
+        "physical"
+      ],
+      "initiatives": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "issuer": "",
+      "ticker": null,
+      "evidence": "E",
+      "portfolio": "See company website for current products.",
+      "impression": "Candidate for independent evaluation; not ranked.",
+      "due_diligence": "Verify product capabilities, initiative fit and current ownership directly.",
+      "research_refs": [],
+      "technical_evidence": []
+    }
+  ]
+}
