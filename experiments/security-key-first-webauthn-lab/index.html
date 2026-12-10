@@ -32,34 +32,43 @@
   
   <meta name="theme-color" content="#0a0f12">
   <title>Security-Key-First WebAuthn Lab | Edwardcher</title>
-  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=128">
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=299">
   <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
-  <link rel="alternate" type="application/atom+xml" title="Posts" href="https://edwardcher.online/atom.xml">
+  
+  
   <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=125">
-  <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=124">
+  <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=331">
 <link rel="stylesheet" href="/css/site-search.css?v=3">
-<link rel="stylesheet" href="/css/signature-focus.css?v=135">
+<link rel="stylesheet" href="/css/signature-focus.css?v=279">
 <script defer src="/js/analytics.js?v=160"></script>
-<link rel="icon" href="/favicon.ico?v=219" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png?v=219"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=219"><link rel="icon" href="/favicon.svg?v=219" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=219"></head>
+<link rel="icon" href="/favicon.ico?v=219" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png?v=219"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=219"><link rel="icon" href="/favicon.svg?v=219" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=219"><link rel="stylesheet" href="/css/trust-current.css?v=331"><link rel="stylesheet" href="/css/publication-cover.css?v=316"></head>
 <body id="site-top">
 <header class="ec-shell"><div class="wrap nav">
   <a class="brand ec-brand" href="/" aria-label="Edwardcher Online home"><span class="ec-wordmark">&gt; Edwardcher™<span aria-hidden="true">▌</span></span><small>Strategic thinking. Pragmatic engineering.</small></a>
   
 <button type="button" data-site-search aria-label="Search website" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="ss-key">/</span></button><nav class="ec-platforms" aria-label="Edwardcher platforms"><a href="/" aria-current="page"><strong>Online</strong></a><a href="/systems/"><strong>Systems</strong></a></nav></div></header>
 <main class="wrap">
-<article class="post-page article-reading" data-focus-reader>
+<article class="post-page article-reading trust-current-article" data-focus-reader data-series="Workbench">
+<div class="trust-rail" aria-hidden="true"><span class="trust-pulse"></span></div><script defer src="/js/trust-current.js?v=271"></script>
 
 
 
-<nav class="reading-nav article-path" aria-label="Breadcrumb"><a class="terminal-home" href="https://edwardcher.online" aria-label="Home" title="Home">~</a><a class="article-section-link" href="/experiments/" aria-label="Experiments">/experiments</a></nav>
+
+<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/workbench/">← Workbench</a><a href="/">Home</a></nav>
 
 <div class="post-meta article-topics">
-<span class="article-topic">Security</span><span class="article-topic">Testing</span>
+<span class="article-topic">Security</span><span class="article-topic">Testing</span><span class="article-topic">FIDO</span><span class="article-topic">WebAuthn</span><span class="article-topic">Security Keys</span><span class="article-topic">Credential Enrollment</span>
 <time datetime="2026-11-19">19 November 2026</time>
 </div>
 
-<h1>Security-Key-First WebAuthn Lab<span class="article-title-cursor" aria-hidden="true"></span></h1><p class="summary">An interactive FIDO2 registration and authentication experiment for security keys and compatible smart cards, hosted entirely on GitHub Pages.</p>
+<h1>Security-Key-First WebAuthn Lab<span class="article-title-cursor" aria-hidden="true"></span></h1>
+<p class="summary">An interactive FIDO2 registration and authentication experiment for security keys and compatible smart cards, hosted entirely on GitHub Pages.</p>
 
+
+
+
+<link rel="stylesheet" href="/css/flagship.css?v=324">
+<script defer src="/js/editorial-consolidation.js?v=299"></script>
 <div class="post-body"><p>This is a hands-on companion to <a href="/identity/security-key-enrollment-browser-ux/">Making Security-Key Enrollment Less Painful in Modern Browsers</a>. The objective is to measure how much of a physical security-key journey can be simplified <strong>without bypassing browser or authenticator security controls</strong>.</p>
 <p>The experiment runs as a standalone HTML page on HTTPS GitHub Pages. It creates real WebAuthn credentials on supported authenticators and verifies subsequent signed assertions locally using the Web Crypto API. No server, account service or external dependency is required.</p>
 <p><strong>New in the updated lab:</strong> an external-security-key preference switch, discoverable/passwordless authentication, browser capability inspection, and live ceremony progress. Safari and Chrome may render different browser-owned prompts, and a FIDO2-enabled smart card may need PIN and user-presence confirmation.</p>
@@ -82,11 +91,15 @@
 <p>The browser chooses its own dialogs. A smart card needs a functioning FIDO2 application and reader path; PIV/PKI alone is insufficient. The demo cannot attest that a particular physical card model was used. Clearing browser storage removes the local registration record but <strong>does not erase the credential from the security key</strong>.</p>
 </div>
 
-<nav class="reading-end signature-nav" aria-label="Article navigation"><div class="article-neighbors"><a href="https://edwardcher.online/experiments/helix-hurl-rust-hid-fido-lab/"><small>← Previous article</small><strong>Helix, Hurl, and Rust: A Terminal-First Approach to API Testing</strong></a><a href="https://edwardcher.online/experiments/helix-editing-api-workflow/"><small>Next article →</small><strong>Helix: Making Editing Fun Again</strong></a></div><div class="signature-actions"><a href="/experiments/">← Experiments</a><a href="/">⌂ Home</a><a href="#site-top">↑ Back to top</a></div></nav>
+<nav class="reading-end signature-nav" aria-label="Article navigation"><section class="related-reading" aria-label="Related reading"><h2>Related reading</h2><div class="article-neighbors"><a href="https://edwardcher.online/identity/security-key-enrollment-browser-ux/"><strong>Making Security-Key Enrollment Less Painful in Modern Browsers</strong><span>A pragmatic look at reducing friction in FIDO2 security-key and smart-card enrollment, with Safari as a reference and a hands-on WebAuthn lab.</span><span class="related-arrow" aria-hidden="true">↗</span></a></div></section><div class="signature-actions"><a href="/identity/workbench/">← Workbench</a><a href="#site-top">↑ Back to top</a></div></nav>
 <div id="reading-progress" aria-hidden="true"></div>
 </article>
 
-<footer class="ec-footer"><div class="ec-footer-line"><strong>© 2026 Edwardcher™</strong><a href="/help/">Help &amp; navigation</a><span>Built with Rust · Helix · Zola · Markdown · Git</span></div><p>An independent personal initiative. Views expressed are personal and do not represent my employer. Content and tools are provided for informational and evaluation purposes, subject to applicable licenses and service agreements.</p><p>Third-party trademarks belong to their respective owners. <a href="/privacy/">Privacy &amp; analytics</a></p></footer>
+<footer class="ec-footer ec-footer-balanced">
+  <div class="ec-footer-line"><span class="ec-footer-copyright">© 2026 Edwardcher™</span><a href="/help/">Help &amp; navigation</a><a href="/privacy/">Privacy &amp; analytics</a></div>
+  <div class="ec-footer-legal"><p>An independent personal initiative. Views expressed are personal and do not represent my employer.</p> <p>Content and tools are provided for informational and evaluation purposes, subject to applicable licenses and service agreements.</p> <p>Third-party trademarks belong to their respective owners.</p></div>
+  <p class="ec-footer-signature">Built with Rust · Helix · Zola · Markdown · Git</p>
+</footer>
 </main>
 <script src="https://edwardcher.online/js/helix.js?v=131" defer></script>
 
@@ -96,17 +109,17 @@
   <div class="signature-body"><p class="signature-kicker">TERMINAL FIRST / NAVIGATION</p><h2 id="signature-title">Navigate your way.</h2><p>Move. Find. Focus. Use the keyboard when you want to move faster.</p><div class="experience-pillars" aria-label="Three experience pillars">
   <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h28 M10 22h20 M10 32h28 M10 42h20 M10 52h28" opacity=".3"/><path d="M10 32h28 M48 23V8l-5 5m5-5 5 5 M48 41v15l-5-5m5 5 5-5"/><path d="M5 28v8" stroke-width="4"/></svg><strong>01 / Move.</strong><p><kbd>j</kbd> / <kbd>k</kbd></p><p>Navigate with Vim.</p></section>
   <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="54" height="19" rx="3"/><path d="m12 15 5 5-5 5m10 0h9 M32 29v9H13v8m19-8v8m0-8h19v8"/><rect x="6" y="46" width="14" height="9" rx="2" opacity=".35"/><rect x="25" y="46" width="14" height="9" rx="2"/><rect x="44" y="46" width="14" height="9" rx="2" opacity=".35"/></svg><strong>02 / Find.</strong><p><kbd>/</kbd></p><p>Alfred-inspired search.</p></section>
-  <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="54" height="54" rx="4" opacity=".18"/><path d="M17 24v-9h9m12 0h9v9M17 40v9h9m12 0h9v-9 M24 26h16m-16 6h16m-16 6h11"/><path d="M24 43h4" stroke-width="3"/></svg><strong>03 / Focus.</strong><p><kbd>z</kbd></p><p>Immerse yourself.</p></section>
+  <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="54" height="54" rx="4" opacity=".18"/><path d="M17 24v-9h9m12 0h9v9M17 40v9h9m12 0h9v-9 M24 26h16m-16 6h16m-16 6h11"/><path d="M24 43h4" stroke-width="3"/></svg><strong>03 / Focus.</strong><p><kbd>z</kbd></p><p>Open focus mode.</p></section>
 </div>
-<p class="experience-focus-note">Reader · <code>less</code> / Manual · <code>man</code>. Focus is optional on Writing, Identity &amp; Authentication Experiment and Beyond the Terminal articles, and the <a href="/resume/">profile</a>.</p>
+<p class="experience-focus-note">Reader · <code>less</code> / Manual · <code>man</code>. Focus is optional on Writing, Identity &amp; Cybersecurity Experiment and Beyond the Terminal articles, and the <a href="/resume/">profile</a>.</p>
 <button type="button" data-focus-toggle hidden>⛶ Toggle Focus <kbd>z</kbd></button>
-  <h3 class="signature-shortcut-heading">Keyboard shortcuts</h3><dl><dt><kbd>z</kbd></dt><dd>Toggle Focus on supported pages</dd><dt><kbd>q</kbd></dt><dd>Quit Focus</dd><dt><kbd>n</kbd> / <kbd>N</kbd></dt><dd>Next / previous heading in Focus</dd><dt><kbd>Space</kbd></dt><dd>Page down in Focus; Shift+Space pages up</dd><dt><kbd>Ctrl+C</kbd></dt><dd>Quit Manual Focus when no text is selected</dd><dt><kbd>/</kbd></dt><dd>Signature Search · Readline editing</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Scroll down / up; select applications in open Toolbox or Briefcase</dd><dt><kbd>Ctrl+D</kbd></dt><dd>Scroll down half a page</dd><dt><kbd>Ctrl+U</kbd></dt><dd>Scroll up half a page</dd><dt><kbd>g</kbd> <kbd>g</kbd></dt><dd>Beginning of page</dd><dt><kbd>G</kbd></dt><dd>End of page</dd><dt><kbd>h</kbd></dt><dd>Home</dd><dt><kbd>f</kbd></dt><dd>Toggle link selection</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next / previous control in link mode</dd><dt><kbd>l</kbd> / <kbd>Enter</kbd></dt><dd>Open selected link or control</dd><dt><kbd>Tab</kbd></dt><dd>Standard keyboard navigation</dd><dt><kbd>?</kbd></dt><dd>Navigation help</dd><dt><kbd>q</kbd></dt><dd>Close help</dd><dt><kbd>Esc</kbd></dt><dd>Close menu or help / exit link mode; otherwise exit Focus</dd></dl>
-  <nav aria-label="Quick destinations"><span class="workspace-label">QUICK NAVIGATION / WORKSPACES</span><a href="/" data-workspace="1"><kbd>1</kbd> Home</a><a href="/blog/" data-workspace="2"><kbd>2</kbd> Writing</a><a href="/identity/" data-workspace="3"><kbd>3</kbd> Identity</a><a href="/experiments/" data-workspace="4"><kbd>4</kbd> Experiments</a><a href="/resume/" data-workspace="5"><kbd>5</kbd> Profile</a></nav><p><a href="/developer-resources/">Developer resources · reusable UI components</a></p><p class="signature-note"><a href="/help/">Full user guide →</a> · Keyboard shortcuts are optional. Standard browser navigation always works.</p></div>
+  <h3 class="signature-shortcut-heading">Keyboard shortcuts</h3><dl><dt><kbd>z</kbd></dt><dd>Toggle Focus on supported pages</dd><dt><kbd>q</kbd></dt><dd>Quit Focus</dd><dt><kbd>n</kbd> / <kbd>N</kbd></dt><dd>Next / previous heading in Focus</dd><dt><kbd>Space</kbd></dt><dd>Page down in Focus; Shift+Space pages up</dd><dt><kbd>Ctrl+C</kbd></dt><dd>Quit Manual Focus when no text is selected</dd><dt><kbd>/</kbd></dt><dd>Signature Search · Readline editing</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Scroll down / up; select applications in open Toolbox or Briefcase</dd><dt><kbd>Ctrl+D</kbd></dt><dd>Scroll down half a page</dd><dt><kbd>Ctrl+U</kbd></dt><dd>Scroll up half a page</dd><dt><kbd>g</kbd> <kbd>g</kbd></dt><dd>Beginning of page</dd><dt><kbd>G</kbd></dt><dd>End of page</dd><dt><kbd>h</kbd></dt><dd>Parent collection</dd><dt><kbd>H</kbd></dt><dd>Home</dd><dt><kbd>f</kbd></dt><dd>Toggle link selection</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next / previous control in link mode</dd><dt><kbd>l</kbd> / <kbd>Enter</kbd></dt><dd>Open selected link or control</dd><dt><kbd>Tab</kbd></dt><dd>Standard keyboard navigation</dd><dt><kbd>?</kbd></dt><dd>Navigation help</dd><dt><kbd>q</kbd></dt><dd>Close help</dd><dt><kbd>Esc</kbd></dt><dd>Close menu or help / exit link mode; otherwise exit Focus</dd></dl>
+  <nav aria-label="Quick destinations"><span class="workspace-label">QUICK NAVIGATION / WORKSPACES</span><a href="/" data-workspace="1"><kbd>1</kbd> Home</a><a href="/all-writing/" data-workspace="2"><kbd>2</kbd> All Writing</a><a href="/identity/" data-workspace="3"><kbd>3</kbd> Identity</a><a href="/identity/workbench/" data-workspace="4"><kbd>4</kbd> Workbench</a><a href="/resume/" data-workspace="5"><kbd>5</kbd> Profile</a></nav><p><a href="/developer-resources/">Developer resources · reusable UI components</a></p><p class="signature-note"><a href="/help/">Full user guide →</a> · Keyboard shortcuts are optional. Standard browser navigation always works.</p></div>
 </dialog>
 
-<script src="https://edwardcher.online/js/vim-scroll.js" defer></script><script src="https://edwardcher.online/js/reading-navigation.js?v=2" defer></script>
+<script src="https://edwardcher.online/js/vim-scroll.js" defer></script><script src="https://edwardcher.online/js/reading-navigation.js?v=269" defer></script>
 <dialog id="site-search" aria-label="Signature Search"><div class="ss-line"><span class="ss-prompt" aria-hidden="true">❯</span><input type="text" role="combobox" aria-label="Jump or search" aria-autocomplete="list" aria-expanded="true" aria-controls="ss-options" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Go anywhere…"><button type="button" class="ss-close" aria-label="Close search">esc</button></div><p role="status" aria-live="polite"></p><div id="ss-options" role="listbox" aria-label="Search results"></div><div class="ss-footer"><span>^P ^N Navigate · ↵ Open · ^G Close</span><button type="button" class="ss-all" hidden>View all results →</button></div></dialog>
 
 <script src="/js/site-search.js?v=207" defer></script>
-<script src="/js/signature-focus.js?v=138" defer></script>
+<script src="/js/signature-focus.js?v=279" defer></script>
 </body></html>

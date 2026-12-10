@@ -1,4 +1,4 @@
-import {projection,initiatives,effectiveFinance,roles} from './model.mjs?v=2.1.239';
+import {projection,initiatives,effectiveFinance,roles} from './model.mjs?v=2.1.244';
 export const outcomes={passwordless:'Secure workforce productivity',converged:'Unified credential lifecycle',mfa:'Stronger access assurance',psd2:'Secure payment authorisation',psd3:'Adaptive fraud prevention'};
 export function executive(p){const f=projection(p),months=p.decision.delayMonths??6,later=projection(p,months),finance=effectiveFinance(p);return {months,horizon:finance.years,investment:finance.investment,net:f.net,delayed:later.net,foregone:f.net-later.net,first:f.first,payback:f.payback,outcome:outcomes[p.initiative],impact:initiatives[p.initiative].impact,reviewed:roles.filter(r=>p.reviews[r]==='Reviewed').length,unverified:p.controls.filter(c=>c.status==='Unverified').length,choice:p.decision.choice,rationale:p.decision.rationale,risk:p.risk.disposition};}
 export function economicsBars(e){const values=[e.net,e.delayed],max=Math.max(1,...values.map(Math.abs));return values.map((value,i)=>({label:i?'Defer '+e.months+' months':'Act now',value,ratio:Math.abs(value)/max}));}

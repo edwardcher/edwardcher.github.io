@@ -1,5 +1,5 @@
 // Reference topology, not a validated deployment. No DOM or renderer dependencies.
-import {initiatives,contexts} from './model.mjs?v=2.1.193';
+import {initiatives,contexts} from './model.mjs?v=2.1.244';
 const families={
  passwordless:{title:'Architecting passwordless access',stages:['Workforce','Credential','Identity trust','Business access'],nodes:[['Employees','Privileged users','Mobile workforce'],[],['Identity provider','Credential verification','Access policy'],['Endpoints','Cloud applications','Legacy applications']],governance:['Enrolment','Recovery','Revocation','Session monitoring'],question:'Can identity and application teams support the selected credentials?'},
  converged:{title:'One credential, distinct trust domains',stages:['Workforce','Shared credential','Separate verification','Access domains'],nodes:[['Employees','Contractors'],['Contactless badge','PKI / FIDO'],['PACS / readers','PKI / identity provider'],['Physical premises','Digital applications']],governance:['Issuance','Access entitlement','Revocation','Lost card response'],question:'Can physical and logical teams coordinate lifecycle without merging trust policies?'},

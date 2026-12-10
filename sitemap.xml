@@ -4,6 +4,9 @@
         <loc>https://edwardcher.online/</loc>
     </url>
     <url>
+        <loc>https://edwardcher.online/all-writing/</loc>
+    </url>
+    <url>
         <loc>https://edwardcher.online/beyond/</loc>
     </url>
     <url>
@@ -69,10 +72,22 @@
         <loc>https://edwardcher.online/identity/a-valid-certificate-is-not-enough/</loc>
     </url>
     <url>
+        <loc>https://edwardcher.online/identity/authentication-is-not-identity/</loc>
+    </url>
+    <url>
         <loc>https://edwardcher.online/identity/edwardcher-fido-mds-explorer/</loc>
     </url>
     <url>
         <loc>https://edwardcher.online/identity/even-your-mouse-has-a-personality/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/identity/fidelity/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/identity/field-notes/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/identity/foresight/</loc>
     </url>
     <url>
         <loc>https://edwardcher.online/identity/identity-globe/</loc>
@@ -87,10 +102,25 @@
         <loc>https://edwardcher.online/identity/online-fingerprinting/</loc>
     </url>
     <url>
+        <loc>https://edwardcher.online/identity/passkeys-post-quantum/</loc>
+    </url>
+    <url>
         <loc>https://edwardcher.online/identity/password-is-a-vulnerability/</loc>
     </url>
     <url>
         <loc>https://edwardcher.online/identity/security-key-enrollment-browser-ux/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/identity/strategy/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/identity/the-cost-of-doing-nothing/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/identity/who-authenticates-the-agent/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/identity/workbench/</loc>
     </url>
     <url>
         <loc>https://edwardcher.online/manifesto/</loc>

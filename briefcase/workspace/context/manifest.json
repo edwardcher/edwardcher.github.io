@@ -1,0 +1,10 @@
+{
+  "id": "edwardcher.identity-advisory",
+  "version": "1.0.0",
+  "projectSchemaVersion": 1,
+  "entry": "knowledge.mjs",
+  "guidelines": "AGENTS.md",
+  "engine": "../decision-engine.mjs",
+  "classification": "public illustrative advisory knowledge",
+  "transport": "local modules; MCP adapter deferred"
+}
