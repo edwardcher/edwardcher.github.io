@@ -52,7 +52,7 @@ main.wrap > .header-actions .toolbox-panel{left:0;right:auto;width:min(340px,cal
 .ec-footer-balanced .ec-footer-line>:first-child{text-align:left;color:var(--accent,#72e9b5);font-weight:500}
 .ec-footer-balanced .ec-footer-line>:last-child{text-align:right}
 .ec-footer-balanced .ec-footer-line a{padding-block:6px;overflow-wrap:anywhere}
-.ec-footer-balanced .ec-footer-legal{max-width:100ch;width:100%;margin-inline:auto;line-height:1.6}
+.ec-footer-balanced .ec-footer-legal{max-width:none;width:100%;min-width:0;margin-inline:auto;padding-inline:8px;box-sizing:border-box;line-height:1.6;text-align:center}
 .ec-footer-balanced .ec-footer-legal p{display:inline;margin:0}
 .ec-footer-balanced .ec-footer-signature{margin:0;color:#829e90;font-size:11px;line-height:1.6}
 @media(max-width:600px){.ec-footer-balanced .ec-footer-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.ec-footer-balanced .ec-footer-line>:first-child{grid-column:1/-1;text-align:center}.ec-footer-balanced .ec-footer-line>:last-child{text-align:center}.ec-footer-balanced .ec-footer-line a{padding-block:12px}.ec-footer.ec-footer-balanced{gap:10px;padding-block:16px}}
