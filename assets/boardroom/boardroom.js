@@ -504,7 +504,7 @@
       grid.replaceChildren();
       const rows=researchSnapshots.filter(r=>typeof r.title==='string').sort((a,b)=>(b.report_file.match(/\d{4}-\d{2}-\d{2}/)?.[0]||'').localeCompare(a.report_file.match(/\d{4}-\d{2}-\d{2}/)?.[0]||'')||a.title.localeCompare(b.title));
       count.textContent=rows.length ? `${rows.length} reports` : 'Library';
-      status.textContent=rows.length ? 'AI-generated comparative research · Drafts for review' : 'Third-party research reports and assessments are not publicly distributed while publication and usage rights are reviewed.';
+      status.textContent=rows.length ? 'AI-generated comparative research · Drafts for review' : 'The research library is taking a little time out for refinement.';
       for(const report of rows.slice(0,6)){
         const card=el('a',undefined,'snapshot-link'); card.href='/boardroom/research/'+report.report_file;
         const icon=el('span',undefined,'snapshot-identities'); icon.setAttribute('aria-hidden','true');
