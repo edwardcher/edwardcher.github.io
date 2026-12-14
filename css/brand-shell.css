@@ -44,7 +44,6 @@ main.wrap > .header-actions .toolbox-panel{left:0;right:auto;width:min(340px,cal
 .ec-shell.ec-standalone.ec-workspace{padding-inline:16px;min-height:60px}
 
 .ec-footer-line>span{color:#cce9d8;font-family:ui-monospace,Menlo,monospace}
-.ec-shell .ec-wordmark>span[aria-hidden=true]{animation:none!important;opacity:1!important}
 
 /* Shared editorial footer: compact, balanced, responsive. */
 .ec-footer.ec-footer-balanced{padding:16px 0 18px;display:grid;gap:10px;text-align:center}

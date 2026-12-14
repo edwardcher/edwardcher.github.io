@@ -4,3 +4,9 @@
 .legal-notice h2{font:600 1rem/1.4 ui-monospace,Menlo,monospace;margin:1.4rem 0 .5rem;color:#91c9ab}
 .legal-notice p{font:400 .95rem/1.7 ui-monospace,Menlo,monospace;margin:.6rem 0}
 .legal-notice nav{font-size:.85rem;padding-bottom:.65rem}
+
+.legal-notice .analytics-preferences{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.6rem}
+.legal-notice .analytics-preferences button{font-family:inherit;background:transparent;color:#72e9b5;border-color:#315747;min-height:44px;cursor:pointer}
+.legal-notice .analytics-preferences button:is(:hover,:focus-visible){border-color:currentColor}
+.legal-notice #status{color:var(--muted);font-size:.8rem;line-height:1.5;margin-bottom:0}
+.legal-notice #status:empty{display:none}
