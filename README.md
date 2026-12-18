@@ -48,7 +48,7 @@ Focused browser-based instruments for inquisitive practitioners.
 
 | Instrument | Explore |
 | --- | --- |
-| [FIDO MDS Explorer](https://edwardcher.online/fido-mds-explorer/) | Discover and compare authenticator metadata. |
+| [MDS Explorer](https://edwardcher.online/fido-mds-explorer/) | Discover and compare 557 authenticator metadata records (BLOB 311), filter by authentication algorithm, and inspect build-time signature verification status. |
 | [JWT++](https://edwardcher.online/toolbox/jwt-workbench/) | Inspect tokens, claims and protocol diagnostics. |
 | [Certificate Trust Inspector](https://edwardcher.online/toolbox/certificate-inspector/) | Examine X.509 certificates, trust chains and validity. |
 | [Browser Footprint](https://edwardcher.online/toolbox/browser-footprint/) | Understand the signals a browser can expose. |
@@ -70,7 +70,7 @@ Examine assumptions, compare illustrative financial outcomes and consider the co
 
 ## Built to learn. Shared to advance understanding.
 
-Edwardcher Online is created and maintained by Edwardcher in a personal capacity. It is independent of HID and any other employer. Views, experiments and software are my own; no sponsorship, endorsement or official employer position is implied.
+Edwardcher Online is created and maintained by Edwardcher in a personal capacity, independently of Edwardcher's employer. Views, experiments and software are my own; no employer sponsorship, endorsement or official position is implied.
 
 The tools and models are educational and exploratory. Use disposable test data, independently verify results, and assess only systems you own or are authorised to test. Do not submit confidential records, production credentials or private keys. Review applicable privacy and usage notices before use.
 
