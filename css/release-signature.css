@@ -1,0 +1,9 @@
+.release-signature.release-signature{margin:14px 0;text-align:center;font:400 11px/1.5 ui-monospace,Menlo,Consolas,monospace}
+:is(.release-signature.release-signature,.release-signature-inline.release-signature-inline) a{display:inline-flex;align-items:center;gap:6px;border-radius:4px;color:#829e90;text-decoration:none}
+.release-signature.release-signature a{padding:6px 8px}
+.release-signature-inline.release-signature-inline a{padding:4px 0;vertical-align:baseline}
+:is(.release-signature.release-signature,.release-signature-inline.release-signature-inline) a:hover{color:#b9d3c5;text-decoration:underline;text-underline-offset:3px}
+:is(.release-signature.release-signature,.release-signature-inline.release-signature-inline) a:focus-visible{color:#b9d3c5;outline:2px solid #6ce7ab;outline-offset:2px}
+:is(.release-signature,.release-signature-inline) svg{flex:none}
+.release-signature-inline.release-signature-inline{margin-inline-start:auto}
+@media(max-width:600px){.release-signature-inline.release-signature-inline{margin-inline-start:0}}
