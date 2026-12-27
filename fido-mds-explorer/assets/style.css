@@ -610,3 +610,40 @@ dialog :is(button:not(:disabled),summary):active{box-shadow:inset 0 0 0 2px #5bd
 }
 
 #json-empty{display:grid;justify-items:center;gap:12px;padding:28px 20px 22px;color:#c2d4d7;text-align:center}#json-empty[hidden]{display:none}#json-empty h3{margin:0;color:#f1faf5;font-size:1.15rem}#json-empty p{margin:0;max-width:560px}#json-empty strong{display:block;color:#f1faf5;margin-bottom:3px}.json-empty-icon{display:grid;place-items:center;width:52px;height:52px;border:1px solid var(--border);border-radius:14px;background:var(--panel);color:var(--muted)}.json-empty-icon svg{width:26px;height:26px}.json-empty-assurance{display:flex;gap:12px;align-items:flex-start;width:100%;max-width:560px;padding:13px 15px;border:1px solid #36574e;border-radius:12px;background:linear-gradient(135deg,#10201d,#10191c);text-align:left}.json-empty-assurance svg{flex:none;width:22px;height:22px;color:var(--green)}.json-empty-invite{margin-top:4px!important}.json-empty-guide{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #386451;border-radius:10px;background:#152b29;color:#62e8af;text-decoration:none}.json-empty-guide svg{width:17px;height:17px}.json-empty-guide:hover{text-decoration:underline}.json-empty-guide:focus-visible{outline:2px solid var(--green);outline-offset:2px}.json-empty-value{color:var(--muted);font-size:12px}.json-empty-value span{color:#e8fff2;font-weight:600}#raw-dialog:has(:is(#json-empty,#json-null):not([hidden])){height:fit-content}#json-null{display:grid;justify-items:center;gap:10px;padding:26px 20px 24px;color:#c2d4d7;text-align:center}#json-null[hidden]{display:none}#json-null h3{margin:0;color:#f1faf5;font-size:1.15rem}#json-null p{margin:0;max-width:520px}#json-null code{font:13px ui-monospace,Menlo,monospace;color:#e8fff2}.json-null-art{width:min(240px,70vw);height:auto;fill:none;stroke-linecap:round;stroke-linejoin:round}.json-null-brace{stroke:var(--muted);stroke-width:5}.json-null-ground{stroke:var(--border);stroke-width:2}.json-null-dust{stroke:var(--border);stroke-width:2}.json-null-weed{stroke:#e8bb70;stroke-width:2.2;transform-box:fill-box;transform-origin:center;animation:json-null-roll 6s ease-in-out infinite alternate}@keyframes json-null-roll{from{transform:translateX(-26px) rotate(-200deg)}to{transform:translateX(26px) rotate(160deg)}}@media (prefers-reduced-motion:reduce){.json-null-weed{animation:none}}@media (max-width:600px){.json-empty-layers{grid-template-columns:1fr}}
+/* v2.1.355 — FIDO MDS status policy, export exclusions, restored state, discovery links */
+.badge.status-adverse,.status-cell.status-adverse{border-color:#ff5f6d;color:#ffd1d5;background:#3a1015;font-weight:700}
+.badge.status-advisory,.status-cell.status-advisory{border-color:#c6a746;color:#f1d878;background:#2a2410}
+.badge.status-neutral,.status-cell.status-neutral{border-color:#5d7378;color:#c6d4d4}
+.status-cell{display:inline-block;font-size:11px;padding:2px 6px;border:1px solid;border-radius:6px}
+.device-card.status-adverse{border:2px solid #ff5f6d;background:#1c1013 linear-gradient(135deg,#3a1218,#14100f)}
+.device-card.status-adverse.center{border-color:#ff7a86;box-shadow:0 0 24px #ff5f6d55,0 20px 34px #000a}
+.device-card.status-adverse.center .vendor{color:#ff9aa3}
+#rows tr.status-adverse td{background:#2a0f14}
+#rows tr.status-adverse td:first-child{box-shadow:inset 3px 0 #ff5f6d}
+.selection-item.status-adverse,.entra-item.status-adverse{box-shadow:inset 3px 0 #ff5f6d;background:#22100f}
+.selection-item .badge,.entra-item .badge{display:inline-block;margin:4px 0 0}
+.status-notice{margin:0 0 14px;padding:12px 14px;border-radius:9px;border:1px solid}
+.status-notice p{margin:6px 0 0;font-size:13px;line-height:1.45}
+.status-notice-adverse{border-color:#ff5f6d;background:#3a1015;color:#ffd1d5}
+.status-notice-adverse strong{color:#ff9aa3}
+.status-notice-advisory{border-color:#c6a746;background:#2a2410;color:#f4e3a6}
+.assurance-tile.adverse{border-color:#ff5f6d;background:#3a1015}
+.assurance-tile.adverse :is(.assurance-icon,strong){color:#ff9aa3}
+.assurance-tile.advisory :is(.assurance-icon,strong){color:#f1d878}
+.identity-hint{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;color:#9fc3b8}
+.kv-note,.enrichment-accountability{font-size:12px;color:#a9bdb9;line-height:1.45;margin:8px 0 0}
+.restored-notice{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0 4px 8px;font-size:12px;color:#f1d878}
+.restored-notice[hidden]{display:none}
+.restored-notice button{font:inherit;color:#e8fff2;background:#123829;border:1px solid #275640;border-radius:6px;padding:3px 8px;cursor:pointer}
+.restored-notice button:focus-visible{outline:2px solid #6ce7ab;outline-offset:2px}
+.export-exclusions{margin:10px 0;padding:10px 12px;border:1px solid #ff5f6d;border-radius:9px;background:#3a1015;color:#ffd1d5;font-size:13px;line-height:1.45}
+.export-exclusions[hidden]{display:none}
+.export-exclusions.export-exclusions-info{border-color:#c6a746;background:#2a2410;color:#f4e3a6}
+.export-exclusions ul{margin:6px 0 0;padding-left:18px}
+.export-exclusions code{overflow-wrap:anywhere}
+#entra-restriction-wrap[hidden]{display:none}
+.mds-resource-links{display:flex;flex-wrap:wrap;gap:4px 14px;width:100%;font-size:12px}
+.mds-resource-links a{color:#9af0b6}
+@media(max-width:700px){.selection-trigger-label{display:none}.restored-notice{justify-content:flex-start}}
+.entra-item strong+.badge,.selection-item strong+.badge{margin-left:8px}
+.detail-identifier{font-size:12px;color:#9fc3b8;overflow-wrap:anywhere}.detail-identifier code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe9df}
