@@ -1,0 +1,23 @@
+{
+  "schema": "mds-enrichment-v1",
+  "revision": 1,
+  "contributor": "Example contributor",
+  "records": [
+    {
+      "identity": [
+        "aaguid",
+        "11111111-2222-4333-8444-555555555555"
+      ],
+      "description": "Fictional example security key",
+      "basis": "The product documentation associates this model identifier with the proposed vendor and product website.",
+      "references": [
+        "https://example.org/model-evidence"
+      ],
+      "vendor": "Example Devices",
+      "productPage": "https://example.org/products/security-key",
+      "tags": [
+        "security-key"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "representation": "Effective presentation enrichment",
+  "source": "Reviewed contribution",
+  "sourceFile": {
+    "contributor": "Example contributor",
+    "filename": "example-devices.json",
+    "sha256": "cc37718fc4ed99d79d3cba4f5d2353b2e6470538d3e60d04d2ba21977c84e0d4"
+  },
+  "stableIdentifier": [
+    "aaguid",
+    "11111111-2222-4333-8444-555555555555"
+  ],
+  "references": [
+    "https://example.org/model-evidence"
+  ],
+  "presentationFields": {
+    "productPage": "https://example.org/products/security-key",
+    "tags": [
+      "security-key"
+    ],
+    "vendor": "Example Devices"
+  },
+  "acceptedOverlay": {
+    "revision": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

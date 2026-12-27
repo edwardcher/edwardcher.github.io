@@ -1,5 +1,5 @@
 const trackMds=name=>window.EdwardcherAnalytics?.track('mds.'+name);let searchTimer;
-const $=id=>document.getElementById(id);const state={all:[],filtered:[],selected:null,view:'focus',type:'all',algorithms:[],page:0,tab:'Overview',source:'sample',ingestionVerified:false};const pageSize=12;const MAX_SELECTION=24;const selectionGroups=new Map([['Default selection',new Map()]]);let activeSelectionGroup='Default selection';let entraSelection=selectionGroups.get(activeSelectionGroup);
+const $=id=>document.getElementById(id);const state={all:[],filtered:[],selected:null,view:'focus',type:'all',algorithms:[],page:0,tab:'Overview',source:'sample',ingestionVerified:false,snapshotInfo:null,snapshotData:null,snapshotSource:null};const pageSize=12;const MAX_SELECTION=24;const selectionGroups=new Map([['Default selection',new Map()]]);let activeSelectionGroup='Default selection';let entraSelection=selectionGroups.get(activeSelectionGroup);
 const workspaceKey='edwardcher.mds.workspace.v1';let workspaceReady=false,hoodOpen=false;
 function readWorkspace(){try{const x=JSON.parse(localStorage.getItem(workspaceKey));return x?.version===1?x:{}}catch{return {}}}
 function saveWorkspace(){if(!workspaceReady)return;try{localStorage.setItem(workspaceKey,JSON.stringify({version:1,selected:state.selected,type:state.type,search:$('search').value,level:$('level').value,fips:$('fips').value,algorithms:state.algorithms,sort:$('sort').value,hoodOpen,tab:state.tab,groups:[...selectionGroups].map(([name,items])=>[name,[...items.keys()]]),activeGroup:activeSelectionGroup}))}catch{}}
@@ -86,16 +86,13 @@ function catalogSource(data,catalogDigestMatches=false){
  if(data.upstreamPublishedAt&&data.upstreamPublicationEvidence?.authoritative===true&&data.upstreamPublicationEvidence?.source)details.push(['Upstream publication',catalogDate(data.upstreamPublishedAt)]);
  if(synced)details.push(['Last successful sync',syncLabel]);
  if(imported)details.push(['Last imported',syncLabel]);
- if(data.nextUpdate)details.push(['Declared next update',catalogDate(data.nextUpdate)]);
  details.push(['Catalog refreshed',refreshDate],['Freshness',freshness==='current'?'Current':freshness==='stale'?'Stale':'Unavailable'],['Original signed BLOB','Not included in this catalog']);
- if(verified)details.push(['Verification timestamp',verificationDate.toLocaleString()],['Verification scope','Build-time signature, signer chain and supplied revocation evidence; the browser does not reverify the BLOB or validate authenticator attestation chains.']);
+ if(verified)details.push(['Last verification',verificationDate.toLocaleString()],['Verification scope','Source signature verification at ingestion.']);
  else details.push(['Signature verification',data.signatureValidation==='not_performed'?'Not performed':'Unavailable']);
- if(data.provenance?.blobSha256)details.push(['Source BLOB SHA-256',data.provenance.blobSha256]);
- if(data.provenance?.signatureAlgorithm)details.push(['Signature algorithm',data.provenance.signatureAlgorithm]);
  return {
   verified,freshness,details,refreshDate,verification,
   label:(data.source||'sample')==='sample'?'Illustrative sample data':'Metadata Service',
-  title:verified?'Build-time verification evidence matches the exact catalog bytes served.':'A catalog refresh date does not establish freshness; monthly is the intended refresh cadence.'
+  title:verified?'Build-time verification evidence matches the exact catalog bytes served.':'Catalog refresh and source freshness are separate.'
  };
 }
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -127,8 +124,15 @@ const art=d=>{const kind=deviceKind(d);return `<span class="device-pictogram" ro
 const vendorLabel=d=>!d.vendor||['Vendor not identified','Unknown vendor','Vendor not specified'].includes(d.vendor)?'Vendor not specified':d.vendor;
 const logo=d=>{const vendor=vendorLabel(d);if(vendor==='Vendor not specified')return '';return d.providerLogo?`<img class="provider-logo" src="${esc(d.providerLogo)}" alt="${esc(vendor)} logo">`:`<span class="vendor-logo ${esc(vendor.toLowerCase().replace(/[^a-z]/g,''))}" title="${esc(vendor)}">${esc(vendor)}</span>`};
 // Curated official product pages supplement MDS; they are not MDS certification evidence.
-const productLink=d=>{const n=String(d.name||'').toLowerCase();if(n==='idmelon key'||n==='idmelon fido security key')return 'https://idmelon.com/products/fido-security-key';if(n==='idmelon authenticator')return 'https://idmelon.com/products/idmelonauth';return d.productPage&&/^https:\/\/(www\.)?(hidglobal\.com|support\.hidglobal\.com)\//.test(d.productPage)?d.productPage:null};
-const visual=d=>(d.icon?.startsWith('data:image/png;base64,')||d.icon?.startsWith('assets/products/'))?`<img class="product-icon" src="${esc(d.icon.startsWith('assets/')?'/fido-mds-explorer/'+d.icon:d.icon)}" alt="${esc(d.name)} product image" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><span class="fallback-art fallback-on-error" style="display:none">${art(d)}</span>`:`<span class="fallback-art">${art(d)}</span>`;
+const visual=d=>{
+ const product=/^assets\/products\/[A-Za-z0-9_-]+\.png$/.test(d.icon)?d.icon:'';
+ const source=/^assets\/source-icons\/[0-9a-f]{64}\.png$/.test(d.sourceIcon)?d.sourceIcon:'';
+ const fallback=`<span class="fallback-art${product||source?' fallback-on-error':''}"${product||source?' style="display:none"':''}>${art(d)}</span>`;
+ if(!product&&!source)return fallback;
+ const sourceLabel=esc(d.name)+' · FIDO MDS source icon';
+ const label=product?esc(d.name)+' product image':sourceLabel;
+ return `<img class="product-icon" src="/fido-mds-explorer/${product||source}" alt="${label}" title="${label}" loading="lazy"${product&&source?` data-source-icon="/fido-mds-explorer/${source}" data-source-label="${sourceLabel}"`:''} onerror="if(this.dataset.sourceIcon){const url=this.dataset.sourceIcon;delete this.dataset.sourceIcon;this.alt=this.title=this.dataset.sourceLabel;this.src=url}else{this.style.display='none';this.nextElementSibling.style.display='flex'}"/>${fallback}`;
+};
 // Capability signals are independent of the physical form factor. Only report methods explicitly present in MDS.
 const verificationSignals=d=>{
  const v=(d.verification||[]).map(x=>String(x).toLowerCase()).join(' ');
@@ -172,30 +176,61 @@ function uvChip(raw){let [kind,label]=uvMethod(raw);return `<span class="uv-chip
 function verificationPanel(d){let groups=verificationGroups(d);if(!groups.length)return '<p class="uv-empty">No verification methods specified in this metadata record.</p>';return `<section class="uv-panel" aria-label="Supported verification methods"><div class="uv-heading">Reported verification methods</div><p class="uv-help">${groups.length>1?'Alternative methods (OR).':'Reported method combination.'} Methods shown reflect the authenticator metadata, not necessarily what every device configuration enables.</p><div class="uv-options">${groups.map((g,i)=>`<div class="uv-option">${i?'<span class="uv-operator">OR</span>':''}<div class="uv-combination"><div class="uv-group-label">${g.length>1?'All methods in this combination (AND)':'Single reported method'}</div><div class="uv-group">${g.map(m=>uvChip(m)).join('')}</div></div></div>`).join('')}</div></section>`}
 const pretty=v=>Array.isArray(v)?v.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(', '):String(v??'');
 
-// Evidence-based, model-scoped manufacturer claims, kept separate from FIDO MDS.
-// CC EAL6+ describes the NXP secure-element platform, NOT the whole authenticator.
-// Never match other Crescendo generations or derive certification from vendor alone.
-function manufacturerAssurance(d){
- // Match only explicitly documented Crescendo model families, not all HID products.
- // Manufacturer naming can differ between cached and resynchronized MDS records.
- const name=String(d.name||d.description||'').trim();
- const vendor=String(d.vendor||'').trim();
- if(!/^(HID(?: Global)?|HIDGlobal)$/i.test(vendor) && !/^HID\s+Crescendo\s+/i.test(name))return null;
- const model=name.replace(/^HID\s+/i,'').replace(/\s+/g,' ');
- const evidence={cc:'EAL6+',scope:'NXP JCOP 4.5 P71D600 secure-element platform (not full authenticator)',level:'platform',sourceType:'manufacturer datasheet'};
- if(/^Crescendo\s+4000(?:\s|$)/i.test(model))return {...evidence,fips:'L2',fipsScope:'Crescendo 4000 dual-interface configuration only (base part 4043)',fipsDetail:'Manufacturer datasheet reports FIPS 140-3 Level 2 validated for the dual-interface card. Not established for contactless-only variants or every AAGUID.',source:'HID Crescendo 4000 datasheet (2026), p. 2',url:'https://www.hidglobal.com/documents/hid-crescendo-cards-datasheet'};
- if(/^Crescendo\s+Key\s+V3(?:\s|$)/i.test(model))return {...evidence,fips:'L2',fipsScope:'Crescendo Key v3 product-level claim; secure element separately reports Level 3',fipsDetail:'HID Applets v4.0 on NXP JCOP 4.5 P71D600: FIPS 140-3 Level 2 (NIST CMVP #5390). Underlying JCOP 4.5 platform: separate Level 3 (#4679). Confirm the deployed module and configuration.',source:'HID Crescendo Key v3 datasheet (2026), p. 2; NIST CMVP #5390',url:'https://www.hidglobal.com/documents/hid-crescendo-key-v3-datasheet',cmvp:'https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5390'};
- return null;
+function sourceFriendlyName(raw,locale=typeof navigator!=='undefined'?navigator.language:'en-US'){
+ const names=raw?.metadataStatement?.friendlyNames;if(!names||typeof names!=='object'||Array.isArray(names))return '';
+ const keys=Object.keys(names).filter(key=>typeof names[key]==='string'&&names[key].trim()).sort();
+ const language=String(locale||'en-US').toLowerCase();
+ const match=keys.find(key=>key.toLowerCase()===language)||keys.find(key=>key.toLowerCase()===language.split('-')[0])||keys.find(key=>key.toLowerCase()==='en-us')||keys.find(key=>key.toLowerCase()==='en')||keys[0];
+ return match?names[match].trim():'';
 }
-function displayedFips(d){const m=manufacturerAssurance(d);return d.fips||(m?.fips ? ('FIPS 140-3 '+m.fips+(m.fipsScope.includes('dual-interface')?' · dual-interface':' · Key v3')):'Not established')}
+function displayName(d){const reviewed=typeof d.displayName==='string'?d.displayName.trim():'';const name=typeof d.name==='string'?d.name.trim():'';const description=typeof d.description==='string'?d.description.trim():'';return reviewed||(typeof d.productName==='string'&&d.productName.trim())||reviewedAnnotation(d)?.fields?.name?.trim?.()||sourceFriendlyName(d.raw)||name||description||String(d.id||'Authenticator')}
+function reviewedAnnotation(d){
+ const annotation=d.annotationProvenance;
+ const fields=annotation?.fields;
+ return fields&&typeof fields==='object'&&!Array.isArray(fields)&&Object.keys(fields).length?annotation:null;
+}
+function enrichmentSummary(annotation){
+ const fields=annotation?.fields||{};
+ const labels=[
+  [['name','fullName','displayName','productName'],'Product name'],[['description'],'Description'],[['vendor','attribution'],'Attribution'],
+  [['type'],'Device type'],[['productPage'],'Product website'],[['icon','providerLogo','images'],'Images'],[['tags'],'Tags']
+ ];
+ return labels.filter(([keys])=>keys.some(key=>fields[key]?.length)).map(([,label])=>label).join(', ');
+}
+function productLink(d){return safeExternalUrl(d.productPage)?d.productPage:null}
+function manufacturerAssurance(d){
+ const claims=Array.isArray(d.manufacturerClaims)?d.manufacturerClaims:[];
+ return claims.filter(claim=>claim&&claim.identity===d.id&&typeof claim.scope==='string'&&claim.scope.trim()&&typeof claim.source==='string'&&claim.source.trim()&&safeExternalUrl(claim.reference));
+}
+function externalCertifications(d){
+ const claims=Array.isArray(d.externalCertifications)?d.externalCertifications:[];
+ return claims.filter(claim=>claim&&(claim.identity===d.id||claim.identity===undefined&&typeof claim.attribution==='string'&&claim.attribution.trim())&&typeof claim.scope==='string'&&claim.scope.trim()&&typeof claim.scheme==='string'&&claim.scheme.trim()&&safeExternalUrl(claim.reference));
+}
+function fipsEvidence(d){return externalCertifications(d).filter(claim=>/^FIPS 140(?:-[23])?$/i.test(claim.scheme))}
+function displayedFips(d){return d.fips||'Not reported'}
+function hasSupplementaryEvidence(d){return externalCertifications(d).length>0||manufacturerAssurance(d).length>0}
+function certificationReference(claim){
+ const attribution=typeof claim.attribution==='string'?claim.attribution:'';
+ if(/\(issuing authority\)\s*$/i.test(attribution))return 'Issuing authority record';
+ if(/\(manufacturer report\)\s*$/i.test(attribution))return 'Manufacturer reference';
+ return 'Supporting reference';
+}
 function assuranceTile(label,value,kind,detail){return `<div class="assurance-tile ${kind}" title="${esc(detail)}"><span class="assurance-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${label==='FIDO'?'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m8 12 3 3 5-6"/>':label==='FIPS 140'?'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 14l2 2 5-5"/>':'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/>'}</svg></span><span class="assurance-label">${esc(label)}</span><strong>${esc(value)}</strong><small>${esc(detail)}</small></div>`}
 function assurancePanel(d){
- const fido=d.fidoLevel||'Not reported',manufacturer=manufacturerAssurance(d),fips=d.fips|| (manufacturer?.fips ? (manufacturer.fips+' · '+(manufacturer.fipsScope.includes('dual-interface')?'dual-interface':'Key v3')) : 'Not established');
- const cc=manufacturer?.cc||d.ccCertification||null;
- const ccDetail=manufacturer?'Secure element only · manufacturer datasheet':cc?'Certificate and evaluated configuration require verification':'Not established by FIDO MDS';
- const evidence=manufacturer?`<div class="assurance-evidence"><strong>Manufacturer assurance evidence</strong> · ${esc(manufacturer.scope)}. Source: ${esc(manufacturer.source)}. <a href="${esc(manufacturer.url)}" target="_blank" rel="noopener noreferrer">Manufacturer datasheet ↗</a><span>CC EAL6+ applies to the secure-element platform, not the complete authenticator.</span>${manufacturer.fips?`<span><strong>FIPS 140-3 ${esc(manufacturer.fips)}</strong> · ${esc(manufacturer.fipsScope)}. ${esc(manufacturer.fipsDetail)} ${manufacturer.cmvp?`<a href="${esc(manufacturer.cmvp)}" target="_blank" rel="noopener noreferrer">NIST CMVP #5390 ↗</a>`:''} Verify the exact authenticator model, certification status and supported configuration.</span>`:''}</div>`:'';
- return `<section class="assurance-panel" aria-label="Certification summary"><div class="assurance-heading"><h3>Certification snapshot</h3></div><div class="assurance-grid">${assuranceTile('FIDO',fido,d.fidoLevel?'fido':'unknown','MDS-reported certification level')}${assuranceTile('FIPS 140',fips,(d.fips||manufacturer?.fips)?'reported':'unknown',manufacturer?.fips?'Manufacturer-reported; see evidence below':(d.fips?'Reported; verify NIST CMVP certificate and module scope':'Not established by FIDO MDS'))}${assuranceTile('Common Criteria',cc||'Not established',cc?'reported':'unknown',ccDetail)}</div>${evidence}<p class="assurance-disclaimer">FIDO, FIPS and Common Criteria have different certification scopes. A secure-element CC rating does not certify the complete authenticator. Check current certificates, exact model and evaluated configuration against current certification records.</p></section>`;
+ const external=externalCertifications(d),manufacturer=manufacturerAssurance(d);
+ const evidence=[
+  ...external.map(claim=>`<article class="assurance-evidence"><strong>${esc(claim.scheme)}</strong>${claim.rating?` · ${esc(claim.rating)}`:''}<span>Scope: ${esc(claim.scope)}</span>${claim.certificate?`<span>Certificate: ${esc(claim.certificate)}</span>`:''}${claim.attribution||claim.source?`<span>Source: ${esc(claim.attribution||claim.source)}</span>`:''}<a href="${esc(claim.reference)}" target="_blank" rel="noopener noreferrer">${certificationReference(claim)} ↗</a></article>`),
+  ...manufacturer.map(claim=>`<article class="assurance-evidence"><strong>Manufacturer-reported information</strong>${claim.rating?` · ${esc(claim.rating)}`:''}<span>Scope: ${esc(claim.scope)}</span><span>Source: ${esc(claim.source)}</span><a href="${esc(claim.reference)}" target="_blank" rel="noopener noreferrer">Manufacturer reference ↗</a></article>`)
+ ].join('');
+ const certificationTile=(label,claims,fallback)=>{
+  if(!claims.length)return fallback;
+  return assuranceTile(label,'See scope','supplementary','Supplementary evidence');
+ };
+ const fips=fipsEvidence(d);
+ const cc=external.filter(claim=>/^Common Criteria$/i.test(claim.scheme));
+ return `<section class="assurance-panel" aria-label="Certification summary"><div class="assurance-heading"><h3>Certification snapshot</h3></div><div class="assurance-grid">${assuranceTile('FIDO',d.fidoLevel||'Not reported',d.fidoLevel?'fido':'unknown','FIDO MDS')}${certificationTile('FIPS 140',fips,assuranceTile('FIPS 140',displayedFips(d),d.fips?'reported':'unknown','Catalog field'))}${certificationTile('Common Criteria',cc,assuranceTile('Common Criteria','Not reported','unknown','Supplementary evidence'))}</div>${evidence?`<details class="assurance-disclosure"><summary>Supplementary certification evidence</summary>${evidence}</details>`:''}<p class="assurance-disclaimer">Component evaluations apply only to the documented scope.</p></section>`;
 }
+function safeExternalUrl(value){try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password}catch{return false}}
 
 
 function progress(p,msg){$('progress-bar').style.width=p+'%';$('progress-label').textContent=p+'%';$('load-message').textContent=msg}
@@ -203,29 +238,293 @@ function sourceDisclosure(source){return source.details.map(([label,value])=>`<s
 function sourceMarkup(source){
  const disclosure=sourceDisclosure(source);
  const status=source.verified?`<details class="source-verification"><summary aria-label="Signature verified; show verification details"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3Z"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Signature verified</span></summary><div class="source-disclosure">${disclosure}</div></details>`:'';
- return `<span class="source-meta-item"><span>Catalog refreshed</span><strong>${esc(source.refreshDate)}</strong></span>${status}<span class="source-meta-item"><span>Updated monthly</span></span>`;
+ return `<span class="source-meta-item"><span>Catalog refreshed</span><strong>${esc(source.refreshDate)}</strong></span>${status}`;
 }
-async function bindCatalogVerification(data,bytes,response,path){
- let proof={catalogSha256:response.headers?.get('X-MDS-Catalog-SHA256'),
-  validatedAt:response.headers?.get('X-MDS-Verified-At'),
-  catalogRefreshedAt:response.headers?.get('X-MDS-Catalog-Refreshed-At')};
- // A static host cannot supply the private preview's custom headers.
- if(!proof.catalogSha256&&data.signatureValidation==='verified_at_ingestion'&&path==='/fido-mds-explorer/data/catalog.json'){
-  try{
-   const manifest=await fetch('/fido-mds-explorer/data/catalog-verification.json',{cache:'no-store'});
-   if(manifest.ok)proof=await manifest.json();
-  }catch{/* Missing evidence leaves the catalog unverified. */}
+function renderAboutData(data,source){
+ const info=state.snapshotInfo||{},compact=info.compact||{},complete=info.complete||{},proof=info.proof||{};
+ const manifest=info.kind==='compact'?complete:proof;
+ const provenance=data.provenance||{};
+ const recorded=info.integrityChecked
+  ?{...data.verificationResults,...compact.verificationResults,...manifest.verificationResults}
+  :{};
+ const icons={
+  shield:'<path d="M12 22C6 19 4 16 4 11V6l8-4 8 4v5c0 5-2 8-8 11Z"/><path d="m9 12 2 2 4-5"/>',
+  file:'<path d="M5 3h9l5 5v13H5zM14 3v5h5m-10 6 2 2 4-4"/>',
+  terminal:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 8 4 4-4 4m6 0h4"/>',
+  json:'<path d="M5 3h9l5 5v13H5zM14 3v5h5M10 10H9v3l-1 1 1 1v3h1m4-8h1v3l1 1-1 1v3h-1"/>',
+  book:'<path d="M12 5c-3-2-7-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  screen:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4m-3-11 2 2 4-4"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.01"/>',
+  arrow:'<path d="M4 12h15m-5-5 5 5-5 5"/>',
+  chevron:'<path d="m6 9 6 6 6-6"/>',
+  pass:'<path d="m5 12 4 4L19 6"/>',
+  fail:'<path d="m6 6 12 12M18 6 6 18"/>',
+  unknown:'<path d="M5 12h14"/>'
+ };
+ const icon=name=>`<svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons[name]}</svg>`;
+ const isPass=value=>value===true||typeof value==='string'&&/^(pass|passed)$/i.test(value);
+ const isFail=value=>value===false||typeof value==='string'&&/^(fail|failed)$/i.test(value);
+ const signature=recorded.jwsSignature??recorded.signature;
+ const checks=[
+  ['Source signature',signature],
+  ['Signing certificate path',recorded.certificatePath],
+  ['Revocation',recorded.revocation],
+  ['Revocation list validity',recorded.crlValidity],
+  ['Freshness at ingestion',recorded.freshness??recorded.nextUpdate],
+  ['Metadata validation',recorded.metadataValidation??recorded.validation]
+ ];
+ const failed=Object.values(recorded).some(isFail);
+ const verified=source.verified&&!failed;
+ const assurance=checks.filter(([,value])=>value!=null).map(([label,value])=>{
+  const status=isPass(value)?'pass':isFail(value)?'fail':'unknown';
+  const result=isPass(value)?'Passed':isFail(value)?'Failed':value;
+  return `<div><dt>${icon(status)}${esc(label)}</dt><dd class="about-${status}">${esc(result)}</dd></div>`;
+ }).join('');
+ const integrity=info.integrityChecked?'Digest matched':info.integrityMismatch?'Digest mismatch':'Not verified';
+ const completeIntegrity=info.kind==='compact'
+  ?info.completeIntegrityChecked?'Digest matched':info.completeIntegrityError||'Not checked yet'
+  :integrity;
+ const freshness=source.freshness==='stale'?'Snapshot is outdated.':source.freshness==='current'?'Current':'Unavailable';
+ const verificationDate=info.integrityChecked&&data.verificationTimestamp&&Number.isFinite(Date.parse(data.verificationTimestamp))
+  ? new Date(data.verificationTimestamp).toLocaleDateString(undefined,{dateStyle:'medium'})
+  : 'Unavailable';
+ const signatureStatus=isFail(signature)?'Failed':isPass(signature)||signature==null&&source.verified?'Verified at ingestion':data.signatureValidation==='not_performed'?'Not performed':'Unverified';
+ const warnings=[
+  failed?'The active snapshot records a failed source check.':'',
+  source.freshness==='current'?'':source.freshness==='stale'?freshness:'Snapshot freshness is unavailable.',
+  info.fallback?'The preferred catalog could not be loaded. Showing the fallback.':'',
+  info.integrityChecked?'':'Browser catalog integrity could not be confirmed.',
+  info.completeIntegrityChecked?'':info.completeIntegrityError||''
+ ].filter(Boolean);
+ const digest=(label,value)=>/^[a-f0-9]{64}$/i.test(value||'')
+  ?`<div class="about-evidence-row"><span>${esc(label)}</span><code>${esc(value)}</code><button type="button" data-copy-digest="${esc(value)}" aria-label="Copy ${esc(label)}">Copy</button></div>`
+  :'';
+ const technical=[
+  ['mdstool version',manifest.mdstoolVersion||compact.mdstoolVersion],
+  ['Engine identity',manifest.engineIdentity||provenance.engineIdentity],
+  ['Catalog revision',manifest.catalogRevision],
+  ['Enrichment revision',manifest.enrichmentRevision!=null?`${manifest.enrichmentSchema||'Enrichment'} · revision ${manifest.enrichmentRevision}`:null],
+  ['Source issuance time',data.sourceIssuedAt||data.issuedAt],
+  ['Verification time',verificationDate==='Unavailable'?null:data.verificationTimestamp],
+  ['Catalog generation time',data.catalogRefreshedAt||data.cacheBuiltAt||data.fetchedAt],
+  ['Recorded source status',data.signatureValidation],
+  ['Signature algorithm',provenance.signatureAlgorithm],
+  ['Manifest binding',info.kind==='compact'&&compact.catalogSha256&&compact.catalogSha256===complete.catalogSha256?'Compact and inspection evidence reference the same source catalog digest':null],
+  ['Serial progression',recorded.serialProgression??recorded.serial],
+  ['Transformation consistency',recorded.transformationConsistency]
+ ];
+ const summary=(name,label)=>`<summary>${icon(name)}<span>${label}</span>${icon('chevron')}</summary>`;
+ const sample=(data.source||'sample')==='sample';
+ $('about-data-content').innerHTML=`
+ <section class="about-overview" aria-label="Active snapshot">
+  <p>I built MDS Explorer to make FIDO Alliance metadata easier to browse, compare and understand.</p>
+  <ul class="about-columns about-stats">
+   <li><strong>${data.entries?.length??0}</strong><span>Authenticators</span></li>
+   <li><strong>${esc(data.blobSerial??'Unavailable')}</strong><span>MDS serial</span></li>
+   <li><strong class="about-verification-status ${verified?'about-pass':''}">${icon(verified?'shield':'info')}${verified?'Verified':failed?'Check failed':'Unverified'}</strong><span>Offline source verification</span></li>
+  </ul>
+  ${warnings.length?`<ul class="about-warnings">${warnings.map(message=>`<li>${esc(message)}</li>`).join('')}</ul>`:''}
+ </section>
+ <section class="about-workflow">
+  <h3>Preserve the source. Enrich the experience.</h3>
+  <div class="about-flow">
+   <div class="about-flow-stage">${icon('file')}<strong>FIDO MDS</strong><span>${sample?'Illustrative sample in use':'Official signed BLOB'}</span><small class="about-lineage-input">+ Reviewed product enrichment</small></div>
+   <div class="about-flow-arrow">${icon('arrow')}</div>
+   <div class="about-flow-stage about-engine">${icon('terminal')}<strong>mdstool</strong><span>My offline Rust utility.</span><small>Verify · Derive · Enrich</small></div>
+   <div class="about-flow-arrow">${icon('arrow')}</div>
+   <div class="about-flow-stage">${icon('screen')}<strong>Explorer</strong><span>Derived base metadata and enrichment</span></div>
+  </div>
+  <p class="about-enrichment-input">Explorer presents derived metadata. Supplementary information is outside the original FIDO signature coverage.</p>
+ </section>
+ <p class="about-value">Built for easier authenticator discovery, accurate vendor representation and more accessible FIDO metadata.</p>
+ <details class="about-topic">${summary('shield','Verification record')}
+  <div class="about-topic-body">
+   <p>Source signature verification happens offline. The browser checks catalog integrity separately.</p>
+   <dl class="about-checks">
+    <div><dt>Offline source signature</dt><dd>${esc(signatureStatus)}</dd></div>
+    <div><dt>Last verification</dt><dd>${esc(verificationDate)}</dd></div>
+    <div><dt>${info.kind==='compact'?'Compact catalog':'Active catalog'}</dt><dd>${esc(integrity)}</dd></div>
+    ${info.kind==='compact'?`<div><dt>${complete.inspectionSha256?'Public inspection projection':'Complete catalog'}</dt><dd>${esc(completeIntegrity)}</dd></div>`:''}
+    <div><dt>Snapshot freshness</dt><dd>${esc(freshness)}</dd></div>
+   </dl>
+   <details class="about-technical">${summary('terminal','Technical evidence')}
+    ${assurance?`<dl class="about-checks">${assurance}</dl>`:''}
+    ${checks.some(([,value])=>value==null)?'<p>Individual verification results are only shown where recorded.</p>':''}
+    <dl class="about-technical-facts">${technical.filter(([,value])=>value!=null&&value!=='').map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(value??'Not recorded')}</dd></div>`).join('')}</dl>
+    ${digest('Source BLOB SHA-256',provenance.blobSha256)}
+    ${digest('Source trust anchor SHA-256',provenance.rootSha256)}
+    ${digest('Signer certificate SHA-256',provenance.signerSha256)}
+    ${(provenance.crlSha256||[]).map((value,index)=>digest(`CRL ${index+1} SHA-256`,value)).join('')}
+    ${digest(complete.inspectionSha256?'Reference catalog SHA-256':'Complete derived catalog SHA-256',manifest.catalogSha256)}
+    ${digest('Public inspection SHA-256',complete.inspectionSha256)}
+    ${digest('Compact catalog SHA-256',compact.explorerSha256)}
+    ${digest('Enrichment SHA-256',manifest.enrichmentSha256)}
+   </details>
+   <p class="about-usage">Use the official service for authoritative metadata. Validate authenticator attestation independently for trust decisions.</p>
+  </div>
+ </details>
+ <details class="about-topic">${summary('json','Contributing product information')}
+  <div class="about-topic-body about-contribution">
+   <p>MDS Explorer is an independent project developed in my spare time. Feedback, corrections and product information from authenticator vendors and the FIDO community are welcome.</p>
+   <p>Reviewed contributions supplement the original metadata and remain separately inspectable through Enrichment JSON.</p>
+   <div class="about-contribution-actions">
+    <a href="/fido-mds-explorer/contribute/">${icon('book')}Contribution guide</a>
+    <a href="mailto:mds@edwardcher.online">${icon('mail')}Send feedback</a>
+   </div>
+   <p class="about-contribution-note">I review contributions as time permits.</p>
+  </div>
+ </details>`;
+ $('about-data-content').querySelectorAll('[data-copy-digest]').forEach(button=>button.addEventListener('click',()=>copy(button.dataset.copyDigest,'Digest copied','about-data-status')));
+}
+const snapshotRoot='/fido-mds-explorer/data/';
+const snapshotDirectory=name=>typeof name==='string'&&/^snapshot-[a-f0-9]{64}$/.test(name);
+let activeSnapshot=null,completeCatalogPromise=null;
+async function digestHex(bytes){const digest=await globalThis.crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')}
+async function snapshotJSON(path,pin){
+ const response=await fetch(path,{cache:'no-store'});
+ if(!response.ok)throw Error('Snapshot file unavailable');
+ const bytes=await response.arrayBuffer();
+ if(!/^[a-f0-9]{64}$/.test(pin||'')||await digestHex(bytes)!==pin)throw Error('Public snapshot digest mismatch');
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+async function loadSnapshot(name,inventory){
+ const pins=inventory?.snapshots?.[name];
+ if(!snapshotDirectory(name)||!pins)throw Error('Snapshot is absent from public inventory');
+ const ordered=Object.fromEntries(Object.entries(pins).sort(([a],[b])=>a<b?-1:a>b?1:0));
+ const seal=await digestHex(new TextEncoder().encode(JSON.stringify(ordered)+'\n'));
+ if(name!=='snapshot-'+seal)throw Error('Public snapshot inventory digest mismatch');
+ const root=snapshotRoot+name+'/';
+ const [data,manifest,completeEvidence]=await Promise.all(
+  ['explorer.json','explorer-verification.json','catalog-verification.json'].map(file=>snapshotJSON(root+file,pins[file]))
+ );
+ const v2=manifest.explorerSchema==='mds-explorer-v2';
+ const inspectionSha256=completeEvidence.inspectionSha256;
+ if(completeEvidence.inspectionSchema!=='mds-public-inspection-v1'||
+    !/^[a-f0-9]{64}$/.test(inspectionSha256||'')||inspectionSha256!==pins['catalog.json'])throw Error('Public inspection binding is missing');
+ if(!v2||!Number.isSafeInteger(manifest.blobSerial)||
+    !/^[a-f0-9]{64}$/.test(manifest.catalogSha256||'')||manifest.catalogSha256!==completeEvidence.catalogSha256||
+    manifest.explorerSha256!==pins['explorer.json']||manifest.validatedAt!==completeEvidence.validatedAt||
+    manifest.catalogRefreshedAt!==completeEvidence.catalogRefreshedAt||
+    ![manifest.validatedAt,manifest.catalogRefreshedAt].every(value=>typeof value==='string'&&Number.isFinite(Date.parse(value))))throw Error('Compact snapshot binding failed');
+ if(data.explorerSchema!==manifest.explorerSchema||data.blobSerial!==manifest.blobSerial||!Array.isArray(data.entries)||!data.entries.length||
+    new Set(data.entries.map(d=>d?.id)).size!==data.entries.length||data.entries.some(d=>typeof d?.id!=='string'||!d.id||!d.raw?.metadataStatement))throw Error('Compact snapshot schema or identifiers failed');
+ let enrichment=null;
+ const bindings=['enrichmentSchema','enrichmentRevision','enrichmentSha256'];
+ if(manifest.entryCount!==data.entries.length||manifest.source!==data.source||manifest.signatureValidation!==data.signatureValidation||
+    manifest.nextUpdate!==data.nextUpdate||!['blobSha256','rootSha256'].every(key=>/^[a-f0-9]{64}$/.test(manifest[key]||''))||
+    typeof manifest.signatureAlgorithm!=='string'||!manifest.signatureAlgorithm||
+    bindings.some(key=>manifest[key]!==completeEvidence[key])||
+    (bindings.some(key=>manifest[key]!==undefined)&&(manifest.enrichmentSchema!=='mds-enrichment-v1'||!Number.isSafeInteger(manifest.enrichmentRevision)||manifest.enrichmentRevision<1||
+    !/^[a-f0-9]{64}$/.test(manifest.enrichmentSha256||''))))throw Error('Version 2 manifest binding failed');
+ data.provenance={...data.provenance,blobSha256:manifest.blobSha256,rootSha256:manifest.rootSha256,signatureAlgorithm:manifest.signatureAlgorithm};
+ if(Object.hasOwn(pins,'enrichment.json')){
+  if(pins['enrichment.json']!==manifest.enrichmentSha256)throw Error('Public enrichment digest mismatch');
+  enrichment=await snapshotJSON(root+'enrichment.json',pins['enrichment.json']);
+  if(enrichment.schema!==manifest.enrichmentSchema||enrichment.revision!==manifest.enrichmentRevision||!Array.isArray(enrichment.records))throw Error('Public enrichment schema mismatch');
  }
- if(!/^[a-f0-9]{64}$/.test(proof?.catalogSha256||'')||!globalThis.crypto?.subtle)return false;
- const digest=await globalThis.crypto.subtle.digest('SHA-256',bytes);
- if(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')!==proof.catalogSha256)return false;
- if(typeof proof.validatedAt!=='string'||typeof proof.catalogRefreshedAt!=='string'||
-    Number.isNaN(Date.parse(proof.validatedAt))||Number.isNaN(Date.parse(proof.catalogRefreshedAt)))return false;
- data.verificationTimestamp=proof.validatedAt;
- data.catalogRefreshedAt=proof.catalogRefreshedAt;
- return true;
+ data.verificationTimestamp=manifest.validatedAt;data.catalogRefreshedAt=manifest.catalogRefreshedAt;
+ data.snapshotEvidence={kind:'compact',compact:manifest,complete:completeEvidence,integrityChecked:true};
+ activeSnapshot={root,manifest,completeEvidence,enrichment,inspectionSha256,ids:new Set(data.entries.map(d=>d.id))};completeCatalogPromise=null;
+ return {data,verified:true};
 }
-async function load(path='/fido-mds-explorer/data/catalog.json'){progress(12,'Loading catalog…');let r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error('Catalog unavailable ('+r.status+')');progress(46,'Parsing authenticator metadata…');const bytes=await r.arrayBuffer();let data=JSON.parse(new TextDecoder().decode(bytes));const catalogDigestMatches=await bindCatalogVerification(data,bytes,r,path);if(!Array.isArray(data.entries))throw Error('Invalid catalog format');state.all=data.entries.map(d=>({...d,vendor:vendorLabel(d)}));state.source=data.source||'sample';const source=catalogSource(data,catalogDigestMatches);state.ingestionVerified=source.verified;$('source-label').textContent=source.label;$('source-serial').textContent=data.blobSerial?'BLOB '+data.blobSerial:'';$('source-dot').textContent=source.freshness==='current'&&source.verified?'●':'⚠';$('source-dot').style.color=source.freshness==='current'&&source.verified?'#48ef9a':'#e5b954';const freshnessText=source.freshness==='current'?'Freshness current':source.freshness==='stale'?'Freshness stale':'Freshness unavailable';$('source-dot').title=freshnessText+' · '+source.verification;$('source-dot').setAttribute('aria-label',freshnessText+' · '+source.verification+'; show provenance');$('source-status-details').innerHTML=sourceDisclosure(source);$('source-freshness').textContent=freshnessText;$('source-freshness').setAttribute('aria-label',freshnessText);$('source-freshness').className='source-freshness '+source.freshness;$('sync-time').innerHTML=sourceMarkup(source);$('sync-time').title=source.title;progress(76,'Preparing cards and filters…');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const params=new URLSearchParams(location.search);workspaceReady=false;renderAlgorithmOptions();restoreWorkspace(readWorkspace());
+async function loadCompleteRecord(id){
+ const snapshot=activeSnapshot;if(!snapshot)throw Error('Complete snapshot is unavailable');
+ if(!completeCatalogPromise)completeCatalogPromise=(async()=>{
+  const response=await fetch(snapshot.root+'catalog.json',{cache:'no-store'});if(!response.ok)throw Error('Complete record catalog unavailable');
+  const bytes=await response.arrayBuffer();if(await digestHex(bytes)!==snapshot.inspectionSha256)throw Error('Public inspection digest mismatch');
+  const data=JSON.parse(new TextDecoder().decode(bytes));if(data.inspectionSchema!=='mds-public-inspection-v1'||data.blobSerial!==snapshot.manifest.blobSerial||!Array.isArray(data.entries)||data.entries.length!==snapshot.ids.size||
+    new Set(data.entries.map(d=>d?.id)).size!==data.entries.length||data.entries.some(d=>!snapshot.ids.has(d?.id)||!d.raw?.metadataStatement))throw Error('Complete catalog schema or identifiers failed');
+  if(
+    ['source','signatureValidation','nextUpdate'].some(key=>data[key]!==snapshot.manifest[key])||
+    ['blobSha256','rootSha256','signatureAlgorithm'].some(key=>data.provenance?.[key]!==snapshot.manifest[key])
+  )throw Error('Complete catalog provenance mismatch');
+  snapshot.completeIntegrityChecked=true;if(state.snapshotInfo)state.snapshotInfo.completeIntegrityChecked=true;return data;
+ })();
+ const data=await completeCatalogPromise;if(snapshot!==activeSnapshot)throw Error('Snapshot changed during complete record lookup');
+ const record=data.entries.find(entry=>entry.id===id);if(!record)throw Error('Complete record is missing from this snapshot');return record;
+}
+async function loadStartupCatalog(){
+ activeSnapshot=null;completeCatalogPromise=null;
+ const index=await fetch(snapshotRoot+'inventory.json',{cache:'no-store'});
+ if(!index.ok)throw Error('Public snapshot inventory unavailable');
+ const inventory=await index.json();
+ let selection;
+ try{
+  const pointer=await fetch(snapshotRoot+'snapshots.json',{cache:'no-store'});
+  if(pointer.ok)selection=await pointer.json();
+ }catch{/* The independently inventoried fallback remains available. */}
+ const candidates=[selection?.active,selection?.previous,inventory.fallback];
+ for(const name of new Set(candidates)){
+  if(!snapshotDirectory(name))continue;
+  try{
+   const snapshot=await loadSnapshot(name,inventory);
+   return {data:snapshot.data,catalogDigestMatches:snapshot.verified,fallback:name!==selection?.active};
+  }catch{/* Try the next public snapshot. */}
+ }
+ throw Error('No verified public snapshot is available');
+}
+function sourceIdentity(raw){
+ for(const kind of ['aaguid','aaid','attestationCertificateKeyIdentifiers']){
+  if(raw?.[kind])return identityKey([kind,raw[kind]]);
+ }
+ return null;
+}
+function identityKey(identity){
+ if(!Array.isArray(identity)||identity.length!==2)return null;
+ const [kind,value]=identity;
+ if((kind==='aaguid'||kind==='aaid')&&typeof value==='string'&&value)return kind+':'+value.toLowerCase();
+ if(kind==='attestationCertificateKeyIdentifiers'&&Array.isArray(value)&&value.length&&value.every(id=>typeof id==='string'))return kind+':'+[...new Set(value.map(id=>id.toLowerCase()))].sort().join(',');
+ return null;
+}
+async function inspectionRecord(d, mode, snapshot=activeSnapshot){
+ if(mode==='base')return snapshot?(await loadCompleteRecord(d.id)).raw:d.raw??null;
+ const hasEffective=Boolean(d.annotationProvenance||d.productName||d.tags?.length)||hasSupplementaryEvidence(d);
+ if(!snapshot?.enrichment&&!hasEffective)return null;
+ const full=snapshot?await loadCompleteRecord(d.id):d;
+ const key=sourceIdentity(full.raw);
+ const publicRecord=key&&snapshot?.enrichment?.records.find(entry=>identityKey(entry.identity)===key);
+ if(publicRecord)return publicRecord;
+ const annotation=reviewedAnnotation(full);
+ if(annotation?.sourceFile){
+  const {fields:{externalCertifications,...presentationFields},...provenance}=annotation;
+  return {
+   representation:'Effective presentation enrichment',
+   ...provenance,
+   presentationFields,
+   ...(externalCertifications?{externalCertifications}:{}),
+   ...(snapshot?.manifest?.enrichmentSha256?{acceptedOverlay:{
+    revision:snapshot.manifest.enrichmentRevision,sha256:snapshot.manifest.enrichmentSha256
+   }}:{})
+  };
+ }
+ const certifications=externalCertifications(d), claims=manufacturerAssurance(d);
+ const presentationFields={};
+ if(d.productName)presentationFields.productName=d.productName;
+ if(d.tags?.length)presentationFields.tags=d.tags;
+ if(!annotation&&!certifications.length&&!claims.length&&!Object.keys(presentationFields).length)return null;
+ const manifest=snapshot?.manifest;
+ return {
+  representation:'Effective presentation enrichment',
+  ...annotation,
+  ...(Object.keys(presentationFields).length?{presentationFields}:{}),
+  ...(certifications.length?{externalCertifications:certifications}:{}),
+  ...(claims.length?{manufacturerClaims:claims}:{}),
+  ...(manifest?.enrichmentSha256?{acceptedOverlay:{revision:manifest.enrichmentRevision,sha256:manifest.enrichmentSha256}}:{})
+ };
+}
+function defaultAuthenticator(entries){
+ const preferred=entries.filter(d=>safeAaguid(d)==='0b8b05a4-ebd4-4b0b-8f5f-33d7b6e606ab');
+ return preferred.length===1?preferred[0].id:null;
+}
+async function load(){
+ progress(12,'Loading catalog…');
+ const {data,catalogDigestMatches,fallback}=await loadStartupCatalog();
+ if(fallback){
+  data.snapshotEvidence.fallback=true;
+  $('workspace-status').textContent='Active snapshot unavailable; using the fallback snapshot.';
+ }
+ state.all=data.entries.map(d=>({...d,name:displayName(d),vendor:vendorLabel(d)}));state.source=data.source||'sample';state.snapshotInfo=data.snapshotEvidence||null;const source=catalogSource(data,catalogDigestMatches);state.snapshotData=data;state.snapshotSource=source;state.ingestionVerified=source.verified;$('source-label').textContent=source.label;$('source-serial').textContent=data.blobSerial?'BLOB '+data.blobSerial:'';$('source-dot').textContent=source.freshness==='current'&&source.verified?'●':'⚠';$('source-dot').style.color=source.freshness==='current'&&source.verified?'#48ef9a':'#e5b954';const freshnessText=source.freshness==='current'?'Freshness current':source.freshness==='stale'?'Freshness stale':'Freshness unavailable';$('source-dot').title=freshnessText+' · '+source.verification;$('source-dot').setAttribute('aria-label',freshnessText+' · '+source.verification+'; show provenance');$('source-status-details').innerHTML=sourceDisclosure(source);$('source-freshness').textContent=freshnessText;$('source-freshness').setAttribute('aria-label',freshnessText);$('source-freshness').className='source-freshness '+source.freshness;$('sync-time').innerHTML=sourceMarkup(source);$('sync-time').title=source.title;renderAboutData(data,source);progress(76,'Preparing cards and filters…');const params=new URLSearchParams(location.search);workspaceReady=false;renderAlgorithmOptions();restoreWorkspace(readWorkspace());
  // Deep-link filters are optional and can always be changed in the UI.
  const requestedType=(params.get('type')||params.get('category')||'').trim().toLowerCase();
  const typeAliases={'security-key':'Security key','security key':'Security key','security-keys':'Security key','smart-card':'Smart card','smart card':'Smart card','smart-cards':'Smart card','platform':'Platform','other':'Other','all':'all'};
@@ -238,7 +537,7 @@ async function load(path='/fido-mds-explorer/data/catalog.json'){progress(12,'Lo
  if(requestedVendor && requestedVendor.length<=80) $('search').value=requestedVendor;
  const requestedAaguid=(params.get('aaguid')||'').trim().toLowerCase();const matches=state.all.filter(d=>safeAaguid(d)===requestedAaguid);const match=matches.length===1?matches[0]:null;
  if(match){clearFilters();$('search').value=requestedAaguid;state.selected=match.id}else if(params.get('shuffle')==='true'){clearFilters();state.selected=state.all[Math.floor(Math.random()*state.all.length)]?.id||null}else if(requestedAaguid){$('workspace-status').textContent='Requested AAGUID is unavailable or ambiguous in this snapshot.'}
- state.selected=state.selected||state.all.find(d=>/^HID Crescendo 4000$/i.test(d.name))?.id||state.all[0]?.id||null;
+ state.selected=state.selected||defaultAuthenticator(state.all);
  document.querySelectorAll('[data-type]').forEach(b=>b.classList.toggle('active',b.dataset.type===state.type));setExplorerView(initialExplorerView(params));workspaceReady=true;progress(96,'Rendering explorer…');apply();renderSelectionUI();setTimeout(()=>{$('loading').hidden=true;$('loading').style.display='none'},240)}
 function updateFilterCounts(){
  const q=$('search').value.trim().toLowerCase(),lev=$('level').value,fips=$('fips').value;
@@ -266,7 +565,7 @@ function apply(){const q=$('search').value.trim().toLowerCase(),lev=$('level').v
  state.filtered=list;state.page=Math.min(state.page,Math.max(0,Math.ceil(list.length/pageSize)-1));if(!list.some(d=>d.id===state.selected))state.selected=list[0]?.id||null;
  updateFilterCounts();$('footer-count').textContent=list.length.toLocaleString()+' matching authenticators';$('result-count').textContent=list.length.toLocaleString()+' results';
  const counter=$('matching-count');if(counter)counter.textContent=list.length.toLocaleString()+' of '+state.all.length.toLocaleString()+' authenticators';
- const notice=$('filter-empty');if(notice){notice.hidden=list.length!==0;if(!list.length){notice.textContent=fips==='reported'?'No FIPS 140 certifications are established by this FIDO MDS catalog. FIPS validation must be checked separately against NIST CMVP.':lev==='L3'?'No exact FIDO L3 entries in this catalog. Try L3+ (a distinct reported level).':'No authenticators match these filters. Change or clear one or more filters.';}}
+ const notice=$('filter-empty');if(notice){notice.hidden=list.length!==0;if(!list.length){notice.textContent=fips==='reported'?'No matching authenticators have a reported catalog FIPS value. Check individual records for supplementary evidence.':lev==='L3'?'No exact FIDO L3 entries in this catalog. Try L3+ (a distinct reported level).':'No authenticators match these filters. Change or clear one or more filters.';}}
  renderDeck();renderRows();renderDetail();saveWorkspace();}
 
 function select(id){const region=recordRegion(document.activeElement);if(id!==state.selected)trackMds('authenticator.opened');state.selected=id;renderDeck();renderRows();renderDetail();saveWorkspace();if(region)focusRecord(region)}
@@ -276,6 +575,7 @@ function hybridJump(index){const items=state.filtered;if(!items.length)return;co
 function hybridStep(delta){const i=state.filtered.findIndex(d=>d.id===state.selected);hybridJump((i<0?0:i)+delta)}
 function hybridPage(delta){const total=Math.ceil(state.filtered.length/pageSize);if(!total)return;const target=Math.max(0,Math.min(total-1,state.page+delta));if(target===state.page)return;hybridJump(target*pageSize)}
 function move(n){const i=state.filtered.findIndex(d=>d.id===state.selected);if(!state.filtered.length)return;select(state.filtered[(i+n+state.filtered.length)%state.filtered.length].id)}
+const cardExitTimers=new WeakMap();
 function renderDeck(){
  let list=state.filtered,idx=list.findIndex(d=>d.id===state.selected),deck=$('deck');
  $('position').textContent=list.length?(idx+1)+' / '+list.length.toLocaleString()+' · '+list[idx].name:'No matching authenticators';
@@ -284,15 +584,34 @@ function renderDeck(){
   let j=idx+off;if(j<0||j>=list.length)continue;
   let d=list[j],key=d.id;visible.add(key);
   let b=Array.from(deck.children).find(n=>n.dataset.id===key);
-  if(!b){b=document.createElement('button');b.className='device-card';b.dataset.id=key;b.setAttribute('aria-label','Select '+d.name);if(productLink(d))b.title='Select authenticator. Official HID product information available in the details panel.';b.innerHTML=`<div class="vendor">${logo(d)}</div><div class="device-art" aria-hidden="true">${visual(d)}</div><span class="selection-card-mark" aria-hidden="true">✓</span><h3 title="${esc(d.fullName||d.name)}">${esc(d.name)}</h3><div class="type">${esc(d.type)}</div>${signals(d)}<div class="badges"><span class="badge fido">${esc(d.fidoLevel||'FIDO level unknown')}</span></div>`;b.onclick=e=>{if(e.shiftKey){e.preventDefault();if(e.detail<=1)toggleSelection(d);return}if(isCompactMobile()&&state.selected===key)openMobileDetails();else {select(key);focusRecord('card')}};b.ondblclick=e=>{if(!e.shiftKey&&performance.now()>=suppressClickUntil&&!isCompactMobile()){e.preventDefault();openRecordJson(d,'card')}};deck.append(b)}
-  b.classList.toggle('in-selection',!!safeAaguid(d)&&entraSelection.has(safeAaguid(d)));b.classList.toggle('center',off===0);b.tabIndex=off===0?0:-1;b.style.zIndex=String(10-Math.abs(off));b.style.opacity=String(Math.max(.3,1-Math.abs(off)*.18));b.style.pointerEvents='auto';
-  const target=`translateX(calc(-50% + ${off*77}%)) rotateY(${-off*16}deg) scale(${1-Math.abs(off)*.12})`;if(!b.dataset.positioned){b.style.transform=`translateX(calc(-50% + ${(off+(off<0?-1:1))*77}%)) rotateY(${-off*18}deg) scale(.72)`;b.style.opacity='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transform=target;b.style.opacity=String(Math.max(.3,1-Math.abs(off)*.18))}));b.dataset.positioned='1'}else b.style.transform=target;
+  if(!b){b=document.createElement('button');b.className='device-card';b.dataset.id=key;b.setAttribute('aria-label','Select '+d.name);if(productLink(d))b.title='Select authenticator. The product website is available in the details panel.';b.innerHTML=`<div class="vendor">${logo(d)}</div><div class="device-art" aria-hidden="true">${visual(d)}</div><span class="selection-card-mark" aria-hidden="true">✓</span><h3 title="${esc(d.fullName||d.description||d.name)}">${esc(d.name)}</h3><div class="type">${esc(d.type)}</div>${signals(d)}<div class="badges"><span class="badge fido">${d.fidoLevel?'FIDO '+esc(d.fidoLevel):'FIDO · Not reported'}</span>${hasSupplementaryEvidence(d)?'<span class="badge supplementary">Scoped evidence</span>':''}</div>`;b.onclick=e=>{if(e.shiftKey){e.preventDefault();if(e.detail<=1)toggleSelection(d);return}if(isCompactMobile()&&state.selected===key)openMobileDetails();else {select(key);focusRecord('card')}};b.ondblclick=e=>{if(!e.shiftKey&&performance.now()>=suppressClickUntil&&!isCompactMobile()){e.preventDefault();openRecordJson(d,'card')}};deck.append(b)}
+  clearTimeout(cardExitTimers.get(b));
+  cardExitTimers.delete(b);
+  b.classList.toggle('in-selection',!!safeAaguid(d)&&entraSelection.has(safeAaguid(d)));
+  b.classList.toggle('center',off===0);
+  b.tabIndex=off===0?0:-1;
+  b.style.zIndex=String(10-Math.abs(off));
+  b.style.opacity=String(1-Math.abs(off)*.18);
+  b.style.pointerEvents='auto';
+  b.style.transform=`translateX(calc(-50% + ${off*77}%)) rotateY(${-off*16}deg) scale(${1-Math.abs(off)*.12})`;
  }
- // Existing cards animate to their new positions; departing cards fade out before removal.
- Array.from(deck.children).filter(b=>!visible.has(b.dataset.id)).forEach(b=>{b.style.opacity='0';b.style.pointerEvents='none';b.tabIndex=-1;b.style.transform+=' scale(.8)';setTimeout(()=>{if(!visible.has(b.dataset.id))b.remove()},450)});
+ // A card that returns before its fade finishes keeps its DOM node and focus.
+ for(const card of deck.children){
+  if(visible.has(card.dataset.id)||cardExitTimers.has(card))continue;
+  card.style.opacity='0';
+  card.style.zIndex='0';
+  card.style.pointerEvents='none';
+  card.tabIndex=-1;
+  cardExitTimers.set(card,setTimeout(()=>card.remove(),550));
+ }
 }
-function openRecordJson(d,regionHint=null){if(!d||document.querySelector("dialog[open]"))return;const origin=document.activeElement;const region=regionHint||recordRegion(origin);if(d.id!==state.selected)select(d.id);openJsonExplorer(d.raw||d,region?{region,id:d.id}:null)}
-function renderRows(){let list=state.filtered.slice(state.page*pageSize,(state.page+1)*pageSize);$('rows').innerHTML=list.map(d=>`<tr tabindex="${d.id===state.selected?0:-1}" data-id="${esc(d.id)}" class="${d.id===state.selected?'active':''} ${safeAaguid(d)&&entraSelection.has(safeAaguid(d))?'in-selection':''}"><td><strong>${esc(d.name)}</strong>${safeAaguid(d)&&entraSelection.has(safeAaguid(d))?' <span class="row-selection-mark" aria-label="In selection">✓</span>':''}<br><small>${esc(d.vendor)}</small></td><td>${esc(d.type)}</td><td>${esc(d.fidoLevel||'Unknown')}</td><td>${esc(displayedFips(d))}</td><td>${date(d.updated)}</td></tr>`).join('');$('rows').querySelectorAll('tr').forEach(r=>{r.onclick=e=>{const d=state.all.find(x=>x.id===r.dataset.id);if(e.shiftKey){if(e.detail<=1)toggleSelection(d);return}if(d.id!==state.selected)trackMds('authenticator.opened');state.selected=d.id;renderDeck();renderDetail();$('rows').querySelectorAll('tr').forEach(x=>{x.classList.toggle('active',x===r);x.tabIndex=x===r?0:-1});saveWorkspace();focusRecord('row')};r.ondblclick=e=>{if(!e.shiftKey)openRecordJson(state.all.find(x=>x.id===r.dataset.id),'row')}});$('page-label').textContent=`Page ${state.page+1} of ${Math.max(1,Math.ceil(state.filtered.length/pageSize))}`;$('page-prev').disabled=state.page===0;$('page-next').disabled=(state.page+1)*pageSize>=state.filtered.length}
+function openRecordJson(d,regionHint=null){
+ if(!d||document.querySelector('dialog[open]'))return;
+ const region=regionHint||recordRegion(document.activeElement);
+ if(d.id!==state.selected)select(d.id);
+ openInspection(d,'base',region?{region,id:d.id}:null);
+}
+function renderRows(){let list=state.filtered.slice(state.page*pageSize,(state.page+1)*pageSize);$('rows').innerHTML=list.map(d=>`<tr tabindex="${d.id===state.selected?0:-1}" data-id="${esc(d.id)}" class="${d.id===state.selected?'active':''} ${safeAaguid(d)&&entraSelection.has(safeAaguid(d))?'in-selection':''}"><td><strong>${esc(d.name)}</strong>${safeAaguid(d)&&entraSelection.has(safeAaguid(d))?' <span class="row-selection-mark" aria-label="In selection">✓</span>':''}<br><small>${esc(d.vendor)}</small>${hasSupplementaryEvidence(d)?'<small class="row-supplementary">Scoped evidence</small>':''}</td><td>${esc(d.type)}</td><td>${esc(d.fidoLevel||'Not reported')}</td><td>${esc(displayedFips(d))}</td><td>${date(d.updated)}</td></tr>`).join('');$('rows').querySelectorAll('tr').forEach(r=>{r.onclick=e=>{const d=state.all.find(x=>x.id===r.dataset.id);if(e.shiftKey){if(e.detail<=1)toggleSelection(d);return}if(d.id!==state.selected)trackMds('authenticator.opened');state.selected=d.id;renderDeck();renderDetail();$('rows').querySelectorAll('tr').forEach(x=>{x.classList.toggle('active',x===r);x.tabIndex=x===r?0:-1});saveWorkspace();focusRecord('row')};r.ondblclick=e=>{if(!e.shiftKey)openRecordJson(state.all.find(x=>x.id===r.dataset.id),'row')}});$('page-label').textContent=`Page ${state.page+1} of ${Math.max(1,Math.ceil(state.filtered.length/pageSize))}`;$('page-prev').disabled=state.page===0;$('page-next').disabled=(state.page+1)*pageSize>=state.filtered.length}
 function row(k,v){return `<dl class="kv"><dt>${esc(k)}</dt><dd>${esc(v??'Not provided')}</dd></dl>`}
 function algorithmRow(d){return `<section class="algorithm-capability-card"><h3>Reported authentication algorithms</h3><p>${esc(algorithmDescription(d))}</p></section>`}
 // Prefer explicit CTAP transports; use MDS attachment hints only when absent.
@@ -305,10 +624,62 @@ function reportsCardNfc(d){
 }
 function deploymentNote(d){return reportsCardNfc(d)?`<details class="deployment-note"><summary><svg class="deployment-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 9a4 4 0 0 1 0 6M9 6a8 8 0 0 1 0 12M13 3a12 12 0 0 1 0 18"/><circle cx="2" cy="12" r=".7"/></svg><span>Using contactless cards<small>NFC reader requirements</small></span><svg class="deployment-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>If your computer does not have compatible built-in NFC support, an external FIDO2-compatible contactless reader may be required.</p><p>Check reader, card, operating system and browser compatibility before deployment.</p><p>Reader example: <a href="https://www.hidglobal.com/products/omnikey-se-plug" target="_blank" rel="noopener noreferrer">HID OMNIKEY SE Plug ↗</a></p></details>`:''}
 
-function renderDetail(){let d=state.all.find(d=>d.id===state.selected);if(!d){$('detail-content').innerHTML='<p>No authenticator selected.</p>';return}let tabs=['Overview','Capabilities','Certification','Metadata'];let content=state.tab==='Overview'?`<div class="detail-section"><h3>What it is</h3><p>${esc(d.description||'Metadata record for this authenticator. Further product information is not provided.')}</p></div><div class="detail-section"><h3>At a glance</h3>${row('Device type',d.type)}${row('Transports',(d.transports||[]).join(', ')||'Not provided')}${row('FIDO level',d.fidoLevel||'Not established')}${row('FIPS',displayedFips(d))}${row('Status',d.status||'Not reported')}</div>${deploymentNote(d)}${assurancePanel(d)}${verificationPanel(d)}`:state.tab==='Capabilities'?`<div class="detail-section"><h3>Authenticator capabilities</h3>${row('Protocols',(d.protocols||[]).join(', ')||'Not provided')}${row('Transports',(d.transports||[]).join(', ')||'Not provided')}${verificationPanel(d)}${algorithmRow(d)}${row('Key protection',pretty(d.keyProtection||[])||'Not provided')}${row('Attachment',d.type)}</div>`:state.tab==='Certification'?`<div class="detail-section"><h3>Certification and assurance</h3>${row('FIDO level',d.fidoLevel||'Not established')}${row('FIPS',displayedFips(d))}${row('MDS status',d.status||'Not reported')}${assurancePanel(d)}</div>`:`<div class="detail-section"><h3>Metadata identifiers</h3>${row('AAGUID',d.aaguid||'Not provided')}${row('Last status date',date(d.updated))}${row('Source',state.source==='sample'?'Illustrative sample':state.ingestionVerified?'FIDO MDS · signature and signer chain verified at ingestion':'FIDO MDS cached reference (signature validation pending)')}${row('BLOB serial',d.blobSerial||'Not provided')}${d.annotationProvenance?row('Presentation annotations',d.annotationProvenance.source):''}</div>`;
-$('detail-content').className='';$('detail-content').innerHTML=`<div class="detail-head"><h2>${esc(d.name)}</h2><div class="detail-identity"><div class="detail-manufacturer">${logo(d)||`<span class="vendor-unknown">${esc(d.vendor)}</span>`}</div><div class="detail-device-type">${esc(d.type)} authenticator</div></div>${productLink(d)?`<a class="product-page-link overview-product-link" href="${esc(productLink(d))}" target="_blank" rel="noopener noreferrer">Official product page ↗</a>`:''}</div><div class="hero-art" aria-hidden="true">${visual(d)}</div><div class="tabs">${tabs.map(t=>`<button data-tab="${t}" class="${state.tab===t?'active':''}">${t}</button>`).join('')}</div>${content}<div class="detail-actions"><button id="selection-toggle" title="Add or remove this authenticator from your current selection">${safeAaguid(d)&&entraSelection.has(safeAaguid(d))?'✓ In your selection':'+ Add to selection'}</button></div><details class="developer-actions" ${hoodOpen?'open':''}><summary>Under the hood</summary><div class="detail-actions"><button class="primary" id="view-raw">JSON Explorer</button><button id="copy-aaguid" ${safeAaguid(d)?'':'disabled'}>Copy AAGUID</button><button id="copy-link" ${safeAaguid(d)&&state.all.filter(x=>safeAaguid(x)===safeAaguid(d)).length===1?'':'disabled'}>↗ Copy authenticator link</button></div></details><p class="note">${state.source==='sample'?'Illustrative entries: no certification claims are verified.':state.ingestionVerified?'BLOB signature, signer chain and revocation checked at ingestion. The browser does not independently verify the BLOB or attestation chains. Do not use this viewer for authentication trust decisions.':'Metadata provided for exploration. Cryptographic signature and certificate-chain validation have not been completed; do not use this viewer for authentication trust decisions.'}</p>`;$('detail-content').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;renderDetail();saveWorkspace()});$('copy-aaguid').onclick=()=>copy(d.aaguid||'');const hood=$('detail-content').querySelector('.developer-actions');hood.addEventListener('toggle',()=>{if(hood.isConnected){hoodOpen=hood.open;saveWorkspace()}});$('copy-link').onclick=()=>{const u=new URL('/fido-mds-explorer/',location.origin);u.searchParams.set('aaguid',safeAaguid(d));copy(u.href)};$('selection-toggle').onclick=()=>toggleSelection(d);$('view-raw').onclick=()=>{openJsonExplorer(d.raw||d)}}
-async function copy(s,label='Copied'){const status=$('raw-dialog').open?$('json-copy-status'):$('workspace-status');try{await navigator.clipboard.writeText(s);status.textContent=label}catch{status.textContent='Clipboard unavailable. Select text and copy manually.'}}
-async function resync(){if(!confirm('Resync metadata from the FIDO service? Downloading and processing the full catalog may take time. The FIDO service may rate-limit downloads to once per hour. This prototype does not cryptographically verify the BLOB.'))return;$('loading').style.display='grid';progress(5,'Requesting FIDO MDS…');$('detail-content').className='skeleton';$('detail-content').innerHTML='<div class="shimmer sk-title"></div><div class="shimmer sk-image"></div><div class="shimmer sk-line"></div><div class="shimmer sk-line"></div>';try{let r=await fetch('/api/resync',{method:'POST'});let d=await r.json();if(!r.ok)throw Error(d.error||'Resync failed');progress(55,'Preparing new catalog…');await load('/fido-mds-explorer/data/catalog.json')}catch(e){$('loading').style.display='none';alert(e.message);renderDetail()}}
+const inspectionIcons={
+ base:'<path d="M12 22C6 19 4 16 4 11V6l8-4 8 4v5c0 5-2 8-8 11Z"/><path d="m9 12 2 2 4-5"/>',
+ enrichment:'<path d="m2 10 5-6h10l5 6H2Zm2 5h16m-14 5h12"/>',
+ json:'<path d="M9 3H7a2 2 0 0 0-2 2v4a3 3 0 0 1-3 3 3 3 0 0 1 3 3v4a2 2 0 0 0 2 2h2m6-18h2a2 2 0 0 1 2 2v4a3 3 0 0 0 3 3 3 3 0 0 0-3 3v4a2 2 0 0 1-2 2h-2"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+ link:'<path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1m2 6a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>'
+};
+function inspectionIcon(mode){
+ return `<svg class="inspection-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${inspectionIcons[mode]}</svg>`;
+}
+const inspectionTitle=mode=>mode==='base'?'Base metadata JSON':'Enrichment JSON';
+let inspectionMode='base';
+function inspectionPanel(d){
+ const isBase=inspectionMode==='base';
+ const snapshot=state.snapshotData, manifest=state.snapshotInfo?.complete||state.snapshotInfo?.proof;
+ const annotation=d.annotationProvenance, hasPublic=Boolean(activeSnapshot?.enrichment);
+ const hasEffective=Boolean(annotation||d.productName||d.tags?.length)||hasSupplementaryEvidence(d);
+ const heading=inspectionTitle(inspectionMode);
+ const lineage=isBase
+  ?(state.source==='sample'?'Illustrative source record.':activeSnapshot?.inspectionSha256?(state.ingestionVerified?'Public metadata projection derived from the verified FIDO MDS BLOB.':'Public metadata projection. Source signature verification is unavailable.'):state.ingestionVerified?'Derived from the verified FIDO MDS BLOB.':'Derived source metadata. Signature verification is unavailable.')
+  :(hasPublic?'Accepted public overlay records and effective presentation information are identified in the inspector.':hasEffective?'Effective presentation enrichment. The accepted overlay is held separately.':'No supplementary information has been contributed for this authenticator.');
+ const facts=isBase
+  ?[['Source',state.source==='sample'?'Illustrative sample':'FIDO Alliance Metadata Service'],['BLOB serial',snapshot?.blobSerial],['Verification',state.ingestionVerified?'Recorded at ingestion':null]]
+  :[['Attribution',hasPublic?'Reviewed public enrichment':annotation?.sourceFile?.filename||annotation?.source||null],['Snapshot enrichment revision',manifest?.enrichmentRevision]];
+ return `<div class="inspection-heading"><h3>${inspectionIcon(inspectionMode)}${heading}</h3>
+ <button class="inspection-open" id="${isBase?'view-raw':'view-enrichment'}" type="button" aria-label="View ${heading}" title="View ${heading}" aria-haspopup="dialog">${inspectionIcon('json')}</button></div>
+ <p>${esc(lineage)}</p>
+ <dl>${facts.filter(([,value])=>value!=null).map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;
+}
+function metadataInspection(d){
+ const title=mode=>mode==='base'?'Base metadata':'Enrichment';
+ const selector=(mode,source)=>`<button type="button" data-inspection="${mode}" aria-pressed="${mode===inspectionMode}" aria-controls="inspection-panel">${inspectionIcon(mode)}<strong>${title(mode)}</strong><span>${source}</span></button>`;
+ return `<div class="inspection-select" role="group" aria-label="Inspect metadata sources">${selector('base','FIDO MDS')}${selector('enrichment','MDS Explorer')}</div><section id="inspection-panel" class="inspection-panel" data-source="${inspectionMode}">${inspectionPanel(d)}</section>`;
+}
+function bindMetadataInspection(d){
+ const panel=$('inspection-panel');
+ const selectors=[...$('detail-content').querySelectorAll('[data-inspection]')];
+ const bindView=()=>{
+  const control=panel.querySelector('button');
+  control.onclick=()=>{
+   control.focus({preventScroll:true});
+   openInspection(d,inspectionMode,{element:control});
+  };
+ };
+ for(const button of selectors)button.onclick=()=>{
+  inspectionMode=button.dataset.inspection;
+  for(const option of selectors)option.setAttribute('aria-pressed',String(option===button));
+  panel.dataset.source=inspectionMode;
+  panel.innerHTML=inspectionPanel(d);
+  bindView();
+ };
+ bindView();
+}
+function renderDetail(){let d=state.all.find(d=>d.id===state.selected);if(!d){$('detail-content').innerHTML='<p>No authenticator selected.</p>';return}const annotation=reviewedAnnotation(d);let tabs=['Overview','Capabilities','Certification','Metadata'];let content=state.tab==='Overview'?`<div class="detail-section"><h3>What it is</h3><p>${esc(d.description||'Metadata record for this authenticator. Further product information is not provided.')}</p></div><div class="detail-section"><h3>At a glance</h3>${row('Device type',d.type)}${row('Transports',(d.transports||[]).join(', ')||'Not provided')}${row('FIDO level',d.fidoLevel||'Not reported')}${row('Catalog FIPS',displayedFips(d))}${row('Supplementary evidence',hasSupplementaryEvidence(d)?'See scope':'Not reported')}${row('Status',d.status||'Not reported')}</div>${deploymentNote(d)}${assurancePanel(d)}${verificationPanel(d)}`:state.tab==='Capabilities'?`<div class="detail-section"><h3>Authenticator capabilities</h3>${row('Protocols',(d.protocols||[]).join(', ')||'Not provided')}${row('Transports',(d.transports||[]).join(', ')||'Not provided')}${verificationPanel(d)}${algorithmRow(d)}${row('Key protection',pretty(d.keyProtection||[])||'Not provided')}${row('Attachment',d.type)}</div>`:state.tab==='Certification'?`<div class="detail-section"><h3>Certification and assurance</h3>${row('FIDO level',d.fidoLevel||'Not reported')}${row('Catalog FIPS',displayedFips(d))}${row('Supplementary evidence',hasSupplementaryEvidence(d)?'See scope':'Not reported')}${row('MDS status',d.status||'Not reported')}${assurancePanel(d)}`:`<div class="detail-section"><h3>Metadata identifiers</h3>${row('AAGUID',d.aaguid||'Not provided')}${row('Last status date',date(d.updated))}${row('Authoritative metadata source',state.source==='sample'?'Illustrative sample':'FIDO Alliance Metadata Service')}${row('Active source BLOB',state.snapshotData?.blobSerial?`BLOB ${state.snapshotData.blobSerial}`:'Not reported')}${row('External certification evidence',externalCertifications(d).length?'See Certification':'Not reported')}</div><div class="detail-section"><h3>Presentation enrichment</h3><p>${esc(enrichmentSummary(annotation)||(d.annotationProvenance?.sourceFile?.filename ? 'Reviewed contribution from '+d.annotationProvenance.sourceFile.filename+'.' : 'No enrichment fields recorded for this authenticator.'))}</p></div>`;
+$('detail-content').className='';$('detail-content').innerHTML=`<div class="detail-head"><h2>${esc(d.name)}</h2><div class="detail-identity"><div class="detail-manufacturer">${logo(d)||`<span class="vendor-unknown">${esc(d.vendor)}</span>`}</div><div class="detail-device-type">${esc(d.type)} authenticator</div></div>${productLink(d)?`<a class="product-page-link overview-product-link" href="${esc(productLink(d))}" target="_blank" rel="noopener noreferrer">Product website ↗</a>`:''}</div><div class="hero-art" aria-hidden="true">${visual(d)}</div><div class="tabs">${tabs.map(t=>`<button data-tab="${t}" aria-pressed="${state.tab===t}" class="${state.tab===t?'active':''}">${t}</button>`).join('')}</div>${content}<div class="detail-actions"><button id="selection-toggle" title="Add or remove this authenticator from your current selection">${safeAaguid(d)&&entraSelection.has(safeAaguid(d))?'✓ In your selection':'+ Add to selection'}</button></div><details class="developer-actions" ${hoodOpen?'open':''}><summary>Under the hood</summary>${metadataInspection(d)}<div class="inspection-copy"><button id="copy-aaguid" ${safeAaguid(d)?'':'disabled'}>${inspectionIcon('copy')}Copy AAGUID</button><button id="copy-link" ${safeAaguid(d)&&state.all.filter(x=>safeAaguid(x)===safeAaguid(d)).length===1?'':'disabled'}>${inspectionIcon('link')}Copy authenticator link</button></div><p id="detail-copy-status" class="copy-status" role="status"></p></details><p class="note">${state.source==='sample'?'Illustrative entries: no certification claims are verified.':state.ingestionVerified?'Source signature verification was recorded at ingestion. The browser does not independently verify the BLOB or attestation chains. Do not use this viewer for authentication trust decisions.':'Metadata provided for exploration. Cryptographic signature and certificate-chain validation have not been completed; do not use this viewer for authentication trust decisions.'}</p>`;$('detail-content').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;renderDetail();$('detail-content').querySelector('[data-tab][aria-pressed=true]').focus({preventScroll:true});saveWorkspace()});$('copy-aaguid').onclick=()=>copy(d.aaguid,'AAGUID copied','detail-copy-status');const hood=$('detail-content').querySelector('.developer-actions');hood.addEventListener('toggle',()=>{if(hood.isConnected){hoodOpen=hood.open;saveWorkspace()}});$('copy-link').onclick=()=>{const u=new URL('/fido-mds-explorer/',location.origin);u.searchParams.set('aaguid',safeAaguid(d));copy(u.href,'Authenticator link copied','detail-copy-status')};$('selection-toggle').onclick=()=>toggleSelection(d);bindMetadataInspection(d)}
+async function copy(s,label='Copied',statusId=null){const status=statusId?$(statusId):$('raw-dialog').open?$('json-copy-status'):$('workspace-status');try{await navigator.clipboard.writeText(s);status.textContent=label}catch{status.textContent='Could not copy. Clipboard access is unavailable.'}}
 function initialExplorerView(params){const explicit=params.get('view');if(['focus','hybrid'].includes(explicit))return explicit;try{const saved=localStorage.getItem('mds-view-preference');if(['focus','hybrid'].includes(saved))return saved}catch{}return window.matchMedia('(min-width:820px) and (min-height:600px)').matches?'hybrid':'focus'}
 function setExplorerView(view){state.view=view;document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===view;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))});$('stream').hidden=view!=='hybrid';$('stage').dataset.view=view;}
 const compactMedia=window.matchMedia('(max-width:700px)');
@@ -352,25 +723,24 @@ $('algorithm-filter').addEventListener('keydown',e=>{
  if(target){e.preventDefault();target.focus()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&document.body.classList.contains('mobile-detail-visible')){e.preventDefault();closeMobileDetails()}});
-$('search').addEventListener('input' ,()=>{state.page=0;apply();clearTimeout(searchTimer);if($('search').value.trim())searchTimer=setTimeout(()=>trackMds(state.filtered.length?'search.completed':'search.no_results'),700)});$('sort').onchange=apply;$('level').onchange=()=>{apply();trackMds('certification.filtered')};$('fips').onchange=apply;document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{trackMds('platform.filtered');state.type=b.dataset.type;document.querySelectorAll('[data-type]').forEach(x=>x.classList.toggle('active',x===b));state.page=0;apply()});document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{setExplorerView(b.dataset.view);try{localStorage.setItem('mds-view-preference',state.view)}catch{}renderDeck()});$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('shuffle').onclick=()=>{if(state.filtered.length)trackMds('shuffle.used');if(state.filtered.length)select(state.filtered[Math.floor(Math.random()*state.filtered.length)].id)};$('page-prev').onclick=()=>{state.page--;renderRows()};$('page-next').onclick=()=>{state.page++;renderRows()};$('resync').onclick=resync;$('import-blob').onclick=()=>$('blob-file').click();
+$('search').addEventListener('input' ,()=>{state.page=0;apply();clearTimeout(searchTimer);if($('search').value.trim())searchTimer=setTimeout(()=>trackMds(state.filtered.length?'search.completed':'search.no_results'),700)});$('sort').onchange=apply;$('level').onchange=()=>{apply();trackMds('certification.filtered')};$('fips').onchange=apply;document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{trackMds('platform.filtered');state.type=b.dataset.type;document.querySelectorAll('[data-type]').forEach(x=>x.classList.toggle('active',x===b));state.page=0;apply()});document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{setExplorerView(b.dataset.view);try{localStorage.setItem('mds-view-preference',state.view)}catch{}renderDeck()});$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('shuffle').onclick=()=>{if(state.filtered.length)trackMds('shuffle.used');if(state.filtered.length)select(state.filtered[Math.floor(Math.random()*state.filtered.length)].id)};$('page-prev').onclick=()=>{state.page--;renderRows()};$('page-next').onclick=()=>{state.page++;renderRows()};
 // Static deployments (including GitHub Pages) have no writable Python API.
-// Keep the local server workflows intact, but don't expose broken actions publicly.
+// Snapshot changes are managed through the validated Online importer.
 const isStaticDeployment = true; // Zola/GitHub Pages distribution has no write API
 if(isStaticDeployment){
   for(const id of ['resync','import-blob']){
     const button=$(id);button.disabled=true;
     button.setAttribute('aria-disabled','true');
-    button.title='Available in the local Python-server edition. Public static hosting uses the bundled MDS catalog; updates require publishing a refreshed catalog.';
+    button.title='Public static hosting uses an approved catalog snapshot.';
   }
-  const syncNote=document.createElement('a');
+  const syncNote=document.createElement('button');
   syncNote.className='static-cache-note';
-  syncNote.href='https://fidoalliance.org/metadata/';
-  syncNote.target='_blank';
-  syncNote.rel='noopener noreferrer';
-  syncNote.textContent='About the data ↗';
+  syncNote.type='button';syncNote.id='about-data-open';syncNote.setAttribute('aria-haspopup','dialog');syncNote.setAttribute('aria-label','About MDS Explorer');syncNote.setAttribute('aria-controls','about-data-dialog');
+  syncNote.textContent='About the data';syncNote.onclick=()=>{if(state.snapshotData&&state.snapshotSource)renderAboutData(state.snapshotData,state.snapshotSource);else $('about-data-content').innerHTML='<p role="status">Loading the active snapshot evidence…</p>';$('about-data-status').textContent='';$('about-data-content').scrollTop=0;$('about-data-dialog').showModal()};
   $('sync-time').insertAdjacentElement('afterend',syncNote);
 }
-$('blob-file').onchange=importBlob;$('close-raw').onclick=()=>$('raw-dialog').close();$('copy-raw').onclick=()=>copy(JSON.stringify(jsonData,null,2));let hybridPendingG=false;
+$('about-data-close').onclick=()=>$('about-data-dialog').close();$('about-data-dialog').addEventListener('click',event=>{if(event.target===$('about-data-dialog'))$('about-data-dialog').close()});
+$('close-raw').onclick=()=>$('raw-dialog').close();$('copy-raw').onclick=()=>copy(JSON.stringify(jsonData,null,2),'Full JSON copied');let hybridPendingG=false;
 // Commit live search without trapping Vim navigation in the input.
 $('search').addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.isComposing||e.keyCode===229||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
@@ -434,14 +804,6 @@ window.addEventListener('pointercancel',e=>{if(gesture?.id===e.pointerId)gesture
 window.addEventListener('blur',()=>{gesture=null;});
 gestureDeck.addEventListener('dragstart',e=>e.preventDefault());
 gestureDeck.addEventListener('click',e=>{if(e.detail&&performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
-load().catch(e=>{progress(0,'Unable to load: '+e.message);$('load-message').textContent+=' · Check README for local server instructions.'});
-
-async function importBlob(e){let file=e.target.files?.[0];if(!file)return;
- $('loading').style.display='grid';progress(12,'Importing local MDS BLOB…');
- try{let raw=await file.text();progress(40,'Normalizing metadata…');let r=await fetch('/api/import',{method:'POST',headers:{'Content-Type':'application/jwt'},body:raw});let result=await r.json();if(!r.ok)throw Error(result.error||'Import failed');await load('/fido-mds-explorer/data/catalog.json')}
- catch(err){$('loading').style.display='none';alert(err.message);renderDetail()}finally{e.target.value=''}
-}
-
 
 function safeAaguid(d){return /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(d?.aaguid||'')?d.aaguid.toLowerCase():null}
 function entraItems(){return [...entraSelection.values()].sort((a,b)=>a.name.localeCompare(b.name))}
@@ -453,7 +815,7 @@ function exportDestination(){return document.querySelector('input[name="export-d
 function exportFormat(){return exportDestination()==='entra'?'graph':$('entra-format').value}
 function renderEntra(){const items=entraItems(),ids=items.map(safeAaguid).filter(Boolean);$('entra-count').textContent=items.length+' selected authenticator'+(items.length===1?'':'s');$('entra-items').innerHTML=items.length?items.map(d=>`<div class="entra-item"><div><strong>${esc(d.name)}</strong><small>${esc(d.vendor)} · ${esc(d.aaguid)}</small></div><button data-remove="${esc(safeAaguid(d))}" aria-label="Remove ${esc(d.name)}">Remove</button></div>`).join(''):'<p>No valid AAGUIDs selected.</p>';$('entra-items').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{entraSelection.delete(b.dataset.remove);renderEntra();refreshSelection()});const generic=exportDestination()==='generic';$('generic-format-wrap').hidden=!generic;$('export-caution').innerHTML=generic?'<strong>Portable inventory only:</strong> This export is a reference template, not a ready-to-import configuration. Your identity provider may require changes to field names, structure, supported restrictions, or additional values. Review and adapt it before use. MDS records do not guarantee registration compatibility.':'<strong>Review before applying:</strong> Graph preview is an illustrative fragment, not a complete request body. Read the existing passkey profile and merge AAGUIDs; never overwrite other profiles or restrictions. MDS presence does not establish Entra registration compatibility. AAGUIDs restrict authenticator models, not individual devices.';const format=exportFormat();$('entra-preview').textContent=format==='graph'?JSON.stringify(entraGraph(),null,2):format==='json'?JSON.stringify(entraPayload(),null,2):ids.join('\n');$('entra-copy').disabled=$('entra-download').disabled=!ids.length}
 
-$('entra-close').onclick=()=>$('entra-dialog').close();$('entra-format').onchange=renderEntra;document.querySelectorAll('input[name="export-destination"]').forEach(el=>el.onchange=renderEntra);$('entra-copy').onclick=()=>copy($('entra-preview').textContent);$('entra-download').onclick=()=>{trackMds('reference.exported');const f=exportFormat();entraDownload((f==='graph'?'entra-passkey-graph-preview':'fido-aaguids-'+f)+(f==='txt'?'.txt':'.json'),$('entra-preview').textContent,f==='txt'?'text/plain':'application/json')};$('entra-clear').onclick=()=>{entraSelection.clear();renderEntra();refreshSelection()};
+$('entra-close').onclick=()=>$('entra-dialog').close();$('entra-format').onchange=renderEntra;document.querySelectorAll('input[name="export-destination"]').forEach(el=>el.onchange=renderEntra);$('entra-copy').onclick=()=>copy($('entra-preview').textContent,'Export copied','entra-copy-status');$('entra-download').onclick=()=>{trackMds('reference.exported');const f=exportFormat();entraDownload((f==='graph'?'entra-passkey-graph-preview':'fido-aaguids-'+f)+(f==='txt'?'.txt':'.json'),$('entra-preview').textContent,f==='txt'?'text/plain':'application/json')};$('entra-clear').onclick=()=>{entraSelection.clear();renderEntra();refreshSelection()};
 
 // Session-only selection workspace: named groups and non-destructive exports.
 function renderSelectionUI(){
@@ -503,30 +865,92 @@ function jsonRender(){
 }
 function jsonFocus(id){if(id===undefined||id===null)return;jsonReveal(id);jsonActive=id;jsonRender();revealInPane($('json-tree').querySelector('.json-active'),$('json-tree'))}
 function jsonStepMatch(step){if(!jsonMatches.length)return;let at=jsonMatches.indexOf(jsonActive);jsonMatchIndex=at>=0?at:jsonMatchIndex;jsonMatchIndex=(jsonMatchIndex+step+jsonMatches.length)%jsonMatches.length;jsonFocus(jsonMatches[jsonMatchIndex])}
-function setJsonMode(mode){
- const raw=mode==='raw';
- $('json-tree').hidden=raw;$('json-raw').hidden=!raw;$('json-toolbar').hidden=raw;
- $('json-path').hidden=raw;$('copy-path').hidden=raw;$('copy-value').hidden=raw;
+function setJsonMode(mode,focus=true){
+ const raw=mode==='raw', none=jsonData===null, empty=!raw&&none;
+ $('json-empty').hidden=!empty;$('json-null').hidden=!(raw&&none);
+ $('json-tree').hidden=raw||empty;$('json-raw').hidden=!raw||none;$('json-toolbar').hidden=raw||empty;
+ $('json-path').hidden=raw||empty;$('copy-path').hidden=raw||empty;$('copy-value').hidden=raw||empty;
+ $('copy-raw').hidden=none;document.querySelector('.json-footer').hidden=none;
+ $('json-help').hidden=none;
  $('json-help').textContent=raw?'Raw JSON · read-only · select text or copy the complete document · Esc/q closes':'j/k move · h/l collapse/expand · Enter toggle · / or s search · n/N matches · g/G first/last · y value · Y node · p path · Esc back/close · q close';
  $('json-view-tree').classList.toggle('active',!raw);$('json-view-raw').classList.toggle('active',raw);
  $('json-view-tree').setAttribute('aria-pressed',String(!raw));$('json-view-raw').setAttribute('aria-pressed',String(raw));
- (raw?$('json-raw'):$('json-tree')).focus({preventScroll:true});
+ if(focus)(raw?(none?$('json-null'):$('json-raw')):empty?$('json-empty'):$('json-tree')).focus({preventScroll:true});
 }
 $('json-view-tree').onclick=()=>setJsonMode('tree');
 $('json-view-raw').onclick=()=>setJsonMode('raw');
 let jsonReturnFocus=null;
-$('raw-dialog').addEventListener('close',()=>{const saved=jsonReturnFocus;jsonReturnFocus=null;if(!saved)return;if(saved.region&&state.selected===saved.id&&focusRecord(saved.region==='row'&&state.view!=='hybrid'?'card':saved.region))return;if(saved.element?.isConnected&&saved.element.getClientRects().length)saved.element.focus({preventScroll:true});else focusRecord('card')});
-function openJsonExplorer(data,origin=null){jsonReturnFocus=origin||{element:document.activeElement};jsonData=data;jsonNodes=[];jsonCollapsed=new Set();jsonBuild(data);jsonActive=0;jsonMatchIndex=-1;$('json-search').value='';$('json-copy-status').textContent='';$('json-raw').textContent=JSON.stringify(data,null,2);jsonRender();$('raw-dialog').showModal();$('json-tree').scrollTop=0;$('json-raw').scrollTop=0;setJsonMode('tree')}
+$('raw-dialog').addEventListener('close',()=>{const saved=jsonReturnFocus;jsonReturnFocus=null;jsonInspection=null;if(!saved)return;if(saved.region&&state.selected===saved.id&&focusRecord(saved.region==='row'&&state.view!=='hybrid'?'card':saved.region))return;if(saved.element?.isConnected&&saved.element.getClientRects().length)saved.element.focus({preventScroll:true});else focusRecord('card')});
+let jsonInspection=null;
+const jsonSourceButtons=[...document.querySelectorAll('[data-json-source]')];
+function setJsonDocument(data){
+ jsonData=data;
+ jsonNodes=[];
+ jsonBuild(data);
+ jsonCollapsed=new Set(jsonNodes.filter(node=>node.depth===1&&node.children.length).map(node=>node.id));
+ jsonActive=0;
+ jsonMatchIndex=-1;
+ $('json-search').value='';
+ $('json-copy-status').textContent='';
+ $('json-raw').textContent=JSON.stringify(data,null,2);
+ jsonRender();
+ $('json-tree').scrollTop=0;
+ $('json-raw').scrollTop=0;
+}
+async function showInspectionSource(mode){
+ const request={record:jsonInspection.record,snapshot:activeSnapshot};
+ jsonInspection=request;
+ $('json-dialog-title').textContent=inspectionTitle(mode);
+ for(const button of jsonSourceButtons)button.setAttribute('aria-pressed',String(button.dataset.jsonSource===mode));
+ $('json-document').hidden=true;
+ const status=$('json-source-status');
+ status.textContent='Loading record…';
+ status.hidden=false;
+ try{
+  const data=await inspectionRecord(request.record,mode,request.snapshot);
+  if(jsonInspection!==request||!$('raw-dialog').open)return;
+  if(request.snapshot!==activeSnapshot)throw Error('The active catalog changed. Reopen the inspector.');
+  if(data==null&&mode==='base'){
+   status.textContent='Base metadata is unavailable for this authenticator.';
+   return;
+  }
+  setJsonDocument(data);
+  setJsonMode($('json-view-raw').getAttribute('aria-pressed')==='true'?'raw':'tree',false);
+  $('json-document').hidden=false;
+  status.hidden=mode==='base'||data===null;
+  if(mode==='enrichment'&&data!==null)status.textContent=data.representation==='Effective presentation enrichment'
+   ?'Effective presentation enrichment. The accepted overlay is held separately.'
+   :'Record from the accepted public overlay.';
+ }catch(error){
+  if(jsonInspection!==request||!$('raw-dialog').open)return;
+  if(request.snapshot===activeSnapshot&&!request.snapshot?.completeIntegrityChecked&&state.snapshotInfo){
+   state.snapshotInfo.completeIntegrityError=request.snapshot?.inspectionSha256?'Public inspection integrity could not be confirmed.':'Complete catalog integrity could not be confirmed.';
+  }
+  status.textContent='Record unavailable. '+error.message;
+ }
+}
+function openInspection(record,mode,origin=null){
+ const dialog=$('raw-dialog');
+ if(dialog.open)return;
+ jsonReturnFocus=origin||{element:document.activeElement};
+ jsonInspection={record};
+ $('json-document').hidden=true;
+ dialog.showModal();
+ setJsonMode('tree');
+ showInspectionSource(mode);
+ jsonSourceButtons.find(button=>button.dataset.jsonSource===mode).focus({preventScroll:true});
+}
+for(const button of jsonSourceButtons)button.onclick=()=>showInspectionSource(button.dataset.jsonSource);
 $('json-search').addEventListener('input',()=>{jsonMatchIndex=-1;jsonRender();if(jsonMatches.length)jsonFocus(jsonMatches[0])});
 $('json-next').onclick=()=>jsonStepMatch(1);$('json-prev').onclick=()=>jsonStepMatch(-1);
 $('json-expand').onclick=()=>{jsonCollapsed.clear();jsonRender()};
 $('json-collapse').onclick=()=>{jsonCollapsed=new Set(jsonNodes.filter(n=>n.children.length&&n.id!==0).map(n=>n.id));jsonActive=0;jsonRender()};
-$('copy-path').onclick=()=>copy(jsonNodes[jsonActive]?.path||'$');
-$('copy-value').onclick=()=>copy(JSON.stringify(jsonNodes[jsonActive]?.value,null,2));
+$('copy-path').onclick=()=>copy(jsonNodes[jsonActive]?.path||'$','Path copied');
+$('copy-value').onclick=()=>copy(JSON.stringify(jsonNodes[jsonActive]?.value,null,2),'Value copied');
 $('raw-dialog').addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.defaultPrevented)return;
  if(e.key==='q'&&!e.target.closest('input,textarea,select,[contenteditable]')){e.preventDefault();e.stopPropagation();$('raw-dialog').close();return}
- if(!$('json-raw').hidden)return;
+ if($('json-document').hidden||$('json-tree').hidden)return;
  if(e.key==='Escape'&&e.target===$('json-search')){e.preventDefault();e.stopPropagation();$('json-tree').focus({preventScroll:true});return}
  if(e.key==='Escape')return;
  if(e.target===$('json-search')){if(e.key==='Enter'){e.preventDefault();if(jsonMatches.length&&!jsonMatches.includes(jsonActive))jsonFocus(jsonMatches[0]);$('json-tree').focus({preventScroll:true})}return}
@@ -576,3 +1000,5 @@ guideSearch.oninput=()=>{const q=guideSearch.value.trim().toLowerCase();guide.qu
 $('guide-expand').onclick=()=>guideTopics().forEach(t=>t.open=true);
 $('guide-collapse').onclick=()=>guideTopics().forEach(t=>t.open=false);
 guide.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;const topics=guideTopics();if(e.target===guideSearch){if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();e.stopPropagation();guideFocus(0)}return}if(e.target.closest('input,textarea,select'))return;const current=topics.findIndex(t=>t.contains(e.target));if(current>=0)guideIndex=current;let handled=true;switch(e.key){case '/':case 's':guideSearch.focus();break;case 'j':case 'ArrowDown':case 'n':guideFocus(guideIndex+1);break;case 'k':case 'ArrowUp':case 'N':guideFocus(guideIndex-1);break;case 'g':guideFocus(0);break;case 'G':guideFocus(topics.length-1);break;case 'h':if(topics[guideIndex])topics[guideIndex].open=false;break;case 'l':if(topics[guideIndex])topics[guideIndex].open=true;break;default:handled=false}if(handled){e.preventDefault();e.stopPropagation()}});
+
+load().catch(e=>{progress(0,'Unable to load: '+e.message);$('load-message').textContent+=' · Check README for local server instructions.'});
