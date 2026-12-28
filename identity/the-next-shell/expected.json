@@ -1,0 +1,83 @@
+{
+  "inherited": {
+    "business actions reachable": [
+      "issue-refund",
+      "read-customers",
+      "replace-images"
+    ],
+    "designed actions reachable": [
+      "publish-order",
+      "read-catalogue"
+    ],
+    "identities taken": [
+      "deploy-bot",
+      "payments-key"
+    ],
+    "still live after": {
+      "none": [
+        "deploy-bot",
+        "execution",
+        "order-service",
+        "payments-key"
+      ],
+      "patch": [
+        "deploy-bot",
+        "order-service",
+        "payments-key"
+      ],
+      "patch and revoke the service": [
+        "deploy-bot",
+        "payments-key"
+      ],
+      "patch and revoke everything exposed": []
+    }
+  },
+  "drifted": {
+    "business actions reachable": [],
+    "designed actions reachable": [
+      "publish-order",
+      "read-catalogue"
+    ],
+    "identities taken": [
+      "deploy-bot",
+      "payments-key"
+    ],
+    "still live after": {
+      "none": [
+        "deploy-bot",
+        "execution",
+        "order-service",
+        "payments-key"
+      ],
+      "patch": [
+        "deploy-bot",
+        "order-service",
+        "payments-key"
+      ],
+      "patch and revoke the service": [
+        "deploy-bot",
+        "payments-key"
+      ],
+      "patch and revoke everything exposed": []
+    }
+  },
+  "contained": {
+    "business actions reachable": [],
+    "designed actions reachable": [
+      "publish-order",
+      "read-catalogue"
+    ],
+    "identities taken": [],
+    "still live after": {
+      "none": [
+        "execution",
+        "order-service"
+      ],
+      "patch": [
+        "order-service"
+      ],
+      "patch and revoke the service": [],
+      "patch and revoke everything exposed": []
+    }
+  }
+}

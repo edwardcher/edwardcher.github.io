@@ -118,13 +118,25 @@
         <loc>https://edwardcher.online/identity/password-is-a-vulnerability/</loc>
     </url>
     <url>
+        <loc>https://edwardcher.online/identity/patching-in-the-age-of-agentic-attacks/</loc>
+    </url>
+    <url>
         <loc>https://edwardcher.online/identity/security-key-enrollment-browser-ux/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/identity/security/</loc>
     </url>
     <url>
         <loc>https://edwardcher.online/identity/strategy/</loc>
     </url>
     <url>
+        <loc>https://edwardcher.online/identity/the-case-for-smart-cards/</loc>
+    </url>
+    <url>
         <loc>https://edwardcher.online/identity/the-cost-of-doing-nothing/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/identity/the-next-shell/</loc>
     </url>
     <url>
         <loc>https://edwardcher.online/identity/who-authenticates-the-agent/</loc>
@@ -152,5 +164,22 @@
     </url>
     <url>
         <loc>https://edwardcher.online/signing/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/toolbox/arsenal-cli/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/toolbox/keyunfold-cli/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/workbench/arsenal/</loc>
+        <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/workbench/keyunfold/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/workbench/unfolding-the-smart-card/</loc>
+        <lastmod>2026-12-29</lastmod>
     </url>
 </urlset>

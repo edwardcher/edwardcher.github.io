@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="The race for execution. The fight for containment.">
+  
+  
+  
+  <link rel="canonical" href="https://edwardcher.online/identity/the-next-shell/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Edwardcher">
+  <meta property="og:title" content="The Next Shell | Edwardcher">
+  <meta property="og:description" content="The race for execution. The fight for containment.">
+  <meta property="og:url" content="https://edwardcher.online/identity/the-next-shell/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Next Shell | Edwardcher">
+  <meta name="twitter:description" content="The race for execution. The fight for containment.">
+  
+  
+  <script type="application/ld+json">{
+    "@context":"https://schema.org", "@type":"BlogPosting",
+    "@id":"https://edwardcher.online/identity/the-next-shell/#article",
+    "headline":"The Next Shell",
+    "description":"The race for execution. The fight for containment.",
+    "url":"https://edwardcher.online/identity/the-next-shell/",
+    
+    "author":{"@id":"https://edwardcher.online/#person"},
+    "publisher":{"@id":"https://edwardcher.online/#person"},
+    "isPartOf":{"@id":"https://edwardcher.online/#website"}
+  }</script>
+  
+  <meta name="theme-color" content="#0a0f12">
+  <title>The Next Shell | Edwardcher</title>
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=302">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
+  
+  
+  <link rel="alternate" type="application/atom+xml" title="Edwardcher — Security" href="https://edwardcher.online/identity/security/atom.xml">
+  
+  
+  <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=125">
+  <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=342">
+<link rel="stylesheet" href="/css/site-search.css?v=3">
+<link rel="stylesheet" href="/css/signature-focus.css?v=279">
+
+<link rel="icon" href="/favicon.ico?v=219" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png?v=219"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=219"><link rel="icon" href="/favicon.svg?v=219" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=219"><link rel="stylesheet" href="/css/trust-current.css?v=331"><link rel="stylesheet" href="/css/publication-cover.css?v=317"></head>
+<body id="site-top">
+<header class="ec-shell"><div class="wrap nav">
+  <a class="brand ec-brand" href="/" aria-label="Edwardcher Online home"><span class="ec-wordmark">&gt; Edwardcher™<span aria-hidden="true">▌</span></span><small>Strategic thinking. Pragmatic engineering.</small></a>
+  
+<button type="button" data-site-search aria-label="Search website" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="ss-key">/</span></button><nav class="ec-platforms" aria-label="Edwardcher platforms"><a href="/" aria-current="page"><strong>Online</strong></a><a href="/systems/"><strong>Systems</strong></a></nav></div></header>
+<main class="wrap">
+
+
+
+
+<article class="post-page article-reading trust-current-article has-article-outline" data-focus-reader data-series="Security">
+<div class="trust-rail" aria-hidden="true"><span class="trust-pulse"></span></div><script defer src="/js/trust-current.js?v=271"></script>
+
+
+
+
+<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/security/">← Security</a><a href="/">Home</a></nav>
+
+<div class="post-meta article-topics">
+<span class="article-topic">Remote Code Execution</span><span class="article-topic">Containment</span><span class="article-topic">Incident Response</span><span class="article-topic">Workload Identity</span>
+
+</div>
+
+
+<h1 class="cover-title">The Next Shell</h1>
+
+
+<figure class="publication-cover"><span class="editorial-cover" data-cover-series="Security">
+<span class="cover-series">Security</span>
+<span class="cover-headline">The Next Shell</span>
+<svg class="cover-symbol" viewBox="0 0 300 238" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="33" width="245" height="165" rx="14" stroke="currentColor" stroke-width="4" fill="#0a0506"/><path d="M22 68h245M43 51h1M56 51h1M69 51h1" stroke="currentColor" stroke-width="4"/><path d="m54 102 32 28-32 28m48 0h48" stroke="currentColor" stroke-width="7"/><path d="M188 83v104" stroke="#eab96b" stroke-dasharray="6 8" stroke-width="3"/><path d="M148 130h88m-13-13 13 13-13 13" stroke="#eab96b" stroke-width="4"/></svg></span>
+</figure>
+
+<p class="summary">The race for execution. The fight for containment.</p>
+
+<link rel="stylesheet" href="/css/security-article.css?v=1">
+
+
+
+<link rel="stylesheet" href="/css/flagship.css?v=324">
+<script defer src="/js/editorial-consolidation.js?v=299"></script>
+
+<link rel="stylesheet" href="/css/article-outline.css?v=2"><link rel="stylesheet" href="/css/article-panels.css?v=1"><script defer src="/js/article-outline.js?v=2"></script>
+
+<div class="ec-article-layout ec-article-layout--outlined"><nav class="ec-article-outline" aria-label="On this page">
+  <details class="ec-article-outline__details">
+    <summary class="ec-article-outline__title">On this page</summary>
+      <ol>
+      
+      
+        <li><a href="#the-patch-is-not-your-first-line-of-defence">The patch is not your first line of defence</a>
+        
+        </li>
+      
+        <li><a href="#the-names-change-the-boundary-does-not">The names change. The boundary does not.</a>
+        
+        </li>
+      
+        <li><a href="#five-clocks">Five clocks</a>
+        
+        </li>
+      
+        <li><a href="#model-map-what-the-attacker-inherits">MODEL_ / Map what the attacker inherits</a>
+        
+        </li>
+      
+        <li><a href="#lab-one-shell-three-architectures">LAB_ / One shell, three architectures</a>
+        
+        </li>
+      
+        <li><a href="#make-the-compromise-smaller">Make the compromise smaller</a>
+        
+        </li>
+      
+        <li><a href="#impact-approve-the-first-hour-before-you-need-it">IMPACT_ / Approve the first hour before you need it</a>
+        
+        </li>
+      
+        <li><a href="#checkpoint-known-contained-fixed-recovered">CHECKPOINT_ / Known. Contained. Fixed. Recovered.</a>
+        
+        </li>
+      
+        <li><a href="#the-next-one">The next one</a>
+        
+        </li>
+      
+        <li><a href="#evidence-disclosure-register-and-research-notes">EVIDENCE_ / Disclosure register and research notes</a>
+        
+        </li>
+      
+      </ol>
+  </details>
+</nav>
+<div class="post-body ec-article-body"><h2 id="the-patch-is-not-your-first-line-of-defence">The patch is not your first line of defence</h2>
+<p>The notification arrives at 08:00. Critical remote code execution, in a runtime your company uses. A patch is available. The developers ask which version. Operations asks whether it can restart. The CISO asks the question that hurts: are they already in?</p>
+<p>The board asks another. <strong>Can the business still operate?</strong></p>
+<p>A patch closes the door. It does nothing about whoever has already walked through it, or about the credentials they picked up on the way. If the compromised process can read customer records, deploy software or move money, then so can the attacker, and the patch arrives too late to change that.</p>
+<blockquote>
+<p>The shell is not the prize. The authority behind it is.</p>
+</blockquote>
+<p>So forget the nickname. Follow the input to the vulnerable component, the component to the process that runs it, and that process to everything the business has trusted it to do. That last step decides how bad the day gets, and it is the only one you fully control before the advisory is written.</p>
+<h2 id="the-names-change-the-boundary-does-not">The names change. The boundary does not.</h2>
+<p>Shellshock was the warning in 2014: data that Bash would run as commands. Since 2021 the name has moved through mail servers, logging libraries, web frameworks and language runtimes.</p>
+<figure class="security-figure "><div class="figure-title">The shell disclosure timeline</div><div class="figure-subtitle">2020–2026 · 10 selected case families / chains</div><div class="cohort-row"><span class="cohort-year">2020</span><div class="cohort-blocks" aria-label="0 selected cases"><span class=cohort-none>—</span></div><span class="cohort-label">No selected case</span></div><div class="cohort-row"><span class="cohort-year">2021</span><div class="cohort-blocks" aria-label="2 selected cases"><i aria-hidden="true"></i><i aria-hidden="true"></i></div><span class="cohort-label">ProxyShell · Log4Shell</span></div><div class="cohort-row"><span class="cohort-year">2022</span><div class="cohort-blocks" aria-label="4 selected cases"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div><span class="cohort-label">Spring4Shell · ProxyNotShell · Text4Shell · TabShell</span></div><div class="cohort-row"><span class="cohort-year">2023</span><div class="cohort-blocks" aria-label="0 selected cases"><span class=cohort-none>—</span></div><span class="cohort-label">No selected case</span></div><div class="cohort-row"><span class="cohort-year">2024</span><div class="cohort-blocks" aria-label="0 selected cases"><span class=cohort-none>—</span></div><span class="cohort-label">No selected case</span></div><div class="cohort-row"><span class="cohort-year">2025</span><div class="cohort-blocks" aria-label="1 selected cases"><i aria-hidden="true"></i></div><span class="cohort-label">React2Shell</span></div><div class="cohort-row latest"><span class="cohort-year">2026</span><div class="cohort-blocks" aria-label="3 selected cases"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div><span class="cohort-label">PHP2Shell · Brotli decoder · Java4Shell</span></div><figcaption>Each red block represents one selected case family, not one CVE, breach or exploit. No selection is not zero vulnerabilities. TabShell is dated to December 2022 research; naming coverage followed in January 2023. Full source register below.</figcaption></figure>
+<p>Ten families chosen because of their names cannot show that attacks are speeding up. They do show how many layers can hand an attacker execution: the server, the library, the framework and the runtime beneath it.</p>
+<p><strong>2021–22: code you inherited.</strong> ProxyShell and ProxyNotShell broke the Exchange server boundary. Log4Shell, Spring4Shell and Text4Shell turned libraries that nobody thought about into execution paths. When Microsoft offered a rewrite rule as a stopgap for ProxyNotShell, attackers found a route around it.</p>
+<p><strong>December 2025: the framework.</strong> React2Shell (CVE-2025-55182) allowed execution through server-side decoding, even in applications whose developers had written no Server Functions themselves.</p>
+<p><strong>October–November 2026: the runtime.</strong> PHP2Shell corrupts memory in the PHP engine. The Brotli flaw sits in a native decoder shipped inside many products. Java4Shell reaches the hardware-accelerated Base64 code in certain OpenJDK builds. “Our Java is memory-safe” is no answer when the fault is beneath Java.</p>
+<figure class="security-figure "><div class="figure-title">Five names. One decoder flaw.</div><div class="figure-subtitle">October 2026 · deduplicate by canonical identity</div><div class="alias-flow"><div class="alias-list"><span>Node2Shell</span><span>HTTP2Shell</span><span>Python2Shell</span><span>Broccoli2Shell</span><span>Brotli2Shell</span></div><div class="alias-arrow" aria-hidden="true">→</div><div class="alias-root"><code>CVE-2026-111497</code><b>Brotli decoder</b><span>Many downstream exposures</span></div></div><figcaption>Alias evidence: <a href="https://research.jfrog.com/post/brotli2shell-beyond-node2shell-and-http2shell/">JFrog</a> and <a href="https://github.com/OrnisLab/2shell-advisories/blob/main/README.md">OrnisLab</a>. The same root vulnerability can require different downstream remediations.</figcaption></figure>
+<p>One flaw arrived under five names. Teams that track names will open five tickets and still miss the copy inside an appliance. Track the CVE, then find every running copy.</p>
+<h2 id="five-clocks">Five clocks</h2>
+<p>Security reports often blur several different measurements into “attackers are getting faster”. Keep them apart, because each one asks for a different defence.</p>
+<table><thead><tr><th>Clock</th><th>What the evidence says</th><th>What it means for you</th></tr></thead><tbody>
+<tr><td>Disclosure</td><td>How often flaws like these are announced. The timeline above is a selection, so it gives no rate</td><td>Expect another one. Do not forecast from names</td></tr>
+<tr><td>Public exploit</td><td>A median of 7 days after disclosure, in the 2023 cases where the exploit came before the attacks (Mandiant)</td><td>Exploit code is a poor alarm. Mandiant found no correlation between its release and the start of exploitation</td></tr>
+<tr><td>Observed exploitation</td><td>An estimated average of 7 days <em>before</em> the patch in 2025 (Mandiant)</td><td>For the flaws that matter most, you may be breached before you can patch</td></tr>
+<tr><td>Remediation</td><td>55 days for organisations to fix half of the known exploited vulnerabilities once patches exist (Verizon, 2024)</td><td>Patching is measured in weeks</td></tr>
+<tr><td>Effective containment</td><td>No comparable public figure that I could find</td><td>Measure your own</td></tr>
+</tbody></table>
+<figure class="security-figure "><div class="figure-title">When exploitation precedes the patch</div><div class="figure-subtitle">Mean days relative to patch availability · selected Mandiant analyses</div><div class="tte-row"><span>2018–19</span><div class="tte-track" aria-hidden="true"><i style="left:12.5%;width:78.75%"></i></div><span class="tte-value">+63</span></div><div class="tte-row"><span>2020–early 2021</span><div class="tte-track" aria-hidden="true"><i style="left:12.5%;width:55.0%"></i></div><span class="tte-value">+44</span></div><div class="tte-row"><span>2021–22</span><div class="tte-track" aria-hidden="true"><i style="left:12.5%;width:40.0%"></i></div><span class="tte-value">+32</span></div><div class="tte-row"><span>2023</span><div class="tte-track" aria-hidden="true"><i style="left:12.5%;width:6.25%"></i></div><span class="tte-value">+5*</span></div><div class="tte-row neg"><span>2024</span><div class="tte-track" aria-hidden="true"><i style="left:11.25%;width:1.25%"></i></div><span class="tte-value">-1</span></div><div class="tte-row neg"><span>2025</span><div class="tte-track" aria-hidden="true"><i style="left:3.75%;width:8.75%"></i></div><span class="tte-value">-7†</span></div><div class="tte-axis"><span>−10d</span><span>0 · patch</span><span>+70d</span></div><figcaption>* 2023 excludes 15 outliers; untrimmed mean 47 days. † 2025 estimate. Sources: <a href="https://cloud.google.com/blog/topics/threat-intelligence/time-to-exploit-trends-2023">2023 analysis</a>; <a href="https://cloud.google.com/transform/finops-for-secops-how-to-optimize-the-agentic-soc-for-value">M-Trends 2026 summary</a>. Periods overlap; not a forecast for a specific CVE.</figcaption></figure>
+<p>These numbers come from different samples, so don’t subtract one from another. Put them side by side and the conclusion holds anyway. Exploitation can start before a patch exists, and patching takes weeks once it does. During that gap, what protects you is whatever limits you put in place beforehand.</p>
+<figure class="security-figure "><div class="figure-title">Vulnerability exploitation as a breach entry point</div><div class="figure-subtitle">Share of breaches in each DBIR report edition</div><div class="bar-rows"><div class="bar-row"><span>2024</span><div class="track" aria-hidden="true"><i style="width:14%"></i></div><span class="bar-value">14%</span></div><div class="bar-row"><span>2025</span><div class="track" aria-hidden="true"><i style="width:20%"></i></div><span class="bar-value">20%</span></div><div class="bar-row latest"><span>2026</span><div class="track" aria-hidden="true"><i style="width:31%"></i></div><span class="bar-value">31%</span></div></div><div class="axis"><span>0%</span><span>50%</span><span>100%</span></div><figcaption>Source: <a href="https://www.verizon.com/about/news/2024-data-breach-investigations-report-vulnerability-exploitation-boom">2024</a>, <a href="https://www.verizon.com/about/news/2025-data-breach-investigations-report">2025</a> and <a href="https://www.verizon.com/business/resources/reports/dbir/">2026 Verizon DBIR</a>. Report editions, not a common fixed sample; 2026 report reflects earlier observation period.</figcaption></figure>
+<p>The pressure is unlikely to ease. In November 2026, Google’s Threat Intelligence Group reported finding attackers who had automated both the discovery and the exploitation of vulnerabilities, with nobody in the loop, for the first time. That proves the capability exists. It does not show that AI caused the trend above.</p>
+<p><strong>You will not win this with a faster scanner.</strong> You win it by deciding, now, how little an attacker gets.</p>
+<section class="panel" data-kind="model">
+<h2 id="model-map-what-the-attacker-inherits">MODEL_ / Map what the attacker inherits</h2>
+<p>Take one business service. Walk it in the order an attacker would, and stop at every arrow to ask what would prevent the next step.</p>
+<figure class="security-figure authority-map"><div class="figure-title">Follow the authority, not the CVE</div><div class="figure-subtitle">What an attacker inherits at each step, and the control that can stop the next one</div><div class="authority-chain six"><div class="auth-node"><b>Exposure</b><span>Untrusted input arrives</span><em>Filter</em></div><div class="auth-node"><b>Execution</b><span>A process runs it</span><em>Harden</em></div><div class="auth-node"><b>Workload identity</b><span>The process is someone</span><em>Scope</em></div><div class="auth-node"><b>Delegated authority</b><span>It can obtain more</span><em>Restrict</em></div><div class="auth-node"><b>Reachable assets</b><span>Systems accept it</span><em>Segment</em></div><div class="auth-node"><b>Consequence</b><span>The business pays</span></div></div><figcaption>The containment boundary is the first control on this path that you have tested from inside the workload.</figcaption></figure>
+<div class="stack">
+<table><thead><tr><th>Step</th><th>Ask</th><th>Owner</th><th>Proof that counts</th></tr></thead><tbody>
+<tr><td>Exposure</td><td>Which untrusted input reaches this component: web, queue, file, partner, reply?</td><td>Service owner</td><td>A traced path. “It is behind the gateway” is an assumption</td></tr>
+<tr><td>Execution</td><td>Which build is running, with which embedded libraries and CPU features?</td><td>Platform owner</td><td>Evidence from the running instance, not from the registry</td></tr>
+<tr><td>Workload identity</td><td>Who is this process, to every other system?</td><td>Identity owner</td><td>The effective permissions, resolved from the live policy</td></tr>
+<tr><td>Delegated authority</td><td>Which secrets, tokens and roles can it obtain from there?</td><td>Identity owner</td><td>Every credential listed with its scope, lifetime and a way to revoke it</td></tr>
+<tr><td>Reachable assets</td><td>What can it touch from where it runs?</td><td>Network and data owners</td><td>A denied connection, tested from inside the workload</td></tr>
+<tr><td>Consequence</td><td>What does the business lose, and what still works?</td><td>Business owner</td><td>A named fallback, exercised within its recovery objective</td></tr>
+</tbody></table>
+</div>
+<p>An empty cell is a finding. Give it an owner and a date.</p>
+<p>Use the finished map in three passes. <strong>Identify</strong> the services where untrusted input meets execution. <strong>Isolate</strong> by finding the first arrow with a tested control on it: that is your real containment boundary, whatever the architecture diagram says. <strong>Prioritise</strong> by the worst consequence that can be reached without crossing a tested boundary. A critical vulnerability in a service that can only read a public catalogue can wait behind a high-severity one in a service that can deploy to production.</p>
+<p>Severity scores, exploitation forecasts and the CISA catalogue of exploited vulnerabilities tell you what the world is seeing. Only this map tells you what it would cost you.</p>
+</section>
+<section class="panel" data-kind="lab">
+<h2 id="lab-one-shell-three-architectures">LAB_ / One shell, three architectures</h2>
+<p><strong>The question.</strong> If the first shell is identical, how much does the architecture change the damage?</p>
+<p><strong>The simulation.</strong> An invented order service is compromised in exactly the same way in three designs. A short program follows the rules: the attacker holds the identity of the process, an action works only if that identity is allowed it <em>and</em> the network reaches it, and anything obtained on the way is added to what they hold. It runs no exploit and touches no real system.</p>
+<figure class="security-figure lab-figure"><div class="figure-title">Same shell. Different day.</div><div class="figure-subtitle">Simulated results · invented order service · model.json, run on 29 December 2026</div><div class="lab-grid"><div class="lab-cell inherited"><b>Inherited</b><p>A shared database account, a shared secrets store and a flat network.</p><h4>Business damage within reach</h4><ul><li>Send refunds</li><li>Copy customer records</li><li>Deploy code everywhere</li></ul><h4>Credentials taken</h4><ul><li>Deployment credential</li><li>Payments credential</li></ul><h4>Still usable after the patch</h4><ul><li>Deployment credential</li><li>Service identity</li><li>Payments credential</li></ul><h4>After also revoking the service</h4><ul><li>Deployment credential</li><li>Payments credential</li></ul></div><div class="lab-cell drifted"><b>Drifted</b><p>Segmented network, but the service can still open the shared secrets store.</p><h4>Business damage within reach</h4><ul><li class="none">None</li></ul><h4>Credentials taken</h4><ul><li>Deployment credential</li><li>Payments credential</li></ul><h4>Still usable after the patch</h4><ul><li>Deployment credential</li><li>Service identity</li><li>Payments credential</li></ul><h4>After also revoking the service</h4><ul><li>Deployment credential</li><li>Payments credential</li></ul></div><div class="lab-cell contained"><b>Contained</b><p>Only the permissions the service needs, on a segmented network.</p><h4>Business damage within reach</h4><ul><li class="none">None</li></ul><h4>Credentials taken</h4><ul><li class="none">None</li></ul><h4>Still usable after the patch</h4><ul><li>Service identity</li></ul><h4>After also revoking the service</h4><ul><li class="none">None</li></ul></div></div><figcaption>Generated from the output of authority.py. A model of delegated authority, not a test of a real system.</figcaption></figure>
+<p><strong>What it shows.</strong> In the inherited design, one shell in the order service reaches the customer database, the refund system and the deployment pipeline. In the contained design, the same shell reads a product catalogue and places orders. The vulnerability, its score and the headline are identical in all three.</p>
+<p>The middle column is the dangerous one, because it looks safe. Segmentation holds and no business system is reached. Two credentials have still been stolen, and a credential works from anywhere that accepts it.</p>
+<p>Now apply the patch. In every design, the stolen identities survive it. In the first two, revoking the service’s own identity still leaves the deployment and payment credentials alive. A team that patched, restarted and closed the ticket would have left the attacker holding both.</p>
+<p><strong>Its limits.</strong> The permissions, zones and outcomes are invented, and the simulation assumes that a stolen credential works until it is revoked. It demonstrates how consequences follow from authority. It does not estimate how likely an attack is or how your services are built. To run it, save <a href="/identity/the-next-shell/authority.py">authority.py</a>, <a href="/identity/the-next-shell/model.json">model.json</a> and <a href="/identity/the-next-shell/expected.json">expected.json</a> in one folder:</p>
+<pre><code data-lang="sh">python3 authority.py
+python3 authority.py --check
+</code></pre>
+<p>Then replace the invented permissions in <code>model.json</code> with those of one service you own. Compare the result with the architecture diagram, and investigate every difference.</p>
+</section>
+<h2 id="make-the-compromise-smaller">Make the compromise smaller</h2>
+<p>Assume execution, and design backwards from the consequence.</p>
+<ul>
+<li><strong>Give each workload its own identity,</strong> with only the actions that service performs. A shared database account turns one breach into all of them.</li>
+<li><strong>Take secrets out of reach.</strong> If a process can open the shared store, treat everything in it as part of that process.</li>
+<li><strong>Separate running the business from changing it.</strong> Nothing that faces the internet should be able to deploy, grant or delete.</li>
+<li><strong>Deny outbound traffic by default,</strong> and send logs somewhere the workload cannot rewrite.</li>
+<li><strong>Make every credential revocable in minutes,</strong> including the ones that belong to other teams.</li>
+</ul>
+<p>Containers help and do not finish the job. A process inside a perfect sandbox with an administrator’s cloud token is still an administrator.</p>
+<section class="panel" data-kind="impact">
+<h2 id="impact-approve-the-first-hour-before-you-need-it">IMPACT_ / Approve the first hour before you need it</h2>
+<p>The expensive delay in most incidents is a decision nobody was authorised to take. Can we isolate the order service at noon on a Friday? Who says so? What do customers see? Settle that now, for each critical service, and rehearse it.</p>
+<figure class="security-figure clock"><div class="figure-title">Rehearse the first hour</div><div class="figure-subtitle">Targets to adopt and test · adjust to the service</div><div class="clock-grid"><div class="clock-cell"><b>15 min</b><span>The owner is on the call and the affected scope is known, or marked unknown.</span></div><div class="clock-cell"><b>30 min</b><span>The decision to isolate, or to run with a named control, has been taken.</span></div><div class="clock-cell"><b>60 min</b><span>Containment has been tested from inside the workload. Gaps are escalated.</span></div></div><figcaption>Measured from a verified alert. The incident commander acts under authority agreed beforehand.</figcaption></figure>
+<p>These are targets to adopt and test, not industry benchmarks. Start the clock at a verified alert. A missed target points to an architecture or an authority problem, and both can be fixed before the real thing.</p>
+<table><thead><tr><th>Decision</th><th>Who takes it</th><th>What must already exist</th></tr></thead><tbody>
+<tr><td>Isolate a live service</td><td>CISO, under limits agreed with the service owner</td><td>A tested switch, a fallback and a known customer impact</td></tr>
+<tr><td>Rebuild and replace a runtime</td><td>CTO</td><td>A verified build path, and a list of every running copy</td></tr>
+<tr><td>Revoke credentials across teams</td><td>Incident commander</td><td>An inventory of what each service can obtain, and rehearsed revocation</td></tr>
+<tr><td>Continue with known exposure</td><td>Business owner</td><td>A written exception with an owner, a limit and an expiry date</td></tr>
+</tbody></table>
+</section>
+<section class="panel" data-kind="checkpoint">
+<h2 id="checkpoint-known-contained-fixed-recovered">CHECKPOINT_ / Known. Contained. Fixed. Recovered.</h2>
+<p>Four words decide whether an incident can close. They are separate claims, they are proved separately, and they rarely become true in this order.</p>
+<ul>
+<li><strong>Known.</strong> Every running copy is listed as affected, not affected or unknown, with evidence and an owner. <em>Unknown</em> counts as exposed until someone proves otherwise.</li>
+<li><strong>Contained.</strong> From inside the workload, the forbidden actions fail, and every identity it could have obtained has been revoked. In the simulation, patching alone never achieved this.</li>
+<li><strong>Fixed.</strong> The corrected build is what is running. Old instances, standby sites and recovery images have been replaced too.</li>
+<li><strong>Recovered.</strong> The business process works, its controls work, and someone has looked for signs that the attacker stayed.</li>
+</ul>
+<p><strong>Contained</strong> without <strong>Fixed</strong> buys time, honestly labelled. <strong>Fixed</strong> without <strong>Contained</strong> is how organisations get breached by a vulnerability they have already patched. Whatever remains is residual risk, and it needs a name against it: the business owner who accepts it, the reason and the date it expires. A quiet scanner is not a signature.</p>
+</section>
+<h2 id="the-next-one">The next one</h2>
+<p>By the time you hear its name, somebody may already be using it. Here is what to do before then.</p>
+<p><strong>Penetration testers: stop at the shell and you have stopped too early.</strong> Start from assumed execution inside one authorised, representative service. Your mission is to reach a business action that the owner swears is impossible. Report the path of authority, not the exploit. If you cannot get there, prove which control stopped you.</p>
+<p><strong>Defenders: prove the boundary, then prove the eviction.</strong> Show from inside the workload that forbidden actions fail and that you see the attempt. Then revoke every identity the service could have obtained, and show that each one is dead. Record how long it took. That number is the fifth clock.</p>
+<p><strong>CTOs: fund the shortest path out of the worst map.</strong> For each critical service, choose one of three. Remove the authority. Put a tested boundary in front of it. Or accept the consequence in writing. A service that can both face the internet and change production goes first.</p>
+<p><strong>CISOs: report consequence, not volume.</strong> Tell the board how many critical services have a tested containment boundary, how many do not, and how long eviction takes. Those three numbers describe your risk better than any count of open vulnerabilities.</p>
+<p><strong>Boards: approve one thing.</strong> Give named people the authority to isolate a critical service within the hour, and require a rehearsal of it on your most important service this quarter. Ask to see what failed.</p>
+<blockquote>
+<p>You will not choose the next vulnerability. You are choosing, today, what it will be allowed to do.</p>
+</blockquote>
+<section class="panel" data-kind="evidence">
+<h2 id="evidence-disclosure-register-and-research-notes">EVIDENCE_ / Disclosure register and research notes</h2>
+<details><summary>Register, sources and method</summary>
+<div class="source-register"><table><thead><tr><th>Period / case</th><th>CVE identifiers</th><th>Boundary / applicability</th></tr></thead><tbody><tr><td>2021-08<br><a href="https://cloud.google.com/blog/topics/threat-intelligence/pst-want-shell-proxyshell-exploiting-microsoft-exchange-servers">ProxyShell</a></td><td>CVE-2021-34473; CVE-2021-34523; CVE-2021-31207</td><td>Microsoft Exchange: Chained server trust and privilege failures.<br><small>Public research and observed exploitation August; patches earlier</small></td></tr><tr><td>2021-12<br><a href="https://logging.apache.org/security.html">Log4Shell</a></td><td>CVE-2021-44228</td><td>Apache Log4j 2: Untrusted log data interpreted by lookup machinery.<br><small>December 2021 public disclosure</small></td></tr><tr><td>2022-03<br><a href="https://spring.io/security/cve-2022-22965/">Spring4Shell</a><br><small>Aliases: SpringShell</small></td><td>CVE-2022-22965</td><td>Spring Framework: Unsafe data binding in affected deployment.<br><small>31 March 2022</small></td></tr><tr><td>2022-09<br><a href="https://www.microsoft.com/en-us/msrc/blog/2022/09/customer-guidance-for-reported-zero-day-vulnerabilities-in-microsoft-exchange-server/">ProxyNotShell</a></td><td>CVE-2022-41040; CVE-2022-41082</td><td>Microsoft Exchange: Authenticated server-side request and execution boundary.<br><small>September disclosure; November patch</small></td></tr><tr><td>2022-10<br><a href="https://commons.apache.org/proper/commons-text/security.html">Text4Shell</a></td><td>CVE-2022-42889</td><td>Apache Commons Text: Unsafe interpolation of untrusted input.<br><small>13 October 2022</small></td></tr><tr><td>2022-12<br><a href="https://www.tenable.com/blog/proxynotshell-owassrf-tabshell-patch-your-microsoft-exchange-servers-now">TabShell</a></td><td>CVE-2022-41080; CVE-2022-41076</td><td>Exchange and PowerShell: Related chain crossing remote management sandbox boundary.<br><small>December 2022 research; nickname documented January 2023</small></td></tr><tr><td>2025-12<br><a href="https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components">React2Shell</a></td><td>CVE-2025-55182</td><td>React Server Components: Unsafe server-side deserialization.<br><small>3 December 2025; Next.js tracking CVE-2025-66478 merged</small></td></tr><tr><td>2026-10<br><a href="https://www.php.net/news/2026-10-21-5/security-advisory-critical-remote-code-execution-vulnerabilities-update-now">PHP2Shell</a></td><td>CVE-2026-109618; CVE-2026-109619</td><td>PHP engine: Memory lifecycle corruption.<br><small>21 October 2026</small></td></tr><tr><td>2026-10<br><a href="https://nodejs.org/en/blog/vulnerability/october-2026-security-releases">Brotli decoder</a><br><small>Aliases: Node2Shell; HTTP2Shell; Python2Shell; Broccoli2Shell; Brotli2Shell</small></td><td>CVE-2026-111497</td><td>Native Brotli decoder: Out-of-bounds write in decompression.<br><small>21 October 2026 primary disclosure; aliases followed</small></td></tr><tr><td>2026-11<br><a href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-018">Java4Shell</a><br><small>Aliases: Java2Shell</small></td><td>CVE-2026-114938</td><td>OpenJDK HotSpot: Memory corruption in accelerated Base64 decoder.<br><small>17 November 2026</small></td></tr></tbody></table></div>
+<p>The register uses a case-family unit, not individual CVEs and not independent attacks. Some Exchange chains share components or related vulnerabilities; TabShell is a related chain, grouped as one documented technique, with December 2022 research and January 2023 naming coverage. The 2020, 2023 and 2024 gaps mean no selected new families in this first-pass search. Names are informal, not a vulnerability taxonomy. Shellshock is a historical comparator outside the 2020–26 window; other impactful flaws without the naming convention are excluded from this cohort, not from enterprise defence.</p>
+<p>Additional references and methodological boundaries:</p>
+<ul>
+<li><a rel="external" href="https://access.redhat.com/security/cve/cve-2014-6271">Shellshock: Red Hat CVE-2014-6271</a>.</li>
+<li><a rel="external" href="https://www.crowdstrike.com/en-us/blog/owassrf-exploit-analysis-and-recommendations/">Exchange mitigation bypass: CrowdStrike, December 2022</a>. OWASSRF is related context, not a separate counted suffix case.</li>
+<li><a rel="external" href="https://research.jfrog.com/post/brotli2shell-beyond-node2shell-and-http2shell/">Brotli naming and ecosystem: JFrog</a> and <a rel="external" href="https://github.com/OrnisLab/2shell-advisories/blob/main/README.md">OrnisLab alias register</a>. React/Next tracking CVE-2025-66478 merged into CVE-2025-55182: <a rel="external" href="https://www.microsoft.com/en-us/security/blog/2025/12/15/defending-against-the-cve-2025-55182-react2shell-vulnerability-in-react-server-components/">Microsoft’s defensive analysis</a>. Java2Shell alias: <a rel="external" href="https://beamreach.ai/docs/2shell-vulnerabilities.html">Beamreach</a>, secondary naming evidence; Java4Shell is the primary name used here.</li>
+<li>DBIR: <a rel="external" href="https://www.verizon.com/about/news/2024-data-breach-investigations-report-vulnerability-exploitation-boom">2024 report findings</a>, <a rel="external" href="https://www.verizon.com/about/news/2025-data-breach-investigations-report">2025 report findings</a>, <a rel="external" href="https://www.verizon.com/business/resources/reports/dbir/">2026 report</a>.</li>
+<li>TTE: <a rel="external" href="https://cloud.google.com/blog/topics/threat-intelligence/time-to-exploit-trends-2023">Mandiant 2023 analysis</a>; <a rel="external" href="https://cloud.google.com/transform/finops-for-secops-how-to-optimize-the-agentic-soc-for-value">Google Cloud summary of M-Trends 2026</a>. Reporting periods differ, some overlap, and methodology must be checked before quantitative comparisons beyond those shown.</li>
+<li>Remediation: Verizon 2024, linked above, reports 55 days to remediate 50% of vulnerabilities in the CISA KEV catalogue after patches became available. Public exploit availability: the Mandiant 2023 analysis, linked above, for vulnerabilities whose exploit was released before exploitation began. The same analysis found no correlation between exploit release and exploitation.</li>
+<li>AI evidence: <a rel="external" href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">OpenAI coordinated PHP disclosure</a>, <a rel="external" href="https://nodejs.org/en/blog/vulnerability/october-2026-security-releases">Node.js October advisory</a>, <a rel="external" href="https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold">GTIG threat tracker, 16 November 2026</a>.</li>
+<li>Incident response: <a rel="external" href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3</a>; <a rel="external" href="https://www.first.org/epss/">FIRST EPSS</a>; <a rel="external" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a>; no individual inclusion dates are claimed here.</li>
+</ul>
+<p>Research cutoff: 29 December 2026. The order service is invented, and no real system was tested. Check the current vendor advisory for affected versions and mitigations.</p>
+</details>
+</section>
+</div></div>
+
+
+<nav class="reading-end signature-nav" aria-label="Article navigation"><section class="related-reading" aria-label="Related reading"><h2>Related reading</h2><div class="article-neighbors"><a href="https://edwardcher.online/identity/patching-in-the-age-of-agentic-attacks/"><strong>Patching in the age of agentic attacks</strong><span>The race is not only to fix the flaw. It is to contain the consequence.</span><span class="related-arrow" aria-hidden="true">↗</span></a><a href="https://edwardcher.online/identity/java4shell-identity-compromise/"><strong>Java4Shell: When a JVM Vulnerability Threatens Identity and Access</strong><span>Why the 2026 OpenJDK Base64 memory-corruption vulnerability matters to authentication, workload identity and credential exposure.</span><span class="related-arrow" aria-hidden="true">↗</span></a></div></section><div class="signature-actions"><a href="/identity/security/">← Security</a><a href="#site-top">↑ Back to top</a></div></nav>
+<div id="reading-progress" aria-hidden="true"></div>
+</article>
+
+<footer class="ec-footer ec-footer-balanced">
+  <div class="ec-footer-line"><span class="ec-footer-copyright">© 2026 Edwardcher™</span><a href="/help/">Help &amp; navigation</a><a href="/privacy/">Privacy &amp; analytics</a></div>
+  <div class="ec-footer-legal"><p>Independent personal initiative. Views are my own and do not represent my employer or any other organisation. References do not imply endorsement, sponsorship or certification. Materials are provided for information, education and evaluation, as is, without warranty to the extent permitted by law. Third-party rights and applicable terms remain in force. <a href="/legal/">Publication &amp; use notice</a>.</p></div>
+  <p class="ec-footer-signature">Built with Rust · Helix · Zola · Markdown · Git</p>
+</footer>
+</main>
+<script src="https://edwardcher.online/js/helix.js?v=131" defer></script>
+
+<script src="/js/home-menus.js?v=2.1.219" defer></script>
+<dialog id="reading-dialog" class="signature-help" aria-labelledby="signature-title">
+  <div class="signature-bar"><span>Help</span><form method="dialog"><button aria-label="Close navigation help" autofocus>×</button></form></div>
+  <div class="signature-body"><p class="signature-kicker">TERMINAL FIRST / NAVIGATION</p><h2 id="signature-title">Navigate your way.</h2><p>Move. Find. Focus. Use the keyboard when you want to move faster.</p><div class="experience-pillars" aria-label="Three experience pillars">
+  <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h28 M10 22h20 M10 32h28 M10 42h20 M10 52h28" opacity=".3"/><path d="M10 32h28 M48 23V8l-5 5m5-5 5 5 M48 41v15l-5-5m5 5 5-5"/><path d="M5 28v8" stroke-width="4"/></svg><strong>01 / Move.</strong><p><kbd>j</kbd> / <kbd>k</kbd></p><p>Navigate with Vim.</p></section>
+  <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="54" height="19" rx="3"/><path d="m12 15 5 5-5 5m10 0h9 M32 29v9H13v8m19-8v8m0-8h19v8"/><rect x="6" y="46" width="14" height="9" rx="2" opacity=".35"/><rect x="25" y="46" width="14" height="9" rx="2"/><rect x="44" y="46" width="14" height="9" rx="2" opacity=".35"/></svg><strong>02 / Find.</strong><p><kbd>/</kbd></p><p>Alfred-inspired search.</p></section>
+  <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="54" height="54" rx="4" opacity=".18"/><path d="M17 24v-9h9m12 0h9v9M17 40v9h9m12 0h9v-9 M24 26h16m-16 6h16m-16 6h11"/><path d="M24 43h4" stroke-width="3"/></svg><strong>03 / Focus.</strong><p><kbd>z</kbd></p><p>Open focus mode.</p></section>
+</div>
+<p class="experience-focus-note">Reader · <code>less</code> / Manual · <code>man</code>. Focus is optional on Writing, Identity &amp; Cybersecurity Experiment and Beyond the Terminal articles, and the <a href="/resume/">profile</a>.</p>
+<button type="button" data-focus-toggle hidden>⛶ Toggle Focus <kbd>z</kbd></button>
+  <h3 class="signature-shortcut-heading">Keyboard shortcuts</h3><dl><dt><kbd>z</kbd></dt><dd>Toggle Focus on supported pages</dd><dt><kbd>q</kbd></dt><dd>Quit Focus</dd><dt><kbd>n</kbd> / <kbd>N</kbd></dt><dd>Next / previous heading in Focus</dd><dt><kbd>Space</kbd></dt><dd>Page down in Focus; Shift+Space pages up</dd><dt><kbd>Ctrl+C</kbd></dt><dd>Quit Manual Focus when no text is selected</dd><dt><kbd>/</kbd></dt><dd>Signature Search · Readline editing</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Scroll down / up; select applications in open Toolbox or Briefcase</dd><dt><kbd>Ctrl+D</kbd></dt><dd>Scroll down half a page</dd><dt><kbd>Ctrl+U</kbd></dt><dd>Scroll up half a page</dd><dt><kbd>g</kbd> <kbd>g</kbd></dt><dd>Beginning of page</dd><dt><kbd>G</kbd></dt><dd>End of page</dd><dt><kbd>h</kbd></dt><dd>Parent collection</dd><dt><kbd>H</kbd></dt><dd>Home</dd><dt><kbd>f</kbd></dt><dd>Toggle link selection</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next / previous control in link mode</dd><dt><kbd>l</kbd> / <kbd>Enter</kbd></dt><dd>Open selected link or control</dd><dt><kbd>Tab</kbd></dt><dd>Standard keyboard navigation</dd><dt><kbd>?</kbd></dt><dd>Navigation help</dd><dt><kbd>q</kbd></dt><dd>Close help</dd><dt><kbd>Esc</kbd></dt><dd>Close menu or help / exit link mode; otherwise exit Focus</dd></dl>
+  <nav aria-label="Quick destinations"><span class="workspace-label">QUICK NAVIGATION / WORKSPACES</span><a href="/" data-workspace="1"><kbd>1</kbd> Home</a><a href="/all-writing/" data-workspace="2"><kbd>2</kbd> All Writing</a><a href="/identity/" data-workspace="3"><kbd>3</kbd> Identity</a><a href="/identity/workbench/" data-workspace="4"><kbd>4</kbd> Workbench</a><a href="/resume/" data-workspace="5"><kbd>5</kbd> Profile</a></nav><p><a href="/developer-resources/">Developer resources · reusable UI components</a></p><p class="signature-note"><a href="/help/">Full user guide →</a> · Keyboard shortcuts are optional. Standard browser navigation always works.</p></div>
+</dialog>
+
+<script src="https://edwardcher.online/js/vim-scroll.js" defer></script><script src="https://edwardcher.online/js/reading-navigation.js?v=269" defer></script>
+<dialog id="site-search" aria-label="Signature Search"><div class="ss-line"><span class="ss-prompt" aria-hidden="true">❯</span><input type="text" role="combobox" aria-label="Jump or search" aria-autocomplete="list" aria-expanded="true" aria-controls="ss-options" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Go anywhere…"><button type="button" class="ss-close" aria-label="Close search">esc</button></div><p role="status" aria-live="polite"></p><div id="ss-options" role="listbox" aria-label="Search results"></div><div class="ss-footer"><span>^P ^N Navigate · ↵ Open · ^G Close</span><button type="button" class="ss-all" hidden>View all results →</button></div></dialog>
+
+<script src="/js/site-search.js?v=207" defer></script>
+<script src="/js/signature-focus.js?v=280" defer></script>
+</body></html>

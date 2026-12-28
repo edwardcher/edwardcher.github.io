@@ -1,0 +1,38 @@
+/* Arsenal article: operator model, miniature campaign and closing figure. */
+.ec-article-body .figure :is(svg.operator-graphic), .ec-article-body .figure.closing-figure svg { inline-size: 100%; block-size: auto; stroke-width: 2; }
+.ec-article-body .figure.closing-figure svg { max-inline-size: 720px; margin-inline: auto; }
+.svg-text { stroke: none; fill: #c7d3cc; font: 15px system-ui, sans-serif; }
+.svg-text .svg-small { font-size: 13px; fill: #a9bdb3; }
+.svg-text .svg-name { font: 700 19px ui-monospace, monospace; fill: #75e9bd; }
+.closing-figure .svg-text .svg-name { font: 700 29px system-ui, sans-serif; }
+.closing-figure .svg-text .svg-small { font-size: 11.5px; }
+.operator-graphic :is(.human-path, .ai-path) { transition: opacity .2s; }
+.operator-graphic[data-mode="human"] .ai-path, .operator-graphic[data-mode="ai"] .human-path { opacity: .28; }
+.operator-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.ec-article-body .operator-status { display: flex; flex-direction: column; gap: 3px; margin-top: 10px; min-block-size: 4.6em; }
+.article-reading .ec-article-body :is(.operator-controls, #mini-campaign) button, #mini-campaign select { min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--edge); border-radius: 4px; background: #000; color: #d5e2db; font: 500 14px/1.4 system-ui, sans-serif; cursor: pointer; }
+.operator-controls button[aria-pressed="true"], #mini-campaign .primary { border-color: var(--accent) !important; color: var(--accent) !important; }
+:is(.operator-controls, #mini-campaign) button:hover:not(:disabled) { border-color: var(--accent); }
+#mini-campaign button:disabled { opacity: .45; cursor: not-allowed; }
+:is(.operator-controls, #mini-campaign) :is(button, select, textarea, pre):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#mini-campaign :is(label, .field-name) { display: block; margin-bottom: 6px; color: #a9c0ca; font: 600 12.5px/1.5 ui-monospace, monospace; }
+#mini-campaign select { inline-size: 100%; max-inline-size: 22rem; }
+#mini-campaign .data-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 12px; margin: 16px 0 12px; }
+#mini-campaign .data-layout > div { min-inline-size: 0; }
+#mini-campaign :is(#reference, #candidate) { box-sizing: border-box; inline-size: 100%; block-size: 9.6rem; margin: 0; padding: 12px; border: 1px solid var(--edge); border-radius: 4px; background: #000; color: #d8e7e7; font: 13px/1.6 ui-monospace, monospace; resize: vertical; }
+#mini-campaign .lab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#mini-campaign .check-rail { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); margin: 18px 0 12px; border-block: 1px solid var(--edge); }
+#mini-campaign .check-rail > div { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-block-start: 2px solid transparent; min-block-size: 5.6rem; font-size: 13.5px; }
+#mini-campaign .check-status { font: 600 13px/1.5 ui-monospace, monospace; color: #91a69b; }
+#mini-campaign .check-rail > [data-state="pass"] { border-color: #72e9b5; } [data-state="pass"] .check-status { color: #72e9b5 !important; }
+#mini-campaign .check-rail > [data-state="gap"] { border-color: #e6b86b; } [data-state="gap"] .check-status { color: #e6b86b !important; }
+#mini-campaign #verdict[data-state="accept"] { color: #72e9b5; }
+#mini-campaign #verdict[data-state="reject"] { color: #e6b86b; }
+#mini-campaign details { margin-block-end: 18px; }
+#mini-campaign #receipt { max-block-size: 20rem; overflow: auto; }
+@media (prefers-reduced-motion: reduce) { .operator-graphic * { transition: none; } }
+@media print { .operator-controls, #mini-campaign { display: none; } }
+/* The startup screen stands on the page's own black, with no frame or caption. */
+.ec-article-body .product-shot a { display: block; }
+.ec-article-body .product-shot a:focus-visible { outline: 2px solid #72e9b5; outline-offset: 3px; }
+.ec-article-body .product-shot img { display: block; inline-size: 100%; block-size: auto; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: #000; }

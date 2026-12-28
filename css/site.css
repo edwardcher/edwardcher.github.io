@@ -297,9 +297,22 @@ html .article-reading .instrument-block .executive-experiment .technical-trace s
 html .article-reading .instrument-block .executive-experiment pre{white-space:pre-wrap;overflow-wrap:anywhere}
 html .article-reading .instrument-block .exposure-bar span{height:36px}
 
-/* Separate independent editorial work from external publication. */
-#writing .home-external-divider{border:0;border-top:1px solid #29443a;margin:2rem 0;width:100%}
-#writing .home-external-divider + .featured-perspective{margin-top:0}
+/* External articles sit below the original work: black canvas, jade accent, white message. */
+#writing .home-external-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}
+#writing .home-external-heading a{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#72e9b5;padding-block:4px}
+#writing .featured-external{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--home-card-gap,1rem)}
+#writing .featured-external .featured-perspective{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin:0;padding:18px 20px 14px;background:#060a09;border:1px solid #1f3229;border-radius:8px}
+.featured-external .featured-perspective svg{height:104px;max-height:104px;opacity:.72}
+.featured-external .featured-copy{display:flex;flex-direction:column;flex:1}
+.featured-external .featured-perspective h3{font-size:1.12rem;line-height:1.35;letter-spacing:-.01em;margin:5px 0 6px}
+.featured-external .featured-perspective h3 a{color:#edf2f0}
+.featured-external .featured-perspective p{font-size:.92rem;line-height:1.5;margin:0 0 8px;color:#9db0a6}
+.featured-external .featured-perspective .featured-source{font-size:12px;margin:0;color:#8fa39a}
+.featured-external .featured-perspective .featured-link{margin-top:auto;padding-block:6px;font-size:.9rem;font-weight:500;color:#72e9b5}
+.featured-external .featured-perspective a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){#writing .featured-external{grid-template-columns:minmax(0,1fr)}.featured-external .featured-perspective svg{height:92px}#writing .home-external-heading{margin-bottom:14px}#writing .home-external-heading h2{margin-bottom:0}}
+/* The page navigation draws its own rule. */
+main>section#elsewhere{border-bottom:0}
 
 /* Shared terminal feature: homepage and Workbench. */
 html a.terminal-feature{display:block;min-width:0;overflow:hidden;border:1px solid #31594d;border-radius:8px;background:#10241c;color:inherit;text-decoration:none!important;margin:1rem 0;}
@@ -326,7 +339,8 @@ html #writing .terminal-feature-body h3,html .publication-library .terminal-feat
 #writing .home-selected-heading{margin-top:var(--home-subsection-space);padding-top:var(--home-subsection-space);border-top:1px solid var(--home-editorial-rule,#36564a)}
 #writing .home-flagships{padding-bottom:var(--home-subsection-space);border-bottom:1px solid var(--home-editorial-rule,#36564a)}
 #writing .home-flagships + .home-strategy{margin-top:var(--home-subsection-space)}
-#writing .home-external-divider{margin:var(--home-subsection-space) 0;border-top-color:var(--home-editorial-rule)}
+/* Security follows Strategy in the same row, in its own accent. */
+#writing .home-strategy + .home-security{--accent:#ff6b73;margin-top:var(--home-subsection-space);padding-top:var(--home-subsection-space);border-top:1px solid var(--home-editorial-rule,#36564a)}
 #portfolio h2{margin-bottom:20px}
 #portfolio .workbench-card p{margin:8px 0 0}
 .home-discovery-links{display:flex;justify-content:flex-end;margin-top:16px;color:var(--accent)}

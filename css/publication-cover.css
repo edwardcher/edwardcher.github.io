@@ -11,14 +11,23 @@
 .pub-signature .cover-headline,.pub-cover .cover-headline{left:0;width:65%}
 .publication-cover{border:0;background:transparent;box-shadow:none}
 
-/* Hub-only Strategy banner: full width without scaling the artwork as a hero. */
-#strategy.series-panel .pub-cover .editorial-cover[data-cover-series="Strategy"]{aspect-ratio:auto;height:clamp(170px,21vw,240px)}
-#strategy.series-panel .pub-cover .cover-headline{font-size:clamp(1.15rem,2.35cqw,1.75rem);width:70%}
-#strategy.series-panel .pub-cover .cover-symbol{width:clamp(80px,13%,150px);right:7%}
-@media(max-width:650px){#strategy.series-panel .pub-cover .editorial-cover[data-cover-series="Strategy"]{height:clamp(150px,52vw,210px)}#strategy.series-panel .pub-cover .cover-headline{font-size:clamp(1.05rem,4.7cqw,1.6rem);width:65%}#strategy.series-panel .pub-cover .cover-symbol{width:25%;right:5%}}
+/* Hub-only Strategy and SECURITY banners: full width without scaling the artwork as a hero. */
+:is(#strategy,#security).series-panel .pub-cover .editorial-cover{aspect-ratio:auto;height:clamp(170px,21vw,240px)}
+:is(#strategy,#security).series-panel .pub-cover .cover-headline{font-size:clamp(1.15rem,2.35cqw,1.75rem);width:70%}
+:is(#strategy,#security).series-panel .pub-cover .cover-symbol{width:clamp(80px,13%,150px);right:7%}
+@media(max-width:650px){:is(#strategy,#security).series-panel .pub-cover .editorial-cover{height:clamp(150px,52vw,210px)}:is(#strategy,#security).series-panel .pub-cover .cover-headline{font-size:clamp(1.05rem,4.7cqw,1.6rem);width:65%}:is(#strategy,#security).series-panel .pub-cover .cover-symbol{width:25%;right:5%}}
 
 /* Homepage Selected Publications only: expose existing semantic series label. */
 #writing .home-flagships .pub-signature .cover-series{display:block;left:0;top:7%;font-family:ui-monospace,monospace;font-size:clamp(.75rem,2.8cqw,1rem);font-weight:500;letter-spacing:.09em;opacity:.68;pointer-events:none}
 
 /* Article-only editorial hallmark; preserve homepage and social covers. */
 .publication-cover .editorial-cover .cover-series{ text-shadow:0 0 6px rgba(114,233,181,.28),0 0 14px rgba(114,233,181,.12); }
+
+/* A cover may lead with a product name. */
+.cover-lead{display:block;font-size:1.55em;line-height:1.1;margin-block-end:.28em}
+.editorial-cover[data-cover-series="Security"]{--cover-ink:#ff6b73;--cover-pattern:url('/assets/signatures/security.svg')}
+.publication-cover .editorial-cover[data-cover-series="Security"] .cover-series{text-shadow:0 0 17px #ff596666}
+#security.editorial-series>h2,[data-series="Security"] .publication-series-heading h1,[data-series="Security"] .series-link,#security .series-link,#security .pub-action{color:#ff6b73}
+
+.editorial-cover[data-cover="patching"]{--cover-pattern:url('/assets/signatures/security-patching.svg')}
+.editorial-cover[data-cover="patching"] .cover-headline{text-wrap:balance}

@@ -32,8 +32,9 @@
   
   <meta name="theme-color" content="#0a0f12">
   <title>JWT++ Debugging. Beyond Decoding. | Edwardcher</title>
-  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=299">
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=302">
   <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
+  
   
   
   <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=125">
@@ -41,36 +42,73 @@
 <link rel="stylesheet" href="/css/site-search.css?v=3">
 <link rel="stylesheet" href="/css/signature-focus.css?v=279">
 <script defer src="/js/analytics.js?v=160"></script>
-<link rel="icon" href="/favicon.ico?v=219" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png?v=219"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=219"><link rel="icon" href="/favicon.svg?v=219" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=219"><link rel="stylesheet" href="/css/trust-current.css?v=331"><link rel="stylesheet" href="/css/publication-cover.css?v=316"></head>
+<link rel="icon" href="/favicon.ico?v=219" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png?v=219"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=219"><link rel="icon" href="/favicon.svg?v=219" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=219"><link rel="stylesheet" href="/css/trust-current.css?v=331"><link rel="stylesheet" href="/css/publication-cover.css?v=317"></head>
 <body id="site-top">
 <header class="ec-shell"><div class="wrap nav">
   <a class="brand ec-brand" href="/" aria-label="Edwardcher Online home"><span class="ec-wordmark">&gt; Edwardcher™<span aria-hidden="true">▌</span></span><small>Strategic thinking. Pragmatic engineering.</small></a>
   
 <button type="button" data-site-search aria-label="Search website" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="ss-key">/</span></button><nav class="ec-platforms" aria-label="Edwardcher platforms"><a href="/" aria-current="page"><strong>Online</strong></a><a href="/systems/"><strong>Systems</strong></a></nav></div></header>
 <main class="wrap">
-<article class="post-page article-reading trust-current-article" data-focus-reader data-series="Field Notes">
+
+
+
+
+<article class="post-page article-reading trust-current-article has-article-outline" data-focus-reader data-series="Workbench">
 <div class="trust-rail" aria-hidden="true"><span class="trust-pulse"></span></div><script defer src="/js/trust-current.js?v=271"></script>
 
 
 
 
-<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/field-notes/">← Field Notes</a><a href="/">Home</a></nav>
+<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/workbench/">← Workbench</a><a href="/">Home</a></nav>
 <nav class="article-companion" aria-label="Related application"><a href="/toolbox/jwt-workbench/">← JWT++ Debugger</a></nav>
 <div class="post-meta article-topics">
 <span class="article-topic">Authentication</span><span class="article-topic">OIDC</span><span class="article-topic">JWT</span>
 
 </div>
 
-<h1>JWT++ Debugging. Beyond Decoding.<span class="article-title-cursor" aria-hidden="true"></span></h1>
+
+<h1 class="cover-title">JWT++ Debugging. Beyond Decoding.</h1>
+
+<link rel="stylesheet" href="/css/workbench-cover.css?v=1">
+<figure class="publication-cover" data-motion="token"><span class="editorial-cover" data-cover-series="Workbench">
+<span class="cover-series">Workbench</span>
+<span class="cover-headline">JWT++ Debugging. Beyond Decoding.</span>
+<svg class="cover-symbol" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M44 34c-16 0-16 12-16 23s0 23-14 23c14 0 14 12 14 23s0 23 16 23M116 34c16 0 16 12 16 23s0 23 14 23c-14 0-14 12-14 23s0 23-16 23"/><path d="M56 60h48"/><path d="M56 80h48"/><path class="cover-slash" d="M56 100h28"/><path class="cover-slash" d="m92 100 5 5 9-11"/></svg></span>
+<button type="button" class="cover-replay" aria-label="Replay the banner illustration" hidden><span aria-hidden="true">↻</span> Replay</button><script defer src="/js/workbench-cover.js?v=1"></script></figure>
+
 <p class="summary">Why I built JWT++ Debugger: a practical JWT and OpenID Connect workbench that helps you inspect tokens, analyze claims, review configuration, and identify the next troubleshooting step.</p>
 <figure class="article-opening-visual"><img src="/assets/articles/jwt-workbench-opening.svg" alt="Token inspection, configuration review and application validation." width="720" height="230" decoding="async"><figcaption>Decoding is only the first step; configuration, cryptographic evidence and application policy matter.</figcaption></figure>
+
 
 
 
 <link rel="stylesheet" href="/css/flagship.css?v=324">
 <script defer src="/js/editorial-consolidation.js?v=299"></script>
 
-<div class="post-body"><p><span id="when-decoding-isnt-enough"></span></p>
+<link rel="stylesheet" href="/css/article-outline.css?v=2"><link rel="stylesheet" href="/css/article-panels.css?v=1"><script defer src="/js/article-outline.js?v=2"></script>
+
+<div class="ec-article-layout ec-article-layout--outlined"><nav class="ec-article-outline" aria-label="On this page">
+  <details class="ec-article-outline__details">
+    <summary class="ec-article-outline__title">On this page</summary>
+      <ol>
+      
+      
+        <li><a href="#why-i-built-jwt-debugger">Why I built JWT++ Debugger</a>
+        
+        </li>
+      
+        <li><a href="#what-i-would-verify-before-trusting-a-token">What I would verify before trusting a token</a>
+        
+        </li>
+      
+        <li><a href="#try-jwt-debugger">Try JWT++ Debugger</a>
+        
+        </li>
+      
+      </ol>
+  </details>
+</nav>
+<div class="post-body ec-article-body"><p><span id="when-decoding-isnt-enough"></span></p>
 <p>There is no shortage of JWT decoders. Most do a good job of splitting a token into its header, payload, and signature, making the claims readable within seconds.</p>
 <p>The challenge usually comes afterward.</p>
 <p>A decoded token might look perfectly reasonable, yet authentication or authorization still fails. Is the issuer correct? Does the audience match the application? Has the token expired? Is the signing key available through the expected JWKS endpoint? Or is the problem somewhere in the OAuth 2.0 or OpenID Connect flow?</p>
@@ -87,9 +125,10 @@
 <h2 id="try-jwt-debugger">Try JWT++ Debugger</h2>
 <p><a href="/toolbox/jwt-workbench/">Open JWT++ Debugger →</a></p>
 <p>JWT++ is a diagnostic workbench, not a substitute for application-side token validation. Use test or sanitized credentials when investigating authentication flows.</p>
-</div>
+</div></div>
+
 <section class="article-practice" aria-label="Put it into practice"><img src="/assets/articles/thumbnails/jwt-workbench.svg" alt="" width="72" height="60" loading="lazy"><div><small>PUT IT INTO PRACTICE</small><h2>JWT++ Debugger</h2><p>Inspect token structure and explore OAuth and OIDC evidence.</p><a href="/toolbox/jwt-workbench/">Open JWT++ Debugger →</a></div></section>
-<nav class="reading-end signature-nav" aria-label="Article navigation"><div class="signature-actions"><a href="/identity/field-notes/">← Field Notes</a><a href="#site-top">↑ Back to top</a></div></nav>
+<nav class="reading-end signature-nav" aria-label="Article navigation"><div class="signature-actions"><a href="/identity/workbench/">← Workbench</a><a href="#site-top">↑ Back to top</a></div></nav>
 <div id="reading-progress" aria-hidden="true"></div>
 </article>
 
@@ -119,5 +158,5 @@
 <dialog id="site-search" aria-label="Signature Search"><div class="ss-line"><span class="ss-prompt" aria-hidden="true">❯</span><input type="text" role="combobox" aria-label="Jump or search" aria-autocomplete="list" aria-expanded="true" aria-controls="ss-options" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Go anywhere…"><button type="button" class="ss-close" aria-label="Close search">esc</button></div><p role="status" aria-live="polite"></p><div id="ss-options" role="listbox" aria-label="Search results"></div><div class="ss-footer"><span>^P ^N Navigate · ↵ Open · ^G Close</span><button type="button" class="ss-all" hidden>View all results →</button></div></dialog>
 
 <script src="/js/site-search.js?v=207" defer></script>
-<script src="/js/signature-focus.js?v=279" defer></script>
+<script src="/js/signature-focus.js?v=280" defer></script>
 </body></html>

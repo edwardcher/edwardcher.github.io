@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Find a check, run it against an authorised target and reproduce the evidence.">
+  
+  
+  
+  <link rel="canonical" href="https://edwardcher.online/toolbox/arsenal-cli/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Edwardcher">
+  <meta property="og:title" content="Arsenal CLI | Edwardcher">
+  <meta property="og:description" content="Find a check, run it against an authorised target and reproduce the evidence.">
+  <meta property="og:url" content="https://edwardcher.online/toolbox/arsenal-cli/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Arsenal CLI | Edwardcher">
+  <meta name="twitter:description" content="Find a check, run it against an authorised target and reproduce the evidence.">
+  
+  
+  <script type="application/ld+json">{
+    "@context":"https://schema.org", "@type":"BlogPosting",
+    "@id":"https://edwardcher.online/toolbox/arsenal-cli/#article",
+    "headline":"Arsenal CLI",
+    "description":"Find a check, run it against an authorised target and reproduce the evidence.",
+    "url":"https://edwardcher.online/toolbox/arsenal-cli/",
+    
+    "author":{"@id":"https://edwardcher.online/#person"},
+    "publisher":{"@id":"https://edwardcher.online/#person"},
+    "isPartOf":{"@id":"https://edwardcher.online/#website"}
+  }</script>
+  
+  <meta name="theme-color" content="#0a0f12">
+  <title>Arsenal CLI | Edwardcher</title>
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=302">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
+  
+  
+  
+  <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=125">
+  <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=342">
+<link rel="stylesheet" href="/css/site-search.css?v=3">
+<link rel="stylesheet" href="/css/signature-focus.css?v=279">
+
+<link rel="icon" href="/favicon.ico?v=219" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png?v=219"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=219"><link rel="icon" href="/favicon.svg?v=219" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=219"><link rel="stylesheet" href="/css/trust-current.css?v=331"><link rel="stylesheet" href="/css/publication-cover.css?v=317"></head>
+<body id="site-top">
+<header class="ec-shell"><div class="wrap nav">
+  <a class="brand ec-brand" href="/" aria-label="Edwardcher Online home"><span class="ec-wordmark">&gt; Edwardcher™<span aria-hidden="true">▌</span></span><small>Strategic thinking. Pragmatic engineering.</small></a>
+  
+<button type="button" data-site-search aria-label="Search website" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="ss-key">/</span></button><nav class="ec-platforms" aria-label="Edwardcher platforms"><a href="/" aria-current="page"><strong>Online</strong></a><a href="/systems/"><strong>Systems</strong></a></nav></div></header>
+<main class="wrap">
+
+
+
+
+<article class="post-page article-reading trust-current-article has-article-outline" data-focus-reader data-series="Workbench">
+<div class="trust-rail" aria-hidden="true"><span class="trust-pulse"></span></div><script defer src="/js/trust-current.js?v=271"></script>
+
+
+
+
+<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/workbench/">← Workbench</a><a href="/">Home</a></nav>
+<nav class="article-companion" aria-label="Related application"><a href="/workbench/arsenal/">← Arsenal</a></nav>
+<div class="post-meta article-topics">
+<span class="article-topic">Security Testing</span><span class="article-topic">Command Line</span><span class="article-topic">Reproducibility</span>
+
+</div>
+
+<h1>Arsenal CLI<span class="article-title-cursor" aria-hidden="true"></span></h1>
+<p class="summary">Find a check, run it against an authorised target and reproduce the evidence.</p>
+
+
+
+
+
+<link rel="stylesheet" href="/css/flagship.css?v=324">
+<script defer src="/js/editorial-consolidation.js?v=299"></script>
+
+<link rel="stylesheet" href="/css/article-outline.css?v=2"><link rel="stylesheet" href="/css/article-panels.css?v=1"><script defer src="/js/article-outline.js?v=2"></script>
+
+<div class="ec-article-layout ec-article-layout--outlined"><nav class="ec-article-outline" aria-label="On this page">
+  <details class="ec-article-outline__details">
+    <summary class="ec-article-outline__title">On this page</summary>
+      <ol>
+      
+      
+        <li><a href="#quick-start">Quick start</a>
+        
+        </li>
+      
+        <li><a href="#availability">Availability</a>
+        
+        </li>
+      
+        <li><a href="#work-in-the-console">Work in the console</a>
+        
+        </li>
+      
+        <li><a href="#find-the-right-module">Find the right module</a>
+        
+        </li>
+      
+        <li><a href="#run-one-check">Run one check</a>
+        
+        </li>
+      
+        <li><a href="#reproduce-a-case">Reproduce a case</a>
+        
+        </li>
+      
+        <li><a href="#run-a-campaign">Run a campaign</a>
+        
+        </li>
+      
+        <li><a href="#read-the-evidence">Read the evidence</a>
+        
+        </li>
+      
+        <li><a href="#scripts-and-json">Scripts and JSON</a>
+        
+        </li>
+      
+        <li><a href="#manuals">Manuals</a>
+        
+        </li>
+      
+        <li><a href="#limits">Limits</a>
+        
+        </li>
+      
+      </ol>
+  </details>
+</nav>
+<div class="post-body ec-article-body"><p><code>arsenal</code> runs security checks and campaigns on your own computer and records what they found. It works from a console or as single commands, prints plain text or JSON, and needs no AI model.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>Run the parser check against Arsenal’s own synthetic parser:</p>
+<pre><code data-lang="console">$ arsenal parser --seed 2026 --cases 12
+run complete
+  run digest     25a477f0b4029eb395ebc14b57b94d381f31b3b286d655b28a3817343c9e22d9
+  expected_accept 1   expected_reject 13   unexpected_accept 0
+  unexpected_reject 0   crash 0   timeout 0   harness_error 0
+  no candidate findings
+</code></pre>
+<p>Run the same line again. The digest is the same, because the seed decides every generated file.</p>
+<h2 id="availability">Availability</h2>
+<p>Arsenal is privately developed and has no public download. This page documents version <strong>0.7.1</strong> and is here so you can judge how the instrument works. To try the idea in a browser, use the <a href="/workbench/arsenal/#lab-build-and-run-a-miniature-campaign">miniature campaign</a>.</p>
+<h2 id="work-in-the-console">Work in the console</h2>
+<p><code>arsenal</code> on its own opens the console. Tab completes commands, module paths and option names.</p>
+<pre><code data-lang="text">arsenal &gt; search viper
+arsenal &gt; use viper/check/parser
+arsenal (viper/check/parser) &gt; options
+arsenal (viper/check/parser) &gt; set SEED 2026
+arsenal (viper/check/parser) &gt; run
+arsenal (viper/check/parser) &gt; findings
+arsenal (viper/check/parser) &gt; back
+</code></pre>
+<p><code>search</code> lists what matches, <code>use</code> selects it by path, short name or number, and <code>options</code> shows what it needs. <code>findings</code> lists every case from the last run. The console is not a shell and will not run other programs for you.</p>
+<h2 id="find-the-right-module">Find the right module</h2>
+<table><thead><tr><th>Role</th><th>Looks at</th></tr></thead><tbody>
+<tr><td><code>ghost</code></td><td>This computer: listeners, processes, certificates, names, and loopback services you name</td></tr>
+<tr><td><code>impostor</code></td><td>Test keys, certificates and tokens, and whether they are accepted</td></tr>
+<tr><td><code>viper</code></td><td>Parsers, protocols, web pages, API descriptions, and the MDS campaigns</td></tr>
+<tr><td><code>phantom</code></td><td>Binaries, source, dependencies and configuration</td></tr>
+<tr><td><code>trickster</code></td><td>Workflow logic and, if you have one, a local model</td></tr>
+</tbody></table>
+<p>A path such as <code>viper/check/parser</code> names the role, the kind and the module. The kind is <code>check</code>, <code>skill</code> or <code>campaign</code>.</p>
+<pre><code data-lang="sh">arsenal modules
+arsenal help viper/check/parser
+arsenal schema viper/check/parser
+</code></pre>
+<p><code>help</code> shows the options and the exact line to run. <code>schema</code> gives the same as JSON.</p>
+<h2 id="run-one-check">Run one check</h2>
+<pre><code data-lang="sh">arsenal run --module viper/check/parser --SEED 2026 --CASES 12
+</code></pre>
+<table><thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>SEED</code></td><td>42</td><td>Decides every generated file</td></tr>
+<tr><td><code>CASES</code></td><td>24</td><td>How many files to generate</td></tr>
+<tr><td><code>PLAN</code></td><td><code>plans/parser-robustness.plan</code></td><td>The controls, the limits and the expected outcomes</td></tr>
+<tr><td><code>TARGET</code></td><td>the synthetic parser</td><td>A local program you are authorised to test</td></tr>
+<tr><td><code>MODE</code></td><td>from the plan</td><td><code>loose</code> uses a deliberately careless parser</td></tr>
+</tbody></table>
+<p>Use <code>--MODE loose</code> to see the check fail:</p>
+<pre><code data-lang="console">$ arsenal run --module viper/check/parser --SEED 2026 --CASES 12 --MODE loose
+parser  14 cases  11 candidate(s)
+...
+A candidate is not a vulnerability claim.
+</code></pre>
+<p>A run with candidates still exits with 0, because the check itself worked. Read the result, not only the exit status.</p>
+<h2 id="reproduce-a-case">Reproduce a case</h2>
+<p><code>replay</code> generates one case again and runs it. Take its name from <code>findings</code>, and use the seed and case count of the original run:</p>
+<pre><code data-lang="sh">arsenal replay --plan plans/parser-robustness.plan \
+  --case parser-robustness/truncate/0005/0fdbf910626f \
+  --seed 2026 --cases 12
+</code></pre>
+<h2 id="run-a-campaign">Run a campaign</h2>
+<p>A campaign file lists checks and their scope. Validate it first. Validation runs nothing:</p>
+<pre><code data-lang="console">$ arsenal campaign validate campaigns/replay-stable.campaign
+valid      replay-stable
+steps      3
+schema     arsenal.campaign/v1
+$ arsenal campaign --file campaigns/replay-stable.campaign
+campaign   replay-stable
+modules    3
+identity   0331ba2f570d843be717903b74c5bd829daf7587930fe4758afcb4faef629bf9
+...
+</code></pre>
+<p>The run prints the folder that holds its assessment. Use that folder, shown here as <code>DIR</code>, to work with the result later:</p>
+<pre><code data-lang="sh">arsenal report DIR --brief
+arsenal report DIR --html --share
+arsenal replay --assessment DIR
+arsenal compare LEFT RIGHT
+</code></pre>
+<ul>
+<li><code>report</code> renders recorded evidence and never runs the campaign again. <code>--share</code> leaves out local paths and private inputs. There is also <code>--pdf</code>, which needs ReportLab.</li>
+<li><code>replay</code> runs the campaign again and prints <code>match yes</code> when the identity is the same.</li>
+<li><code>compare</code> checks two assessment folders and returns 1 if they differ.</li>
+</ul>
+<p>Two campaigns assess an MDS Explorer build that you name: <code>arsenal campaign mds PATH</code> and <code>arsenal campaign enrichment PATH</code>.</p>
+<h2 id="read-the-evidence">Read the evidence</h2>
+<table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>expected_accept</code>, <code>expected_reject</code></td><td>The target did what the plan said it should</td></tr>
+<tr><td><code>unexpected_accept</code>, <code>unexpected_reject</code></td><td>A candidate for you to investigate</td></tr>
+<tr><td><code>crash</code>, <code>timeout</code></td><td>The target did not finish properly</td></tr>
+<tr><td><code>harness_error</code></td><td>Arsenal could not carry out the test, so the case says nothing about the target</td></tr>
+<tr><td><code>gap</code></td><td>A check ran and found something missing</td></tr>
+<tr><td><code>skip</code></td><td>Not tested. Never count it as a pass</td></tr>
+</tbody></table>
+<p>Identities leave out the time of the run, so they can be compared between days. Some include the location of the target, so the same files in another folder can give a different identity.</p>
+<h2 id="scripts-and-json">Scripts and JSON</h2>
+<p><code>--json</code> prints a result that a program can read, <code>--no-color</code> removes colour and <code>--output DIR</code> chooses where evidence is written. An unknown module, a missing option or a missing file prints one line that starts with <code>arsenal:</code> and exits with a nonzero status. A parser harness error exits with 2.</p>
+<pre><code data-lang="sh">arsenal run --module viper/check/parser --SEED 2026 --CASES 12 --json
+</code></pre>
+<h2 id="manuals">Manuals</h2>
+<pre><code data-lang="sh">man arsenal
+man arsenal-agent
+</code></pre>
+<p>The first is the full reference for people. The second gives an AI agent the same commands with their inputs, limits and failure meanings, so it can operate Arsenal without guessing.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Authorised local targets only. Arsenal does not scan networks, deliver exploits or crawl public sites.</li>
+<li>Each case runs in its own directory with a time limit. That is not a security sandbox, so do not use it to contain hostile code.</li>
+<li>The checks need no model. The optional local-model modules talk only to this computer and treat what the model says as untrusted.</li>
+<li>A passing run supports the questions it asked, on the files it was given.</li>
+</ul>
+</div></div>
+
+
+<nav class="reading-end signature-nav" aria-label="Article navigation"><div class="signature-actions"><a href="/workbench/arsenal/">← Arsenal</a><a href="/identity/workbench/">← Workbench</a><a href="#site-top">↑ Back to top</a></div></nav>
+<div id="reading-progress" aria-hidden="true"></div>
+</article>
+
+<footer class="ec-footer ec-footer-balanced">
+  <div class="ec-footer-line"><span class="ec-footer-copyright">© 2026 Edwardcher™</span><a href="/help/">Help &amp; navigation</a><a href="/privacy/">Privacy &amp; analytics</a></div>
+  <div class="ec-footer-legal"><p>Independent personal initiative. Views are my own and do not represent my employer or any other organisation. References do not imply endorsement, sponsorship or certification. Materials are provided for information, education and evaluation, as is, without warranty to the extent permitted by law. Third-party rights and applicable terms remain in force. <a href="/legal/">Publication &amp; use notice</a>.</p></div>
+  <p class="ec-footer-signature">Built with Rust · Helix · Zola · Markdown · Git</p>
+</footer>
+</main>
+<script src="https://edwardcher.online/js/helix.js?v=131" defer></script>
+
+<script src="/js/home-menus.js?v=2.1.219" defer></script>
+<dialog id="reading-dialog" class="signature-help" aria-labelledby="signature-title">
+  <div class="signature-bar"><span>Help</span><form method="dialog"><button aria-label="Close navigation help" autofocus>×</button></form></div>
+  <div class="signature-body"><p class="signature-kicker">TERMINAL FIRST / NAVIGATION</p><h2 id="signature-title">Navigate your way.</h2><p>Move. Find. Focus. Use the keyboard when you want to move faster.</p><div class="experience-pillars" aria-label="Three experience pillars">
+  <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h28 M10 22h20 M10 32h28 M10 42h20 M10 52h28" opacity=".3"/><path d="M10 32h28 M48 23V8l-5 5m5-5 5 5 M48 41v15l-5-5m5 5 5-5"/><path d="M5 28v8" stroke-width="4"/></svg><strong>01 / Move.</strong><p><kbd>j</kbd> / <kbd>k</kbd></p><p>Navigate with Vim.</p></section>
+  <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="54" height="19" rx="3"/><path d="m12 15 5 5-5 5m10 0h9 M32 29v9H13v8m19-8v8m0-8h19v8"/><rect x="6" y="46" width="14" height="9" rx="2" opacity=".35"/><rect x="25" y="46" width="14" height="9" rx="2"/><rect x="44" y="46" width="14" height="9" rx="2" opacity=".35"/></svg><strong>02 / Find.</strong><p><kbd>/</kbd></p><p>Alfred-inspired search.</p></section>
+  <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="54" height="54" rx="4" opacity=".18"/><path d="M17 24v-9h9m12 0h9v9M17 40v9h9m12 0h9v-9 M24 26h16m-16 6h16m-16 6h11"/><path d="M24 43h4" stroke-width="3"/></svg><strong>03 / Focus.</strong><p><kbd>z</kbd></p><p>Open focus mode.</p></section>
+</div>
+<p class="experience-focus-note">Reader · <code>less</code> / Manual · <code>man</code>. Focus is optional on Writing, Identity &amp; Cybersecurity Experiment and Beyond the Terminal articles, and the <a href="/resume/">profile</a>.</p>
+<button type="button" data-focus-toggle hidden>⛶ Toggle Focus <kbd>z</kbd></button>
+  <h3 class="signature-shortcut-heading">Keyboard shortcuts</h3><dl><dt><kbd>z</kbd></dt><dd>Toggle Focus on supported pages</dd><dt><kbd>q</kbd></dt><dd>Quit Focus</dd><dt><kbd>n</kbd> / <kbd>N</kbd></dt><dd>Next / previous heading in Focus</dd><dt><kbd>Space</kbd></dt><dd>Page down in Focus; Shift+Space pages up</dd><dt><kbd>Ctrl+C</kbd></dt><dd>Quit Manual Focus when no text is selected</dd><dt><kbd>/</kbd></dt><dd>Signature Search · Readline editing</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Scroll down / up; select applications in open Toolbox or Briefcase</dd><dt><kbd>Ctrl+D</kbd></dt><dd>Scroll down half a page</dd><dt><kbd>Ctrl+U</kbd></dt><dd>Scroll up half a page</dd><dt><kbd>g</kbd> <kbd>g</kbd></dt><dd>Beginning of page</dd><dt><kbd>G</kbd></dt><dd>End of page</dd><dt><kbd>h</kbd></dt><dd>Parent collection</dd><dt><kbd>H</kbd></dt><dd>Home</dd><dt><kbd>f</kbd></dt><dd>Toggle link selection</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next / previous control in link mode</dd><dt><kbd>l</kbd> / <kbd>Enter</kbd></dt><dd>Open selected link or control</dd><dt><kbd>Tab</kbd></dt><dd>Standard keyboard navigation</dd><dt><kbd>?</kbd></dt><dd>Navigation help</dd><dt><kbd>q</kbd></dt><dd>Close help</dd><dt><kbd>Esc</kbd></dt><dd>Close menu or help / exit link mode; otherwise exit Focus</dd></dl>
+  <nav aria-label="Quick destinations"><span class="workspace-label">QUICK NAVIGATION / WORKSPACES</span><a href="/" data-workspace="1"><kbd>1</kbd> Home</a><a href="/all-writing/" data-workspace="2"><kbd>2</kbd> All Writing</a><a href="/identity/" data-workspace="3"><kbd>3</kbd> Identity</a><a href="/identity/workbench/" data-workspace="4"><kbd>4</kbd> Workbench</a><a href="/resume/" data-workspace="5"><kbd>5</kbd> Profile</a></nav><p><a href="/developer-resources/">Developer resources · reusable UI components</a></p><p class="signature-note"><a href="/help/">Full user guide →</a> · Keyboard shortcuts are optional. Standard browser navigation always works.</p></div>
+</dialog>
+
+<script src="https://edwardcher.online/js/vim-scroll.js" defer></script><script src="https://edwardcher.online/js/reading-navigation.js?v=269" defer></script>
+<dialog id="site-search" aria-label="Signature Search"><div class="ss-line"><span class="ss-prompt" aria-hidden="true">❯</span><input type="text" role="combobox" aria-label="Jump or search" aria-autocomplete="list" aria-expanded="true" aria-controls="ss-options" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Go anywhere…"><button type="button" class="ss-close" aria-label="Close search">esc</button></div><p role="status" aria-live="polite"></p><div id="ss-options" role="listbox" aria-label="Search results"></div><div class="ss-footer"><span>^P ^N Navigate · ↵ Open · ^G Close</span><button type="button" class="ss-all" hidden>View all results →</button></div></dialog>
+
+<script src="/js/site-search.js?v=207" defer></script>
+<script src="/js/signature-focus.js?v=280" defer></script>
+</body></html>

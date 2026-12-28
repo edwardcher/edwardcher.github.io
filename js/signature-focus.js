@@ -1,6 +1,6 @@
 /* Same DOM, no content cloning or fullscreen API. */
 (()=>{
- const root=document.documentElement, manual=document.querySelector('[data-focus-manual]'), reader=['/blog/','/identity/','/experiments/','/beyond/'].some(prefix=>location.pathname.startsWith(prefix))?document.querySelector('[data-focus-reader]'):null, target=manual||reader;
+ const root=document.documentElement, manual=document.querySelector('[data-focus-manual]'), reader=['/blog/','/identity/','/experiments/','/beyond/','/workbench/','/toolbox/'].some(prefix=>location.pathname.startsWith(prefix))?document.querySelector('[data-focus-reader]'):null, target=manual||reader;
  if(!target)return;
  let active=false, savedY=0, previous=null; target.tabIndex=-1;
  function restoreFocus(){const candidate=previous; if(candidate instanceof HTMLElement && candidate!==target && candidate!==document.body && candidate.isConnected && candidate.getClientRects().length && !candidate.closest('dialog:not([open]),[hidden],[inert]')){candidate.focus({preventScroll:true});}else{document.activeElement?.blur?.();}}

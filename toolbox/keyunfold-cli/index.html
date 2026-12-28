@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Investigate a simulated credential from the terminal, judge it against a need and reproduce the evidence.">
+  
+  
+  
+  <link rel="canonical" href="https://edwardcher.online/toolbox/keyunfold-cli/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Edwardcher">
+  <meta property="og:title" content="KeyUnfold CLI | Edwardcher">
+  <meta property="og:description" content="Investigate a simulated credential from the terminal, judge it against a need and reproduce the evidence.">
+  <meta property="og:url" content="https://edwardcher.online/toolbox/keyunfold-cli/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="KeyUnfold CLI | Edwardcher">
+  <meta name="twitter:description" content="Investigate a simulated credential from the terminal, judge it against a need and reproduce the evidence.">
+  
+  
+  <script type="application/ld+json">{
+    "@context":"https://schema.org", "@type":"BlogPosting",
+    "@id":"https://edwardcher.online/toolbox/keyunfold-cli/#article",
+    "headline":"KeyUnfold CLI",
+    "description":"Investigate a simulated credential from the terminal, judge it against a need and reproduce the evidence.",
+    "url":"https://edwardcher.online/toolbox/keyunfold-cli/",
+    
+    "author":{"@id":"https://edwardcher.online/#person"},
+    "publisher":{"@id":"https://edwardcher.online/#person"},
+    "isPartOf":{"@id":"https://edwardcher.online/#website"}
+  }</script>
+  
+  <meta name="theme-color" content="#0a0f12">
+  <title>KeyUnfold CLI | Edwardcher</title>
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=302">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
+  
+  
+  
+  <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=125">
+  <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=342">
+<link rel="stylesheet" href="/css/site-search.css?v=3">
+<link rel="stylesheet" href="/css/signature-focus.css?v=279">
+
+<link rel="icon" href="/favicon.ico?v=219" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png?v=219"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=219"><link rel="icon" href="/favicon.svg?v=219" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=219"><link rel="stylesheet" href="/css/trust-current.css?v=331"><link rel="stylesheet" href="/css/publication-cover.css?v=317"></head>
+<body id="site-top">
+<header class="ec-shell"><div class="wrap nav">
+  <a class="brand ec-brand" href="/" aria-label="Edwardcher Online home"><span class="ec-wordmark">&gt; Edwardcher™<span aria-hidden="true">▌</span></span><small>Strategic thinking. Pragmatic engineering.</small></a>
+  
+<button type="button" data-site-search aria-label="Search website" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="ss-key">/</span></button><nav class="ec-platforms" aria-label="Edwardcher platforms"><a href="/" aria-current="page"><strong>Online</strong></a><a href="/systems/"><strong>Systems</strong></a></nav></div></header>
+<main class="wrap">
+
+
+
+
+<article class="post-page article-reading trust-current-article has-article-outline" data-focus-reader data-series="Workbench">
+<div class="trust-rail" aria-hidden="true"><span class="trust-pulse"></span></div><script defer src="/js/trust-current.js?v=271"></script>
+
+
+
+
+<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/workbench/">← Workbench</a><a href="/">Home</a></nav>
+<nav class="article-companion" aria-label="Related application"><a href="/workbench/keyunfold/">← KeyUnfold Reader</a></nav>
+<div class="post-meta article-topics">
+<span class="article-topic">Smart Cards</span><span class="article-topic">Command Line</span><span class="article-topic">Reproducibility</span>
+
+</div>
+
+<h1>KeyUnfold CLI<span class="article-title-cursor" aria-hidden="true"></span></h1>
+<p class="summary">Investigate a simulated credential from the terminal, judge it against a need and reproduce the evidence.</p>
+
+
+
+
+
+<link rel="stylesheet" href="/css/flagship.css?v=324">
+<script defer src="/js/editorial-consolidation.js?v=299"></script>
+
+<link rel="stylesheet" href="/css/article-outline.css?v=2"><link rel="stylesheet" href="/css/article-panels.css?v=1"><script defer src="/js/article-outline.js?v=2"></script>
+
+<div class="ec-article-layout ec-article-layout--outlined"><nav class="ec-article-outline" aria-label="On this page">
+  <details class="ec-article-outline__details">
+    <summary class="ec-article-outline__title">On this page</summary>
+      <ol>
+      
+      
+        <li><a href="#quick-start">Quick start</a>
+        
+        </li>
+      
+        <li><a href="#installation-and-availability">Installation and availability</a>
+        
+        </li>
+      
+        <li><a href="#examples">Examples</a>
+        
+        </li>
+      
+        <li><a href="#investigate-a-credential">Investigate a credential</a>
+        
+        </li>
+      
+        <li><a href="#reproduce-a-reader-investigation">Reproduce a Reader investigation</a>
+        
+        </li>
+      
+        <li><a href="#command-reference">Command reference</a>
+        
+        </li>
+      
+        <li><a href="#scripts-and-json">Scripts and JSON</a>
+        
+        </li>
+      
+        <li><a href="#manuals">Manuals</a>
+        
+        </li>
+      
+        <li><a href="#compatibility-and-limits">Compatibility and limits</a>
+        
+        </li>
+      
+      </ol>
+  </details>
+</nav>
+<div class="post-body ec-article-body"><p><code>ku</code> puts a simulated smart card, security key or digital claim in a simulated reader. You ask what it can do, see the bytes behind each answer and get a verdict against a need you name. It shares its engine with <a href="/workbench/keyunfold/">KeyUnfold Reader</a>, works offline and prints plain text or JSON.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>Judge the unmarked staff card, then the enrolled one:</p>
+<pre><code data-lang="console">$ ku assess unknown workstation
+Sign in or approve with a certificate?
+Unmarked staff card  (simulated)
+
+Within reach
+Not yet. Nothing counts against it, but setup is missing. Enrolled credential:
+None. 1 requirement is still open.
+
+  Met      The workforce application answers
+  ...
+  Not met  A credential is enrolled
+           Enrolled credential: None
+
+$ ku assess enterprise workstation
+...
+The card side is ready
+</code></pre>
+<p>Then investigate one yourself. Press Return to ask each suggested question, or type your own. Tab completes and <code>exit</code> leaves.</p>
+<pre><code data-lang="sh">ku shell
+</code></pre>
+<h2 id="installation-and-availability">Installation and availability</h2>
+<p>KeyUnfold is in private preview. There is no public download yet, and this page will carry the installation command when there is one. The version documented here is <strong>0.3.0-alpha.3</strong>.</p>
+<p>You can use every investigation command today in the Terminal view of <a href="/workbench/keyunfold/?view=terminal">KeyUnfold Reader</a>, which needs only a browser.</p>
+<p>If you have the preview installed, check it:</p>
+<pre><code data-lang="console">$ ku --version
+ku 0.3.0-alpha.3
+</code></pre>
+<h2 id="examples">Examples</h2>
+<p>See the bytes behind one finding, what they establish and where they stop:</p>
+<pre><code data-lang="console">$ ku card evidence unknown credential
+Observed  Enrolled credential: None
+
+Exchange
+  &gt; 80CA000300  defined by the application
+  &lt; 6A88  Referenced data not found
+...
+</code></pre>
+<p>Decode a command from any tool or trace:</p>
+<pre><code data-lang="console">$ ku apdu decode 00A4040007F04B554C41420200
+CLA  00
+INS  A4  SELECT
+P1   04
+P2   00
+Lc   7
+Data F04B554C414202
+Le   256 (as many as there are)
+</code></pre>
+<p>Look up a status word:</p>
+<pre><code data-lang="console">$ ku sw 6985
+6985  Conditions of use not met
+</code></pre>
+<p>Make the enrolled card sign a new challenge, then check the signature:</p>
+<pre><code data-lang="console">$ ku keys proof --json &gt; proof.json
+$ ku keys verify proof.json
+Verified
+
+  Pass  The signature matches the challenge and the public key
+  Pass  A changed challenge is refused
+  Pass  A changed signature is refused
+
+This does not show hardware custody, a person or an issuer.
+</code></pre>
+<h2 id="investigate-a-credential">Investigate a credential</h2>
+<p>An investigation moves from what is there, to what it says, to what it can prove.</p>
+<ol>
+<li><strong>Choose a credential.</strong> <code>ku list</code> shows all eight.</li>
+<li><strong>Ask.</strong> <code>ku card inspect telecom</code> asks every documented question. <code>ku shell telecom</code> lets you ask them one at a time.</li>
+<li><strong>Look behind an answer.</strong> <code>ku card evidence telecom profile</code> shows the exchange, its limit and how real cards differ.</li>
+<li><strong>Judge it.</strong> <code>ku needs</code> lists the needs. <code>ku assess telecom network</code> compares the evidence with one of them.</li>
+<li><strong>Keep it.</strong> <code>ku card passport telecom --json</code> writes everything established as one file.</li>
+</ol>
+<p>A card remembers what it was asked, so some commands only make sense in a session. Inside <code>ku shell</code>:</p>
+<pre><code data-lang="console">ku&gt; card connect
+ku&gt; apdu send 00B0000000
+&gt; 00B0000000
+&lt; 6985  Conditions of use not met
+Why: No application is selected. Try: app select subscriber
+</code></pre>
+<p><a href="/workbench/unfolding-the-smart-card/">Unfolding the Smart Card</a> explains the method and follows this example to its end.</p>
+<h2 id="reproduce-a-reader-investigation">Reproduce a Reader investigation</h2>
+<p>In <a href="/workbench/keyunfold/?card=telecom">KeyUnfold Reader</a>, ask the telecom questions and choose <strong>Save evidence</strong>. Replay the file where you saved it:</p>
+<pre><code data-lang="sh">ku lab replay keyunfold-telecom.passport.json
+</code></pre>
+<p><code>ku</code> runs every exchange again. It prints the passport and returns 0 when each answer is the same, or explains the difference and returns 1.</p>
+<p>It works in the other direction too. Write a passport, then choose <strong>Open evidence</strong> in the Reader:</p>
+<pre><code data-lang="sh">ku card passport telecom --json &gt; telecom.json
+</code></pre>
+<p>The two files are identical, byte for byte:</p>
+<pre><code data-lang="sh">cmp telecom.json keyunfold-telecom.passport.json
+</code></pre>
+<p>A passport replays only in the release that wrote it. Replaying shows that a file is consistent. It does not show who made it, and anyone can write a consistent one. A proof from <code>ku keys proof</code> differs every time because its challenge is new, so check it with <code>keys verify</code>.</p>
+<h2 id="command-reference">Command reference</h2>
+<p><code>ku help</code> lists every command, and <code>ku help card</code> narrows the list to one word.</p>
+<p><strong>Investigate</strong></p>
+<ul>
+<li><code>list</code>: the credentials in this lab</li>
+<li><code>card inspect [CARD]</code>: ask every documented question</li>
+<li><code>card evidence [CARD] [FINDING]</code>: what is established, or everything behind one finding</li>
+<li><code>app list</code>, <code>app explain [CARD]</code>: the applications, and who and what surrounds a credential</li>
+<li><code>keys prove [CARD]</code>: make the card sign a new challenge</li>
+<li><code>shell [CARD]</code>: investigate one step at a time</li>
+<li><code>reader [CARD]</code>: the address of the offline Reader on your computer</li>
+</ul>
+<p><strong>Inside the shell</strong></p>
+<ul>
+<li><code>use CARD</code>: put another credential in the reader, starting afresh</li>
+<li><code>card connect</code>, <code>app select NAME</code>, <code>app open OBJECT</code>, <code>app read OBJECT</code></li>
+<li><code>fido info</code>, <code>wallet inspect</code>: for the security key and the digital claim</li>
+<li><code>apdu send HEX</code>: reaches the simulated card only</li>
+</ul>
+<p><strong>Decide and reproduce</strong></p>
+<ul>
+<li><code>needs</code>, <code>assess [CARD] [NEED]</code></li>
+<li><code>card passport [CARD]</code>, <code>lab replay FILE</code></li>
+<li><code>keys proof</code>, <code>keys verify FILE</code></li>
+</ul>
+<p><strong>Decode your own bytes</strong></p>
+<ul>
+<li><code>apdu decode HEX</code>, <code>atr decode HEX</code>, <code>tlv decode HEX</code>, <code>cbor decode HEX</code>, <code>sw HEX</code></li>
+</ul>
+<p><code>CARD</code> is <code>unknown</code>, <code>enterprise</code>, <code>fido</code>, <code>banking</code>, <code>telecom</code>, <code>government</code>, <code>wallets</code> or <code>silent</code>.</p>
+<h2 id="scripts-and-json">Scripts and JSON</h2>
+<p>Add <code>--json</code> to get one JSON value on standard output, including for errors. <code>ku shell --json</code> writes one line for each command it reads. File commands and decoders accept <code>-</code> for standard input.</p>
+<pre><code data-lang="sh">if ku assess enterprise workstation &gt; report.txt; then
+  echo &quot;The card side is ready&quot;
+fi
+</code></pre>
+<table><thead><tr><th>Exit status</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>0</td><td>Success. For <code>assess</code> with a need, the card side is ready</td></tr>
+<tr><td>1</td><td>A valid answer that is not a pass, or a file that does not reproduce or verify</td></tr>
+<tr><td>2</td><td>The command was wrong, or a file could not be read</td></tr>
+</tbody></table>
+<p>Without <code>--json</code>, errors go to standard error.</p>
+<table><thead><tr><th>File</th><th>Written by</th><th>Holds</th></tr></thead><tbody>
+<tr><td><code>keyunfold.passport.v3</code></td><td><code>card passport</code>, the Reader</td><td>Findings, assessments, exchanges, references and limits</td></tr>
+<tr><td><code>keyunfold.proof.v1</code></td><td><code>keys proof</code></td><td>Algorithm, public key, challenge and signature</td></tr>
+</tbody></table>
+<h2 id="manuals">Manuals</h2>
+<p>Both are installed with the command and work offline:</p>
+<pre><code data-lang="sh">man ku
+man ku-agent
+</code></pre>
+<p><code>man ku</code> is the complete reference for people. <code>man ku-agent</code> tells an AI agent how to operate <code>ku</code>, read its evidence and report it without overstating it. Inside the shell, <code>man atr</code> or <code>man possession</code> explains a single idea.</p>
+<h2 id="compatibility-and-limits">Compatibility and limits</h2>
+<table><thead><tr><th>Platform</th><th>Status in this preview</th></tr></thead><tbody>
+<tr><td>macOS on Apple Silicon</td><td>Installed and tested</td></tr>
+<tr><td>Linux on ARM, Node.js 20 and 22</td><td>0.3.0-alpha.1 passed its test suite. Not packaged</td></tr>
+<tr><td>macOS on Intel, Linux on x86, Windows</td><td>Not tested</td></tr>
+</tbody></table>
+<ul>
+<li><code>ku</code> cannot reach a card reader, a physical card or the network. It does not enrol, change or reset credentials.</li>
+<li>Application names, commands and values are invented unless a note names a public standard.</li>
+<li>No result here shows that a real product meets a standard.</li>
+</ul>
+</div></div>
+
+<section class="article-practice" aria-label="Put it into practice"><img src="/workbench/keyunfold/mark.svg" alt="" width="72" height="60" loading="lazy"><div><small>PUT IT INTO PRACTICE</small><h2>KeyUnfold Reader</h2><p>The same investigation in a browser. Each opens the other&#39;s evidence.</p><a href="/workbench/keyunfold/">Open KeyUnfold Reader →</a></div></section>
+<nav class="reading-end signature-nav" aria-label="Article navigation"><div class="signature-actions"><a href="/identity/workbench/">← Workbench</a><a href="#site-top">↑ Back to top</a></div></nav>
+<div id="reading-progress" aria-hidden="true"></div>
+</article>
+
+<footer class="ec-footer ec-footer-balanced">
+  <div class="ec-footer-line"><span class="ec-footer-copyright">© 2026 Edwardcher™</span><a href="/help/">Help &amp; navigation</a><a href="/privacy/">Privacy &amp; analytics</a></div>
+  <div class="ec-footer-legal"><p>Independent personal initiative. Views are my own and do not represent my employer or any other organisation. References do not imply endorsement, sponsorship or certification. Materials are provided for information, education and evaluation, as is, without warranty to the extent permitted by law. Third-party rights and applicable terms remain in force. <a href="/legal/">Publication &amp; use notice</a>.</p></div>
+  <p class="ec-footer-signature">Built with Rust · Helix · Zola · Markdown · Git</p>
+</footer>
+</main>
+<script src="https://edwardcher.online/js/helix.js?v=131" defer></script>
+
+<script src="/js/home-menus.js?v=2.1.219" defer></script>
+<dialog id="reading-dialog" class="signature-help" aria-labelledby="signature-title">
+  <div class="signature-bar"><span>Help</span><form method="dialog"><button aria-label="Close navigation help" autofocus>×</button></form></div>
+  <div class="signature-body"><p class="signature-kicker">TERMINAL FIRST / NAVIGATION</p><h2 id="signature-title">Navigate your way.</h2><p>Move. Find. Focus. Use the keyboard when you want to move faster.</p><div class="experience-pillars" aria-label="Three experience pillars">
+  <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h28 M10 22h20 M10 32h28 M10 42h20 M10 52h28" opacity=".3"/><path d="M10 32h28 M48 23V8l-5 5m5-5 5 5 M48 41v15l-5-5m5 5 5-5"/><path d="M5 28v8" stroke-width="4"/></svg><strong>01 / Move.</strong><p><kbd>j</kbd> / <kbd>k</kbd></p><p>Navigate with Vim.</p></section>
+  <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="54" height="19" rx="3"/><path d="m12 15 5 5-5 5m10 0h9 M32 29v9H13v8m19-8v8m0-8h19v8"/><rect x="6" y="46" width="14" height="9" rx="2" opacity=".35"/><rect x="25" y="46" width="14" height="9" rx="2"/><rect x="44" y="46" width="14" height="9" rx="2" opacity=".35"/></svg><strong>02 / Find.</strong><p><kbd>/</kbd></p><p>Alfred-inspired search.</p></section>
+  <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="54" height="54" rx="4" opacity=".18"/><path d="M17 24v-9h9m12 0h9v9M17 40v9h9m12 0h9v-9 M24 26h16m-16 6h16m-16 6h11"/><path d="M24 43h4" stroke-width="3"/></svg><strong>03 / Focus.</strong><p><kbd>z</kbd></p><p>Open focus mode.</p></section>
+</div>
+<p class="experience-focus-note">Reader · <code>less</code> / Manual · <code>man</code>. Focus is optional on Writing, Identity &amp; Cybersecurity Experiment and Beyond the Terminal articles, and the <a href="/resume/">profile</a>.</p>
+<button type="button" data-focus-toggle hidden>⛶ Toggle Focus <kbd>z</kbd></button>
+  <h3 class="signature-shortcut-heading">Keyboard shortcuts</h3><dl><dt><kbd>z</kbd></dt><dd>Toggle Focus on supported pages</dd><dt><kbd>q</kbd></dt><dd>Quit Focus</dd><dt><kbd>n</kbd> / <kbd>N</kbd></dt><dd>Next / previous heading in Focus</dd><dt><kbd>Space</kbd></dt><dd>Page down in Focus; Shift+Space pages up</dd><dt><kbd>Ctrl+C</kbd></dt><dd>Quit Manual Focus when no text is selected</dd><dt><kbd>/</kbd></dt><dd>Signature Search · Readline editing</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Scroll down / up; select applications in open Toolbox or Briefcase</dd><dt><kbd>Ctrl+D</kbd></dt><dd>Scroll down half a page</dd><dt><kbd>Ctrl+U</kbd></dt><dd>Scroll up half a page</dd><dt><kbd>g</kbd> <kbd>g</kbd></dt><dd>Beginning of page</dd><dt><kbd>G</kbd></dt><dd>End of page</dd><dt><kbd>h</kbd></dt><dd>Parent collection</dd><dt><kbd>H</kbd></dt><dd>Home</dd><dt><kbd>f</kbd></dt><dd>Toggle link selection</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next / previous control in link mode</dd><dt><kbd>l</kbd> / <kbd>Enter</kbd></dt><dd>Open selected link or control</dd><dt><kbd>Tab</kbd></dt><dd>Standard keyboard navigation</dd><dt><kbd>?</kbd></dt><dd>Navigation help</dd><dt><kbd>q</kbd></dt><dd>Close help</dd><dt><kbd>Esc</kbd></dt><dd>Close menu or help / exit link mode; otherwise exit Focus</dd></dl>
+  <nav aria-label="Quick destinations"><span class="workspace-label">QUICK NAVIGATION / WORKSPACES</span><a href="/" data-workspace="1"><kbd>1</kbd> Home</a><a href="/all-writing/" data-workspace="2"><kbd>2</kbd> All Writing</a><a href="/identity/" data-workspace="3"><kbd>3</kbd> Identity</a><a href="/identity/workbench/" data-workspace="4"><kbd>4</kbd> Workbench</a><a href="/resume/" data-workspace="5"><kbd>5</kbd> Profile</a></nav><p><a href="/developer-resources/">Developer resources · reusable UI components</a></p><p class="signature-note"><a href="/help/">Full user guide →</a> · Keyboard shortcuts are optional. Standard browser navigation always works.</p></div>
+</dialog>
+
+<script src="https://edwardcher.online/js/vim-scroll.js" defer></script><script src="https://edwardcher.online/js/reading-navigation.js?v=269" defer></script>
+<dialog id="site-search" aria-label="Signature Search"><div class="ss-line"><span class="ss-prompt" aria-hidden="true">❯</span><input type="text" role="combobox" aria-label="Jump or search" aria-autocomplete="list" aria-expanded="true" aria-controls="ss-options" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Go anywhere…"><button type="button" class="ss-close" aria-label="Close search">esc</button></div><p role="status" aria-live="polite"></p><div id="ss-options" role="listbox" aria-label="Search results"></div><div class="ss-footer"><span>^P ^N Navigate · ↵ Open · ^G Close</span><button type="button" class="ss-all" hidden>View all results →</button></div></dialog>
+
+<script src="/js/site-search.js?v=207" defer></script>
+<script src="/js/signature-focus.js?v=280" defer></script>
+</body></html>

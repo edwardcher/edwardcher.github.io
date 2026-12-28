@@ -1,0 +1,35 @@
+/* Article outline: a quiet contents list beside the text, after the approved SECURITY reference. */
+.has-article-outline { container-type: inline-size; }
+.ec-article-layout { --outline-wide: 0; display: flex; flex-direction: column; gap: .5rem; }
+.ec-article-layout .ec-article-body { flex: 1; min-inline-size: 0; max-inline-size: 74ch; margin-inline: 0; overflow-wrap: anywhere; }
+.ec-article-body > :first-child { margin-top: 0; }
+.ec-article-body [id] { scroll-margin-top: 2rem; }
+.ec-article-outline__title { color: var(--accent, #72e9b5); font: 650 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; padding-block: 8px; cursor: pointer; list-style: none; }
+.ec-article-outline__title::-webkit-details-marker { display: none; }
+.ec-article-outline__title::before { content: "›"; display: inline-block; inline-size: 1.3em; }
+.ec-article-outline__details[open] > .ec-article-outline__title::before { content: "⌄"; transform: translateY(-.2em); }
+.ec-article-outline ol { list-style: none; margin: 0; padding: 0; }
+.ec-article-outline details > ol { border-inline-start: 1px solid #27362e; }
+.ec-article-outline ol ol { padding-inline-start: 12px; }
+.ec-article-outline li { margin: 0; }
+.ec-article-outline a { display: block; margin-inline-start: -1px; border-inline-start: 1px solid transparent; padding: 7px 10px 7px 13px; color: #91a69b; font: 400 13px/1.5 system-ui, sans-serif; text-decoration: none; overflow-wrap: anywhere; }
+.ec-article-outline a:hover { color: #e5e7e7; }
+.ec-article-outline a[aria-current] { color: var(--accent, #72e9b5); border-inline-start-color: currentColor; }
+.ec-article-outline :is(a, summary):focus-visible { outline: 2px solid var(--accent, #72e9b5); outline-offset: 2px; }
+@container (min-width: 43rem) {
+  .ec-article-layout { --outline-wide: 1; flex-direction: row; align-items: flex-start; gap: clamp(1.4rem, 3.5cqi, 2.6rem); }
+  .ec-article-outline { position: sticky; top: 1.5rem; flex: 0 0 clamp(10rem, 22cqi, 14rem); max-height: calc(100vh - 3rem); overflow-y: auto; }
+}
+@container (max-width: 42.99rem) {
+  .ec-article-outline__title { padding-block: 13px; }
+  .ec-article-outline a { padding-block: 11px; }
+}
+/* A phone or small tablet on its side is too short for a fixed list. */
+@media (any-pointer: coarse) and (orientation: landscape) and (max-width: 1159px) {
+  .ec-article-layout { --outline-wide: 0; flex-direction: column; align-items: stretch; gap: .5rem; }
+  .ec-article-outline { position: static; flex: none; max-height: none; }
+  .ec-article-outline :is(a, summary) { padding-block: 11px; }
+}
+/* z: the text takes the room. The outline returns with the page. */
+.focus-reader .ec-article-outline { display: none; }
+@media print { .ec-article-outline { display: none; } .ec-article-layout { display: block; } }

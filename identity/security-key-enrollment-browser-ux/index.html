@@ -32,8 +32,9 @@
   
   <meta name="theme-color" content="#0a0f12">
   <title>Making Security-Key Enrollment Less Painful in Modern Browsers | Edwardcher</title>
-  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=299">
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=302">
   <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
+  
   
   
   <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=125">
@@ -41,51 +42,134 @@
 <link rel="stylesheet" href="/css/site-search.css?v=3">
 <link rel="stylesheet" href="/css/signature-focus.css?v=279">
 <script defer src="/js/analytics.js?v=160"></script>
-<link rel="icon" href="/favicon.ico?v=219" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png?v=219"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=219"><link rel="icon" href="/favicon.svg?v=219" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=219"><link rel="stylesheet" href="/css/trust-current.css?v=331"><link rel="stylesheet" href="/css/publication-cover.css?v=316"></head>
+<link rel="icon" href="/favicon.ico?v=219" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png?v=219"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=219"><link rel="icon" href="/favicon.svg?v=219" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=219"><link rel="stylesheet" href="/css/trust-current.css?v=331"><link rel="stylesheet" href="/css/publication-cover.css?v=317"></head>
 <body id="site-top">
 <header class="ec-shell"><div class="wrap nav">
   <a class="brand ec-brand" href="/" aria-label="Edwardcher Online home"><span class="ec-wordmark">&gt; Edwardcher™<span aria-hidden="true">▌</span></span><small>Strategic thinking. Pragmatic engineering.</small></a>
   
 <button type="button" data-site-search aria-label="Search website" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="ss-key">/</span></button><nav class="ec-platforms" aria-label="Edwardcher platforms"><a href="/" aria-current="page"><strong>Online</strong></a><a href="/systems/"><strong>Systems</strong></a></nav></div></header>
 <main class="wrap">
-<article class="post-page article-reading trust-current-article" data-focus-reader data-series="Field Notes">
+
+
+
+
+<article class="post-page article-reading trust-current-article has-article-outline" data-focus-reader data-series="Workbench">
 <div class="trust-rail" aria-hidden="true"><span class="trust-pulse"></span></div><script defer src="/js/trust-current.js?v=271"></script>
 
 
 
 
-<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/field-notes/">← Field Notes</a><a href="/">Home</a></nav>
+<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/workbench/">← Workbench</a><a href="/">Home</a></nav>
 <nav class="article-companion" aria-label="Related application"><a href="/toolbox/security-key-test/">← Security Key Test</a></nav>
 <div class="post-meta article-topics">
 <span class="article-topic">Security</span><span class="article-topic">Authentication</span><span class="article-topic">FIDO</span><span class="article-topic">WebAuthn</span><span class="article-topic">Security Keys</span><span class="article-topic">Credential Enrollment</span>
 
 </div>
 
-<h1>Making Security-Key Enrollment Less Painful in Modern Browsers<span class="article-title-cursor" aria-hidden="true"></span></h1>
+
+<h1 class="cover-title">Making Security-Key Enrollment Less Painful in Modern Browsers</h1>
+
+<link rel="stylesheet" href="/css/workbench-cover.css?v=1">
+<figure class="publication-cover" data-motion="enrollment"><span class="editorial-cover" data-cover-series="Workbench">
+<span class="cover-series">Workbench</span>
+<span class="cover-headline">Making Security-Key Enrollment Less Painful in Modern Browsers</span>
+<svg class="cover-symbol" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="24" width="112" height="82" rx="9"/><path d="M8 44h112M20 34h1M29 34h1"/><path d="M24 64h34M24 79h22"/><rect x="78" y="82" width="58" height="34" rx="8" fill="#000"/><path d="M136 91h16v16h-16"/><path class="cover-slash" d="m94 99 8 8 15-16"/></svg></span>
+<button type="button" class="cover-replay" aria-label="Replay the banner illustration" hidden><span aria-hidden="true">↻</span> Replay</button><script defer src="/js/workbench-cover.js?v=1"></script></figure>
+
 <p class="summary">A pragmatic look at reducing friction in FIDO2 security-key and smart-card enrollment, with Safari as a reference and a hands-on WebAuthn lab.</p>
 <figure class="article-opening-visual"><img src="/assets/articles/security-key-test-opening.svg" alt="Relying party request, browser mediation and authenticator ceremony." width="720" height="230" decoding="async"><figcaption>A relying party expresses its preference; the browser mediates the ceremony and the authenticator performs it.</figcaption></figure>
+
 
 
 
 <link rel="stylesheet" href="/css/flagship.css?v=324">
 <script defer src="/js/editorial-consolidation.js?v=299"></script>
 
-<div class="post-body"><p>A physical FIDO2 security key is one of the strongest ways to establish device-bound authentication. Yet enrolling one in a modern browser can feel unnecessarily complicated. A user selects <strong>Add passkey</strong>, sees a choice of credential providers, perhaps a phone or QR-code prompt, and only eventually finds the physical key they already have in hand.</p>
-<p>The security ceremony is important. The maze of choices is not.</p>
-<p>My interest is in making the registration journey more predictable, especially when the intended authenticator is already known: an enterprise-issued security key or a FIDO2-enabled smart card inserted into a compatible reader.</p>
+<link rel="stylesheet" href="/css/article-outline.css?v=2"><link rel="stylesheet" href="/css/article-panels.css?v=1"><script defer src="/js/article-outline.js?v=2"></script>
+
+<div class="ec-article-layout ec-article-layout--outlined"><nav class="ec-article-outline" aria-label="On this page">
+  <details class="ec-article-outline__details">
+    <summary class="ec-article-outline__title">On this page</summary>
+      <ol>
+      
+      
+        <li><a href="#the-browser-does-not-know-the-enterprise-s-intent">The browser does not know the enterprise’s intent</a>
+        
+        </li>
+      
+        <li><a href="#model-who-can-decide-what">MODEL_ / Who can decide what</a>
+        
+        </li>
+      
+        <li><a href="#a-security-key-first-request">A security-key-first request</a>
+        
+        </li>
+      
+        <li><a href="#safari-as-a-useful-reference-point">Safari as a useful reference point</a>
+        
+        </li>
+      
+        <li><a href="#reduce-decisions-not-security-controls">Reduce decisions, not security controls</a>
+        
+        </li>
+      
+        <li><a href="#try-the-experiment">LAB_ / Register it twice</a>
+        
+        </li>
+      
+        <li><a href="#the-assurance-boundary-still-matters">The assurance boundary still matters</a>
+        
+        </li>
+      
+        <li><a href="#impact-what-a-clearer-journey-is-worth">IMPACT_ / What a clearer journey is worth</a>
+        
+        </li>
+      
+        <li><a href="#checkpoint-before-you-roll-it-out">CHECKPOINT_ / Before you roll it out</a>
+        
+        </li>
+      
+        <li><a href="#final-thoughts">Final thoughts</a>
+        
+        </li>
+      
+        <li><a href="#references">EVIDENCE_ / Sources</a>
+        
+        </li>
+      
+      </ol>
+  </details>
+</nav>
+<div class="post-body ec-article-body"><p>Someone in IT hands you a security key. You plug it in, open your account and choose <strong>Add passkey</strong>. The browser offers to save one in its password manager. Then it offers your phone, with a QR code. The key you are holding is behind a link marked “other options”.</p>
+<p>Nothing in that sequence is wrong. The browser is being helpful to everybody. The site knew exactly which kind of credential it wanted and never said so.</p>
+<blockquote>
+<p>Remove the choices that do not matter. Keep every step that protects the credential.</p>
+</blockquote>
 <h2 id="the-browser-does-not-know-the-enterprise-s-intent">The browser does not know the enterprise’s intent</h2>
-<p>Passkeys serve several legitimate use cases: synchronized credentials, built-in platform authenticators, hybrid phone authentication and removable security keys. Browser interfaces are designed to accommodate all of them. That flexibility becomes friction when an enterprise is deliberately enrolling a particular physical credential.</p>
-<p>A user should not have to discover the right path through several dialogs. The relying party can express its intent before the browser starts the ceremony.</p>
+<p>Passkeys can be synced, built into the device, held on a phone or stored on a removable key. A browser prompt has to serve all four. When an organisation has already issued a particular key or FIDO2 smart card, three of those routes lead to the wrong credential, and the person enrolling has no way to know that.</p>
+<p>So the decision has to move. The site, called the <em>relying party</em> in WebAuthn, can state its preference before the browser opens a dialog.</p>
+<section class="panel" data-kind="model">
+<h2 id="model-who-can-decide-what">MODEL_ / Who can decide what</h2>
+<div class="figure"><div class="row"><div class="cell"><strong>The site</strong><span>States a preference, sets the policy and verifies the result.</span></div><div class="cell"><strong>The browser</strong><span>Chooses the dialogs. It may ignore a hint.</span></div><div class="cell"><strong>The key or card</strong><span>Checks the PIN and the touch, then creates the credential.</span></div></div></div>
+<table><thead><tr><th>You want to say</th><th>Use</th><th>What it really does</th></tr></thead><tbody>
+<tr><td>“Offer security keys first”</td><td><code>hints: ["security-key"]</code></td><td>A suggestion about the dialog</td></tr>
+<tr><td>“Not the authenticator built into this device”</td><td><code>authenticatorAttachment: "cross-platform"</code></td><td>A filter. Phones can still qualify</td></tr>
+<tr><td>“Not one that is already registered”</td><td><code>excludeCredentials</code></td><td>The key refuses if it holds a listed credential</td></tr>
+<tr><td>“Only the models we issued”</td><td>Verified attestation and an approved list</td><td>A decision made on your server, after the ceremony</td></tr>
+</tbody></table>
+<p>Only the last row says anything about which key was used.</p>
+</section>
 <h2 id="a-security-key-first-request">A security-key-first request</h2>
-<p>WebAuthn Level 3 defines <strong>client hints</strong>, including <code>"security-key"</code>, to express a preferred authenticator experience. In registration, <code>authenticatorAttachment: "cross-platform"</code> provides a useful compatibility signal for older implementations. They are not the same thing: hints are UI preferences, while attachment selection constrains authenticator categories; neither identifies a particular smart card or proves enterprise issuance.</p>
+<p>This request expresses the first three rows:</p>
 <pre><code data-lang="javascript">const credential = await navigator.credentials.create({
   publicKey: {
-    challenge, // fresh challenge from the relying party
+    challenge, // fresh, from the relying party
     rp: { id: location.hostname, name: &quot;Example RP&quot; },
     user: { id: userHandle, name: username, displayName: username },
     pubKeyCredParams: [{ type: &quot;public-key&quot;, alg: -7 },
                        { type: &quot;public-key&quot;, alg: -257 }],
     hints: [&quot;security-key&quot;],
+    excludeCredentials: alreadyRegistered,
     authenticatorSelection: {
       authenticatorAttachment: &quot;cross-platform&quot;,
       residentKey: &quot;preferred&quot;,
@@ -96,40 +180,75 @@
   }
 });
 </code></pre>
-<p>The example expresses a preference rather than an assurance policy. For enterprise deployment, decide whether discoverable credentials, user verification, and verified authenticator attestation are mandatory. <code>residentKey: "required"</code> can consume scarce authenticator storage; <code>"preferred"</code> is more flexible when a username-first flow and credential IDs are available. Likewise, <code>userVerification: "required"</code> is appropriate when policy requires PIN or another UV mechanism, but it adds interaction and can exclude older devices.</p>
-<p>Client hints are not a guaranteed Safari shortcut. WebKit’s public issue tracker still lists implementation work for WebAuthn hints; test the actual installed Safari version rather than promising that a particular dialog disappears. Chrome and other browsers may render different choices from the same options.</p>
+<p>Read it as a preference with a loose policy. Two values deserve a decision rather than a copy and paste. <code>residentKey: "required"</code> allows sign-in without a username, and uses one of a limited number of slots on the key. <code>userVerification: "required"</code> insists on a PIN or a biometric, and excludes older keys that have neither. <code>"preferred"</code> accepts whatever is available, which the lab below makes visible.</p>
 <h2 id="safari-as-a-useful-reference-point">Safari as a useful reference point</h2>
-<p>Safari 26.4 adds CTAP PIN/UV Auth Protocol 2 support and improves the handling of <code>excludeCredentials</code> when exactly one credential is excluded. Both matter for physical authenticators: modern PIN flows need interoperability, and exclusion lists should prevent redundant registrations. Neither change gives a website permission to suppress PIN entry, authenticator touch, or browser-controlled consent.</p>
-<p>For a smart card, WebAuthn communicates with the <strong>FIDO2 authenticator application</strong>, not with its PIV/PKI or physical-access applets. The card must expose a supported FIDO2 transport through its reader and middleware path. A card that supports PKI alone will not become a WebAuthn security key because of a browser hint.</p>
+<p>Safari shows why a hint cannot carry the design. The WebKit request to support hints was still open when it was last updated in July 2026, so plan for a Safari that ignores them.</p>
+<p>What did change is less visible and matters more. <a rel="external" href="https://webkit.org/blog/17862/webkit-features-for-safari-26-4/">Safari 26.4</a> added the newer PIN protocol that recent FIPS-compliant keys expect. It also fixed a fault in which an exclusion list with exactly one entry was never sent to the key. One existing credential is the ordinary case. Before that release, a site could ask for protection against registering the same key twice and not get it.</p>
+<p>Smart cards add one more condition. WebAuthn talks to the FIDO2 application on the card. A card that holds only PKI certificates will not appear, whatever the request says.</p>
 <h2 id="reduce-decisions-not-security-controls">Reduce decisions, not security controls</h2>
-<p>The optimized journey should be simple: <strong>Register security key → present card or key → verify with PIN if required → touch or confirm → done.</strong> This is a target experience, not a promise of exactly five screens on every browser.</p>
-<p>There are practical improvements beyond the options object:</p>
+<p>A good journey is short: choose <strong>Register security key</strong>, present the key, enter the PIN if it is needed, touch it, done. Most of the improvement comes from the page around the ceremony.</p>
 <ol>
-<li>Use a dedicated <strong>Register security key</strong> action rather than a generic <strong>Add passkey</strong> entry point.</li>
-<li>Provision the card and its PIN before enrollment when managed issuance permits it.</li>
-<li>Use <code>excludeCredentials</code> to prevent registering the same credential twice, without treating it as a complete account-duplication control.</li>
-<li>Avoid unnecessary application-side confirmation screens; let the browser own the protected authenticator interaction.</li>
-<li>Capture browser, operating system, reader, transport, user verification and registration outcomes during testing. Optimize the number of <strong>decisions</strong> and the median completion time, not merely the number of clicks.</li>
+<li><strong>Name the button after the object.</strong> “Register security key” tells people what to pick up. “Add passkey” starts a different conversation.</li>
+<li><strong>Issue cards with the PIN already set</strong> when managed issuance allows it. It takes one more decision out of the ceremony.</li>
+<li><strong>Say what happens next,</strong> in one line, before the browser covers the page.</li>
+<li><strong>Drop your own confirmation screens.</strong> The browser and the key already ask.</li>
+<li><strong>Explain a refusal.</strong> “This key is already registered” is good news, and it is easy to show it as an error.</li>
 </ol>
-<h2 id="the-assurance-boundary-still-matters">The assurance boundary still matters</h2>
-<p><code>hints: ["security-key"]</code> does <strong>not</strong> prove that a hardware-bound, enterprise-approved credential was used. Cross-platform authentication can include hybrid mechanisms. For managed FIDO deployments, the relying party needs an enrollment policy, verified attestation where appropriate, device issuance records, credential lifecycle management and reliable server-side WebAuthn verification.</p>
-<p>The browser cannot silently create a credential on a physical smart card, bypass a required PIN, or authorize an unattended touch. Those are deliberate security boundaries, not defects in the user experience.</p>
-<h2 id="try-the-experiment">Try the experiment</h2>
-<p>I built a <a href="/toolbox/security-key-test/">Security Key Test</a> to explore these choices on a real browser and authenticator. It supports registration and subsequent assertion verification using browser cryptography, with no backend required for the <strong>local demonstration</strong>. It is not an identity provider and must not be used as an authentication service for real accounts.</p>
-<p>The experiment deliberately keeps the same three user-facing concepts: <strong>identity</strong>, <strong>enroll</strong>, <strong>authenticate</strong>. It exposes the relevant WebAuthn policy settings without hiding the authenticator’s security prompts.</p>
-<p>For rollout acceptance, test the actual browser, operating system and authenticator combinations used by the workforce. Record successful registration and authentication separately, including recovery and cancellation paths. A smoother prompt is useful only if the intended assurance policy remains intact.</p>
-<h2 id="final-thoughts">Final thoughts</h2>
-<p>Hardware-backed authentication should be strong without being needlessly confusing. The opportunity is not to remove the security ceremony; it is to remove everything around it that does not contribute to assurance.</p>
-<p><strong>A better security-key experience is one where the user knows what to do, the browser knows what to prefer, and the relying party knows what it can actually trust.</strong></p>
-<h3 id="references">References</h3>
-<ul>
-<li><a rel="external" href="https://www.w3.org/TR/webauthn-3/">W3C WebAuthn Level 3 — client hints</a></li>
-<li><a rel="external" href="https://webkit.org/blog/17862/webkit-features-for-safari-26-4/">WebKit — Safari 26.4 Web Authentication updates</a></li>
-<li><a rel="external" href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API">MDN — Web Authentication API</a></li>
-</ul>
+<p>Leave the PIN, the touch and the browser’s consent alone. They are the reason to use a key at all.</p>
+<section class="panel" data-kind="lab">
+<h2 id="try-the-experiment">LAB_ / Register it twice</h2>
+<p><strong>The question.</strong> Does the browser stop a second registration of the same key, and does a verified registration mean every later sign-in is verified too?</p>
+<p>Open <a href="/toolbox/security-key-test/">Security Key Test</a> with a key you can test with. It runs in your browser and has no server behind it.</p>
+<ol>
+<li>Keep the suggested identity and choose <strong>Enroll</strong>.</li>
+<li>Without changing anything, choose <strong>Enroll</strong> again with the same key.</li>
+<li>Choose <strong>Authenticate</strong> and read the line <em>User verified</em>.</li>
+</ol>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Results of the three steps">
+<table><thead><tr><th>Step</th><th>Expected</th><th>Observed</th></tr></thead><tbody>
+<tr><td>Enrol</td><td>One credential, user verified</td><td>Registered with ES256, user verified</td></tr>
+<tr><td>Enrol again</td><td>Refused</td><td>“Registration not completed”. Still one credential on the key</td></tr>
+<tr><td>Authenticate</td><td>A valid signature</td><td>Signature valid. User verified: <strong>no</strong>, because the policy did not require it</td></tr>
+</tbody></table>
 </div>
+<p><strong>How this was run.</strong> On 29 December 2026, in Chromium 161 with its virtual USB authenticator, which supports a PIN and touches itself. No physical key was used and no dialog appeared, so this checks the protocol and not the experience.</p>
+<p><strong>What to take from it.</strong> The exclusion list worked. The third row is the surprise: a key that verified its user at registration was accepted at sign-in without doing so. If your policy needs a PIN every time, <code>"preferred"</code> does not deliver it.</p>
+<p><strong>If yours differs,</strong> record the browser, the operating system, the reader and the key. That difference is the thing your rollout needs to know.</p>
+</section>
+<h2 id="the-assurance-boundary-still-matters">The assurance boundary still matters</h2>
+<p>A smooth enrolment proves that somebody registered something. It does not prove that the credential lives in hardware, that your organisation issued the key or that the right person was holding it.</p>
+<p>Those answers come from elsewhere: attestation checked on your server, a record of which key went to whom, a way to revoke it, and an enrolment step that is itself protected. If an attacker can reach the enrolment page with a stolen session, a friendlier page helps them as well.</p>
+<section class="panel" data-kind="impact">
+<h2 id="impact-what-a-clearer-journey-is-worth">IMPACT_ / What a clearer journey is worth</h2>
+<p>Enrolment is where a security-key programme meets its users, usually once and often alone. Each confusing prompt becomes a support call, or a credential saved somewhere the policy never intended. The second is worse, because it looks like success.</p>
+<p>Measure three things in the pilot: how many people finish without help, how many end up with the wrong kind of credential, and the median time from opening the page to finishing. Counting clicks tells you very little.</p>
+</section>
+<section class="panel" data-kind="checkpoint">
+<h2 id="checkpoint-before-you-roll-it-out">CHECKPOINT_ / Before you roll it out</h2>
+<ul>
+<li>Test every combination of browser, operating system, reader and key that your staff really use.</li>
+<li>Register the same key twice, cancel half-way, enter a wrong PIN and remove the key early. Read what your page says each time.</li>
+<li>Decide on user verification for registration and for sign-in, separately, and enforce both on the server.</li>
+<li>Reject an unapproved model on purpose, and confirm that the server refuses it.</li>
+<li>Enrol a second key, then lose the first.</li>
+</ul>
+</section>
+<h2 id="final-thoughts">Final thoughts</h2>
+<p>The next time someone is handed a key, the page should already know what is in their hand. That takes one honest button, a request that states a preference and a server that checks what came back.</p>
+<p class="verdict flagship-closing">The user should know what to do, the browser should know what to offer, and the server should know what it can trust.</p>
+<section class="panel" data-kind="evidence">
+<h2 id="references">EVIDENCE_ / Sources</h2>
+<ul>
+<li><a rel="external" href="https://www.w3.org/TR/webauthn-3/">W3C WebAuthn Level 3</a>: hints, attachment, user verification and exclusion.</li>
+<li><a rel="external" href="https://webkit.org/blog/17862/webkit-features-for-safari-26-4/">WebKit features for Safari 26.4</a>: PIN/UV Auth Protocol 2 and the exclusion-list fix.</li>
+<li><a rel="external" href="https://bugs.webkit.org/show_bug.cgi?id=278481">WebKit bug 278481</a>: support for hints. Status <em>New</em>, last changed on 28 July 2026, read on 29 December 2026.</li>
+<li><a rel="external" href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API">MDN, Web Authentication API</a>.</li>
+</ul>
+</section>
+</div></div>
+
 <section class="article-practice" aria-label="Put it into practice"><img src="/assets/articles/thumbnails/security-key-test.svg" alt="" width="72" height="60" loading="lazy"><div><small>PUT IT INTO PRACTICE</small><h2>Security Key Test</h2><p>Experiment with security-key registration and authentication.</p><a href="/toolbox/security-key-test/">Open Security Key Test →</a></div></section>
-<nav class="reading-end signature-nav" aria-label="Article navigation"><section class="related-reading" aria-label="Related reading"><h2>Related reading</h2><div class="article-neighbors"><a href="https://edwardcher.online/experiments/security-key-first-webauthn-lab/"><strong>Security-Key-First WebAuthn Lab</strong><span>An interactive FIDO2 registration and authentication experiment for security keys and compatible smart cards, hosted entirely on GitHub Pages.</span><span class="related-arrow" aria-hidden="true">↗</span></a><a href="https://edwardcher.online/identity/edwardcher-fido-mds-explorer/"><strong>Beyond the AAGUID: Making Sense of FIDO Authenticator Assurance</strong><span>From raw metadata to meaningful engineering decisions: why I built the MDS Explorer.</span><span class="related-arrow" aria-hidden="true">↗</span></a></div></section><div class="signature-actions"><a href="/identity/field-notes/">← Field Notes</a><a href="#site-top">↑ Back to top</a></div></nav>
+<nav class="reading-end signature-nav" aria-label="Article navigation"><section class="related-reading" aria-label="Related reading"><h2>Related reading</h2><div class="article-neighbors"><a href="https://edwardcher.online/experiments/security-key-first-webauthn-lab/"><strong>Security-Key-First WebAuthn Lab</strong><span>An interactive FIDO2 registration and authentication experiment for security keys and compatible smart cards, hosted entirely on GitHub Pages.</span><span class="related-arrow" aria-hidden="true">↗</span></a><a href="https://edwardcher.online/identity/edwardcher-fido-mds-explorer/"><strong>Beyond the AAGUID: Making Sense of FIDO Authenticator Assurance</strong><span>From raw metadata to meaningful engineering decisions: why I built the MDS Explorer.</span><span class="related-arrow" aria-hidden="true">↗</span></a></div></section><div class="signature-actions"><a href="/identity/workbench/">← Workbench</a><a href="#site-top">↑ Back to top</a></div></nav>
 <div id="reading-progress" aria-hidden="true"></div>
 </article>
 
@@ -159,5 +278,5 @@
 <dialog id="site-search" aria-label="Signature Search"><div class="ss-line"><span class="ss-prompt" aria-hidden="true">❯</span><input type="text" role="combobox" aria-label="Jump or search" aria-autocomplete="list" aria-expanded="true" aria-controls="ss-options" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Go anywhere…"><button type="button" class="ss-close" aria-label="Close search">esc</button></div><p role="status" aria-live="polite"></p><div id="ss-options" role="listbox" aria-label="Search results"></div><div class="ss-footer"><span>^P ^N Navigate · ↵ Open · ^G Close</span><button type="button" class="ss-all" hidden>View all results →</button></div></dialog>
 
 <script src="/js/site-search.js?v=207" defer></script>
-<script src="/js/signature-focus.js?v=279" defer></script>
+<script src="/js/signature-focus.js?v=280" defer></script>
 </body></html>

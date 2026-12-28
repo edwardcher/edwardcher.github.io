@@ -1,0 +1,42 @@
+{
+  "note": "An invented order service. Every identity, permission and network path is made up for the simulation.",
+  "entry": "order-service",
+  "actions": {
+    "read-catalogue": {"zone": "app", "effect": "Reads public product data", "severity": "designed"},
+    "publish-order": {"zone": "app", "effect": "Places orders on the queue", "severity": "designed"},
+    "read-secrets": {"zone": "app", "effect": "Opens the shared secrets store", "severity": "stepping-stone", "yields": ["deploy-bot", "payments-key"]},
+    "read-customers": {"zone": "data", "effect": "Copies every customer record", "severity": "business", "owner": "Data protection officer"},
+    "issue-refund": {"zone": "payments", "effect": "Sends money out", "severity": "business", "owner": "Finance director"},
+    "replace-images": {"zone": "management", "effect": "Runs the attacker's code in every service", "severity": "business", "owner": "Chief technology officer"}
+  },
+  "grants": {
+    "deploy-bot": ["replace-images"],
+    "payments-key": ["issue-refund"]
+  },
+  "architectures": {
+    "inherited": {
+      "title": "Inherited",
+      "about": "A shared database account, a shared secrets store and a flat network",
+      "order-service": ["read-catalogue", "publish-order", "read-customers", "read-secrets"],
+      "zones": ["app", "data", "payments", "management"]
+    },
+    "drifted": {
+      "title": "Drifted",
+      "about": "Segmented network, but the service can still open the shared secrets store",
+      "order-service": ["read-catalogue", "publish-order", "read-secrets"],
+      "zones": ["app"]
+    },
+    "contained": {
+      "title": "Contained",
+      "about": "Only the permissions the service needs, on a segmented network",
+      "order-service": ["read-catalogue", "publish-order"],
+      "zones": ["app"]
+    }
+  },
+  "responses": {
+    "none": [],
+    "patch": ["execution"],
+    "patch and revoke the service": ["execution", "order-service"],
+    "patch and revoke everything exposed": ["execution", "order-service", "deploy-bot", "payments-key"]
+  }
+}

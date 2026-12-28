@@ -678,7 +678,6 @@ button{font-size:12.5px}
  const title=document.getElementById('platform-guide-title');
  const subtitle=document.getElementById('platform-guide-subtitle');
  const steps=document.getElementById('platform-guide-steps');
- const mobileNote=document.getElementById('mobile-authenticator-note');
  const ua=navigator.userAgent||'';
  const handheld=/Android|iPhone|iPod/i.test(ua)||(/iPad|Macintosh/i.test(ua)&&navigator.maxTouchPoints>1&&/Macintosh/i.test(ua));
  const browser=/Edg\//.test(ua)?'Edge':/Firefox\//.test(ua)?'Firefox':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'your browser';
@@ -695,7 +694,6 @@ button{font-size:12.5px}
  'Follow the browser PIN and touch prompts. For a contactless card, keep it on the reader until the ceremony finishes.'
  ];
  steps.replaceChildren(...instructions.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
- mobileNote.hidden=!handheld;
 })();
 </script><script src="./lab.js"></script><div id="inspector-backdrop" class="inspector-backdrop" hidden></div>
 <aside id="api-inspector" class="inspector-drawer" role="complementary" aria-labelledby="inspector-title" hidden tabindex="-1">
