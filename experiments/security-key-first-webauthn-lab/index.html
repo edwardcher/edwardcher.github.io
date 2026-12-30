@@ -32,8 +32,8 @@
   
   <meta name="theme-color" content="#0a0f12">
   <title>Security-Key-First WebAuthn Lab | Edwardcher</title>
-  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=302">
-  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=360">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=147">
   
   
   
@@ -59,8 +59,7 @@
 
 
 
-<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/workbench/">← Workbench</a><a href="/">Home</a></nav>
-<nav class="article-companion" aria-label="Related application"><a href="/toolbox/security-key-test/">← Security Key Test</a></nav>
+<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/workbench/">← Workbench</a></nav>
 <div class="post-meta article-topics">
 <span class="article-topic">Security</span><span class="article-topic">Testing</span><span class="article-topic">FIDO</span><span class="article-topic">WebAuthn</span><span class="article-topic">Security Keys</span><span class="article-topic">Credential Enrollment</span>
 <time datetime="2026-11-19">19 November 2026</time>
@@ -105,14 +104,15 @@
   </details>
 </nav>
 <div class="post-body ec-article-body"><p>This is a hands-on companion to <a href="/identity/security-key-enrollment-browser-ux/">Making Security-Key Enrollment Less Painful in Modern Browsers</a>. The objective is to measure how much of a physical security-key journey can be simplified <strong>without bypassing browser or authenticator security controls</strong>.</p>
+<aside class="app-intro" aria-label="Companion application"><img src="/assets/articles/thumbnails/security-key-test.svg" alt="" width="60" height="50"><div><p class="app-intro-name"><a href="/toolbox/security-key-test/">Security Key Test</a></p><p>Register and use a security key in your own browser, and see exactly what was requested, returned and verified.</p></div></aside>
+
 <p>The experiment runs as a standalone HTML page on HTTPS GitHub Pages. It creates real WebAuthn credentials on supported authenticators and verifies subsequent signed assertions locally using the Web Crypto API. No server, account service or external dependency is required.</p>
 <p><strong>New in the updated lab:</strong> an external-security-key preference switch, discoverable/passwordless authentication, browser capability inspection, and live ceremony progress. Safari and Chrome may render different browser-owned prompts, and a FIDO2-enabled smart card may need PIN and user-presence confirmation.</p>
-<p>For the most reliable experience, <strong><a href="/toolbox/security-key-test/">launch the standalone security-key lab</a></strong>. Embedded WebAuthn may be restricted by browser policies, especially in Safari. Enroll and authenticate on the same origin and browser profile; the local credential registry is not synchronized between Safari and Chrome.</p>
+<p>For the most reliable experience, use the standalone lab. Embedded WebAuthn may be restricted by browser policies, especially in Safari. Enroll and authenticate on the same origin and browser profile; the local credential registry is not synchronized between Safari and Chrome.</p>
 <p><strong>Important:</strong> This is a local cryptographic demonstration, <strong>not production authentication</strong>. Credentials and public keys are stored in this browser’s local storage, registration attestation is not verified by a trusted server, and challenges are generated client-side. Browser-local state can be altered by anyone controlling the browser. Do not use the demo to protect an account, issue trusted credentials or establish enterprise assurance.</p>
 <div class="security-key-lab-embed">
   <iframe title="Security-Key-First WebAuthn Lab" src="/toolbox/security-key-test/" loading="lazy" allow="publickey-credentials-create 'self'; publickey-credentials-get 'self'" style="display:block;width:100%;min-height:720px;border:1px solid rgba(76,208,170,.35);border-radius:12px;background:#090f13"></iframe>
 </div>
-<p><a href="/toolbox/security-key-test/"><strong>Open the standalone lab</strong></a></p>
 <h2 id="test-plan">Test plan</h2>
 <ol>
 <li>Open the standalone lab on HTTPS (or <code>http://localhost</code> for local development).</li>
@@ -126,7 +126,6 @@
 <p>The browser chooses its own dialogs. A smart card needs a functioning FIDO2 application and reader path; PIV/PKI alone is insufficient. The demo cannot attest that a particular physical card model was used. Clearing browser storage removes the local registration record but <strong>does not erase the credential from the security key</strong>.</p>
 </div></div>
 
-<section class="article-practice" aria-label="Put it into practice"><img src="/assets/articles/thumbnails/security-key-test.svg" alt="" width="72" height="60" loading="lazy"><div><small>PUT IT INTO PRACTICE</small><h2>Security Key Test</h2><p>Experiment with security-key registration and authentication.</p><a href="/toolbox/security-key-test/">Open Security Key Test →</a></div></section>
 <nav class="reading-end signature-nav" aria-label="Article navigation"><section class="related-reading" aria-label="Related reading"><h2>Related reading</h2><div class="article-neighbors"><a href="https://edwardcher.online/identity/security-key-enrollment-browser-ux/"><strong>Making Security-Key Enrollment Less Painful in Modern Browsers</strong><span>A pragmatic look at reducing friction in FIDO2 security-key and smart-card enrollment, with Safari as a reference and a hands-on WebAuthn lab.</span><span class="related-arrow" aria-hidden="true">↗</span></a></div></section><div class="signature-actions"><a href="/identity/workbench/">← Workbench</a><a href="#site-top">↑ Back to top</a></div></nav>
 <div id="reading-progress" aria-hidden="true"></div>
 </article>
@@ -137,7 +136,7 @@
   <p class="ec-footer-signature">Built with Rust · Helix · Zola · Markdown · Git</p>
 </footer>
 </main>
-<script src="https://edwardcher.online/js/helix.js?v=131" defer></script>
+<script src="https://edwardcher.online/js/helix.js?v=360" defer></script>
 
 <script src="/js/home-menus.js?v=2.1.219" defer></script>
 <dialog id="reading-dialog" class="signature-help" aria-labelledby="signature-title">

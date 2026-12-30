@@ -49,3 +49,11 @@ html.ec-app-embedded .ec-unified-header>.brand>strong,html.ec-app-embedded .ec-u
 html.ec-app-embedded .ec-editorial-bridge,html.ec-app-embedded .ec-minted-footer,html.ec-app-embedded .ec-minted-disclosure,html.ec-app-embedded .ec-app-menu,html.ec-app-embedded .edwardcher-return,html.ec-app-embedded .mds-nav-home{display:none!important}
 
 .ec-app-menu nav button.ec-menu-help,.ec-app-menu nav button.ec-menu-help:hover{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid #35574b;border-radius:0;background:transparent;color:#a9c1b5;padding:12px 10px;margin-top:8px;text-align:left;font:inherit;cursor:pointer}.ec-menu-help svg{width:17px;height:17px}.ec-menu-help kbd{margin-left:auto;border:1px solid #426658;border-radius:5px;padding:2px 6px;font:12px monospace}.ec-menu-help:focus-visible{outline:2px solid #79e9bc}.ec-menu-help:hover span{color:#79e9bc}
+/* The row under the header: where the application belongs, and the article that explains it. */
+.ec-app-context{display:flex!important;align-items:center;justify-content:space-between;gap:20px;box-sizing:border-box;line-height:1;font-family:system-ui,sans-serif}
+.ec-app-context:not(.wrap){padding:7px 24px 0}
+.ec-app-context a{display:inline-flex;align-items:center;min-height:28px;color:#79dfae;font-size:13px;font-weight:400;text-decoration:none;white-space:nowrap}
+.ec-app-context a:hover{text-decoration:underline;text-underline-offset:3px}.ec-app-context a:focus-visible{outline:2px solid #78e9ad;outline-offset:2px}
+.ec-app-context .ec-app-story{display:block;line-height:28px;overflow:hidden;text-overflow:ellipsis;color:#a8bdb2}
+@media(max-width:700px){.ec-app-context:not(.wrap){padding:0 14px}.ec-app-context a{min-height:44px}.ec-app-context .ec-app-story{line-height:44px}}
+@media print{.ec-app-context{display:none!important}}

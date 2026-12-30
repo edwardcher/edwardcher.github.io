@@ -1,0 +1,60 @@
+# Places that have shaped my perspective: the destinations on the map behind About me.
+# One place on each line, separated by tabs: place, country_or_territory (may be empty), longitude, latitude.
+# Coordinates are approximate anchors. This is not an itinerary, and holds no dates, routes or client data.
+place	country_or_territory	longitude	latitude
+Manila	Philippines	120.98	14.6
+Sydney	Australia	151.21	-33.87
+Paris	France	2.35	48.86
+San Francisco	United States	-122.42	37.77
+Austin	United States	-97.7431	30.2672
+Dubai	United Arab Emirates	55.27	25.2
+Cebu	Philippines	123.89	10.32
+Melbourne	Australia	144.96	-37.81
+Marseille	France	5.37	43.3
+Los Angeles	United States	-118.24	34.05
+Colombo	Sri Lanka	79.86	6.93
+Bicol	Philippines	123.73	13.14
+Canberra	Australia	149.13	-35.28
+Nice	France	7.26	43.71
+Florida	United States	-80.19	25.76
+Mali	Mali	-8.0	12.64
+Hong Kong	China	114.17	22.32
+Taipei	Taiwan	121.5654	25.033
+Cairns	Australia	145.77	-16.92
+Milan	Italy	9.19	45.46
+New York	United States	-74.01	40.71
+Dhaka	Bangladesh	90.41	23.81
+Macau	China	113.54	22.2
+Jakarta	Indonesia	106.85	-6.21
+Prague	Czechia	14.44	50.08
+Las Vegas	United States	-115.14	36.17
+Bangalore	India	77.59	12.97
+Shanghai	China	121.47	31.23
+Bali	Indonesia	115.22	-8.65
+London	United Kingdom	-0.13	51.51
+Washington	United States	-77.04	38.91
+New Delhi	India	77.21	28.61
+Hefei	China	117.23	31.82
+Phuket	Thailand	98.39	7.88
+Frankfurt	Germany	8.68	50.11
+Vancouver	Canada	-123.12	49.28
+Beijing	China	116.41	39.9
+Chiang Mai	Thailand	98.99	18.79
+Madrid	Spain	-3.7	40.42
+Toronto	Canada	-79.38	43.65
+Tokyo	Japan	139.69	35.68
+Bangkok	Thailand	100.5	13.76
+Geneva	Switzerland	6.14	46.2
+Mexico	Mexico	-99.13	19.43
+Kyoto	Japan	135.77	35.01
+Hanoi	Vietnam	105.83	21.03
+Amsterdam	Netherlands	4.9	52.37
+Cancún	Mexico	-86.85	21.16
+Panama	Panama	-79.5199	8.9833
+Osaka	Japan	135.5	34.69
+Ho Chi Minh City	Vietnam	106.63	10.82
+Brno	Czechia	16.61	49.2
+Seoul	South Korea	126.98	37.57
+Phnom Penh	Cambodia	104.93	11.56
+Berlin	Germany	13.405	52.52
+La Ciotat	France	5.6042	43.1748

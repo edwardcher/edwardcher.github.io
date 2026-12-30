@@ -360,3 +360,42 @@ a.editorial-row:focus-visible{outline:2px solid var(--accent,#72e9b5);outline-of
 
 /* Contextual laboratory icon accents; independent of execution outcome. */
 html .article-reading .instrument-block [data-result-index="3"] .executive-icon{color:#e9b96b}
+/* The bonsai stands on the paper beside the laptop. Positions are shares of the photograph, so both scale together. */
+.hero-desk{position:relative}
+.hero-bonsai{position:absolute;z-index:2;left:2.6%;bottom:14.5%;width:23%;display:block;border-radius:6px}
+.hero-bonsai img{display:block;width:100%;height:auto;transition:filter .5s ease}
+.hero-bonsai:hover img,.hero-bonsai:focus-visible img{filter:brightness(1.3)}
+.hero-bonsai:focus-visible{outline:2px solid #8fe0b3;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.hero-bonsai img{transition:none}}
+
+/* The DNA rises from the mug. The mug keeps its real size on the desk, so its chapter is written beside the helix.
+   9.9% of the hero's width is the height of the mug's rim above the bottom of the photograph. */
+.hero-mug{position:absolute;z-index:2;left:69%;bottom:.4%;width:14.5%;height:auto;pointer-events:none}
+.hero-reference{position:relative}
+.hero-reference .hero-helix{top:8px;bottom:0;height:auto;box-sizing:border-box;padding-bottom:9.9%;z-index:3;mask-image:linear-gradient(to bottom,transparent 0,#000 34px)}
+.hero-reference .hero-helix canvas{height:100%}
+.hero-note .dna-note{border:0;padding:0}
+.dna-note{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#b4c4bc}
+.dna-note h2{font:600 15px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0;margin:0;color:#e6efea}.dna-note h2 span[aria-hidden]{color:var(--accent)}
+.dna-note p{margin:3px 0 4px;min-height:3em}
+.dna-controls{display:flex;align-items:center;gap:12px}.dna-controls[hidden]{display:none}
+.dna-chapters{display:flex;flex:1;gap:4px}
+.dna-controls button{appearance:none;border:0;background:none;padding:0;min-height:26px;font:inherit;font-size:12px;color:#a3b4ab;cursor:pointer}.dna-controls button[hidden]{display:none}
+.dna-controls button:hover{color:#e6efea}.dna-controls button:focus-visible{outline:2px solid #8fe0b3;outline-offset:2px;border-radius:2px}
+.dna-chapters button{flex:1;min-width:0;background:linear-gradient(#4cdfa0,#4cdfa0) 0 50%/calc(var(--done,0)*100%) 2px no-repeat,linear-gradient(#24503f,#24503f) 0 50%/100% 2px no-repeat}
+.dna-chapters button:hover{background-size:calc(var(--done,0)*100%) 4px,100% 4px}
+@media(min-width:1160px){
+  .hero-note{position:absolute;z-index:4;right:0;bottom:0;width:39%;max-width:590px;box-sizing:border-box;padding-bottom:9.9%;pointer-events:none}
+  .dna-note{margin:0 14px 0 calc(26% + min(22%,92px) + 14px);pointer-events:auto}
+}
+@media(min-width:761px) and (max-width:1159px){.hero-reference .hero-helix{width:34%}}
+@media(max-width:1159px){.hero-note{padding:16px 0 20px}.dna-note{max-width:560px;margin:0 auto}.dna-note p{min-height:0}}
+/* On a phone the helix has its own space between the introduction and the desk, and its words sit on the open side. */
+@media(max-width:760px){
+  .hero-reference{display:flex;flex-direction:column}
+  .hero-reference .hero-helix{order:1;position:relative;top:auto;right:auto;bottom:auto;width:100%;height:clamp(330px,88vw,460px);margin:14px 0 -24.6%;padding:0;opacity:1;overflow:visible}
+  .hero-desk{order:2;width:112%;margin-left:-1%}.hero-reference .hero-photo{margin-top:0}
+  .hero-note{order:3;padding-top:12px}.dna-note p{min-height:3em}
+  .dna-controls button{min-height:36px}
+}
+@media(max-width:760px) and (scripting:none){.hero-reference .hero-helix{display:none}}

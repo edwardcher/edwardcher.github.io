@@ -20,8 +20,8 @@
   
   <meta name="theme-color" content="#0a0f12">
   <title>Workbench | Edwardcher</title>
-  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=302">
-  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=360">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=147">
   
   
   
@@ -48,19 +48,106 @@
 
 
 <section class="post-page publication-library">
-<a class="back-link" data-parent href="/">← Home</a>
+<a class="back-link" data-parent href="/identity/">← Identity &amp; Cybersecurity</a>
 <div class="publication-series-heading">
 <h1>Workbench</h1>
 
 </div>
 <p class="summary">Under the hood. Occasionally with the hood off.</p>
 
-<div class="pub-cards"><a class="pub-card pub-signature" href="https://edwardcher.online/workbench/arsenal/"><span class="editorial-cover" data-cover-series="Workbench">
+
+<link rel="stylesheet" href="/css/workbench-viewer.css?v=2"><link rel="stylesheet" href="/css/edwardcher-roller.css?v=1">
+<div class="wb-viewer" data-workbench-viewer>
+<div class="wb-bar" data-wb-controls hidden>
+<div class="wb-segments" role="group" aria-label="Workbench view">
+<button type="button" data-wb-view="showcase" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="10" height="14" rx="1"/><path d="M14 3h4.5M14 10h4.5M14 17h4.5"/></svg>Showcase</button>
+<button type="button" data-wb-view="landscape" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>Landscape</button>
+</div>
+<div class="wb-pager" data-wb-pager>
+<p class="wb-place"><span data-wb-range aria-live="polite"></span><span aria-hidden="true">Flick · Drag · Roll</span></p>
+<div class="wb-turns">
+<button type="button" data-wb-turn="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg><span>Previous</span></button>
+<div data-wb-roller></div>
+<button type="button" data-wb-turn="1"><span>Next</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button>
+</div></div>
+</div>
+<div class="wb-search" data-wb-search hidden><label><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg><input type="search" placeholder="Find an article or companion…" autocomplete="off" aria-label="Find an article or companion"></label><span class="wb-muted" data-wb-results aria-live="polite"></span></div>
+<div class="wb-stories" data-wb-stories>
+<div class="wb-lane" data-wb-lane hidden></div>
+
+
+
+
+
+
+<article class="wb-story" data-story="arsenal">
+<a class="wb-cover" href="https://edwardcher.online/workbench/arsenal/" aria-label="Read Arsenal — A security framework for the agentic age"><span class="editorial-cover" data-cover-series="Workbench">
 <span class="cover-series">Workbench</span>
 <span class="cover-headline"><span class="cover-lead">Arsenal</span> A security framework for the agentic age</span>
 <svg class="cover-symbol" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="20" width="144" height="102" rx="10"/><path d="m25 54 26 16-26 17M61 89h27"/><g stroke-width="2"><path opacity=".56" d="M115 43h21M115 54h13"/><path opacity=".7" d="M80 122v12H42v5M80 134h38v5"/><circle cx="42" cy="146" r="6.5"/><circle cx="118" cy="146" r="6.5"/><path d="m39 146 2 2 4-5M115 146l2 2 4-5"/></g></svg></span>
-<p>Security knowledge, executable campaigns and reproducible evidence — with or without AI.</p><span class="pub-action">Read article →</span>
-</a><a class="pub-card pub-signature" href="https://edwardcher.online/workbench/unfolding-the-smart-card/"><span class="editorial-cover" data-cover-series="Workbench">
+</a>
+<div class="wb-copy">
+<h2 class="wb-title">Arsenal — A security framework for the agentic age</h2>
+<p class="wb-summary">Run security campaigns and keep evidence reproducible.</p>
+<p class="wb-description">Security knowledge, executable campaigns and reproducible evidence — with or without AI.</p>
+<p class="wb-app"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="12" rx="2"/><path d="m5 7 3 2-3 2m5 1h4M7 18h6"/></svg><span><span class="wb-app-label">Companion · </span><span class="wb-app-name">Arsenal</span></span></p>
+<div class="wb-actions"><a class="wb-read" href="https://edwardcher.online/workbench/arsenal/"><span class="pub-action">Read article →</span>
+</a><a class="wb-open" href="/workbench/arsenal/#lab-build-and-run-a-miniature-campaign">Run a miniature campaign</a></div>
+</div>
+<button type="button" class="wb-select" aria-label="Preview Arsenal — A security framework for the agentic age" hidden></button>
+</article>
+
+
+
+
+
+
+<article class="wb-story" data-story="what-can-a-ciso-safely-ignore">
+<a class="wb-cover" href="https://edwardcher.online/workbench/what-can-a-ciso-safely-ignore/" aria-label="Read Signal Beyond the Noise"><span class="editorial-cover" data-cover-series="Workbench">
+<span class="cover-series">Workbench</span>
+<span class="cover-headline">Signal Beyond the Noise</span>
+<svg class="cover-symbol" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="80" cy="80" r="66"/><circle cx="80" cy="80" r="42" opacity=".6"/><circle cx="80" cy="80" r="14"/><path class="cover-slash" d="M90 70l37-37"/><circle cx="106" cy="94" r="6" fill="currentColor"/><circle cx="58" cy="54" r="6" fill="currentColor"/><circle cx="46" cy="106" r="6"/></svg></span>
+</a>
+<div class="wb-copy">
+<h2 class="wb-title">Signal Beyond the Noise</h2>
+<p class="wb-summary">471 records. 15 signals. Five weaknesses that matter.</p>
+<p class="wb-description">471 records. 15 signals. Five weaknesses that matter.</p>
+<p class="wb-app"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="12" rx="2"/><path d="m5 7 3 2-3 2m5 1h4M7 18h6"/></svg><span><span class="wb-app-label">Companion · </span><span class="wb-app-name">AI Attack Radar</span></span></p>
+<div class="wb-actions"><a class="wb-read" href="https://edwardcher.online/workbench/what-can-a-ciso-safely-ignore/"><span class="pub-action">Read article →</span>
+</a><a class="wb-open" href="/workbench/ai-attack-radar/">Open AI Attack Radar</a></div>
+</div>
+<button type="button" class="wb-select" aria-label="Preview Signal Beyond the Noise" hidden></button>
+</article>
+
+
+
+
+
+
+<article class="wb-story" data-story="seeing-the-invisible-signal">
+<a class="wb-cover" href="https://edwardcher.online/workbench/seeing-the-invisible-signal/" aria-label="Read Seeing the Invisible Signal"><span class="editorial-cover" data-cover-series="Workbench">
+<span class="cover-series">Workbench</span>
+<span class="cover-headline">Seeing the Invisible Signal</span>
+<svg class="cover-symbol" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 146V18h56v128M14 146h132"/><path d="M58 84v12"/><path class="cover-slash" d="M84 62a40 40 0 0 1 0 56"/><path class="cover-slash" d="M99 47a61 61 0 0 1 0 86"/><path class="cover-slash" d="M114 32a82 82 0 0 1 0 114"/><circle cx="140" cy="90" r="5" fill="currentColor"/></svg></span>
+</a>
+<div class="wb-copy">
+<h2 class="wb-title">Seeing the Invisible Signal</h2>
+<p class="wb-summary">Watch radio reach too far in ten rooms, then decide what to do.</p>
+<p class="wb-description">A door can open for a badge three rooms away. I built a small building where you can watch it happen, and decide what to do.</p>
+<p class="wb-app"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="12" rx="2"/><path d="m5 7 3 2-3 2m5 1h4M7 18h6"/></svg><span><span class="wb-app-label">Companion · </span><span class="wb-app-name">The Invisible Signal</span></span></p>
+<div class="wb-actions"><a class="wb-read" href="https://edwardcher.online/workbench/seeing-the-invisible-signal/"><span class="pub-action">Read article →</span>
+</a><a class="wb-open" href="/workbench/invisible-signal/">Open The Invisible Signal</a></div>
+</div>
+<button type="button" class="wb-select" aria-label="Preview Seeing the Invisible Signal" hidden></button>
+</article>
+
+
+
+
+
+
+<article class="wb-story" data-story="unfolding-the-smart-card">
+<a class="wb-cover" href="https://edwardcher.online/workbench/unfolding-the-smart-card/" aria-label="Read Unfolding the Smart Card"><span class="editorial-cover" data-cover-series="Workbench">
 <span class="cover-series">Workbench</span>
 <span class="cover-headline">Unfolding the Smart Card</span>
 <svg xmlns="http://www.w3.org/2000/svg" class="cover-symbol unfold-mark" viewBox="0 0 350 275" role="img" aria-label="Conceptual smart card unfolding into physical carrier, chip, application and evidence layers" fill="none" stroke-linejoin="round" stroke-linecap="round">
@@ -71,48 +158,200 @@
 <path d="M142 190v-39m0-13v-39m0-13V48" stroke="#75e9bd" stroke-dasharray="2 6" opacity=".17"/>
 </svg>
 </span>
-<p>Two bytes. An unfamiliar card. An investigation.</p><span class="pub-action">Read article →</span>
-</a><a class="pub-card pub-signature" href="https://edwardcher.online/identity/edwardcher-fido-mds-explorer/"><span class="editorial-cover" data-cover-series="Workbench">
+</a>
+<div class="wb-copy">
+<h2 class="wb-title">Unfolding the Smart Card</h2>
+<p class="wb-summary">Investigate an unfamiliar smart card, one command at a time.</p>
+<p class="wb-description">Two bytes. An unfamiliar card. An investigation.</p>
+<p class="wb-app"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="12" rx="2"/><path d="m5 7 3 2-3 2m5 1h4M7 18h6"/></svg><span><span class="wb-app-label">Companion · </span><span class="wb-app-name">KeyUnfold Reader</span></span></p>
+<div class="wb-actions"><a class="wb-read" href="https://edwardcher.online/workbench/unfolding-the-smart-card/"><span class="pub-action">Read article →</span>
+</a><a class="wb-open" href="/workbench/keyunfold/">Open KeyUnfold Reader</a></div>
+</div>
+<button type="button" class="wb-select" aria-label="Preview Unfolding the Smart Card" hidden></button>
+</article>
+
+
+
+
+
+
+<article class="wb-story" data-story="edwardcher-fido-mds-explorer">
+<a class="wb-cover" href="https://edwardcher.online/identity/edwardcher-fido-mds-explorer/" aria-label="Read Beyond the AAGUID: Making Sense of FIDO Authenticator Assurance"><span class="editorial-cover" data-cover-series="Workbench">
 <span class="cover-series">Workbench</span>
 <span class="cover-headline">Beyond the AAGUID: Making Sense of FIDO Authenticator Assurance</span>
 <svg class="cover-symbol" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="50" width="104" height="52" rx="16"/><path d="M34 70h34M34 83h22"/><circle cx="92" cy="76" r="9"/><circle cx="110" cy="100" r="24" fill="#000"/><path class="cover-slash" d="M134 100a24 24 0 1 1-48 0 24 24 0 0 1 48 0m-7 17 20 21"/><path class="cover-slash" d="m100 100 7 7 13-14"/></svg></span>
-<p>From raw metadata to meaningful engineering decisions: why I built the MDS Explorer.</p><span class="pub-action">Read article →</span>
-</a><a class="pub-card pub-signature" href="https://edwardcher.online/identity/jwtpp-debugging-beyond-decoding/"><span class="editorial-cover" data-cover-series="Workbench">
+</a>
+<div class="wb-copy">
+<h2 class="wb-title">Beyond the AAGUID: Making Sense of FIDO Authenticator Assurance</h2>
+<p class="wb-summary">Turn authenticator metadata into assurance decisions.</p>
+<p class="wb-description">From raw metadata to meaningful engineering decisions: why I built the MDS Explorer.</p>
+<p class="wb-app"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="12" rx="2"/><path d="m5 7 3 2-3 2m5 1h4M7 18h6"/></svg><span><span class="wb-app-label">Companion · </span><span class="wb-app-name">MDS Explorer</span></span></p>
+<div class="wb-actions"><a class="wb-read" href="https://edwardcher.online/identity/edwardcher-fido-mds-explorer/"><span class="pub-action">Read article →</span>
+</a><a class="wb-open" href="/fido-mds-explorer/">Open MDS Explorer</a></div>
+</div>
+<button type="button" class="wb-select" aria-label="Preview Beyond the AAGUID: Making Sense of FIDO Authenticator Assurance" hidden></button>
+</article>
+
+
+
+
+
+
+<article class="wb-story" data-story="jwtpp-debugging-beyond-decoding">
+<a class="wb-cover" href="https://edwardcher.online/identity/jwtpp-debugging-beyond-decoding/" aria-label="Read JWT++ Debugging. Beyond Decoding."><span class="editorial-cover" data-cover-series="Workbench">
 <span class="cover-series">Workbench</span>
 <span class="cover-headline">JWT++ Debugging. Beyond Decoding.</span>
 <svg class="cover-symbol" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M44 34c-16 0-16 12-16 23s0 23-14 23c14 0 14 12 14 23s0 23 16 23M116 34c16 0 16 12 16 23s0 23 14 23c-14 0-14 12-14 23s0 23-16 23"/><path d="M56 60h48"/><path d="M56 80h48"/><path class="cover-slash" d="M56 100h28"/><path class="cover-slash" d="m92 100 5 5 9-11"/></svg></span>
-<p>Why I built JWT++ Debugger: a practical JWT and OpenID Connect workbench that helps you inspect tokens, analyze claims, review configuration, and identify the next troubleshooting step.</p><span class="pub-action">Read article →</span>
-</a><a class="pub-card pub-signature" href="https://edwardcher.online/identity/a-valid-certificate-is-not-enough/"><span class="editorial-cover" data-cover-series="Workbench">
+</a>
+<div class="wb-copy">
+<h2 class="wb-title">JWT++ Debugging. Beyond Decoding.</h2>
+<p class="wb-summary">Inspect tokens, claims and OpenID Connect configuration.</p>
+<p class="wb-description">Why I built JWT++ Debugger: a practical JWT and OpenID Connect workbench that helps you inspect tokens, analyze claims, review configuration, and identify the next troubleshooting step.</p>
+<p class="wb-app"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="12" rx="2"/><path d="m5 7 3 2-3 2m5 1h4M7 18h6"/></svg><span><span class="wb-app-label">Companion · </span><span class="wb-app-name">JWT++ Debugger</span></span></p>
+<div class="wb-actions"><a class="wb-read" href="https://edwardcher.online/identity/jwtpp-debugging-beyond-decoding/"><span class="pub-action">Read article →</span>
+</a><a class="wb-open" href="/toolbox/jwt-workbench/">Open JWT++ Debugger</a></div>
+</div>
+<button type="button" class="wb-select" aria-label="Preview JWT++ Debugging. Beyond Decoding." hidden></button>
+</article>
+
+
+
+
+
+
+<article class="wb-story" data-story="a-valid-certificate-is-not-enough">
+<a class="wb-cover" href="https://edwardcher.online/identity/a-valid-certificate-is-not-enough/" aria-label="Read A Valid Certificate Is Not Enough"><span class="editorial-cover" data-cover-series="Workbench">
 <span class="cover-series">Workbench</span>
 <span class="cover-headline">A Valid Certificate Is Not Enough</span>
 <svg class="cover-symbol" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="22" width="98" height="108" rx="9"/><path d="M42 48h58"/><path d="M42 66h58"/><path d="M42 84h30"/><circle cx="112" cy="106" r="21" fill="#000" stroke="none"/><path class="cover-slash" d="M133 106a21 21 0 1 1-42 0 21 21 0 0 1 42 0"/><path class="cover-slash" d="m101 124-5 24 16-8 16 8-5-24"/></svg></span>
-<p>Understanding the difference between cryptographic validity, identity assurance and trust.</p><span class="pub-action">Read article →</span>
-</a><a class="pub-card pub-signature" href="https://edwardcher.online/identity/online-fingerprinting/"><span class="editorial-cover" data-cover-series="Workbench">
+</a>
+<div class="wb-copy">
+<h2 class="wb-title">A Valid Certificate Is Not Enough</h2>
+<p class="wb-summary">Distinguish certificate validity from actual trust.</p>
+<p class="wb-description">Understanding the difference between cryptographic validity, identity assurance and trust.</p>
+<p class="wb-app"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="12" rx="2"/><path d="m5 7 3 2-3 2m5 1h4M7 18h6"/></svg><span><span class="wb-app-label">Companion · </span><span class="wb-app-name">Certificate Trust Inspector</span></span></p>
+<div class="wb-actions"><a class="wb-read" href="https://edwardcher.online/identity/a-valid-certificate-is-not-enough/"><span class="pub-action">Read article →</span>
+</a><a class="wb-open" href="/toolbox/certificate-inspector/">Open Certificate Trust Inspector</a></div>
+</div>
+<button type="button" class="wb-select" aria-label="Preview A Valid Certificate Is Not Enough" hidden></button>
+</article>
+
+
+
+
+
+
+<article class="wb-story" data-story="online-fingerprinting">
+<a class="wb-cover" href="https://edwardcher.online/identity/online-fingerprinting/" aria-label="Read How much can a website learn about you without you ever signing in?"><span class="editorial-cover" data-cover-series="Workbench">
 <span class="cover-series">Workbench</span>
 <span class="cover-headline">How much can a website learn about you without you ever signing in?</span>
 <svg class="cover-symbol" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="28" width="128" height="104" rx="10"/><path d="M16 50h128M28 39h.1M38 39h.1M48 39h.1"/><path d="M56 118c-5-32 5-50 24-50s29 18 24 50"/><path d="M68 122c-3-28 2-40 12-40s15 12 12 40"/><path class="cover-slash" d="M80 97v26"/></svg></span>
-<p>Explore browser fingerprinting, device signals, network context and the limits of identity attribution.</p><span class="pub-action">Read article →</span>
-</a><a class="pub-card pub-signature" href="https://edwardcher.online/identity/even-your-mouse-has-a-personality/"><span class="editorial-cover" data-cover-series="Workbench">
+</a>
+<div class="wb-copy">
+<h2 class="wb-title">How much can a website learn about you without you ever signing in?</h2>
+<p class="wb-summary">Discover device and network signals revealed by a browser.</p>
+<p class="wb-description">Explore browser fingerprinting, device signals, network context and the limits of identity attribution.</p>
+<p class="wb-app"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="12" rx="2"/><path d="m5 7 3 2-3 2m5 1h4M7 18h6"/></svg><span><span class="wb-app-label">Companion · </span><span class="wb-app-name">Browser Footprint</span></span></p>
+<div class="wb-actions"><a class="wb-read" href="https://edwardcher.online/identity/online-fingerprinting/"><span class="pub-action">Read article →</span>
+</a><a class="wb-open" href="/toolbox/browser-footprint/">Open Browser Footprint</a></div>
+</div>
+<button type="button" class="wb-select" aria-label="Preview How much can a website learn about you without you ever signing in?" hidden></button>
+</article>
+
+
+
+
+
+
+<article class="wb-story" data-story="even-your-mouse-has-a-personality">
+<a class="wb-cover" href="https://edwardcher.online/identity/even-your-mouse-has-a-personality/" aria-label="Read Even Your Mouse Has a Personality"><span class="editorial-cover" data-cover-series="Workbench">
 <span class="cover-series">Workbench</span>
 <span class="cover-headline">Even Your Mouse Has a Personality</span>
 <svg class="cover-symbol" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="50" y="66" width="52" height="78" rx="26"/><path d="M76 66v24"/><path class="cover-slash" d="M76 66c0-24 44-6 44-28S70 10 46 34s-30 10-30 10"/></svg></span>
-<p>What our everyday interactions reveal about us, and where behavioural evidence fits into digital trust.</p><span class="pub-action">Read article →</span>
-</a><a class="pub-card pub-signature" href="https://edwardcher.online/identity/identity-globe/"><span class="editorial-cover" data-cover-series="Workbench">
+</a>
+<div class="wb-copy">
+<h2 class="wb-title">Even Your Mouse Has a Personality</h2>
+<p class="wb-summary">Explore how everyday behaviour can contribute to digital trust.</p>
+<p class="wb-description">What our everyday interactions reveal about us, and where behavioural evidence fits into digital trust.</p>
+<p class="wb-app"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="12" rx="2"/><path d="m5 7 3 2-3 2m5 1h4M7 18h6"/></svg><span><span class="wb-app-label">Companion · </span><span class="wb-app-name">Behavioral Stroke</span></span></p>
+<div class="wb-actions"><a class="wb-read" href="https://edwardcher.online/identity/even-your-mouse-has-a-personality/"><span class="pub-action">Read article →</span>
+</a><a class="wb-open" href="/labs/behavioral-stroke/">Open Behavioral Stroke</a></div>
+</div>
+<button type="button" class="wb-select" aria-label="Preview Even Your Mouse Has a Personality" hidden></button>
+</article>
+
+
+
+
+
+
+<article class="wb-story" data-story="identity-globe">
+<a class="wb-cover" href="https://edwardcher.online/identity/identity-globe/" aria-label="Read Identity Globe: From Threat Signals to Business Priorities"><span class="editorial-cover" data-cover-series="Workbench">
 <span class="cover-series">Workbench</span>
 <span class="cover-headline">Identity Globe: From Threat Signals to Business Priorities</span>
 <svg class="cover-symbol" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="80" cy="80" r="58"/><ellipse cx="80" cy="80" rx="25" ry="58"/><path d="M22 80h116M31 50h98M31 110h98"/><path class="cover-slash" d="M111 58a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/><path class="cover-slash" d="M121 58a17 17 0 1 1-34 0 17 17 0 0 1 34 0"/></svg></span>
-<p>Explore the Identity Exposure Observatory: a live-source experiment in identity intelligence, evidence quality, and risk-based prioritization.</p><span class="pub-action">Read article →</span>
-</a><a class="pub-card pub-signature" href="https://edwardcher.online/identity/security-key-enrollment-browser-ux/"><span class="editorial-cover" data-cover-series="Workbench">
+</a>
+<div class="wb-copy">
+<h2 class="wb-title">Identity Globe: From Threat Signals to Business Priorities</h2>
+<p class="wb-summary">Translate live threat signals into risk-based priorities.</p>
+<p class="wb-description">Explore the Identity Exposure Observatory: a live-source experiment in identity intelligence, evidence quality, and risk-based prioritization.</p>
+<p class="wb-app"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="12" rx="2"/><path d="m5 7 3 2-3 2m5 1h4M7 18h6"/></svg><span><span class="wb-app-label">Companion · </span><span class="wb-app-name">Identity Exposure Observatory</span></span></p>
+<div class="wb-actions"><a class="wb-read" href="https://edwardcher.online/identity/identity-globe/"><span class="pub-action">Read article →</span>
+</a><a class="wb-open" href="/labs/identity-globe/">Open the Observatory</a></div>
+</div>
+<button type="button" class="wb-select" aria-label="Preview Identity Globe: From Threat Signals to Business Priorities" hidden></button>
+</article>
+
+
+
+
+
+
+<article class="wb-story" data-story="security-key-enrollment-browser-ux">
+<a class="wb-cover" href="https://edwardcher.online/identity/security-key-enrollment-browser-ux/" aria-label="Read Making Security-Key Enrollment Less Painful in Modern Browsers"><span class="editorial-cover" data-cover-series="Workbench">
 <span class="cover-series">Workbench</span>
 <span class="cover-headline">Making Security-Key Enrollment Less Painful in Modern Browsers</span>
 <svg class="cover-symbol" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="24" width="112" height="82" rx="9"/><path d="M8 44h112M20 34h1M29 34h1"/><path d="M24 64h34M24 79h22"/><rect x="78" y="82" width="58" height="34" rx="8" fill="#000"/><path d="M136 91h16v16h-16"/><path class="cover-slash" d="m94 99 8 8 15-16"/></svg></span>
-<p>A pragmatic look at reducing friction in FIDO2 security-key and smart-card enrollment, with Safari as a reference and a hands-on WebAuthn lab.</p><span class="pub-action">Read article →</span>
-</a><a class="pub-card pub-signature" href="https://edwardcher.online/experiments/security-key-first-webauthn-lab/"><span class="editorial-cover" data-cover-series="Workbench">
+</a>
+<div class="wb-copy">
+<h2 class="wb-title">Making Security-Key Enrollment Less Painful in Modern Browsers</h2>
+<p class="wb-summary">Reduce friction in security-key enrollment without weakening assurance.</p>
+<p class="wb-description">A pragmatic look at reducing friction in FIDO2 security-key and smart-card enrollment, with Safari as a reference and a hands-on WebAuthn lab.</p>
+<p class="wb-app"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="12" rx="2"/><path d="m5 7 3 2-3 2m5 1h4M7 18h6"/></svg><span><span class="wb-app-label">Companion · </span><span class="wb-app-name">Security Key Test</span></span></p>
+<div class="wb-actions"><a class="wb-read" href="https://edwardcher.online/identity/security-key-enrollment-browser-ux/"><span class="pub-action">Read article →</span>
+</a><a class="wb-open" href="/toolbox/security-key-test/">Open Security Key Test</a></div>
+</div>
+<button type="button" class="wb-select" aria-label="Preview Making Security-Key Enrollment Less Painful in Modern Browsers" hidden></button>
+</article>
+
+
+
+
+
+
+<article class="wb-story" data-story="security-key-first-webauthn-lab">
+<a class="wb-cover" href="https://edwardcher.online/experiments/security-key-first-webauthn-lab/" aria-label="Read Security-Key-First WebAuthn Lab"><span class="editorial-cover" data-cover-series="Workbench">
 <span class="cover-series">Workbench</span>
 <span class="cover-headline">Security-Key-First WebAuthn Lab</span>
 <svg class="cover-symbol" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="50" width="94" height="60" rx="13"/><path d="M106 63h34v34h-34M124 74v12"/><path class="cover-slash" d="M75 80a16 16 0 1 1-32 0 16 16 0 0 1 32 0"/></svg></span>
-<p>Exploring hardware-backed authentication.</p><span class="pub-action">Read lab guide →</span>
-</a></div>
+</a>
+<div class="wb-copy">
+<h2 class="wb-title">Security-Key-First WebAuthn Lab</h2>
+<p class="wb-summary">Explore hardware-backed authentication with a hands-on lab.</p>
+<p class="wb-description">Exploring hardware-backed authentication.</p>
+<p class="wb-app"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="12" rx="2"/><path d="m5 7 3 2-3 2m5 1h4M7 18h6"/></svg><span><span class="wb-app-label">Companion · </span><span class="wb-app-name">Security Key Test</span></span></p>
+<div class="wb-actions"><a class="wb-read" href="https://edwardcher.online/experiments/security-key-first-webauthn-lab/"><span class="pub-action">Read lab guide →</span>
+</a><a class="wb-open" href="/toolbox/security-key-test/">Open Security Key Test</a></div>
+</div>
+<button type="button" class="wb-select" aria-label="Preview Security-Key-First WebAuthn Lab" hidden></button>
+</article>
+
+</div>
+<p class="wb-empty" data-wb-empty hidden>No matching stories. Try a different search.</p>
+</div>
+
+<script src="/js/edwardcher-roller.js?v=1"></script><script src="/js/workbench-viewer.js?v=2"></script>
+
 
 
 <p class="pub-footer"><a href="/all-writing/">Browse All Writing →</a></p>
@@ -124,7 +363,7 @@
   <p class="ec-footer-signature">Built with Rust · Helix · Zola · Markdown · Git</p>
 </footer>
 </main>
-<script src="https://edwardcher.online/js/helix.js?v=131" defer></script>
+<script src="https://edwardcher.online/js/helix.js?v=360" defer></script>
 
 <script src="/js/home-menus.js?v=2.1.219" defer></script>
 <dialog id="reading-dialog" class="signature-help" aria-labelledby="signature-title">

@@ -1,6 +1,6 @@
 (function(root){const catalog={
-  "schema": "keyunfold.catalog.v2",
-  "release": "0.3.0-alpha.3",
+  "schema": "keyunfold.catalog.v3",
+  "release": "0.4.0-alpha.3",
   "sources": [
     {
       "id": "piv",
@@ -97,6 +97,12 @@
       "title": "Microsoft Learn — PC/SC interface, ATR for contactless cards",
       "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/nfc/pc-sc-interface",
       "scope": "Shows that the reader side builds the ATR reported for a contactless card."
+    },
+    {
+      "id": "pacs",
+      "title": "NIST SP 800-116 Rev. 1 — PIV credentials in facility access (June 2018)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/116/r1/final",
+      "scope": "Risk-based door authentication for US federal PIV cards. Section 3.7: a copied card can pass a number check, but not a card key check."
     }
   ],
   "applications": {
@@ -119,9 +125,88 @@
     "public-service": {
       "aid": "F04B554C414204",
       "label": "Public-service application"
+    },
+    "access": {
+      "aid": "F04B554C414206",
+      "label": "Door access application"
     }
   },
   "needs": [
+    {
+      "id": "door",
+      "ask": "Open doors by card number",
+      "why": "Staff hold a card to a reader, and the access system looks up its number.",
+      "requirements": [
+        {
+          "id": "number",
+          "label": "It gives the door a number",
+          "finding": "door-number",
+          "present": true,
+          "next": {
+            "no": "Ask the supplier which number format it sends.",
+            "unknown": "Try one at a door reader, or ask the supplier whether it works with yours."
+          }
+        }
+      ],
+      "supported": "Try a sample at one reader of each type you have.",
+      "confirm": [
+        "Your readers accept this card and number format.",
+        "A copied card opening these doors is a risk you accept.",
+        "Lost cards are cancelled quickly, at every site.",
+        "No two cards share a number."
+      ],
+      "alternative": "For doors that matter more, change those readers and cards first. The rest can wait.",
+      "sources": [
+        "pacs"
+      ]
+    },
+    {
+      "id": "door-key",
+      "ask": "Open doors only for the genuine card",
+      "why": "A copied card must not open the door.",
+      "requirements": [
+        {
+          "id": "number",
+          "label": "It gives the door a number",
+          "finding": "door-number",
+          "present": true,
+          "next": {
+            "no": "Ask the supplier which number format it sends.",
+            "unknown": "Ask the supplier whether it has a door application, and which readers support it."
+          }
+        },
+        {
+          "id": "proof",
+          "label": "It proves it is not a copy",
+          "finding": "door-proof",
+          "present": true,
+          "status": [
+            "Verified"
+          ],
+          "next": {
+            "no": "The key check failed. Do not rely on this card.",
+            "unknown": "Ask the supplier for a sample and a reader that checks its key.",
+            "never": "Choose a card that proves a key, and readers that check it. This one can only send a number."
+          },
+          "gap": "setup",
+          "gapOnly": [
+            "Not enrolled"
+          ]
+        }
+      ],
+      "supported": "Pilot it at one door, and confirm that a card without the key is refused.",
+      "confirm": [
+        "Your readers check the key. They do not only read the number.",
+        "The link from reader to controller is protected too.",
+        "You know who holds the card keys, and you can change supplier.",
+        "Lost cards are cancelled quickly. The key proves the card, not the person."
+      ],
+      "alternative": "If only a few doors matter, protect those first. A PIN pad at the door adds a second check without new cards.",
+      "sources": [
+        "pacs",
+        "piv"
+      ]
+    },
     {
       "id": "workstation",
       "ask": "Sign in or approve with a certificate",
@@ -502,6 +587,490 @@
       ]
     }
   ],
+  "order": {
+    "rules": "keyunfold.rules.v2",
+    "decision": "keyunfold.decision.v1",
+    "today": [
+      {
+        "id": "number",
+        "label": "Cards that send a number",
+        "hint": "Most proximity cards",
+        "card": "proximity"
+      },
+      {
+        "id": "keyed",
+        "label": "Access cards that hold a key",
+        "hint": "Secure contactless cards",
+        "card": "access"
+      },
+      {
+        "id": "blank",
+        "label": "Smart cards nobody set up",
+        "hint": "Certificate-capable, not enrolled",
+        "card": "unknown"
+      },
+      {
+        "id": "certificate",
+        "label": "Smart cards with staff certificates",
+        "hint": "Used to sign in to computers",
+        "card": "enterprise"
+      },
+      {
+        "id": "converged",
+        "label": "One card for doors and computers",
+        "hint": "Two applications on one card",
+        "card": "converged"
+      },
+      {
+        "id": "fido",
+        "label": "Security keys",
+        "hint": "FIDO2 passkeys",
+        "card": "fido"
+      },
+      {
+        "id": "unsure",
+        "label": "I am not sure",
+        "hint": "No supplier record",
+        "card": null
+      },
+      {
+        "id": "none",
+        "label": "Nothing yet",
+        "hint": "A new site or team",
+        "card": null
+      }
+    ],
+    "jobs": [
+      {
+        "id": "doors",
+        "label": "Open doors and gates",
+        "need": "door",
+        "strict": "door-key"
+      },
+      {
+        "id": "computers",
+        "label": "Sign in to computers with a certificate",
+        "need": "workstation"
+      },
+      {
+        "id": "web",
+        "label": "Sign in to web and cloud services without a password",
+        "need": "passkey"
+      },
+      {
+        "id": "quantum",
+        "label": "Be ready to change cryptography, including post-quantum",
+        "need": "post-quantum",
+        "later": true
+      }
+    ],
+    "must": [
+      {
+        "id": "copy",
+        "label": "A copied card must not open a door",
+        "needs": "doors"
+      },
+      {
+        "id": "one",
+        "label": "One credential must do all of these",
+        "needs": null
+      }
+    ],
+    "why": [
+      {
+        "id": "copied",
+        "label": "Cards were copied or shared"
+      },
+      {
+        "id": "audit",
+        "label": "An audit or insurer asked for more"
+      },
+      {
+        "id": "supply",
+        "label": "Cards are running out or being discontinued"
+      },
+      {
+        "id": "many",
+        "label": "People carry too many credentials"
+      },
+      {
+        "id": "group",
+        "label": "A few people have high-risk access"
+      }
+    ],
+    "site": [
+      {
+        "id": "readers",
+        "label": "Door readers check a card key",
+        "needs": [
+          "door-key"
+        ],
+        "kind": "system",
+        "no": "Replace or reconfigure the readers at the doors that matter most.",
+        "unknown": "Ask your access system supplier whether each reader checks a key or only reads a number."
+      },
+      {
+        "id": "formats",
+        "label": "Door readers accept this type of card",
+        "needs": [
+          "door"
+        ],
+        "kind": "system",
+        "no": "Find out which card types the readers accept before you choose a card.",
+        "unknown": "Try a sample at one reader of each type."
+      },
+      {
+        "id": "controller",
+        "label": "The access system can enrol these cards",
+        "needs": [
+          "door-key"
+        ],
+        "kind": "system",
+        "no": "Plan the access system change before the card order.",
+        "unknown": "Ask the access system supplier which credentials it can enrol."
+      },
+      {
+        "id": "keys",
+        "label": "You control the card keys",
+        "needs": [
+          "door-key"
+        ],
+        "kind": "service",
+        "no": "Agree in writing who holds the keys and how you would leave the supplier.",
+        "unknown": "Ask the supplier who holds the keys, and whether they are unique to you."
+      },
+      {
+        "id": "issuer",
+        "label": "Someone can issue, renew and revoke certificates",
+        "needs": [
+          "workstation"
+        ],
+        "kind": "service",
+        "no": "Set up a certificate issuer, or buy that service, before you enrol cards.",
+        "unknown": "Find out who runs your certificate authority."
+      },
+      {
+        "id": "computers",
+        "label": "Computers have card readers and accept certificates",
+        "needs": [
+          "workstation"
+        ],
+        "kind": "system",
+        "no": "Equip and configure one group of computers first.",
+        "unknown": "Test sign-in on one managed computer of each type."
+      },
+      {
+        "id": "provider",
+        "label": "Your sign-in service accepts passkeys",
+        "needs": [
+          "passkey"
+        ],
+        "kind": "system",
+        "no": "Enable passkeys in the sign-in service, or plan its replacement, first.",
+        "unknown": "Ask who runs your sign-in service whether it accepts FIDO2 security keys."
+      },
+      {
+        "id": "recovery",
+        "label": "Staff can recover safely if they lose a key",
+        "needs": [
+          "passkey"
+        ],
+        "kind": "service",
+        "no": "Design recovery before you give out keys. It must not be weaker than the key.",
+        "unknown": "Write down what happens today when someone loses their way in."
+      },
+      {
+        "id": "inventory",
+        "label": "You know which systems use which algorithms",
+        "needs": [
+          "post-quantum"
+        ],
+        "kind": "service",
+        "no": "List the systems that check these credentials, and the algorithm each one uses, before you ask about cards.",
+        "unknown": "Find out who keeps the list of certificates and algorithms. If nobody does, start it."
+      },
+      {
+        "id": "agile",
+        "label": "Certificate authority and computers can use new signatures",
+        "needs": [
+          "post-quantum"
+        ],
+        "kind": "system",
+        "no": "Ask when your certificate authority and computers will accept ML-DSA. A new card cannot be used before then.",
+        "unknown": "Ask the suppliers of your certificate authority and computers which post-quantum signatures they accept."
+      },
+      {
+        "id": "owner",
+        "label": "One team owns issue, loss and return",
+        "needs": [
+          "door",
+          "door-key",
+          "workstation",
+          "passkey",
+          "post-quantum"
+        ],
+        "kind": "service",
+        "no": "Name an owner for issue, loss and return.",
+        "unknown": "Find out who cancels a lost credential, and how fast."
+      }
+    ],
+    "supplier": {
+      "door": [
+        "Which number format do these cards send, and will the same format be supplied later?"
+      ],
+      "door-key": [
+        "Which readers check this card’s key? Name models and settings.",
+        "Is the key unique to each card? Who creates and holds the keys?",
+        "Can another supplier issue cards for our system?"
+      ],
+      "workstation": [
+        "Can the sign-in application be added to cards we already have?",
+        "Which algorithms, key sizes and PIN rules does it support?",
+        "What software do our computers need?"
+      ],
+      "passkey": [
+        "Which FIDO2 version and user verification does it support?",
+        "How many passkeys can it hold?",
+        "Can it be reset and given to someone else?"
+      ],
+      "post-quantum": [
+        "Which post-quantum signatures do you support, and can issued cards be updated? Answer in writing.",
+        "Can keys and algorithms be changed on issued cards without recalling them?"
+      ]
+    },
+    "residual": {
+      "door": "A copied number would open the same doors.",
+      "door-key": "A lost or borrowed card opens the door until it is cancelled. The key proves the card, not the person.",
+      "workstation": "A shared PIN, or a slow revocation, undoes the benefit of the card.",
+      "passkey": "If account recovery is weaker than the key, an attacker will use recovery.",
+      "post-quantum": "No finished PIV standard settles post-quantum cards yet. NIST’s 2026 papers are working drafts."
+    },
+    "outcomes": {
+      "retain": {
+        "title": "Keep what you have, subject to validation",
+        "order": "A like-for-like order is consistent with these needs."
+      },
+      "provision": {
+        "title": "Set up and validate what you have",
+        "order": "Do not order replacements for this. The credentials can do more once they are set up."
+      },
+      "pilot": {
+        "title": "Run a targeted pilot",
+        "order": "Order enough for a pilot, not the full quantity."
+      },
+      "stage": {
+        "title": "Plan a staged migration",
+        "order": "Order in stages, each after the systems it depends on."
+      },
+      "investigate": {
+        "title": "Investigate before you buy",
+        "order": "Do not place the main order yet."
+      }
+    },
+    "states": {
+      "met": "Met",
+      "setup": "Setup required",
+      "absent": "Absent",
+      "unverified": "Not verified"
+    },
+    "because": {
+      "unsupported": "This kind of credential cannot do it.",
+      "check-failed": "The check was made and failed.",
+      "not-found": "The name did not answer. It may be possible to add it.",
+      "not-declared": "It does not say it can. It may be possible to add it.",
+      "absent": "The card was asked, and it is not there.",
+      "setup": "It depends on setup, not on a different card.",
+      "not-askable": "A real one has to show it.",
+      "not-asked": "Nobody has asked it yet.",
+      "unanswered": "It was asked, but the answer could not be checked.",
+      "weaker-evidence": "It is declared, not demonstrated.",
+      "no-credential": "You have no credential for this yet.",
+      "not-identified": "Nobody has identified these cards yet."
+    },
+    "options": [
+      {
+        "id": "keep",
+        "label": "Keep what you have",
+        "reasons": {
+          "met": "It does every job you named, and what it depends on is in place.",
+          "wait": "Nothing shows that it must go. Go on using it while you find out.",
+          "site": "The credential can stay, but the systems around it are not ready.",
+          "gap": "As it is, this stays undone: {gap}.",
+          "none": "There is nothing to keep yet."
+        }
+      },
+      {
+        "id": "configure",
+        "label": "Set up what you have",
+        "reasons": {
+          "setup": "What is missing is setup: {setup}.",
+          "site": "The credential can do it. What is missing is around it: {missing}.",
+          "add": "It depends on the supplier. The missing function may be possible to add to issued cards.",
+          "open": "It depends on what you find out.",
+          "never": "Setup cannot add what this kind of credential does not have.",
+          "done": "Nothing here is waiting for setup.",
+          "none": "There is nothing to set up yet."
+        }
+      },
+      {
+        "id": "augment",
+        "label": "Add a second credential",
+        "reasons": {
+          "gap": "Leave what you have in use, and cover this with another credential: {gap}.",
+          "none": "Start with samples of a credential that does this: {gap}.",
+          "some": "It could cover this, if people may carry two: {spare}.",
+          "same": "A second credential at the door would simply replace the first.",
+          "one": "You asked for one credential to do every job.",
+          "open": "It depends on what you find out.",
+          "done": "No job is left over for a second credential."
+        }
+      },
+      {
+        "id": "replace",
+        "label": "Replace what you have",
+        "reasons": {
+          "gap": "{kind} cannot do this: {gap}. Old and new will be in use together until the last system has changed.",
+          "one": "No credential you have does every job, and you asked for one that does.",
+          "some": "One new credential could do every job, at the cost of replacing one that still works.",
+          "open": "Only if you find out that what you have cannot do it.",
+          "later": "Not for post-quantum alone. Wait until a supplier shows a working signature and your systems can use it.",
+          "done": "What you have can do these jobs. A more capable card would add nothing you asked for.",
+          "none": "There is nothing to replace."
+        }
+      },
+      {
+        "id": "investigate",
+        "label": "Find out more first",
+        "reasons": {
+          "open": "This decides it, and it is not known: {unknown}.",
+          "own": "Your own cards and site were not examined. Do this before the full order."
+        }
+      }
+    ],
+    "assumptions": [
+      "Each kind of credential you use is represented by one simulated example. Yours may offer more, or less.",
+      "A missing answer counts as not known, never as in place.",
+      "The jobs, conditions and rules are one published method. Another method could weigh them differently."
+    ]
+  },
+  "related": {
+    "base": "https://edwardcher.online",
+    "links": [
+      {
+        "id": "metadata-keys",
+        "cards": [
+          "fido"
+        ],
+        "needs": [
+          "passkey",
+          "post-quantum"
+        ],
+        "label": "Look up a real key in FIDO MDS Explorer",
+        "why": "This key is simulated. For one you may buy, compare what its maker declares.",
+        "href": "/fido-mds-explorer/?type=security-key",
+        "lookup": true
+      },
+      {
+        "id": "metadata-cards",
+        "cards": [
+          "unknown",
+          "enterprise",
+          "converged"
+        ],
+        "needs": [
+          "passkey"
+        ],
+        "label": "See smart cards with passkeys in FIDO MDS Explorer",
+        "why": "This card has no passkey application. Some smart cards declare one.",
+        "href": "/fido-mds-explorer/?type=smart-card"
+      },
+      {
+        "id": "copied-badge",
+        "cards": [
+          "proximity"
+        ],
+        "needs": [
+          "door",
+          "door-key"
+        ],
+        "label": "Watch a badge like this being copied",
+        "why": "The Invisible Signal shows what the missing key costs at the staff entrance.",
+        "href": "/workbench/invisible-signal/?scene=clone"
+      },
+      {
+        "id": "relayed-badge",
+        "cards": [
+          "access",
+          "converged"
+        ],
+        "needs": [
+          "door",
+          "door-key"
+        ],
+        "label": "Watch a genuine badge being relayed",
+        "why": "A key stops a copy. It does not show how far away the card is.",
+        "href": "/workbench/invisible-signal/?scene=relay"
+      },
+      {
+        "id": "office",
+        "cards": [
+          "enterprise",
+          "converged"
+        ],
+        "needs": [
+          "workstation"
+        ],
+        "label": "Watch a copied card sign in at a desk",
+        "why": "The proof only helps if the system asks for it. The Invisible Signal shows an office where nobody does.",
+        "href": "/workbench/invisible-signal/?scene=office"
+      },
+      {
+        "id": "case",
+        "cards": [
+          "unknown",
+          "enterprise",
+          "converged"
+        ],
+        "needs": [
+          "workstation"
+        ],
+        "label": "The Case for Smart Cards",
+        "why": "When a card is worth issuing, and when something simpler is better.",
+        "href": "/identity/the-case-for-smart-cards/"
+      },
+      {
+        "id": "pocket",
+        "cards": [
+          "government"
+        ],
+        "needs": [
+          "service"
+        ],
+        "label": "Watch a card answer through a pocket",
+        "why": "The Invisible Signal shows why a card should release nothing without an access key.",
+        "href": "/workbench/invisible-signal/?scene=pocket"
+      }
+    ],
+    "knowledge": [
+      [
+        "Simulated",
+        "This key, on this page. It says nothing about a product."
+      ],
+      [
+        "Observed",
+        "What a real key answers when you ask it."
+      ],
+      [
+        "Declared",
+        "What its maker published in the FIDO metadata."
+      ],
+      [
+        "Assured",
+        "What an independent evaluation established, within its scope."
+      ]
+    ],
+    "match": "A matching entry describes a model. It does not show that the key in your hand is genuine."
+  },
   "cards": [
     {
       "id": "unknown",
@@ -540,7 +1109,7 @@
           "finding": "transport",
           "ask": "Is anything there?",
           "run": "card connect",
-          "means": "Something answered, and it speaks T=1. That is all. Four other cards in this lab give exactly the same answer, so it cannot tell you who made this one.",
+          "means": "Something answered. That is all. Four other cards in this lab answer in exactly the same way, so it cannot tell you what this one is.",
           "field": "The answer to reset, or ATR, sets up communication. Tools that name a card from its ATR are matching a list, not reading an identity.",
           "layer": "connection"
         },
@@ -565,7 +1134,7 @@
           "finding": "algorithms",
           "ask": "What does it say it can do?",
           "run": "app read algorithms",
-          "means": "It says it can sign with P-256, a current algorithm. It does not mention a post-quantum one. This is a claim, not a demonstration.",
+          "means": "It says it can sign with a current algorithm. It does not mention a post-quantum one. This is a claim, not a demonstration.",
           "field": "An algorithm list describes software. It says nothing about whether a key exists.",
           "layer": "contents"
         },
@@ -573,7 +1142,7 @@
           "finding": "credential",
           "ask": "Then where is its credential?",
           "run": "app read credential",
-          "means": "Nowhere. The application is installed and says it can sign, but nothing is enrolled. This card is able, not ready.",
+          "means": "Nowhere. The application is installed, but nothing is enrolled. This card is able, not ready.",
           "field": "A real PIV card keeps an X.509 certificate at object 5FC105. It can be read without a PIN. An empty container is a common sign of a card that was never issued, or was wiped.",
           "layer": "contents",
           "source": "pivdata",
@@ -642,7 +1211,262 @@
         "mlkem",
         "pivdata"
       ],
-      "conclusion": "Do not replace them yet. Certificate sign-in is within reach: have one spare card enrolled, then test it. Passkeys would need something else."
+      "conclusion": "Do not replace them yet. They have the application for certificate sign-in, but no certificate. Passkeys would need something else."
+    },
+    {
+      "id": "proximity",
+      "mode": "synthetic",
+      "kind": "tag",
+      "fixture": "KU/P01",
+      "vertical": "Proximity",
+      "name": "Proximity card",
+      "print": "ACCESS",
+      "question": "It opens the door. Is it the right card?",
+      "opening": "Staff hold this card to a reader and the door opens. Find out what the reader learns, and whether a copy would do as well.",
+      "standard": "Identifier-only door access. Not a product or a real card format.",
+      "transport": "Proximity · sends a number",
+      "atr": null,
+      "application": null,
+      "number": "Site 019, card 20417",
+      "steps": [
+        {
+          "finding": "transport",
+          "ask": "Is anything there?",
+          "run": "card connect",
+          "means": "The reader powers the card and the card answers. There is no chip to select an application on.",
+          "field": "Low-frequency proximity cards have no answer to reset. A phone that reads contactless payment cards usually cannot see them.",
+          "layer": "connection"
+        },
+        {
+          "finding": "door-number",
+          "ask": "What does it tell the door?",
+          "run": "door read",
+          "means": "A site code and a card number. The access system looks the number up and decides. This is enough to open a door.",
+          "field": "The number is often printed on the card. Number formats differ, so ask the supplier for the exact one before you order.",
+          "layer": "contents",
+          "source": "pacs"
+        },
+        {
+          "finding": "door-proof",
+          "ask": "Can it prove it is not a copy?",
+          "run": "door challenge",
+          "means": "No. It sends the same number again. A copy would send it too, and the reader could not tell them apart.",
+          "field": "NIST guidance for US federal cards says the same of any check that only reads data: a copy passes. A check of a card key does not.",
+          "layer": "key",
+          "source": "pacs",
+          "turn": true
+        }
+      ],
+      "needs": [
+        "door-key",
+        "door"
+      ],
+      "then": {
+        "card": "access",
+        "label": "Try a card that can prove a key"
+      },
+      "roles": [
+        [
+          "Card",
+          "Carries a number, and perhaps a key"
+        ],
+        [
+          "Door reader",
+          "Reads the number, or checks the key"
+        ],
+        [
+          "Controller and access system",
+          "Decides whether this number may open this door, now"
+        ],
+        [
+          "Card issuer",
+          "Issues cards, controls the keys and cancels lost cards"
+        ]
+      ],
+      "boundary": "A documented limit, not a fault. For a low-risk door, a number may be all you need.",
+      "layers": [
+        {
+          "name": "Interface",
+          "standardConcept": "Low-frequency proximity: the card sends its number when powered",
+          "practitionerQuestion": "Which readers accept this frequency and format",
+          "labScope": "A simulated read"
+        },
+        {
+          "name": "Data",
+          "standardConcept": "Site code and card number",
+          "practitionerQuestion": "Who assigns numbers, and are they unique",
+          "labScope": "An invented number"
+        },
+        {
+          "name": "Cryptography",
+          "standardConcept": "None",
+          "practitionerQuestion": "What would a copy be unable to do",
+          "labScope": "Shown by asking twice"
+        },
+        {
+          "name": "Lifecycle",
+          "standardConcept": "Cancel the number in the access system",
+          "practitionerQuestion": "How fast is a lost card cancelled everywhere",
+          "labScope": "Not implemented"
+        }
+      ],
+      "sources": [
+        "pacs"
+      ],
+      "conclusion": "It opens doors, and so would a copy. Keep it where that is acceptable. Where it is not, the card cannot be improved: you need one that proves a key, and readers that check it."
+    },
+    {
+      "id": "access",
+      "mode": "synthetic",
+      "kind": "apdu",
+      "fixture": "KU/A01",
+      "vertical": "Secure access",
+      "name": "Secure access card",
+      "print": "ACCESS",
+      "question": "It can prove itself. Will your doors ask?",
+      "opening": "This contactless card looks like any other access card. It holds a key. Find out what that adds, and what your readers must do to use it.",
+      "standard": "Door access with a card key, inspired by the PIV card authentication key. Not a PIV card.",
+      "transport": "Contactless",
+      "atr": null,
+      "application": "access",
+      "objects": [
+        {
+          "id": "door-number",
+          "app": "access",
+          "label": "Door number",
+          "tag": "53",
+          "value": "Site 019, card 20417",
+          "hex": "80CA002100",
+          "limit": "Anyone who can read this number can present it. It does not prove which card sent it."
+        },
+        {
+          "id": "door-credential",
+          "app": "access",
+          "label": "Door credential",
+          "tag": "57",
+          "hex": "80CA002200",
+          "limit": "A public key anyone may read. Reading it does not prove the card holds the private key.",
+          "hexValue": "3059301306072A8648CE3D020106082A8648CE3D030107034200045BB149E61A1C69EA8229366BFDE70D43267407F74928A49D7904A32007DB9B439E075D41196222A730A877D8B88B076462AD677B17A21D89C626B1E3A57958A7"
+        }
+      ],
+      "testKey": {
+        "note": "PUBLISHED TEST KEY. Not a secret. Never use it for anything else.",
+        "jwk": {
+          "kty": "EC",
+          "x": "W7FJ5hocaeqCKTZr_ecNQyZ0B_dJKKSdeQSjIAfbm0M",
+          "y": "ngddQRliIqcwqHfYuIsHZGKtZ3sXoh2Jxiax46V5WKc",
+          "crv": "P-256",
+          "d": "PQDm6PWGspIl06s2AlefbEoNWUEvAL1SfacljBmZSUA"
+        }
+      },
+      "steps": [
+        {
+          "finding": "transport",
+          "ask": "Is anything there?",
+          "run": "card connect",
+          "means": "A contactless chip answers. That alone does not separate it from many other cards.",
+          "field": "A reader may show a serial number at this point. Some door systems use only that number, which is no better than a proximity card.",
+          "layer": "connection",
+          "source": "pcsc"
+        },
+        {
+          "finding": "access",
+          "ask": "Does it know the door application?",
+          "run": "app select access",
+          "means": "A door application answers. This card has a chip that can do more than send a number.",
+          "field": "Real products use their own application names. Ask the supplier which one your readers must be configured for.",
+          "layer": "application"
+        },
+        {
+          "finding": "door-number",
+          "ask": "What does it tell the door?",
+          "run": "app read door-number",
+          "means": "A number, just like a proximity card. If your readers stop here, a copy of the number may be enough.",
+          "field": "Many sites buy secure cards and still use only the number. What the reader checks matters more than what the card can do.",
+          "layer": "contents",
+          "source": "pacs"
+        },
+        {
+          "finding": "door-credential",
+          "ask": "Is it enrolled with a door key?",
+          "run": "app read door-credential",
+          "means": "Yes. It has a public key that the access system can remember. Anyone can read it, so it proves nothing yet.",
+          "field": "A PIV card has a separate card authentication key for this, which works without a PIN. Many other access cards use a secret key shared with the readers, so ask who holds that key.",
+          "layer": "contents",
+          "source": "pivdata"
+        },
+        {
+          "finding": "door-proof",
+          "ask": "Can it prove it is not a copy?",
+          "run": "keys prove",
+          "means": "Yes. It signed a new random challenge, and the signature matches the door credential. A copied number or credential could not do this.",
+          "field": "NIST calls this check PKI-CAK. It proves the card, not the person. Anyone holding the card can pass it.",
+          "layer": "key",
+          "source": "pacs",
+          "turn": true
+        }
+      ],
+      "needs": [
+        "door-key",
+        "door",
+        "workstation"
+      ],
+      "then": {
+        "card": "converged",
+        "label": "Try one card for doors and computers"
+      },
+      "roles": [
+        [
+          "Card",
+          "Carries a number, and perhaps a key"
+        ],
+        [
+          "Door reader",
+          "Reads the number, or checks the key"
+        ],
+        [
+          "Controller and access system",
+          "Decides whether this number may open this door, now"
+        ],
+        [
+          "Card issuer",
+          "Issues cards, controls the keys and cancels lost cards"
+        ]
+      ],
+      "boundary": "The signature is real, but the card is not. A secure card protects a door only if the reader checks the key.",
+      "layers": [
+        {
+          "name": "Interface",
+          "standardConcept": "ISO/IEC 14443 contactless",
+          "practitionerQuestion": "Which readers and formats are supported",
+          "labScope": "A simulated contactless channel"
+        },
+        {
+          "name": "Application",
+          "standardConcept": "Door access application with a number and a key",
+          "practitionerQuestion": "Does the reader check the key, or only read the number",
+          "labScope": "An invented application"
+        },
+        {
+          "name": "Cryptography",
+          "standardConcept": "Challenge and response with a card key, such as PIV PKI-CAK",
+          "practitionerQuestion": "Who controls the keys, and can you change supplier",
+          "labScope": "Signs a new challenge with a published test key"
+        },
+        {
+          "name": "Lifecycle",
+          "standardConcept": "Enrolment, key management, cancellation",
+          "practitionerQuestion": "Who issues, replaces and cancels cards",
+          "labScope": "Not implemented"
+        }
+      ],
+      "sources": [
+        "pacs",
+        "pivdata",
+        "piv",
+        "pcsc"
+      ],
+      "conclusion": "The card can prove it is not a copy. The door is only as strong as its reader, so check that yours will ask, and that you control the keys."
     },
     {
       "id": "enterprise",
@@ -733,7 +1557,7 @@
           "finding": "possession",
           "ask": "Can it prove the key is its own?",
           "run": "keys prove",
-          "means": "Yes. It signed a new random challenge, and the signature matches the enrolled key. Changing one bit makes the check fail. A copied credential could not do this.",
+          "means": "Yes. It signed a new random challenge, and the signature matches the enrolled key. A copied credential could not do this.",
           "field": "A real PIV card does this with GENERAL AUTHENTICATE, usually after a PIN. This lab signs with a published test key held in software.",
           "layer": "key",
           "source": "piv",
@@ -802,7 +1626,237 @@
         "mlkem",
         "pivdata"
       ],
-      "conclusion": "Enough to start a pilot, not to trust it alone. The card has done its part. Your issuer, computers and policies still have to do theirs."
+      "conclusion": "Enough to start a pilot, not to trust it alone. The card proved that the key is its own. Your issuer, computers and policies still have to do their part."
+    },
+    {
+      "id": "converged",
+      "mode": "synthetic",
+      "kind": "apdu",
+      "fixture": "KU/D01",
+      "vertical": "Converged",
+      "name": "Converged staff card",
+      "print": "STAFF",
+      "question": "One card, two jobs. Do both work?",
+      "opening": "One card for doors and computers. Each job has its own application and its own key. Check both, because one working says nothing about the other.",
+      "standard": "Physical and logical access on one card, inspired by PIV. Not a PIV card.",
+      "transport": "Contact and contactless",
+      "atr": null,
+      "application": "access",
+      "applications": [
+        "access",
+        "workforce"
+      ],
+      "objects": [
+        {
+          "id": "door-number",
+          "app": "access",
+          "label": "Door number",
+          "tag": "53",
+          "value": "Site 019, card 20417",
+          "hex": "80CA002100",
+          "limit": "Anyone who can read this number can present it. It does not prove which card sent it."
+        },
+        {
+          "id": "door-credential",
+          "app": "access",
+          "label": "Door credential",
+          "tag": "57",
+          "hex": "80CA002200",
+          "limit": "A public key anyone may read. Reading it does not prove the card holds the private key.",
+          "hexValue": "3059301306072A8648CE3D020106082A8648CE3D0301070342000418FB9B853601389028762F8FBD4ADAA75FDC29EAC0B6EBF18DD0ACA70A0C18DD85169DA7D81435A0E275EAA7612780D0EDF486D950F82530EA84486491A951B5"
+        },
+        {
+          "id": "algorithms",
+          "label": "Declared algorithms",
+          "tag": "54",
+          "value": "EC-P256",
+          "hex": "80CA000200",
+          "limit": "The application says so. Nothing has been signed.",
+          "app": "workforce"
+        },
+        {
+          "id": "credential",
+          "label": "Enrolled credential",
+          "tag": "57",
+          "hexValue": "3059301306072A8648CE3D020106082A8648CE3D03010703420004410893E8BC501A88819619AE9F6A58C2DEFA1B0D4897A3318FC7F4B6DF3E2C9EAF8894291FBA37B02EC5F9261551839814742FE5784EF94BE0ED92B47773BDE4",
+          "hex": "80CA000300",
+          "limit": "A public key anyone may read. Reading it does not prove the card holds the private key.",
+          "app": "workforce"
+        }
+      ],
+      "testKeys": {
+        "access": {
+          "note": "PUBLISHED TEST KEY. Not a secret. Never use it for anything else.",
+          "jwk": {
+            "kty": "EC",
+            "x": "GPubhTYBOJAodi-PvUrap1_cKerAtuvxjdCspwoMGN0",
+            "y": "hRadp9gUNaDideqnYSeA0O30htlQ-CUw6oRIZJGpUbU",
+            "crv": "P-256",
+            "d": "rJQPkX-TCUyKx1W_IwkNAprNECQm8915X1oMC8eKO_o"
+          }
+        },
+        "workforce": {
+          "note": "PUBLISHED TEST KEY. Not a secret. Never use it for anything else.",
+          "jwk": {
+            "kty": "EC",
+            "x": "QQiT6LxQGoiBlhmun2pYwt76Gw1Il6Mxj8f0tt8-LJ4",
+            "y": "r4iUKR-6N7AuxfkmFVGDmBR0L-V4TvlL4O2StHdzveQ",
+            "crv": "P-256",
+            "d": "1ZTnepX6hREGTxqmQOR3yOcizJE__3nmy9ZkR1AwEJw"
+          }
+        }
+      },
+      "steps": [
+        {
+          "finding": "transport",
+          "ask": "Is anything there?",
+          "run": "card connect",
+          "means": "The card answers on both interfaces. Doors usually use one, computers often use the other.",
+          "field": "Test each interface. A card can work at the door and still fail in a laptop reader.",
+          "layer": "connection"
+        },
+        {
+          "finding": "access",
+          "ask": "Does it know the door application?",
+          "run": "app select access",
+          "means": "The door application answers.",
+          "field": "Real products use their own application names. Ask the supplier which one your readers must be configured for.",
+          "layer": "application"
+        },
+        {
+          "finding": "door-number",
+          "ask": "What does it tell the door?",
+          "run": "app read door-number",
+          "means": "A number, just like a proximity card. If your readers stop here, a copy of the number may be enough.",
+          "field": "Many sites buy secure cards and still use only the number. What the reader checks matters more than what the card can do.",
+          "layer": "contents",
+          "source": "pacs"
+        },
+        {
+          "finding": "door-credential",
+          "ask": "Is it enrolled with a door key?",
+          "run": "app read door-credential",
+          "means": "Yes. It has a public key that the access system can remember. Anyone can read it, so it proves nothing yet.",
+          "field": "A PIV card has a separate card authentication key for this, which works without a PIN. Many other access cards use a secret key shared with the readers, so ask who holds that key.",
+          "layer": "contents",
+          "source": "pivdata"
+        },
+        {
+          "finding": "door-proof",
+          "ask": "Can it prove it is not a copy?",
+          "run": "keys prove",
+          "means": "Yes. It signed a new random challenge, and the signature matches the door credential. A copied number or credential could not do this.",
+          "field": "NIST calls this check PKI-CAK. It proves the card, not the person. Anyone holding the card can pass it.",
+          "layer": "key",
+          "source": "pacs"
+        },
+        {
+          "finding": "workforce",
+          "ask": "Does it know the workforce application?",
+          "run": "app select workforce",
+          "means": "A second, separate application answers. The two do not share a key.",
+          "field": "On a real PIV card both keys sit in one application, with different access rules.",
+          "layer": "application",
+          "source": "pivdata"
+        },
+        {
+          "finding": "algorithms",
+          "ask": "What does it say it can do?",
+          "run": "app read algorithms",
+          "means": "It says it can sign with a current algorithm. It does not mention a post-quantum one.",
+          "field": "Door and computer applications can support different algorithms. Ask about each.",
+          "layer": "contents"
+        },
+        {
+          "finding": "credential",
+          "ask": "Is a sign-in credential enrolled?",
+          "run": "app read credential",
+          "means": "Yes, a different public key from the one for doors.",
+          "field": "Two credentials mean two enrolments, two renewals and two things to cancel when the card is lost.",
+          "layer": "contents",
+          "source": "pivdata"
+        },
+        {
+          "finding": "possession",
+          "ask": "Can it prove the sign-in key is its own?",
+          "run": "keys prove",
+          "means": "Yes. It signed a new random challenge with its second key. Both jobs are now shown, each by its own proof.",
+          "field": "A real PIV card asks for a PIN before it uses this key, but not before the door key.",
+          "layer": "key",
+          "source": "piv",
+          "turn": true
+        }
+      ],
+      "needs": [
+        "door-key",
+        "workstation",
+        "door",
+        "passkey",
+        "post-quantum"
+      ],
+      "then": {
+        "card": "silent",
+        "label": "Try a card that answers nothing"
+      },
+      "roles": [
+        [
+          "Door reader",
+          "Reads the number, or checks the key"
+        ],
+        [
+          "Controller and access system",
+          "Decides whether this number may open this door, now"
+        ],
+        [
+          "Certificate issuer",
+          "Enrols, renews and revokes the sign-in credential"
+        ],
+        [
+          "Computers and applications",
+          "Check the sign-in credential"
+        ],
+        [
+          "Card owner",
+          "One team must own loss and replacement for both jobs"
+        ]
+      ],
+      "boundary": "The signatures are real, but the card is not. One card is convenient. It also makes one lost card matter more.",
+      "layers": [
+        {
+          "name": "Interface",
+          "standardConcept": "ISO/IEC 7816 contact and ISO/IEC 14443 contactless",
+          "practitionerQuestion": "Which job uses which interface",
+          "labScope": "One simulated channel"
+        },
+        {
+          "name": "Application",
+          "standardConcept": "Separate door and workforce applications",
+          "practitionerQuestion": "Can each be updated without the other",
+          "labScope": "Two invented applications"
+        },
+        {
+          "name": "Cryptography",
+          "standardConcept": "One key for each job, with different access rules",
+          "practitionerQuestion": "Does the door check a key, and does sign-in need a PIN",
+          "labScope": "Two published test keys"
+        },
+        {
+          "name": "Lifecycle",
+          "standardConcept": "Two enrolments on one card",
+          "practitionerQuestion": "Who cancels both when the card is lost",
+          "labScope": "Not implemented"
+        }
+      ],
+      "sources": [
+        "pacs",
+        "piv",
+        "pivdata",
+        "pivpqc",
+        "ctap",
+        "mldsa",
+        "mlkem"
+      ],
+      "conclusion": "Both jobs work, each on its own evidence. Choose this for a reason, not as an upgrade: it needs readers, certificates and one owner for every lost card."
     },
     {
       "id": "silent",
@@ -864,7 +1918,7 @@
           "finding": "public-service",
           "ask": "Is it a public-service card?",
           "run": "app select public-service",
-          "means": "Five documented questions, five refusals. Stop here. Trying names at random would be probing, not discovery. Ask whoever issued it.",
+          "means": "Five documented questions, five refusals. Trying names at random would be probing, not discovery.",
           "field": "A card may hold applications under names you do not have. Absence of a match is not absence of an application.",
           "layer": "application",
           "turn": true
@@ -948,7 +2002,7 @@
           "finding": "transport",
           "ask": "Is anything there?",
           "run": "card connect",
-          "means": "An authenticator answered. It uses CTAP messages, not card commands.",
+          "means": "A security key answered. It speaks its own language, so card questions do not apply.",
           "field": "Over NFC, a real security key can also be selected like a card application.",
           "layer": "connection",
           "source": "ctap"
@@ -957,7 +2011,7 @@
           "finding": "passkey",
           "ask": "Which passkey versions does it speak?",
           "run": "fido info",
-          "means": "FIDO2, so it can create passkeys. Buyers often stop reading here.",
+          "means": "It says FIDO2, the version that creates passkeys. Buyers often stop reading here.",
           "field": "authenticatorGetInfo is command 0x04. The answer is a CBOR map, and versions are under key 1.",
           "layer": "application",
           "source": "ctap"
@@ -1025,7 +2079,7 @@
       "sources": [
         "ctap"
       ],
-      "conclusion": "Almost. Set a PIN when you hand it over. Then test it with your identity provider."
+      "conclusion": "Almost. It says it can create passkeys, but it cannot yet confirm who is holding it."
     },
     {
       "id": "telecom",
@@ -1146,7 +2200,7 @@
         "usim",
         "esim"
       ],
-      "conclusion": "No. The profile is only a name. Ask the operator to authenticate a test profile on its network."
+      "conclusion": "No. It names a network. It does not prove a subscription."
     },
     {
       "id": "banking",
@@ -1184,7 +2238,7 @@
           "finding": "transport",
           "ask": "Is anything there?",
           "run": "card connect",
-          "means": "It answered without contact. There is no ATR to read, because contactless cards start differently.",
+          "means": "It answered without contact. So far you know only that something is there.",
           "field": "Many readers present a made-up ATR for contactless cards. Do not read meaning into it.",
           "layer": "connection",
           "source": "pcsc"
@@ -1262,7 +2316,7 @@
         "emvContactless",
         "pcsc"
       ],
-      "conclusion": "No. What you read stays the same, and a payment never does. Test with approved cards and a certified terminal."
+      "conclusion": "No. The card gives the same record every time, and a payment needs something new each time."
     },
     {
       "id": "government",
@@ -1387,7 +2441,7 @@
         "pace",
         "eutl"
       ],
-      "conclusion": "Not on its word alone. Get the scheme's trust list, and check a signature against it."
+      "conclusion": "Not on its word alone. The name is a claim until a signature supports it."
     },
     {
       "id": "wallets",
@@ -1488,7 +2542,7 @@
         "vc",
         "eudi"
       ],
-      "conclusion": "A signature. Ask the holder for a signed version before you act on it."
+      "conclusion": "A signature. The claim can be read, but nobody vouches for it."
     }
   ]
 };if(typeof module!=="undefined"&&module.exports)module.exports=catalog;else root.KUCatalog=catalog;})(globalThis);

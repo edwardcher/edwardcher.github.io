@@ -50,6 +50,18 @@ html.focus-reader .cover-replay { inset-block-start: calc(50% + 58px); inset-inl
 .is-moving[data-motion="aaguid"] .cover-symbol > :is(:nth-child(4), :nth-child(5)) { animation-name: wb-move; --from: translate(-62px, -24px); --at: .1s; --for: 1.05s; }
 .is-moving[data-motion="aaguid"] .cover-symbol > :nth-child(6) { animation-name: wb-draw; stroke-dasharray: var(--len); --len: 30px; --at: 1.2s; --for: .35s; }
 
+/* The Invisible Signal: the field leaves the door, and reaches further than the room. */
+.is-moving[data-motion="signal"] .cover-symbol > :is(:nth-child(3), :nth-child(4), :nth-child(5)) { animation-name: wb-appear; --for: .3s; }
+.is-moving[data-motion="signal"] .cover-symbol > :nth-child(4) { --at: .35s; }
+.is-moving[data-motion="signal"] .cover-symbol > :nth-child(5) { --at: .7s; }
+.is-moving[data-motion="signal"] .cover-symbol > :nth-child(6) { animation-name: wb-appear; --at: 1.05s; --for: .35s; }
+
+/* AI Attack Radar: one pass of the sweep, and only what matters stays lit. */
+.is-moving[data-motion="radar"] .cover-symbol > :nth-child(4) { transform-origin: 80px 80px; animation-name: wb-move; --from: rotate(-360deg); --for: 1.5s; }
+.is-moving[data-motion="radar"] .cover-symbol > :nth-child(n+5) { animation-name: wb-appear; --at: .35s; --for: .3s; }
+.is-moving[data-motion="radar"] .cover-symbol > :nth-child(7) { --at: .75s; }
+.is-moving[data-motion="radar"] .cover-symbol > :nth-child(6) { --at: 1.15s; }
+
 /* JWT++: header, payload, signature, and only then the check. */
 .is-moving[data-motion="token"] .cover-symbol > :nth-child(n+2) { animation-name: wb-draw; stroke-dasharray: var(--len); --len: 49px; --for: .35s; }
 .is-moving[data-motion="token"] .cover-symbol > :nth-child(3) { --at: .35s; }

@@ -9,14 +9,16 @@
 <title>KeyUnfold Reader | Edwardcher</title>
 <link rel="canonical" href="https://edwardcher.online/workbench/keyunfold/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/site-search.css?v=3"><link rel="stylesheet" href="/css/application-brand.css?v=2.1.147"><link rel="stylesheet" href="/css/quick-actions.css?v=2.1.212"><link rel="stylesheet" href="/css/minted-footer.css?v=344">
+<link rel="stylesheet" href="/css/site-search.css?v=3"><link rel="stylesheet" href="/css/application-brand.css?v=2.1.364"><link rel="stylesheet" href="/css/quick-actions.css?v=2.1.212"><link rel="stylesheet" href="/css/minted-footer.css?v=344">
 <link rel="stylesheet" href="keyunfold.css">
-<script src="/js/application-brand.js?v=2.1.360"></script>
+<script src="/js/application-brand.js?v=2.1.361"></script>
 </head>
 <body>
 <a class="skip" href="#investigation">Skip to the investigation</a>
-<header class="ec-unified-header"><div class="brand"><a class="ec-unified-brand ec-app-standalone-brand" href="/" aria-label="Edwardcher Online home"><span class="ec-unified-word"><span class="ec-unified-prompt" aria-hidden="true">&gt;</span> Edwardcher™<span class="ec-unified-cursor" aria-hidden="true">_</span></span><small>Strategic thinking. Pragmatic engineering.</small></a><strong>KeyUnfold Reader<small class="ku-tag">Know your credential. Unlock its potential.</small></strong></div><details class="ec-app-menu ec-app-standalone-nav"><summary aria-label="Application menu" title="Application menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h16"/></svg><span aria-hidden="true">⌄</span></summary><nav aria-label="Application navigation"><a href="/">← Home</a><a href="/identity/workbench/">← Workbench</a><a href="/workbench/unfolding-the-smart-card/">Unfolding the Smart Card</a><a href="/toolbox/keyunfold-cli/">KeyUnfold CLI</a><small class="ec-menu-keys">m Menu · Esc Close<br>j/k Move · o Open</small></nav></details><button type="button" class="ec-unified-search ec-app-standalone-nav" data-site-search aria-label="Search website" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>/</span></button></header>
-<nav class="ku-context wrap ec-app-standalone-nav" aria-label="Back"><a href="/identity/workbench/">← Workbench</a></nav>
+<header class="ec-unified-header"><div class="brand"><a class="ec-unified-brand ec-app-standalone-brand" href="/" aria-label="Edwardcher Online home"><span class="ec-unified-word"><span class="ec-unified-prompt" aria-hidden="true">&gt;</span> Edwardcher™<span class="ec-unified-cursor" aria-hidden="true">_</span></span><small>Strategic thinking. Pragmatic engineering.</small></a><strong>KeyUnfold Reader<small class="ku-tag">Know your credential. Unlock its potential.</small></strong></div><details class="ec-app-menu ec-app-standalone-nav"><summary aria-label="Application menu" title="Application menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h16"/></svg><span aria-hidden="true">⌄</span></summary><nav aria-label="Application navigation"><a href="/identity/workbench/">← Workbench</a><a href="/workbench/unfolding-the-smart-card/">Unfolding the Smart Card</a><a href="/toolbox/keyunfold-cli/">KeyUnfold CLI</a><small class="ec-menu-keys">m Menu · Esc Close<br>j/k Move · o Open</small></nav></details><button type="button" class="ec-unified-search ec-app-standalone-nav" data-site-search aria-label="Search website" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>/</span></button></header>
+<nav class="ku-context wrap ec-app-context ec-app-standalone-nav" aria-label="Where this belongs"><a data-parent href="/identity/workbench/">← Workbench</a><a class="ec-app-story" href="/workbench/unfolding-the-smart-card/">Unfolding the Smart Card →</a></nav>
+
+<nav class="intents" aria-label="What brings you here"><div class="wrap"><button type="button" data-intent="investigate">Investigate a credential</button><button type="button" data-intent="order">Plan the next card order</button></div></nav>
 <nav class="domains" aria-label="Credential"><div class="wrap" id="domains"></div></nav>
 <main class="wrap">
   <noscript><p class="notice">This page runs a small simulation in your browser and needs JavaScript. The <code>ku</code> command does the same without a browser.</p></noscript>
@@ -30,18 +32,33 @@
     <ol id="anatomy" aria-label="What is established about each part"></ol>
   </section>
 
+  <section class="order-head" aria-labelledby="order-title" hidden>
+    <h1 id="order-title">What should you order next?</h1>
+    <p>Keep, set up, add or replace? Start from what you have, name what it must do, and see where the evidence stops.</p>
+  </section>
+
   <section class="workspace" id="workspace" aria-label="Workspace">
     <div class="bar">
-      <div class="view" role="group" aria-label="Mode"><button type="button" data-view="boardroom" title="Guided investigation and decision support">Boardroom</button><button type="button" data-view="terminal" title="Commands, bytes and reproduction">Terminal</button></div>
+      <div class="view" role="group" aria-label="Mode"><button type="button" data-view="boardroom" title="What it can do, whether it fits and what to do next">Boardroom</button><button type="button" data-view="terminal" title="Exchanges, rules, evidence files and commands">Terminal</button></div>
       <p id="progress" role="status"></p>
-      <div class="ops" role="group" aria-label="Evidence">
-        <button type="button" id="open-evidence">Open evidence</button><button type="button" id="save-evidence">Save evidence</button><button type="button" id="save-assessment">Save assessment</button><button type="button" id="show-reproduce" aria-controls="reproduce">Reproduce</button>
+      <div class="ops" role="group" aria-label="Assessment and evidence">
+        <button type="button" id="show-reproduce" aria-controls="reproduce">Commands</button><button type="button" id="open-evidence" title="Run a saved evidence file again and continue from it">Import evidence</button><button type="button" id="save-evidence" title="Save every exchange, finding and verdict as JSON">Export evidence</button><button type="button" id="save-assessment" class="main">Export assessment</button>
       </div>
       <input id="file" type="file" accept=".json,application/json" aria-label="Saved evidence file" hidden>
     </div>
     <p id="notice" class="notice" role="status" hidden></p>
-    <section id="reproduce" class="reproduce" aria-label="Reproduce in a terminal" hidden></section>
-    <div class="work">
+    <section id="reproduce" class="reproduce" aria-label="Commands that reproduce this" hidden></section>
+    <div class="work" id="order" hidden>
+      <section id="choices" aria-labelledby="choices-title">
+        <header><h2 id="choices-title">Your situation</h2><button type="button" id="order-reset">Start again</button></header>
+        <form id="questions"></form>
+      </section>
+      <section id="advice" aria-labelledby="advice-title">
+        <header><h2 id="advice-title">Decision</h2></header>
+        <div id="result" aria-live="polite"></div>
+      </section>
+    </div>
+    <div class="work" id="lab">
       <section id="investigation" aria-labelledby="investigation-title">
         <header><h2 id="investigation-title">Investigation</h2><button type="button" id="reset">Start again</button></header>
         <div class="lead"><h3 id="case"></h3><p id="opening"></p></div>
@@ -49,8 +66,9 @@
           <div id="log" role="log" aria-label="Command output" tabindex="0"></div>
           <form id="form"><label for="input">ku&gt;</label><input id="input" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="8192"><button type="submit">Run</button><span id="console-actions"></span></form>
         </div>
-        <ol id="steps" class="steps"></ol>
         <div id="answer" class="answer" tabindex="-1" hidden></div>
+        <ol id="steps" class="steps"></ol>
+        <section id="further" class="further" aria-label="Take it further" hidden></section>
         <p id="announce" role="status"></p>
       </section>
       <section id="decision" aria-labelledby="decide-title">
@@ -65,6 +83,6 @@
 </main>
 <footer class="wrap"><p>Every credential, name and value here is simulated. No card reader is used, and nothing you type or open leaves this page.</p><p><kbd>z</kbd> zooms the workspace · <span id="release"></span></p></footer>
 <footer class="ec-minted-footer" aria-label="Workbench context"><div class="ec-minted-line"><strong><span aria-hidden="true">&gt;_</span> Workbench</strong><a href="/identity/workbench/">More from the Workbench →</a></div><p>Independent personal initiative. Views are my own and do not represent my employer or any other organisation. References do not imply endorsement, sponsorship or certification. Materials are provided for information, education and evaluation, as is, without warranty to the extent permitted by law. Third-party rights and applicable terms remain in force. <a href="/legal/?from=%2Fworkbench%2Fkeyunfold%2F">Publication &amp; use notice</a>.</p></footer>
-<script src="core/catalog.js"></script><script src="core/codec.js"></script><script src="core/device.js"></script><script src="core/engine.js"></script><script src="keyunfold.js"></script><script defer src="/js/site-search.js?v=207"></script><script defer src="/js/quick-actions.js?v=2.1.360"></script>
+<script src="core/catalog.js"></script><script src="core/codec.js"></script><script src="core/device.js"></script><script src="core/engine.js"></script><script src="keyunfold.js"></script><script defer src="/js/site-search.js?v=207"></script><script defer src="/js/quick-actions.js?v=2.1.363"></script>
 </body>
 </html>

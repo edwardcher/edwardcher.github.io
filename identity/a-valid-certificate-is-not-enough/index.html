@@ -32,8 +32,8 @@
   
   <meta name="theme-color" content="#0a0f12">
   <title>A Valid Certificate Is Not Enough | Edwardcher</title>
-  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=302">
-  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=360">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=147">
   
   
   
@@ -59,8 +59,7 @@
 
 
 
-<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/workbench/">← Workbench</a><a href="/">Home</a></nav>
-<nav class="article-companion" aria-label="Related application"><a href="/toolbox/certificate-inspector/">← Certificate Trust Inspector</a></nav>
+<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/workbench/">← Workbench</a></nav>
 <div class="post-meta article-topics">
 <span class="article-topic">PKI</span><span class="article-topic">Digital Trust</span>
 
@@ -157,12 +156,12 @@
 <tr><td>Can I establish a path to a trusted authority?</td><td>Certificate path validation</td></tr>
 <tr><td>Is it suitable for this operation?</td><td>Purpose and policy</td></tr>
 <tr><td>Has it been revoked?</td><td>Certificate status</td></tr>
-<tr><td>Does it identify the expected party?</td><td>Identity binding</td></tr>
+<tr><td>Does it identify the expected party?</td><td><a href="/identity/authentication-is-not-identity/">Identity binding</a></td></tr>
 <tr><td>Does the presenter control the private key?</td><td>Proof of possession</td></tr>
 </tbody></table>
 <p>Passing one of these checks does not automatically imply passing the others. A self-signed certificate can have a mathematically correct signature. That does not make it trusted. An unexpired certificate may have been revoked. A certificate issued by a trusted authority may be intended for a different purpose. And possessing a copy of someone’s public certificate does not establish possession of their private key.</p>
 <h2 id="start-with-what-you-are-trying-to-achieve">Start with what you are trying to achieve</h2>
-<p>When investigating certificate problems, I prefer to start with the operation that is failing rather than immediately examining every available extension. Is the certificate being used for TLS server authentication? Mutual TLS? Windows smart card logon? Code signing? Certificate issuance?</p>
+<p>When investigating certificate problems, I prefer to start with the operation that is failing rather than immediately examining every available extension. Is the certificate being used for TLS server authentication? Mutual TLS? Windows <a href="/identity/the-case-for-smart-cards/">smart card logon</a>? Code signing? Certificate issuance?</p>
 <p>Consider a certificate intended for Windows smart card authentication. The certificate may contain an appropriate public key, a valid signature and an acceptable validity period. Yet successful authentication also depends on how the environment establishes the relationship between that certificate and a directory identity.</p>
 <p>Certificate usage, account mapping, issuing authority trust, applicable NTAuth configuration, revocation policy and the availability of the corresponding private key may all matter. Modern Windows environments also impose stronger requirements on certificate-to-account mapping. The presence of a familiar user principal name alone does not establish that those requirements have been satisfied.</p>
 <p>The same principle applies to mutual TLS. A client certificate can be cryptographically valid, but the receiving application still needs to decide which issuing authorities it trusts, how it maps the certificate to an identity and what that identity is authorised to do.</p>
@@ -196,6 +195,8 @@
 </code></pre>
 <p>These commands remain useful because they are explicit, reproducible and easy to incorporate into a troubleshooting workflow. But there is a difference between obtaining the information and understanding which information matters.</p>
 <p>That is the problem I wanted to explore with Certificate Trust Inspector.</p>
+<aside class="app-intro" aria-label="Companion application"><img src="/assets/articles/thumbnails/certificate-inspector.svg" alt="" width="60" height="50"><div><p class="app-intro-name"><a href="/toolbox/certificate-inspector/">Certificate Trust Inspector</a></p><p>Open a certificate, follow its chain and see which questions the evidence answers and which it leaves open. Nothing leaves your browser.</p></div></aside>
+
 <h2 id="from-inspection-to-investigation">From inspection to investigation</h2>
 <p>Rather than treating certificate inspection as a single operation, I find it useful to think of it as a progression.</p>
 <figure class="investigation-flow"><ol aria-label="Five investigation questions"><li><svg viewBox="-20 -20 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-14" width="22" height="28" rx="3"/><path d="M-6 -6H6M-6 0H6M-6 6H2"/></svg><strong>Structure</strong><span>Can it be parsed?</span></li><li><svg viewBox="-20 -20 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -15L13 -9V1Q11 11 0 15Q-11 11 -13 1V-9Z"/><path d="M-6 0l4 5 9-10"/></svg><strong>Cryptography</strong><span>Does the signature verify?</span></li><li><svg viewBox="-20 -20 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="-16" y="-6" width="19" height="12" rx="6" transform="rotate(-40)"/><rect x="-3" y="-6" width="19" height="12" rx="6" transform="rotate(-40)"/></svg><strong>Trust path</strong><span>Is the anchor accepted?</span></li><li><svg viewBox="-20 -20 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle r="14"/><circle r="8"/><circle r="2"/></svg><strong>Purpose</strong><span>Is it suitable for the operation?</span></li><li><svg viewBox="-20 -20 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-12" width="30" height="22" rx="3"/><path d="M0 10V15M-8 15H8M-8 -5l5 5-5 5M0 5H8"/></svg><strong>Environment</strong><span>Are mapping and status requirements met?</span></li></ol><div class="investigation-decision">Evidence → Policy → Decision</div><figcaption>Evidence informs policy; policy informs the decision. Unknown checks must remain unknown.</figcaption></figure>
@@ -204,13 +205,11 @@
 <p>A browser-based inspection tool must acknowledge its boundaries. It cannot automatically reproduce every operating system trust decision, inspect an enterprise directory configuration or establish the current revocation status of every certificate. The current experiment verifies selected signatures and examines available evidence; it does not perform full path validation or revocation checking.</p>
 <p>For an operational decision, record the intended certificate purpose, trust store, validation time and policy alongside the result. A successful inspection under one configuration does not establish acceptance under another.</p>
 <h2 id="try-it-yourself">Try it yourself</h2>
-<p><a href="/toolbox/certificate-inspector/">Open Certificate Trust Inspector →</a></p>
-<p>Start with a public certificate or a demonstration certificate chain. Consider what the certificate tells you, what can be independently verified and what depends on the environment in which it will be used. If you are investigating a renewal, consider what changed and whether those changes affect the intended operation.</p>
+<p>Start with a public certificate or a demonstration certificate chain in <a href="/toolbox/certificate-inspector/">the inspector</a>. Consider what the certificate tells you, what can be independently verified and what depends on the environment in which it will be used. If you are investigating a renewal, consider what changed and whether those changes affect the intended operation.</p>
 <p>The objective is not to replace OpenSSL, enterprise PKI platforms or the trust mechanisms already implemented by operating systems and applications. It is to make the investigation easier to reason about.</p>
 <p><strong>A certificate is evidence. Trust is the decision we make after evaluating that evidence.</strong></p>
 </div></div>
 
-<section class="article-practice" aria-label="Put it into practice"><img src="/assets/articles/thumbnails/certificate-inspector.svg" alt="" width="72" height="60" loading="lazy"><div><small>PUT IT INTO PRACTICE</small><h2>Certificate Trust Inspector</h2><p>Inspect certificates and explore their trust relationships.</p><a href="/toolbox/certificate-inspector/">Open Certificate Trust Inspector →</a></div></section>
 <nav class="reading-end signature-nav" aria-label="Article navigation"><section class="related-reading" aria-label="Related reading"><h2>Related reading</h2><div class="article-neighbors"><a href="https://edwardcher.online/identity/authentication-is-not-identity/"><strong>Authentication Is Not Identity</strong><span>Establishing trust in the person behind the credential.</span><span class="related-arrow" aria-hidden="true">↗</span></a></div></section><div class="signature-actions"><a href="/identity/workbench/">← Workbench</a><a href="#site-top">↑ Back to top</a></div></nav>
 <div id="reading-progress" aria-hidden="true"></div>
 </article>
@@ -221,7 +220,7 @@
   <p class="ec-footer-signature">Built with Rust · Helix · Zola · Markdown · Git</p>
 </footer>
 </main>
-<script src="https://edwardcher.online/js/helix.js?v=131" defer></script>
+<script src="https://edwardcher.online/js/helix.js?v=360" defer></script>
 
 <script src="/js/home-menus.js?v=2.1.219" defer></script>
 <dialog id="reading-dialog" class="signature-help" aria-labelledby="signature-title">

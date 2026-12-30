@@ -32,8 +32,8 @@
   
   <meta name="theme-color" content="#0a0f12">
   <title>Beyond the AAGUID: Making Sense of FIDO Authenticator Assurance | Edwardcher</title>
-  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=302">
-  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=360">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=147">
   
   
   
@@ -59,8 +59,7 @@
 
 
 
-<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/workbench/">← Workbench</a><a href="/">Home</a></nav>
-<nav class="article-companion" aria-label="Related application"><a href="/fido-mds-explorer/">← MDS Explorer</a></nav>
+<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/workbench/">← Workbench</a></nav>
 <div class="post-meta article-topics">
 <span class="article-topic">Authentication</span><span class="article-topic">FIDO</span>
 
@@ -146,6 +145,8 @@
 <p>I also pay attention to the scope of certification. An evaluation of a secure element, for example, does not necessarily cover the complete authenticator. These distinctions become important when translating a security requirement into an actual implementation.</p>
 <h2 id="building-the-mds-explorer">Building the MDS Explorer</h2>
 <p>I wanted to be able to search by product, vendor or identifier, compare the reported capabilities and inspect selected fields from the source metadata without switching between several different tools. I also wanted to distinguish manufacturer documentation from the evidence reported by MDS, and to retain a selection of candidate identifiers for further investigation.</p>
+<aside class="app-intro" aria-label="Companion application"><img src="/assets/articles/thumbnails/fido-mds-explorer.svg" alt="" width="60" height="50"><div><p class="app-intro-name"><a href="/fido-mds-explorer/">MDS Explorer</a></p><p>Search the FIDO Alliance’s authenticator records, compare what they declare and build a selection you can defend.</p></div></aside>
+
 <p><img src="/assets/articles/mds-engineering-workflow.svg" alt="Engineering workflow from metadata to candidate selection and independent policy validation" /></p>
 <p>The result is a browser-based interface over a bundled metadata catalog. Base metadata JSON shows selected source declarations, including the original description and reported capabilities. Enrichment JSON is separately inspectable where available and identifies the supplementary product information. The selection and export functions support architectural review.</p>
 <h2 id="exploring-a-real-example">Exploring a real example</h2>
@@ -177,14 +178,13 @@
 <h2 id="closing-thoughts">Closing thoughts</h2>
 <p>Building the MDS Explorer gave me an opportunity to look at authenticator metadata from a slightly different perspective.</p>
 <p>Much of my work in trusted digital identity involves translating security requirements into something that can actually be implemented. Having spent years working across both business and engineering discussions, I appreciate how useful it can be to have a common view of the technical evidence.</p>
-<p>Metadata is one part of that evidence. How credentials are enrolled, how attestation is evaluated, how authentication is verified and how credentials are managed throughout their lifecycle are equally important considerations.</p>
+<p>Metadata is one part of that evidence. <a href="/identity/security-key-enrollment-browser-ux/">How credentials are enrolled</a>, how attestation is evaluated, how authentication is verified and how credentials are managed throughout their lifecycle are equally important considerations.</p>
 <p>An organisation also needs to decide what level of assurance is appropriate for its users and applications. The requirements for a consumer signing in to an online service may be quite different from those of an administrator accessing critical infrastructure.</p>
 <p>I built the Explorer primarily to make these investigations easier and to encourage a better understanding of the information already available through the FIDO Metadata Service.</p>
 <p>It is also a small example of something I enjoy doing: taking a technical problem, experimenting with different approaches and building something practical out of it.</p>
 <p>And yes, I still enjoy working with JSON. Just not necessarily hundreds of authenticator records at once. :)</p>
 </div></div>
 
-<section class="article-practice" aria-label="Put it into practice"><img src="/assets/articles/thumbnails/fido-mds-explorer.svg" alt="" width="72" height="60" loading="lazy"><div><small>PUT IT INTO PRACTICE</small><h2>MDS Explorer</h2><p>Try the investigation yourself: search a model, inspect its evidence and build a candidate selection.</p><a href="/fido-mds-explorer/">Open MDS Explorer →</a></div></section>
 <nav class="reading-end signature-nav" aria-label="Article navigation"><section class="related-reading" aria-label="Related reading"><h2>Related reading</h2><div class="article-neighbors"><a href="https://edwardcher.online/identity/security-key-enrollment-browser-ux/"><strong>Making Security-Key Enrollment Less Painful in Modern Browsers</strong><span>A pragmatic look at reducing friction in FIDO2 security-key and smart-card enrollment, with Safari as a reference and a hands-on WebAuthn lab.</span><span class="related-arrow" aria-hidden="true">↗</span></a><a href="https://edwardcher.online/workbench/arsenal/"><strong>Arsenal — A security framework for the agentic age</strong><span>Security knowledge, executable campaigns and reproducible evidence — with or without AI.</span><span class="related-arrow" aria-hidden="true">↗</span></a></div></section><div class="signature-actions"><a href="/identity/workbench/">← Workbench</a><a href="#site-top">↑ Back to top</a></div></nav>
 <div id="reading-progress" aria-hidden="true"></div>
 </article>
@@ -195,7 +195,7 @@
   <p class="ec-footer-signature">Built with Rust · Helix · Zola · Markdown · Git</p>
 </footer>
 </main>
-<script src="https://edwardcher.online/js/helix.js?v=131" defer></script>
+<script src="https://edwardcher.online/js/helix.js?v=360" defer></script>
 
 <script src="/js/home-menus.js?v=2.1.219" defer></script>
 <dialog id="reading-dialog" class="signature-help" aria-labelledby="signature-title">

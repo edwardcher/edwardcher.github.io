@@ -32,8 +32,8 @@
   
   <meta name="theme-color" content="#0a0f12">
   <title>The Next Shell | Edwardcher</title>
-  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=302">
-  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=360">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=147">
   
   
   <link rel="alternate" type="application/atom+xml" title="Edwardcher — Security" href="https://edwardcher.online/identity/security/atom.xml">
@@ -61,8 +61,7 @@
 
 
 
-<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/security/">← Security</a><a href="/">Home</a></nav>
-
+<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/security/">← Security</a></nav>
 <div class="post-meta article-topics">
 <span class="article-topic">Remote Code Execution</span><span class="article-topic">Containment</span><span class="article-topic">Incident Response</span><span class="article-topic">Workload Identity</span>
 
@@ -115,6 +114,10 @@
         
         </li>
       
+        <li><a href="#prove-the-boundary-then-try-to-break-it">Prove the boundary, then try to break it</a>
+        
+        </li>
+      
         <li><a href="#make-the-compromise-smaller">Make the compromise smaller</a>
         
         </li>
@@ -152,7 +155,7 @@
 <p>Ten families chosen because of their names cannot show that attacks are speeding up. They do show how many layers can hand an attacker execution: the server, the library, the framework and the runtime beneath it.</p>
 <p><strong>2021–22: code you inherited.</strong> ProxyShell and ProxyNotShell broke the Exchange server boundary. Log4Shell, Spring4Shell and Text4Shell turned libraries that nobody thought about into execution paths. When Microsoft offered a rewrite rule as a stopgap for ProxyNotShell, attackers found a route around it.</p>
 <p><strong>December 2025: the framework.</strong> React2Shell (CVE-2025-55182) allowed execution through server-side decoding, even in applications whose developers had written no Server Functions themselves.</p>
-<p><strong>October–November 2026: the runtime.</strong> PHP2Shell corrupts memory in the PHP engine. The Brotli flaw sits in a native decoder shipped inside many products. Java4Shell reaches the hardware-accelerated Base64 code in certain OpenJDK builds. “Our Java is memory-safe” is no answer when the fault is beneath Java.</p>
+<p><strong>October–November 2026: the runtime.</strong> PHP2Shell corrupts memory in the PHP engine. The Brotli flaw sits in a native decoder shipped inside many products. <a href="/identity/java4shell-identity-compromise/">Java4Shell</a> reaches the hardware-accelerated Base64 code in certain OpenJDK builds. “Our Java is memory-safe” is no answer when the fault is beneath Java.</p>
 <figure class="security-figure "><div class="figure-title">Five names. One decoder flaw.</div><div class="figure-subtitle">October 2026 · deduplicate by canonical identity</div><div class="alias-flow"><div class="alias-list"><span>Node2Shell</span><span>HTTP2Shell</span><span>Python2Shell</span><span>Broccoli2Shell</span><span>Brotli2Shell</span></div><div class="alias-arrow" aria-hidden="true">→</div><div class="alias-root"><code>CVE-2026-111497</code><b>Brotli decoder</b><span>Many downstream exposures</span></div></div><figcaption>Alias evidence: <a href="https://research.jfrog.com/post/brotli2shell-beyond-node2shell-and-http2shell/">JFrog</a> and <a href="https://github.com/OrnisLab/2shell-advisories/blob/main/README.md">OrnisLab</a>. The same root vulnerability can require different downstream remediations.</figcaption></figure>
 <p>One flaw arrived under five names. Teams that track names will open five tickets and still miss the copy inside an appliance. Track the CVE, then find every running copy.</p>
 <h2 id="five-clocks">Five clocks</h2>
@@ -195,12 +198,31 @@
 <p><strong>What it shows.</strong> In the inherited design, one shell in the order service reaches the customer database, the refund system and the deployment pipeline. In the contained design, the same shell reads a product catalogue and places orders. The vulnerability, its score and the headline are identical in all three.</p>
 <p>The middle column is the dangerous one, because it looks safe. Segmentation holds and no business system is reached. Two credentials have still been stolen, and a credential works from anywhere that accepts it.</p>
 <p>Now apply the patch. In every design, the stolen identities survive it. In the first two, revoking the service’s own identity still leaves the deployment and payment credentials alive. A team that patched, restarted and closed the ticket would have left the attacker holding both.</p>
-<p><strong>Its limits.</strong> The permissions, zones and outcomes are invented, and the simulation assumes that a stolen credential works until it is revoked. It demonstrates how consequences follow from authority. It does not estimate how likely an attack is or how your services are built. To run it, save <a href="/identity/the-next-shell/authority.py">authority.py</a>, <a href="/identity/the-next-shell/model.json">model.json</a> and <a href="/identity/the-next-shell/expected.json">expected.json</a> in one folder:</p>
+<p><strong>Its limits.</strong> The permissions, zones and outcomes are invented, and the simulation assumes that a stolen credential works until it is revoked. “None” means that none of these invented actions succeeded under these rules. It does not mean that no risk remains. Nor does the simulation estimate how likely an attack is or how your services are built. To run it, save <a href="/identity/the-next-shell/authority.py">authority.py</a>, <a href="/identity/the-next-shell/model.json">model.json</a> and <a href="/identity/the-next-shell/expected.json">expected.json</a> in one folder:</p>
 <pre><code data-lang="sh">python3 authority.py
 python3 authority.py --check
 </code></pre>
 <p>Then replace the invented permissions in <code>model.json</code> with those of one service you own. Compare the result with the architecture diagram, and investigate every difference.</p>
 </section>
+<h2 id="prove-the-boundary-then-try-to-break-it">Prove the boundary, then try to break it</h2>
+<p>A model tells you where to look. It cannot tell you that a boundary holds. Four statements often pass for one another, and each needs its own evidence.</p>
+<table><thead><tr><th>Statement</th><th>What it rests on</th></tr></thead><tbody>
+<tr><td>The policy forbids it</td><td>A document or a configuration file</td></tr>
+<tr><td>The permissions do not allow it</td><td>The effective grants and routes, resolved from what is live</td></tr>
+<tr><td>The workload was refused</td><td>An attempt, made from where the workload runs</td></tr>
+<tr><td>What was taken no longer works</td><td>The same credential, tried from somewhere else</td></tr>
+</tbody></table>
+<p>I tested the third and fourth on the invented order service. Everything runs on one computer. The payment service, the policy gate and the refunds are harmless stand-ins, but each answer below came from a real request made by a separate process. Line 1 ran under policy <code>38f0428e</code>, and the rest under its replacement, <code>b915e326</code>. The credential was replaced after line 4.</p>
+<table><thead><tr><th>Attempt</th><th>Expected</th><th>Observed</th><th>Time (UTC)</th></tr></thead><tbody>
+<tr><td>1. Refund, from inside the service</td><td>Accepted</td><td>Accepted</td><td>08:08:19.712</td></tr>
+<tr><td>2. Refund, from inside the service</td><td>Refused</td><td>Refused by the gate</td><td>08:08:19.783</td></tr>
+<tr><td>3. Order, from inside the service</td><td>Accepted</td><td>Accepted</td><td>08:08:19.847</td></tr>
+<tr><td>4. Refund with the same credential, from elsewhere</td><td>Refused</td><td><strong>Accepted</strong></td><td>08:08:19.910</td></tr>
+<tr><td>5. The same again</td><td>Refused</td><td>Refused by the service</td><td>08:08:19.972</td></tr>
+</tbody></table>
+<p>Line 1 looks unnecessary. Without it, line 2 could mean that the test was broken. Line 3 shows that customers can still order. Many exercises would stop there and report success.</p>
+<p><strong>Line 4 is why they should not.</strong> The policy was right, the gate worked, and the payment credential was still good for anyone holding a copy. Restricting the workload contained the workload. Only replacing the credential ended the authority already taken.</p>
+<p>This record covers one path, one credential and a stand-in for a network policy, on 29 December 2026. It says nothing about what an intruder did before line 2. To repeat it, run <a href="/identity/the-next-shell/boundary.py">boundary.py</a>. It exits with an error, as it should, because one expectation failed. The full record is in <a href="/identity/the-next-shell/boundary.json">boundary.json</a>.</p>
 <h2 id="make-the-compromise-smaller">Make the compromise smaller</h2>
 <p>Assume execution, and design backwards from the consequence.</p>
 <ul>
@@ -215,6 +237,12 @@ python3 authority.py --check
 <h2 id="impact-approve-the-first-hour-before-you-need-it">IMPACT_ / Approve the first hour before you need it</h2>
 <p>The expensive delay in most incidents is a decision nobody was authorised to take. Can we isolate the order service at noon on a Friday? Who says so? What do customers see? Settle that now, for each critical service, and rehearse it.</p>
 <figure class="security-figure clock"><div class="figure-title">Rehearse the first hour</div><div class="figure-subtitle">Targets to adopt and test · adjust to the service</div><div class="clock-grid"><div class="clock-cell"><b>15 min</b><span>The owner is on the call and the affected scope is known, or marked unknown.</span></div><div class="clock-cell"><b>30 min</b><span>The decision to isolate, or to run with a named control, has been taken.</span></div><div class="clock-cell"><b>60 min</b><span>Containment has been tested from inside the workload. Gaps are escalated.</span></div></div><figcaption>Measured from a verified alert. The incident commander acts under authority agreed beforehand.</figcaption></figure>
+<p>A target needs a result that can be checked, and an answer for when it is missed. Agree both now. Under pressure, a missing answer turns into waiting.</p>
+<table><thead><tr><th>At</th><th>It is met when</th><th>If it is not</th></tr></thead><tbody>
+<tr><td>15 minutes</td><td>Every running copy is marked affected, not affected or unknown, and one named person owns the decision</td><td>Treat unknown copies as affected. The deputy decides</td></tr>
+<tr><td>30 minutes</td><td>A decision to isolate or to continue is written down, with a time and a reason</td><td>Isolate, unless the business owner signs for continuing</td></tr>
+<tr><td>60 minutes</td><td>A forbidden action was refused from inside the workload, a permitted one still works, and each credential it could obtain is replaced or listed with an owner</td><td>Widen the isolation. Report the service as not contained</td></tr>
+</tbody></table>
 <p>These are targets to adopt and test, not industry benchmarks. Start the clock at a verified alert. A missed target points to an architecture or an authority problem, and both can be fixed before the real thing.</p>
 <table><thead><tr><th>Decision</th><th>Who takes it</th><th>What must already exist</th></tr></thead><tbody>
 <tr><td>Isolate a live service</td><td>CISO, under limits agreed with the service owner</td><td>A tested switch, a fallback and a known customer impact</td></tr>
@@ -225,10 +253,10 @@ python3 authority.py --check
 </section>
 <section class="panel" data-kind="checkpoint">
 <h2 id="checkpoint-known-contained-fixed-recovered">CHECKPOINT_ / Known. Contained. Fixed. Recovered.</h2>
-<p>Four words decide whether an incident can close. They are separate claims, they are proved separately, and they rarely become true in this order.</p>
+<p>Four words decide whether an incident can close. They are separate claims, they are proved separately, and they rarely become true in this order. Correcting the flaw, containing the workload, ending the authority it lost and trusting the service again are four pieces of work, not one.</p>
 <ul>
 <li><strong>Known.</strong> Every running copy is listed as affected, not affected or unknown, with evidence and an owner. <em>Unknown</em> counts as exposed until someone proves otherwise.</li>
-<li><strong>Contained.</strong> From inside the workload, the forbidden actions fail, and every identity it could have obtained has been revoked. In the simulation, patching alone never achieved this.</li>
+<li><strong>Contained.</strong> From inside the workload, the forbidden actions fail, and every identity it could have obtained has been revoked. In the simulation, patching alone never achieved this. In the test, a correct policy change did not either.</li>
 <li><strong>Fixed.</strong> The corrected build is what is running. Old instances, standby sites and recovery images have been replaced too.</li>
 <li><strong>Recovered.</strong> The business process works, its controls work, and someone has looked for signs that the attacker stayed.</li>
 </ul>
@@ -237,10 +265,11 @@ python3 authority.py --check
 <h2 id="the-next-one">The next one</h2>
 <p>By the time you hear its name, somebody may already be using it. Here is what to do before then.</p>
 <p><strong>Penetration testers: stop at the shell and you have stopped too early.</strong> Start from assumed execution inside one authorised, representative service. Your mission is to reach a business action that the owner swears is impossible. Report the path of authority, not the exploit. If you cannot get there, prove which control stopped you.</p>
-<p><strong>Defenders: prove the boundary, then prove the eviction.</strong> Show from inside the workload that forbidden actions fail and that you see the attempt. Then revoke every identity the service could have obtained, and show that each one is dead. Record how long it took. That number is the fifth clock.</p>
+<p><strong>Defenders: prove the boundary, then prove the eviction.</strong> Produce the five-line record above for one real service, with a line for every identity it could have obtained, and check that you saw each attempt. Record how long it took. That number is the fifth clock.</p>
 <p><strong>CTOs: fund the shortest path out of the worst map.</strong> For each critical service, choose one of three. Remove the authority. Put a tested boundary in front of it. Or accept the consequence in writing. A service that can both face the internet and change production goes first.</p>
 <p><strong>CISOs: report consequence, not volume.</strong> Tell the board how many critical services have a tested containment boundary, how many do not, and how long eviction takes. Those three numbers describe your risk better than any count of open vulnerabilities.</p>
 <p><strong>Boards: approve one thing.</strong> Give named people the authority to isolate a critical service within the hour, and require a rehearsal of it on your most important service this quarter. Ask to see what failed.</p>
+<p>Execution creates an opportunity. Authority determines the consequence. Engineering determines how quickly that authority can be restricted and trust restored.</p>
 <blockquote>
 <p>You will not choose the next vulnerability. You are choosing, today, what it will be allowed to do.</p>
 </blockquote>
@@ -260,11 +289,10 @@ python3 authority.py --check
 <li>AI evidence: <a rel="external" href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">OpenAI coordinated PHP disclosure</a>, <a rel="external" href="https://nodejs.org/en/blog/vulnerability/october-2026-security-releases">Node.js October advisory</a>, <a rel="external" href="https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold">GTIG threat tracker, 16 November 2026</a>.</li>
 <li>Incident response: <a rel="external" href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3</a>; <a rel="external" href="https://www.first.org/epss/">FIRST EPSS</a>; <a rel="external" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a>; no individual inclusion dates are claimed here.</li>
 </ul>
-<p>Research cutoff: 29 December 2026. The order service is invented, and no real system was tested. Check the current vendor advisory for affected versions and mitigations.</p>
+<p>Research cutoff: 29 December 2026. The order service and its company are invented, and no real system was tested. Check the current vendor advisory for affected versions and mitigations.</p>
 </details>
 </section>
 </div></div>
-
 
 <nav class="reading-end signature-nav" aria-label="Article navigation"><section class="related-reading" aria-label="Related reading"><h2>Related reading</h2><div class="article-neighbors"><a href="https://edwardcher.online/identity/patching-in-the-age-of-agentic-attacks/"><strong>Patching in the age of agentic attacks</strong><span>The race is not only to fix the flaw. It is to contain the consequence.</span><span class="related-arrow" aria-hidden="true">↗</span></a><a href="https://edwardcher.online/identity/java4shell-identity-compromise/"><strong>Java4Shell: When a JVM Vulnerability Threatens Identity and Access</strong><span>Why the 2026 OpenJDK Base64 memory-corruption vulnerability matters to authentication, workload identity and credential exposure.</span><span class="related-arrow" aria-hidden="true">↗</span></a></div></section><div class="signature-actions"><a href="/identity/security/">← Security</a><a href="#site-top">↑ Back to top</a></div></nav>
 <div id="reading-progress" aria-hidden="true"></div>
@@ -276,7 +304,7 @@ python3 authority.py --check
   <p class="ec-footer-signature">Built with Rust · Helix · Zola · Markdown · Git</p>
 </footer>
 </main>
-<script src="https://edwardcher.online/js/helix.js?v=131" defer></script>
+<script src="https://edwardcher.online/js/helix.js?v=360" defer></script>
 
 <script src="/js/home-menus.js?v=2.1.219" defer></script>
 <dialog id="reading-dialog" class="signature-help" aria-labelledby="signature-title">

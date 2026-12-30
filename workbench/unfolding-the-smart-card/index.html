@@ -32,8 +32,8 @@
   
   <meta name="theme-color" content="#0a0f12">
   <title>Unfolding the Smart Card | Edwardcher</title>
-  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=302">
-  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=360">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=147">
   
   
   
@@ -59,8 +59,7 @@
 
 
 
-<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/workbench/">← Workbench</a><a href="/">Home</a></nav>
-
+<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/workbench/">← Workbench</a></nav>
 <div class="post-meta article-topics">
 <span class="article-topic">Smart Cards</span><span class="article-topic">Credentials</span><span class="article-topic">KeyUnfold</span>
 <time datetime="2026-12-29">29 December 2026</time>
@@ -132,24 +131,27 @@
   </details>
 </nav>
 <div class="post-body ec-article-body"><h2 id="the-card-that-refused-to-tell-me-anything">The card that refused to tell me anything</h2>
-<p>You are handed a smart card with nothing printed on it. There is no datasheet and nobody remembers ordering it. Could it do the job you have in mind, or should you replace it?</p>
-<p>I put a simulated one in a reader and asked for a passkey application. It answered with two bytes.</p>
+<p>When an organisation wants to use its staff cards for passwordless sign-in, I would start by looking at the credentials it already has. The cards may have been bought to open doors, but that may not be all they can do. Before recommending a new card, I want to understand what is missing.</p>
+<p>In KeyUnfold, I can ask an unfamiliar simulated staff card for a passkey application. The answer is two bytes: <code>6A82</code>. Not quite enough to write a purchasing specification.</p>
 <figure class="figure"><div class="row"><div class="cell"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="26" height="19" rx="2"/><path d="m8 10 4 4-4 4m7 0h8M16 23v5M8 28h16"/></svg><strong>I ask for a passkey application</strong><code>00A40400 07 F04B554C414205 00</code></div><div class="cell"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="19" rx="3"/><rect x="7" y="9" width="9" height="10" rx="1"/><path d="M11.5 9v10M7 14h9M20 11h5M20 16h5"/></svg><strong>The card answers</strong><code class="code-large amber">6A82</code><span>File or application not found</span></div></div></figure>
-<p>It is tempting to hear “this card is useless”. What the card said was narrower: this name was not found, on this connection, at this moment. The application could be absent. It could be disabled, or blocked on this interface. Other applications may be waiting under names I have not tried.</p>
-<p>I built <a href="https://edwardcher.online/workbench/keyunfold/">KeyUnfold Reader</a> to practise that discipline. It holds eight simulated credentials and one workspace. You ask a question, the credential answers, and the page keeps a record of what the answer does and does not establish. Everything below can be done there as you read.</p>
+<p>The requested application was not found on this connection. I still need to establish whether it can be provisioned, whether another interface offers it and what else is on the card.</p>
+<p>This is why I built KeyUnfold. I wanted to make it easier to investigate a credential and relate the findings to a practical requirement. Reader has eleven simulated credentials, and the order planner uses those same examples to help explore the options before testing real samples.</p>
+<aside class="app-intro" aria-label="Companion application"><img src="/workbench/keyunfold/mark.svg" alt="" width="60" height="50"><div><p class="app-intro-name"><a href="/workbench/keyunfold/">KeyUnfold Reader</a></p><p>Question a simulated credential, see what each answer establishes and decide what it is good for. It can also help you plan the next card order.</p></div></aside>
+
 <h2 id="two-cards-one-opening-message">Two cards, one opening message</h2>
-<p>The first thing a contact card sends when it gets power is its Answer to Reset, or ATR. People often use it to guess what a card is. Here are two staff cards that send exactly the same one.</p>
-<figure class="figure"><div class="bar"><span>Same Answer to Reset</span> <code>3B800181</code></div><div class="row"><div class="cell"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="19" rx="3"/><rect x="7" y="9" width="9" height="10" rx="1"/><path d="M11.5 9v10M7 14h9M20 11h5M20 16h5"/></svg><strong>Unmarked staff card</strong><span>The workforce application answers and says it can sign with P-256.</span><span>Asked for its credential, it returns <code class="amber">6A88</code>. Nothing is enrolled.</span></div><div class="cell"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="19" rx="3"/><rect x="7" y="9" width="9" height="10" rx="1"/><path d="M11.5 9v10M7 14h9M20 11h5M20 16h5"/></svg><strong>Enrolled staff card</strong><span>The workforce application answers and says it can sign with P-256.</span><span>It returns a public key, then signs a new random challenge with the matching private key.</span></div></div><figcaption>The ATR settles how to talk to the card. It carries no maker and no name here.</figcaption></figure>
-<p>Up to the third question the two cards behave alike. One is ready for work and the other has never been issued. The difference appears only when you ask for the credential, and it becomes convincing only when the card signs something it could not have prepared.</p>
-<p>That signature is worth a closer look. A certificate is public, so anyone can copy it onto another card. A fresh signature over a random challenge shows that the private key was available when I asked. It still doesn’t say who issued the card, whether it was revoked this morning or who is holding it.</p>
+<p>One of the first things a contact card returns is its Answer to Reset (ATR). It helps establish communication, but I wouldn’t use it alone to identify a card. Take these two simulated staff credentials: they return the same ATR.</p>
+<figure class="figure"><div class="bar"><span>Same Answer to Reset</span> <code>3B800181</code></div><div class="row"><div class="cell"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="19" rx="3"/><rect x="7" y="9" width="9" height="10" rx="1"/><path d="M11.5 9v10M7 14h9M20 11h5M20 16h5"/></svg><strong>Unmarked staff card</strong><span>The workforce application answers and says it can sign with P-256.</span><span>Asked for its credential, it returns <code class="amber">6A88</code>. The credential is not enrolled in this example.</span></div><div class="cell"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="19" rx="3"/><rect x="7" y="9" width="9" height="10" rx="1"/><path d="M11.5 9v10M7 14h9M20 11h5M20 16h5"/></svg><strong>Enrolled staff card</strong><span>The workforce application answers and says it can sign with P-256.</span><span>It returns a public key. A fresh challenge is signed and the signature is checked against that key.</span></div></div><figcaption>The ATR settles how to talk to the card. It carries no maker and no name here.</figcaption></figure>
+<p>Both cards advertise P-256. One does not have an enrolled credential; the other can demonstrate possession of its private key. Reader returns <strong>Setup required</strong> for the first and <strong>Suitable</strong> for the second against the simulated certificate sign-in requirement. Neither result approves a real deployment.</p>
+<p>A certificate can be copied. A verified signature over a fresh challenge establishes that the corresponding private key was available for that exchange. I would still need evidence of hardware binding if required, a trusted issuer, valid certificate status and the holder’s authority to perform the requested action.</p>
+<p>For the access owner, the first card may need to be enrolled rather than replaced. That is worth establishing before committing to an order.</p>
 <h2 id="the-same-command-twice">The same command, twice</h2>
-<p>Now for my favourite part. In the telecom simulation I sent one read command, <code>00B0000000</code>, and the card refused with <code>6985</code>: conditions of use not met. I selected an application, opened a file and sent the same five bytes again. This time the card returned a network profile.</p>
+<p>One of my favourite examples in KeyUnfold is a simple read command. In the simulated telecom module, <code>00B0000000</code> returns <code>6985</code> before I select an application and file. Afterwards, the same command returns the laboratory profile.</p>
 <figure class="figure"><div class="bar"><span>The same read command</span> <code>00B0000000</code></div><div class="row"><div class="cell"><svg viewBox="0 0 32 32" aria-hidden="true" class="amber"><circle cx="16" cy="16" r="12"/><path d="m11 11 10 10m0-10L11 21"/></svg><strong>Nothing selected</strong><code class="amber">6985</code></div><div class="cell"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="26" height="19" rx="2"/><path d="m8 10 4 4-4 4m7 0h8M16 23v5M8 28h16"/></svg><strong>Select the application, open the file</strong><code>9000 · 9000</code></div><div class="cell"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m10 16 4 4 9-10"/></svg><strong>File open</strong><code>9000</code><span>lab-network-profile</span></div></div></figure>
-<p>A smart card remembers. Every selection changes what the next command means, so a response only makes sense beside the commands that came before it. Quote a status word without its history and you have quoted half the evidence.</p>
+<p>The card remembers its state. When investigating an unexpected response, I want to see the connection, selection and preceding commands, not just the final status word.</p>
 <section class="panel" data-kind="lab">
 <h2 id="lab-make-a-refused-command-succeed">LAB_ / Make a refused command succeed</h2>
 <p><strong>Question.</strong> Does the read depend on the card, or on what the card was asked first?</p>
-<p><strong>Setup.</strong> Open <a href="/workbench/keyunfold/?card=telecom&amp;view=terminal">the telecom credential in Terminal view</a>. It is simulated card KU/T01 in KeyUnfold 0.3.0-alpha.3 and runs inside your browser. If you have asked it anything already, press <strong>Start again</strong>.</p>
+<p><strong>Setup.</strong> Open <a href="/workbench/keyunfold/?card=telecom&amp;view=terminal">the telecom credential in Terminal view</a>. It is simulated card KU/T01 in KeyUnfold 0.4.0-alpha.3 and runs locally in your browser. If you have asked it anything already, press <strong>Start again</strong>.</p>
 <p>Type each command at the <code>ku&gt;</code> prompt. Decide what you expect before you press Return.</p>
 <div class="stack">
 <table><thead><tr><th></th><th>Command</th><th>Expected</th><th>Observed</th></tr></thead><tbody>
@@ -158,45 +160,58 @@
 <tr><td>3</td><td><code>app select subscriber</code></td><td>Selected</td><td><code>9000</code></td></tr>
 <tr><td>4</td><td><code>app open profile</code></td><td>Opened</td><td><code>9000</code></td></tr>
 <tr><td>5</td><td><code>apdu send 00B0000000</code></td><td>Data</td><td><code>6C61…6C65</code>, then <code>9000</code></td></tr>
-<tr><td>6</td><td><code>use telecom</code>, then steps 1 and 2 again</td><td>Refused</td><td><code>6985</code></td></tr>
+<tr><td>6</td><td>Export evidence before resetting; then <code>use telecom</code>, followed by steps 1 and 2</td><td>Refused again</td><td><code>6985</code></td></tr>
 </tbody></table>
 </div>
-<p><strong>Reading the result.</strong> Steps 2 and 5 send identical bytes and get different answers. Step 6 resets the card and the refusal comes back, so the change came from the selection and not from the passage of time or the number of attempts. If step 2 succeeds for you, the file was already open: start again.</p>
+<p><strong>Reading the result.</strong> Steps 2 and 5 send identical bytes and get different answers. Step 6 resets the card and the refusal comes back, so the change came from the selection and not from the passage of time or the number of attempts. If your result differs, reset the simulation and check its release and the recorded commands before drawing a conclusion.</p>
 <p><strong>What it leaves open.</strong> The profile is text in a file. A network would want the module to authenticate with a secret, and this experiment never reaches that question. The application names and file numbers are invented for the simulation, so don’t send them to a real card.</p>
-<p>Save evidence from the page when you finish. <strong>Open evidence</strong> runs every exchange again and refuses the file if one answer differs. The <code>ku</code> command replays the same file:</p>
+<p>In the Terminal view, choose <strong>Export evidence</strong> after step 5, before resetting the card. Keep that passport; after step 6, you can export the reset trace separately. <strong>Import evidence</strong> replays the saved exchanges and rejects an inconsistent record. For command-line reproduction, the documented <code>ku</code> interface accepts the saved passport:</p>
 <pre><code data-lang="sh">ku lab replay keyunfold-telecom.passport.json
 </code></pre>
-<p>It returns status 0 when the file reproduces and 1 when it doesn’t. The <a href="https://edwardcher.online/toolbox/keyunfold-cli/#reproduce-a-reader-investigation">KeyUnfold CLI documentation</a> walks through it.</p>
+<p>Use the matching CLI release; the trace above was reproduced against the Reader engine. The <a href="https://edwardcher.online/toolbox/keyunfold-cli/#reproduce-a-reader-investigation">KeyUnfold CLI documentation</a> walks through it.</p>
 </section>
 <h2 id="capability-evidence-and-trust">Capability, evidence and trust</h2>
-<p>By now three kinds of statement have appeared, and an assessment goes wrong when one is passed off as another.</p>
+<p>I find it useful to keep capability, evidence and trust separate when assessing a credential.</p>
 <div class="stack">
-<table><thead><tr><th></th><th>Where it comes from</th><th>What you may write</th><th>What it cannot tell you</th></tr></thead><tbody>
-<tr><td>Capability</td><td>The card describes itself</td><td>“It declares P-256.”</td><td>Whether it can really do it</td></tr>
-<tr><td>Evidence</td><td>A recorded exchange that anyone can repeat</td><td>“It signed our challenge, and the signature matches the enrolled key.”</td><td>Who issued the card, or who holds it</td></tr>
-<tr><td>Trust</td><td>An issuer, a policy and someone accountable</td><td>“We accept this issuer’s cards for this task.”</td><td>It is never in the card’s answer</td></tr>
+<table><thead><tr><th>Evidence state</th><th>What I can record</th><th>What I cannot conclude</th></tr></thead><tbody>
+<tr><td>Declared</td><td>The application advertises P-256.</td><td>That it can sign with a usable key.</td></tr>
+<tr><td>Observed</td><td>A named application answered, or a credential object was returned.</td><td>That the response establishes identity or key possession.</td></tr>
+<tr><td>Verified</td><td>A fresh challenge was signed and the signature verified against the corresponding public key.</td><td>That the key belongs to a trusted issuer or authorised person.</td></tr>
+<tr><td>Unknown</td><td>The answer has not been obtained or checked.</td><td>That the capability is either present or absent.</td></tr>
 </tbody></table>
 </div>
-<p>Return to the blank card with that in mind. Its workforce application answers. It declares an algorithm the organisation accepts. No credential is enrolled, so it has proved nothing. Reader’s assessment is <strong>Within reach</strong>, and the next step is modest: have the issuer enrol one spare card, then ask again. Replacing the whole drawer would have been the expensive way to discover the same thing.</p>
-<p>This is also the question behind <a href="/identity/the-case-for-smart-cards/">The Case for Smart Cards</a>, where a technician’s badge has to open a door, unlock a shared terminal and sign a maintenance record. Before anyone argues about whether a card should do those jobs, somebody has to establish what the cards already in the building can do.</p>
+<p>Whether we can accept the credential also depends on the issuer, certificate policy, validation, revocation, reader and relying system.</p>
+<p>How does this help with the next card order? In KeyUnfold, select <strong>Plan the next card order</strong> and enter the current credential, requirements and site readiness. The planner uses the same simulated evidence as Reader to distinguish a capability gap from missing infrastructure. Unanswered questions stay unknown.</p>
+<p>Consider a site using cards that send a number. The owner wants the access system to stop accepting copies of that number.</p>
+<div class="stack">
+<table><thead><tr><th>What the owner specifies</th><th>What the planner returns</th></tr></thead><tbody>
+<tr><td>Door-by-number access only; compatible readers and lifecycle owner in place</td><td><strong>Keep what you have, subject to validation.</strong> A like-for-like order meets the stated functional need; copying risk remains.</td></tr>
+<tr><td>Refuse copies; key-checking readers, enrolment, key control and lifecycle owner declared in place</td><td><strong>Run a targeted pilot.</strong> The number-only example cannot demonstrate a key. Test replacement samples before the main order.</td></tr>
+<tr><td>Same requirement, but readers cannot check a key</td><td><strong>Plan a staged migration.</strong> Reconfigure or replace the relevant readers before scaling card procurement.</td></tr>
+<tr><td>Same requirement, but enrolment compatibility is unknown</td><td><strong>Investigate before you buy.</strong> Ask the access-system supplier to establish compatibility.</td></tr>
+</tbody></table>
+</div>
+<p>These are reproduced planner outcomes. Proof of key possession can reject a copied number, although relay, lost or stolen cards and sharing remain risks. For the unmarked staff-card example, the planner can instead recommend <strong>Set up and validate what you have</strong> if the issuer and computers are ready for certificate sign-in. It may also make sense to upgrade only a high-risk population.</p>
+<p>The price of a card is only part of the cost. I would also consider readers, enrolment, revocation, recovery and support, and what the proposed change achieves. KeyUnfold helps identify which options deserve a quote and a trial; it does not calculate the return. The same approach applies to post-quantum readiness: investigate the credential and relying systems before committing to replacement.</p>
+<p>The same decision becomes more interesting in <a href="/identity/the-case-for-smart-cards/">The Case for Smart Cards</a>, where a technician needs one badge for the door, shared workstation and maintenance record.</p>
 <section class="panel" data-kind="checkpoint">
 <h2 id="checkpoint-take-a-card-from-unknown-to-assessed">CHECKPOINT_ / Take a card from unknown to assessed</h2>
-<p>You should now be able to do this with a credential you are authorised to examine:</p>
+<p>Take one named use case, not a generic requirement for a “secure card”.</p>
 <ol>
-<li>Record how it connects, and resist identifying it from the ATR.</li>
-<li>Ask for one named application at a time. Write down the name, the answer and what was selected at that moment.</li>
-<li>Mark each capability as declared until something demonstrates it.</li>
-<li>Ask for proof with a fresh challenge, and check the signature yourself.</li>
-<li>Compare the evidence with one named need, and list what must be confirmed outside the card.</li>
-<li>Keep the exchange so that someone else can repeat it.</li>
+<li>Record the connection and the scope of the investigation. Do not identify the credential from its ATR alone.</li>
+<li>Establish the application’s response, preserving the state and exchange history. Separate declared capabilities from observed data and verified checks.</li>
+<li>Ask what proves possession of the key, and what still requires the issuer, policy, reader or verifier.</li>
+<li>Compare the evidence with the required job. A missing application today is different from an unsupported capability; an unknown is neither.</li>
+<li>If buying, ask the supplier for compatible samples, documented key and issuance arrangements, and lifecycle support. Validate an authorised sample against the actual reader and relying system. Include rejection, loss, recovery and revocation in the acceptance criteria.</li>
+<li>Keep the evidence and the decision. The planner exposes the requirement-level reasoning, the owner’s readiness answers, residual risks and supplier/deployment checklists. Export the assessment as a text report or export evidence for replay.</li>
 </ol>
-<p>Knowing when to stop belongs on the list too. The <a href="/workbench/keyunfold/?card=silent">card that matches nothing</a> is there to practise it. Trying hundreds of names against a real card may lock it, and it is rarely your card to lock.</p>
+<p>The <a href="/workbench/keyunfold/?card=silent">card that matches nothing</a> is a useful reminder that an unanswered question can be the right result. Keep real-card investigations authorised and within the issuer’s supported procedures.</p>
 </section>
-<p>The blank card is waiting in <a href="/workbench/keyunfold/?card=unknown">KeyUnfold Reader</a>. Five questions will tell you whether the drawer is worth keeping. If you would rather work from a prompt, or hand the investigation to a script, the <a href="https://edwardcher.online/toolbox/keyunfold-cli/">CLI</a> asks the same five and gives the same answers.</p>
-<p class="verdict flagship-closing">Ask the card what it can do. Make it show you. Then find out who is prepared to stand behind it.</p>
+<p class="verdict flagship-closing">Before placing the next order, establish what the existing credentials can do, what needs to change and how you will test it.</p>
 <section class="panel" data-kind="evidence">
 <h2 id="evidence-what-was-run-and-the-standards-behind-it">EVIDENCE_ / What was run, and the standards behind it</h2>
-<p>The bytes on this page came from KeyUnfold 0.3.0-alpha.3 on 29 December 2026. The browser page and the <code>ku</code> command use the same engine. The cards are simulated and the test key is published in the source, so nothing here is evidence about a physical card or a manufacturer’s product.</p>
+<p>The lab’s telecom refusal, selections, successful read and reset were reproduced using the bundled KeyUnfold Reader engine, release <code>0.4.0-alpha.3</code>, on 30 December 2026. The unmarked and enrolled staff-card assessments and the order-planner outcomes above were reproduced against the same release.</p>
+<p>Reader evidence and order exports are simulated investigation records. The laboratory key is published in the source. None of the results attests to a physical card, manufacturer, issuer or live deployment. The <a href="https://edwardcher.online/toolbox/keyunfold-cli/#reproduce-a-reader-investigation">CLI documentation</a> describes native replay; the native implementation is not part of this evidence run.</p>
 <details><summary>Standards and references</summary>
 <ul>
 <li><a rel="external" href="https://csrc.nist.gov/pubs/sp/800/73/pt2/5/final">NIST SP 800-73-5 Part 2</a>: the PIV card command interface, which inspired the workforce application.</li>
@@ -208,8 +223,7 @@
 </section>
 </div></div>
 
-
-<nav class="reading-end signature-nav" aria-label="Article navigation"><section class="related-reading" aria-label="Related reading"><h2>Related reading</h2><div class="article-neighbors"><a href="https://edwardcher.online/identity/the-case-for-smart-cards/"><strong>The Case for Smart Cards</strong><span>The work moves. The credential moves with it.</span><span class="related-arrow" aria-hidden="true">↗</span></a></div></section><div class="signature-actions"><a href="/identity/workbench/">← Workbench</a><a href="#site-top">↑ Back to top</a></div></nav>
+<nav class="reading-end signature-nav" aria-label="Article navigation"><section class="related-reading" aria-label="Related reading"><h2>Related reading</h2><div class="article-neighbors"><a href="https://edwardcher.online/identity/the-case-for-smart-cards/"><strong>The Case for Smart Cards</strong><span>The work moves. The credential moves with it.</span><span class="related-arrow" aria-hidden="true">↗</span></a><a href="https://edwardcher.online/workbench/seeing-the-invisible-signal/"><strong>Seeing the Invisible Signal</strong><span>A door can open for a badge three rooms away. I built a small building where you can watch it happen, and decide what to do.</span><span class="related-arrow" aria-hidden="true">↗</span></a></div></section><div class="signature-actions"><a href="/identity/workbench/">← Workbench</a><a href="#site-top">↑ Back to top</a></div></nav>
 <div id="reading-progress" aria-hidden="true"></div>
 </article>
 
@@ -219,7 +233,7 @@
   <p class="ec-footer-signature">Built with Rust · Helix · Zola · Markdown · Git</p>
 </footer>
 </main>
-<script src="https://edwardcher.online/js/helix.js?v=131" defer></script>
+<script src="https://edwardcher.online/js/helix.js?v=360" defer></script>
 
 <script src="/js/home-menus.js?v=2.1.219" defer></script>
 <dialog id="reading-dialog" class="signature-help" aria-labelledby="signature-title">

@@ -32,8 +32,8 @@
   
   <meta name="theme-color" content="#0a0f12">
   <title>Patching in the age of agentic attacks | Edwardcher</title>
-  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=302">
-  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=146">
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=360">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=147">
   
   
   <link rel="alternate" type="application/atom+xml" title="Edwardcher — Security" href="https://edwardcher.online/identity/security/atom.xml">
@@ -61,8 +61,7 @@
 
 
 
-<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/security/">← Security</a><a href="/">Home</a></nav>
-
+<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/security/">← Security</a></nav>
 <div class="post-meta article-topics">
 <span class="article-topic">Vulnerability Management</span><span class="article-topic">Incident Response</span><span class="article-topic">Agentic Security</span>
 
@@ -81,7 +80,7 @@
 <p class="summary">The race is not only to fix the flaw. It is to contain the consequence.</p>
 
 <link rel="stylesheet" href="/css/security-article.css?v=1">
-<link rel="stylesheet" href="/css/editorial-patching.css?v=306"><script defer src="/js/editorial-patching.js?v=306"></script><script defer src="/js/editorial-lab-tabs.js?v=281"></script>
+<link rel="stylesheet" href="/css/editorial-patching.css?v=307"><script defer src="/js/editorial-patching.js?v=306"></script><script defer src="/js/editorial-lab-tabs.js?v=281"></script>
 
 
 <link rel="stylesheet" href="/css/flagship.css?v=324">
@@ -127,11 +126,11 @@
   </details>
 </nav>
 <div class="post-body ec-article-body"><p class="lede">A patch can close a known door. It cannot establish who has already walked through it.</p>
-<p>Imagine you run a payment platform. At 09:00, your security team learns that a vulnerability affects its internet-facing administration service. Engineering needs twelve hours to validate an update. The platform cannot simply go offline. Meanwhile, an attacker does not need to wait for the maintenance window.</p>
+<p>Imagine you run a payment platform. It belongs to the same invented company whose order service was compromised in <a href="/identity/the-next-shell/"><em>The Next Shell</em></a>. At 09:00, your security team learns that a vulnerability affects its internet-facing administration service. Engineering needs twelve hours to validate an update. The platform cannot simply go offline. Meanwhile, an attacker does not need to wait for the maintenance window.</p>
 <p>The question is not whether the vulnerability deserves a patch. It is what the business can safely do <em>before</em> that patch is ready.</p>
-<p>That is the problem I want to examine. AI agents are making it easier for attackers to explore, adapt and operate across systems. Our response still depends on people, permissions and infrastructure. Those are things we can change.</p>
+<p>That is the problem I want to examine. AI agents are making it easier for attackers to explore, adapt and operate across systems. Our response still depends on people, permissions and infrastructure. We can change those.</p>
 <h2 id="evidence">What has actually changed?</h2>
-<p>In <a href="/identity/the-next-shell/"><em>The Next Shell</em></a>, I examined what happens when familiar software becomes a route to execution. The next question is what happens when pursuing those routes costs the attacker less effort.</p>
+<p>In <em>The Next Shell</em>, I examined what happens when familiar software becomes a route to execution. The next question is what happens when pursuing those routes costs the attacker less effort.</p>
 <figure class="evidence-strip">
   <div class="figure-kicker">FIELD EVIDENCE · 2025–2026</div>
   <div class="evidence-row"><span class="case-date">NOV 2025</span><div><h3>Espionage at scale</h3><p>Anthropic reported an AI-orchestrated operation against roughly thirty targets, with a small number of successful intrusions.<sup><a href="#ref-1">[1]</a></sup></p></div><div class="case-action"><span>Defensive implication</span>Reduce the reach of any initial access.</div></div>
@@ -140,8 +139,8 @@
   <div class="evidence-row"><span class="case-date">JUL 2026</span><div><h3>A known flaw, adaptive execution</h3><p>Sysdig reported an attack beginning through a known Langflow vulnerability, CVE-2025-3248, and assessed that an LLM directed the ensuing extortion activity.<sup><a href="#ref-4">[4]</a></sup></p></div><div class="case-action"><span>Defensive implication</span>Patch known weaknesses and limit downstream privileges.</div></div>
   <figcaption>Selected public investigator reports, not a representative dataset. AI attribution and incident scope are those of the reporting organisations; the cases cannot establish an industry-wide acceleration rate.</figcaption>
 </figure>
-<p>These are different problems. One involves operating at scale, another poorly protected management access, another vulnerability research, and another a known weakness. Do not flatten them into a headline about AI finding more bugs.</p>
-<p>My concern is that a motivated adversary can spend less human effort looking for the next route. An estate with multiple weaknesses does not have to be uniformly vulnerable. A single reachable service with excessive authority may be enough. The defender, therefore, has to understand the connections between weaknesses, not merely count them.</p>
+<p>These are different problems. One involves operating at scale, another poorly protected management access, another vulnerability research, and another a known weakness.</p>
+<p>My concern is that a motivated adversary can spend less human effort looking for the next route. One reachable service with excessive authority may be enough. The defender has to understand how weaknesses connect, not merely count them.</p>
 <h2 id="three-clocks">The three clocks</h2>
 <p>A patching programme has always been a race against exposure. The mistake is to manage that race with only one clock: the time to install the update.</p>
 <figure class="clock-graphic ec-editorial-visual" data-reveal-visual>
@@ -150,7 +149,7 @@
   <div class="ec-visual-takeaway"><strong>2 hours ahead of assumed harm.</strong> The patch is still outstanding for another 11 hours after restriction.</div>
   <figcaption>Hypothetical times measured from the same notice, not empirical attacker timings or promised service levels. The margin applies only to this path; an attacker may already be inside.</figcaption>
 </figure>
-<p>The attack clock is the least observable. An attacker may have started yesterday. The containment and remediation clocks are measurable from a defined trigger: a credible alert, advisory or exposure finding. Measure both until the action is independently verified, not until a ticket is closed.</p>
+<p><em>The Next Shell</em> sets out five clocks for the whole landscape, from disclosure to containment. These three follow one exposure in one business. The attack clock is the one you cannot read. An attacker may have started yesterday, so the harm time here is an assumption and never a measurement. The containment and remediation clocks are measurable from a defined trigger: a credible alert, advisory or exposure finding. Measure both until the action is independently verified, not until a ticket is closed.</p>
 <p>Containment buys engineering time by limiting a specific path. Remediation removes the underlying weakness. Incident response establishes what happened and whether the system can be trusted again. None substitutes for the others.<sup><a href="#ref-5">[5]</a><a href="#ref-6">[6]</a></sup></p>
 <h2 id="decision-lab">Make the decision before the patch arrives</h2>
 <p>Return to the payment service. Assume you can restrict its administrative interface without taking checkout offline. But you need to know whether that restriction actually works, and whether an intruder might already have entered.</p>
@@ -184,7 +183,14 @@
     <p class="lab-limit">One modelled path, not a breach forecast. Times are synthetic and start at notice. The model assumes effective controls block the modelled future access path; they do not evict an existing intruder. Equal times provide no margin. Other paths, detection delay and recovery are outside this model.</p>
   </div>
 </div>
-<p>Try the same scenario with the restriction ineffective. Then remove the patch entirely. Finally, assume prior compromise. The right response changes, even when the software version does not.</p>
+<p>Try the same scenario with the restriction ineffective. Then remove the patch entirely. Finally, assume prior compromise. The right response changes, even though the software version does not.</p>
+<p>The scenario also lets us count what each choice costs. <strong>These hours are modelled</strong>, by simple arithmetic from the times above: notice at 09:00, a restriction or shutdown at 10:00 and a correction at 21:00.</p>
+<table><thead><tr><th>Choice at 10:00</th><th>Dangerous path stays open</th><th>Checkout is lost</th><th>Refunds by hand</th></tr></thead><tbody>
+<tr><td>Wait for the correction</td><td>12 hours</td><td>None</td><td>None</td></tr>
+<tr><td>Take the platform offline</td><td>1 hour</td><td>11 hours</td><td>None. No sales either</td></tr>
+<tr><td>Restrict the administration route</td><td>1 hour</td><td>None</td><td>At least 11 hours</td></tr>
+</tbody></table>
+<p>Put your own figure on an hour of lost checkout and an hour of refunds by hand. The difference between the last two rows is what the restriction saves in one event like this. The table leaves out the cost of a breach, because nobody can honestly state that in advance.</p>
 <p>This is why containment must be an engineered capability, not a line in a response plan. If the only available control is shutting down the whole platform, the business has already lost an important option.</p>
 <h2 id="map">Follow the authority, not just the CVE</h2>
 <p>Start with the vulnerable service, but follow the access it was given. In a hypothetical enterprise, an administration portal may reach a service identity, which may reach payment data or infrastructure. Each connection is an opportunity to prevent a local failure becoming a business incident.</p>
@@ -196,32 +202,57 @@
   <figcaption>Establish actual reachability, identity grants, data dependencies and service impact from your own architecture. A separate checkout path is not proof of continuity. Verify the access denial and essential transactions independently.</figcaption>
 </figure>
 <p>For infrastructure teams, this means keeping a live inventory of <em>exposures and dependencies</em>, not only installed packages. For identity teams, it means separating administrative identities and reducing standing privileges. For application teams, it means being able to disable a risky interface, feature or integration without indiscriminately disabling the business.</p>
-<p>If the enterprise deploys AI agents of its own, include their tools, identities and connectors in that map. An agent may help discover affected assets or propose a change. Authority to alter production, revoke access or restore the service must remain enforced outside the model.</p>
+<p>If the enterprise deploys AI agents of its own, include their tools, identities and connectors in that map. <a href="/identity/who-authenticates-the-agent/">Who authenticates the agent</a> examines that identity. Authority to alter production, revoke access or restore the service must remain enforced outside the model.</p>
 <h2 id="engineering">Give red and blue one mission</h2>
-<p>Do not ask the red team to demonstrate that an AI can produce exploits. That is the wrong acceptance test. Ask whether the organisation can stop an authorised simulated intrusion from reaching a business-critical dependency while a fix is deliberately withheld.</p>
+<p>Do not ask the red team to demonstrate that an AI can produce exploits. Ask whether the organisation can stop an authorised, simulated intrusion from reaching a business-critical dependency while a fix is deliberately withheld.</p>
 <div class="mission">
   <div class="figure-kicker">ASSURANCE · PROPOSED EXERCISE</div>
   <div class="mission-title">Prove that a vulnerable service can be contained.</div>
   <div class="mission-grid">
-    <div><span class="mission-role red">RED TEAM</span><p>Use an authorised lab replica and harmless canary transactions to test declared reachability and authority boundaries. Record which controls permitted or denied access. No production exploitation.</p></div>
-    <div><span class="mission-role blue">BLUE TEAM</span><p>Recognise the agreed signal, restrict the path, verify the denial from an independent observation point, and demonstrate that essential transactions still work.</p></div>
-    <div><span class="mission-role amber">ENGINEERING</span><p>Apply the reviewed correction, test the original weakness and service health, and verify recovery prerequisites before removing restrictions.</p></div>
+    <div><span class="mission-role red">RED TEAM</span><p>In an authorised replica, use harmless canary transactions to try each declared path. Record what was permitted and what was refused. No production exploitation.</p></div>
+    <div><span class="mission-role blue">BLUE TEAM</span><p>Recognise the agreed signal, restrict the path, confirm the refusal from an independent point, and show that essential transactions still work.</p></div>
+    <div><span class="mission-role amber">ENGINEERING</span><p>Apply the reviewed correction, retest the original weakness, and verify what recovery depends on before lifting a restriction.</p></div>
   </div>
-  <div class="mission-pass"><svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>Pass condition:</b> evidence of denied canary access, measured time to verified restriction, agreed service-health checks, and a documented recovery decision. If a control fails, record the gap; do not reinterpret the test as a pass.</span></div>
 </div>
-<p>An AI operator is optional. The tests, inputs, timestamps and evidence must be reproducible with or without it. Run the exercise first under human control; then compare the same permitted mission with agent assistance. Faster output is useful only if the evidence and authority boundaries hold.</p>
+<p>Suppose our payment platform ran that exercise. This is what an honest acceptance record could look like. <strong>The platform, times and results are hypothetical.</strong> They follow the scenario above: notice at 09:00, a restriction an hour later and a correction after twelve.</p>
+<table><thead><tr><th>Agreed before the exercise</th><th>Recorded</th><th>Met?</th></tr></thead><tbody>
+<tr><td>The restriction is verified, from outside the team that made it, within 90 minutes of notice</td><td>10:00, by operations</td><td>Yes</td></tr>
+<tr><td>The administration portal can no longer change payment settings. The same canary change succeeded at 09:20</td><td>Refused at 10:00, seen from the payment service</td><td>Yes</td></tr>
+<tr><td>Checkout continues. Refunds may be handled by hand</td><td>Every canary checkout accepted. Refunds by hand from 10:00</td><td>Yes</td></tr>
+<tr><td>Every credential the portal could obtain is replaced, and the old one is refused</td><td>Two of two refused by 11:30</td><td>Yes</td></tr>
+<tr><td>The correction is verified on every running copy, including standby</td><td>21:00, four of four. The original weakness no longer responds</td><td>Yes</td></tr>
+<tr><td>Access before the notice is reviewed for the previous 30 days</td><td>Portal logs go back 9 days. Nothing found in those</td><td><strong>No</strong></td></tr>
+<tr><td>Every other route into the portal is tested or has an owner</td><td>A supplier’s support connection was not tested</td><td><strong>No</strong></td></tr>
+</tbody></table>
+<p>The dangerous path was closed for eleven hours before the fix was in place, and customers kept paying. That is the capability working. Yet the portal does not reopen at 21:00. The incident owner, who alone holds that authority, keeps it restricted: 21 days of possible access cannot be ruled out, and one route is unknown. The supplier’s connection is switched off until it is tested. The portal is rebuilt from a trusted source, because missing logs cannot be recovered.</p>
+<p><strong>A verified patch did not settle the matter. Two unanswered questions did.</strong> An exercise that cannot end this way is a demonstration, not a test. If a control fails, record the gap. Do not reinterpret the test as a pass.</p>
+<p>This work comes before the next AI security platform, whoever supplies it. A platform may find the exposure sooner or propose a better restriction. It cannot use an isolation switch that was never built, revoke a credential nobody has listed, or act on authority nobody has granted. Automating a capability you have not demonstrated only lets it fail faster. Run the exercise under human control first. Then give an agent the same permitted mission, and hold it to the same record.</p>
 <h2 id="board">What I would ask the board to approve</h2>
 <p>Not another emergency patching dashboard. I would ask for one demonstrable capability: keep an essential business service operating, where feasible, while closing a dangerous route into it.</p>
 <div class="board-decision">
   <div class="figure-kicker">DECISION · PROPOSED 30-DAY PILOT</div>
   <h3>Authorise containment before the crisis.</h3>
   <div class="board-units"><div><b>CISO</b><span>Define activation conditions, bounded emergency authority, audit and escalation.</span></div><div><b>CTO</b><span>Engineer isolation, revocation, safe change and service-level verification.</span></div><div><b>Business owner</b><span>Agree tolerable degradation, alternatives and recovery criteria.</span></div></div>
-  <div class="board-measures"><b>Return with evidence, not a patch percentage.</b><ul><li>Time from trigger to independently verified restriction, with failures and tail latency visible.</li><li>Time to verified correction, plus outstanding and ageing exceptions.</li><li>Observed business impact and evidence supporting reopening.</li></ul></div>
-  <p class="board-exit"><b>Decision gate:</b> select one critical service, test a delayed-fix scenario, agree thresholds before the exercise, and fund expansion only when its control and continuity outcomes are demonstrated. If the pilot fails, repair the boundary first.</p>
+  <p class="board-exit"><b>Decision gate:</b> one critical service, one delayed-fix scenario, thresholds agreed before the exercise. Every line below must be a yes. One no means repair the boundary and run it again before funding expansion.</p>
 </div>
-<p>Return to our payment platform at 09:00. If the administrative route can be restricted and checkout independently verified, the business has an option other than waiting for a patch or taking the platform offline. Engineering can correct the weakness without assuming the attacker will wait. Security can investigate prior access without mistaking a successful update for a clean system.</p>
-<p>Where that separation is impossible, leadership must decide whether to interrupt the service or accept continued exposure. That is a decision to engineer for before an incident, not improvise during one. The purpose of the proposed exercise is to discover which of those choices the enterprise actually has.</p>
-<p>When the next vulnerability arrives, I would ask two questions: how long until we can prove the dangerous path is closed, and what can the business still safely do in the meantime? A patch percentage answers neither.</p>
+<p>Spend the first ten days on authority and the map, the next ten building the restriction and the revocation, and the last ten on two exercises and the decision. Each answer is yes or no, and each has something the board can ask to see.</p>
+<table><thead><tr><th>Yes or no, on day 30</th><th>What to inspect</th></tr></thead><tbody>
+<tr><td>Can a named person on duty restrict this service without asking further?</td><td>The signed authority, its limits and its expiry</td></tr>
+<tr><td>Was the dangerous path open before the restriction and refused after it?</td><td>Both canary results, with time, observation point and policy version</td></tr>
+<tr><td>Was the refusal verified within the agreed time, in both exercises?</td><td>The timed log of each run, including the slower one</td></tr>
+<tr><td>Did essential transactions stay within the agreed degradation?</td><td>The transaction record, accepted by the business owner</td></tr>
+<tr><td>Is every credential the service could obtain refused after revocation?</td><td>One result for each credential</td></tr>
+<tr><td>Did a named person decide on recovery, on stated evidence?</td><td>The signed decision, with an owner and a date for each open question</td></tr>
+</tbody></table>
+<p>Day 30 then has three possible outcomes, and the board should know them on day one:</p>
+<ul>
+<li><strong>Every answer is yes.</strong> Fund the same work for the next critical service.</li>
+<li><strong>An answer is no, and it can be repaired.</strong> Fund the repair and one more exercise. Do not expand yet.</li>
+<li><strong>The dangerous route cannot be separated from the service.</strong> Decide in writing whether to redesign it, interrupt it when the next notice arrives, or accept the exposure. Acceptance needs an owner and an expiry date.</li>
+</ul>
+<p>Return to our payment platform at 09:00. If the administrative route can be restricted and checkout independently verified, the business has an option other than waiting for a patch or taking the platform offline.</p>
+<p>Where that separation is impossible, leadership must decide whether to interrupt the service or accept continued exposure. That is a decision to engineer for before an incident, not improvise during one.</p>
+<p>When the next vulnerability arrives, I would ask two questions. How long until we can prove the dangerous path is closed? What can the business still safely do in the meantime? A patch percentage answers neither.</p>
 <blockquote class="closing-line"><p><strong>Patch the flaw. Deny the next move. Restore trust on evidence.</strong></p></blockquote>
 <h2 id="references">References</h2>
 <ol class="references">
@@ -234,8 +265,7 @@
 </ol>
 </div></div>
 
-
-<nav class="reading-end signature-nav" aria-label="Article navigation"><section class="related-reading" aria-label="Related reading"><h2>Related reading</h2><div class="article-neighbors"><a href="https://edwardcher.online/identity/the-next-shell/"><strong>The Next Shell</strong><span>The race for execution. The fight for containment.</span><span class="related-arrow" aria-hidden="true">↗</span></a></div></section><div class="signature-actions"><a href="/identity/security/">← Security</a><a href="#site-top">↑ Back to top</a></div></nav>
+<nav class="reading-end signature-nav" aria-label="Article navigation"><section class="related-reading" aria-label="Related reading"><h2>Related reading</h2><div class="article-neighbors"><a href="https://edwardcher.online/identity/the-next-shell/"><strong>The Next Shell</strong><span>The race for execution. The fight for containment.</span><span class="related-arrow" aria-hidden="true">↗</span></a><a href="https://edwardcher.online/workbench/what-can-a-ciso-safely-ignore/"><strong>Signal Beyond the Noise</strong><span>471 records. 15 signals. Five weaknesses that matter.</span><span class="related-arrow" aria-hidden="true">↗</span></a></div></section><div class="signature-actions"><a href="/identity/security/">← Security</a><a href="#site-top">↑ Back to top</a></div></nav>
 <div id="reading-progress" aria-hidden="true"></div>
 </article>
 
@@ -245,7 +275,7 @@
   <p class="ec-footer-signature">Built with Rust · Helix · Zola · Markdown · Git</p>
 </footer>
 </main>
-<script src="https://edwardcher.online/js/helix.js?v=131" defer></script>
+<script src="https://edwardcher.online/js/helix.js?v=360" defer></script>
 
 <script src="/js/home-menus.js?v=2.1.219" defer></script>
 <dialog id="reading-dialog" class="signature-help" aria-labelledby="signature-title">

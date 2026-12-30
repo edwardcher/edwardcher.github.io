@@ -36,6 +36,12 @@
         <loc>https://edwardcher.online/boardroom/</loc>
     </url>
     <url>
+        <loc>https://edwardcher.online/bonsai/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/bonsai/data/</loc>
+    </url>
+    <url>
         <loc>https://edwardcher.online/experiments/</loc>
     </url>
     <url>
@@ -172,14 +178,31 @@
         <loc>https://edwardcher.online/toolbox/keyunfold-cli/</loc>
     </url>
     <url>
+        <loc>https://edwardcher.online/workbench/ai-attack-radar/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/workbench/ai-attack-radar/data/</loc>
+    </url>
+    <url>
         <loc>https://edwardcher.online/workbench/arsenal/</loc>
         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/workbench/invisible-signal/</loc>
     </url>
     <url>
         <loc>https://edwardcher.online/workbench/keyunfold/</loc>
     </url>
     <url>
+        <loc>https://edwardcher.online/workbench/seeing-the-invisible-signal/</loc>
+        <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
         <loc>https://edwardcher.online/workbench/unfolding-the-smart-card/</loc>
+        <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/workbench/what-can-a-ciso-safely-ignore/</loc>
         <lastmod>2026-12-29</lastmod>
     </url>
 </urlset>

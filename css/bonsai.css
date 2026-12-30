@@ -1,0 +1,132 @@
+/* Bonsai. Without JavaScript every perspective is listed in full beside the still tree. */
+.bonsai{--jade:#8fe0b3;--quiet:#9db1aa;--rule:#1f302b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:26px 0 40px;line-height:1.55}
+.bonsai .back-link{font:500 13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.bonsai h1,.bonsai h2,.bonsai h3,.bonsai p,.bonsai ul,.bonsai ol,.bonsai dl,.bonsai dd,.bonsai fieldset{margin:0;padding:0;border:0}
+.bonsai ul,.bonsai ol{list-style:none}
+.bonsai a{text-decoration:none}
+.bonsai :focus-visible{outline:2px solid var(--jade);outline-offset:3px;border-radius:3px}
+.bonsai-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;margin:10px 0 8px;padding:0;border:0}
+.bonsai-head h1{font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-.035em;color:#eef4f1}
+.bonsai-head p{font-size:clamp(16px,1.6vw,20px);color:var(--jade)}
+.bonsai-views{display:flex;gap:4px 26px;padding:0;margin:0;border-bottom:1px solid var(--rule);position:relative;z-index:3}
+.bonsai-views a{display:flex;align-items:center;min-height:46px;color:var(--quiet);font-size:15px;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.bonsai-views a:hover{color:#eef4f1}
+.bonsai-views a[aria-current]{color:#eef4f1;border-color:var(--jade)}
+.bonsai-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,372px);gap:0 40px;align-items:start}
+.bonsai-stage{position:sticky;top:84px;height:min(calc(100vh - 250px),820px);min-height:460px;margin-left:-28px}
+.bonsai-stage canvas,.bonsai-still{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bonsai-still{object-fit:contain}
+.bonsai-stage canvas{opacity:0;transition:opacity .5s;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bonsai.is-live .bonsai-stage canvas{opacity:1;cursor:grab}
+.bonsai.is-live .bonsai-still{visibility:hidden}
+@media(min-width:901px){.bonsai-stage canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}}
+.bonsai-labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bonsai-labels button,.bonsai-labels span{position:absolute;left:0;top:0;white-space:nowrap;transition:opacity .35s}
+.bonsai-labels button{pointer-events:auto;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e6efeb;background:none;border:0;padding:13px 8px;cursor:pointer;text-shadow:0 0 6px #050807,0 0 14px #050807,0 1px 2px #050807}
+.bonsai-labels button:hover,.bonsai-labels button[aria-pressed=true]{color:var(--jade)}
+.bonsai-labels [data-off]{opacity:0;pointer-events:none;visibility:hidden}
+.bonsai-labels .number{width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#dcfbe9;color:#06241a;font:700 13px/24px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center}
+.bonsai-labels .number[data-on]{background:#ffc873}
+.bonsai-labels .hint{max-width:260px;overflow:hidden;text-overflow:ellipsis;background:#0a1210ee;border:1px solid #35524a;border-radius:6px;padding:5px 10px;font-size:13px;color:#eef4f1}
+.bonsai-caption{position:absolute;left:28px;bottom:6px;font-size:15px;color:#dfe9e5;max-width:26em}
+.bonsai-caption:empty{display:none}
+.bonsai-caption b{display:block;font-size:20px;line-height:1.25;color:#eef4f1}
+.bonsai-caption[data-kind=intended] b{color:#cdeb95}
+.bonsai-divide{position:absolute;top:0;bottom:0;width:1px;background:#cfe3da88;pointer-events:none}
+.bonsai-divide::before,.bonsai-divide::after{position:absolute;top:8px;font-size:13px;font-weight:600;color:#eef4f1;white-space:nowrap;padding:0 12px;text-shadow:0 0 8px #050807}
+.bonsai-divide::before{content:attr(data-left);right:0}.bonsai-divide::after{content:attr(data-right);left:0}
+.bonsai-divide[data-kind=intended]::after{color:#cdeb95}
+
+.bonsai-panel{padding:26px 0 40px;color:#c8d5d0;font-size:16px}
+.bonsai-panel section{border:0;padding:0;scroll-margin-top:100vh}
+.bonsai-panel section+section{margin-top:56px}
+.bonsai-panel details{scroll-margin-top:100vh}
+.bonsai.is-ready .bonsai-panel section{display:none;margin-top:0}
+.bonsai.is-ready .bonsai-panel section.is-open{display:block}
+.bonsai.is-ready .bonsai-panel h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bonsai-panel h2{font-size:26px;letter-spacing:-.02em;color:#eef4f1;margin-bottom:10px}
+.bonsai-panel h3{font-size:16px;color:#eef4f1}
+.bonsai-panel section>p{margin-bottom:20px}
+.bonsai-panel section>p.bonsai-statement{font-size:21px;line-height:1.45;font-weight:500;color:var(--jade);margin-bottom:26px}.bonsai-statement span{color:#fff}
+.bonsai-panel small{display:block;font-size:14px;line-height:1.45;color:var(--quiet)}
+.bonsai-panel li a{color:#e6efeb;font-weight:500}
+.bonsai-panel li a:hover,.bonsai-panel li a[data-lit]{color:var(--jade)}
+.bonsai-panel li em{font-style:normal;font-size:13px;color:#b5cf7c;margin-left:6px}
+.bonsai-panel details{border-top:1px solid var(--rule)}
+.bonsai-panel details:last-of-type{border-bottom:1px solid var(--rule)}
+.bonsai-panel summary{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;cursor:pointer;list-style:none;color:#e6efeb;font-weight:600}
+.bonsai-panel summary::-webkit-details-marker{display:none}
+.bonsai-panel summary small{font-weight:400;white-space:nowrap}
+.bonsai-panel summary:hover span,.bonsai-panel details[open] summary span{color:var(--jade)}
+.bonsai-panel details>p{margin-bottom:14px}
+.bonsai-panel details>ul,.bonsai-panel details>ol{display:grid;gap:11px;padding-bottom:20px}
+.bonsai-leaves li,.bonsai-fruit li{position:relative;padding-left:20px}
+.bonsai-leaves li::before,.bonsai-fruit li::before{content:"";position:absolute;left:1px;top:.5em;width:9px;height:9px;background:#8fe0b3;border-radius:0 80% 0 80%}
+.bonsai-fruit li::before{background:#eda03f;border-radius:50%}
+.bonsai-fruit li[data-status=preview]::before{background:#8fae4a}
+.bonsai-panel ol{counter-reset:step}
+.bonsai-panel ol li{counter-increment:step;position:relative;padding-left:36px;min-height:24px}
+.bonsai-panel ol li::before{content:counter(step);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#1b3a2e;color:#dcfbe9;font:700 13px/24px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center}
+.bonsai-roots{margin-top:28px}
+.bonsai-roots ul{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:10px}
+.bonsai-stage-group{padding:14px 0 18px;border-top:1px solid var(--rule)}
+.bonsai-stage-group>p{font-size:14px;color:var(--quiet)}
+.bonsai-stage-group>p a{color:var(--jade);text-decoration:underline;text-underline-offset:3px}
+.bonsai-stage-group ul{display:grid;gap:12px;margin-top:12px}
+.bonsai-stage-group h3::before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;border-radius:0 80% 0 80%;background:#3f9c6e}
+.bonsai-stage-group[data-group=cultivating] h3::before{border-radius:50%;background:#8fae4a}
+.bonsai-stage-group[data-group=emerging] h3::before{background:#cdeb95}
+.bonsai-stage-group[data-group=horizon] h3::before{background:none;box-shadow:inset 0 0 0 1.5px #cdeb95}
+.bonsai-hold{margin-bottom:26px}
+.bonsai-hold[hidden],.bonsai-range[hidden]{display:none}
+.bonsai-hold button{position:relative;overflow:hidden;width:100%;min-height:54px;border:1px solid #8fae5e;border-radius:8px;background:#11190f;color:#dcefb4;font:600 16px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bonsai-hold button::before{content:"";position:absolute;inset:0;background:#3f5a24;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.3,0,.3,1)}
+.bonsai-hold button.is-held::before{transform:none;transition-duration:1.7s}
+.bonsai-hold button span{position:relative}
+.bonsai-hold p{font-size:14px;color:var(--quiet);margin:8px 0 12px}
+.bonsai-compare{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;color:#e6efeb}
+.bonsai input{accent-color:#8fe0b3}
+.bonsai-compare input{width:18px;height:18px;margin:0}
+.bonsai-range{display:block}.bonsai-range span{display:block;font-size:14px;color:var(--quiet)}.bonsai-range input{width:100%;height:32px;margin:0}
+.bonsai-times{min-width:0}
+.bonsai-times legend{padding:0;margin-bottom:8px;font-weight:600;color:#eef4f1}
+.bonsai-time{border-top:1px solid var(--rule)}
+.bonsai-time label{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;padding:10px 0;min-height:44px;cursor:pointer}
+.bonsai-time input{grid-row:span 2;width:16px;height:16px;margin:0}
+.bonsai-time time{font-size:14px;color:var(--quiet)}
+.bonsai-time strong{font-weight:600;color:#e6efeb}
+.bonsai-new{padding:0 0 16px 28px;font-size:15px}
+.bonsai-new p{font-size:14px;color:var(--quiet);margin-bottom:6px}
+.bonsai-new ul{display:grid;gap:6px}
+.bonsai.is-ready .bonsai-new{display:none}
+.bonsai.is-ready .bonsai-time:has(input:checked) .bonsai-new{display:block}
+.bonsai-about{border-top:1px solid var(--rule);color:#c8d5d0;font-size:15px}
+.bonsai-about summary{padding:16px 0;cursor:pointer;font-weight:600;color:#e6efeb}
+.bonsai-about dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px 32px;margin-bottom:18px}
+.bonsai-about dt{display:flex;align-items:center;gap:10px;min-height:33px;margin-bottom:4px;font-weight:600;color:#eef4f1}
+/* Specimens drawn from the tree by scripts/render-bonsai.mjs. */
+.bonsai-part{display:flex;gap:4px}.bonsai-part img{display:block;width:33px;height:33px}
+.bonsai-about p{max-width:72ch;margin-bottom:12px}
+.bonsai-about a{color:var(--jade);text-decoration:underline;text-underline-offset:3px}
+.bonsai-data-link{display:inline-flex;align-items:center;gap:6px;vertical-align:bottom}.bonsai-data-link svg{width:17px;height:17px;flex:none}
+.bonsai-data h1{font-size:clamp(30px,3.8vw,46px);line-height:1.1;letter-spacing:-.03em;color:#eef4f1}
+.bonsai-data header p{max-width:72ch;margin:8px 0 18px;color:#c8d5d0}
+.bonsai-data header p a{color:var(--jade);text-decoration:underline;text-underline-offset:3px}
+.bonsai-data [data-tree-json]{min-height:min(78vh,820px)}
+
+@media(max-width:900px){
+ .bonsai{padding-top:16px}
+ .bonsai-head{margin:10px 0 8px}
+ .bonsai-views{gap:0;justify-content:space-between}
+ .bonsai-views a{font-size:14px}
+ .bonsai-body{display:block}
+ .bonsai-stage{top:0;height:46svh;min-height:300px;margin:0 -20px;background:linear-gradient(#000 86%,#0000);z-index:2}
+ .bonsai-labels button{font-size:12.5px;padding:15px 4px}
+ .bonsai-caption{left:20px;bottom:10px;font-size:13px}.bonsai-caption b{font-size:16px}
+ .bonsai-panel{padding-top:18px}
+}
+@media(prefers-reduced-motion:reduce){.bonsai *,.bonsai *::before{transition:none!important}}
+@media print{.bonsai-stage{position:static;height:120mm}.bonsai-stage canvas,.bonsai-labels{display:none}.bonsai.is-live .bonsai-still{visibility:visible}.bonsai.is-ready .bonsai-panel section{display:block}}
+/* What a data page says about its file, under the viewer. */
+.data-facts{max-width:92ch;margin-top:28px}.data-facts h2{margin:26px 0 8px;font-size:1.1rem;color:#eef4f1}.data-facts dl{display:grid;grid-template-columns:minmax(150px,.3fr) 1fr;margin:0}.data-facts :is(dt,dd){margin:0;padding:8px 0;border-top:1px solid #27362e}.data-facts dt{padding-right:16px;color:#e5e7e7}.data-facts dd{color:#c8d5d0}.data-facts code{font-size:12px;overflow-wrap:anywhere;color:#91a69b}.data-facts ul{margin:0;padding-left:20px;color:#c8d5d0}.data-facts li{margin:5px 0}.data-facts a{color:var(--jade);text-underline-offset:3px}
+@media(max-width:600px){.data-facts dl{grid-template-columns:1fr}.data-facts dd{border-top:0;padding-top:0}}

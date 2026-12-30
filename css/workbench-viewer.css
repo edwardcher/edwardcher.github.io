@@ -1,0 +1,138 @@
+/* Workbench viewer. Everything is scoped to .wb-viewer. A story has one element and three looks:
+   the feature (also the look without JavaScript), a row beside it, and a tile in the landscape. */
+.wb-viewer { --wb-jade: #72e9b5; --wb-rule: #273a37; --wb-soft: #a6b5ad; --roller-ink: var(--wb-jade); position: relative; margin-block-start: 22px; }
+.wb-viewer [hidden] { display: none !important; }
+.wb-viewer button { font: inherit; color: inherit; cursor: pointer; }
+.wb-viewer svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wb-viewer svg:not(.cover-symbol) { width: 17px; height: 17px; }
+.wb-viewer .cover-symbol { stroke-width: 3; }
+.wb-muted { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.wb-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 9px 16px; margin-block-end: 16px; padding-block-end: 13px; border-block-end: 1px solid var(--line); }
+.wb-segments { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid #2c3938; border-radius: 7px; background: var(--panel); }
+.wb-segments button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 7px 12px; border: 1px solid transparent; border-radius: 4px; background: none; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.wb-segments button:hover { color: var(--text); }
+.wb-segments button[aria-pressed="true"] { border-color: #355343; background: #182c23; color: var(--wb-jade); }
+.wb-pager { display: flex; align-items: center; gap: 12px 17px; }
+.wb-place { display: grid; gap: 3px; margin: 0; font-size: 12px; line-height: 1.4; text-align: right; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wb-place span + span { color: var(--wb-jade); opacity: .8; }
+/* The Roller is taller than the bar. It rises into the free space beside the page title, so the stories stay where they are. */
+@media (min-width: 781px) { .wb-pager { margin-block-start: -46px; } }
+.wb-turns { display: flex; align-items: center; gap: 12px; }
+.wb-turns button { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); font-size: 12px; }
+.wb-turns button:hover:not(:disabled) { border-color: var(--wb-jade); color: var(--wb-jade); }
+.wb-turns button:disabled { cursor: default; opacity: .38; }
+
+.wb-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.is-ready .wb-stories { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px 20px; }
+.is-ready .wb-stories:not(:has(.is-row)):not(.is-landscape, .is-measuring) { grid-template: auto / minmax(0, 1fr); }
+.is-ready .wb-stories.is-landscape { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; gap: 13px; }
+
+/* The feature. */
+.wb-story { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--wb-rule); border-radius: 4px; background: var(--panel); scroll-margin-top: 90px; }
+.is-ready .wb-story:not(.is-row, .is-tile) { grid-row: 1 / span 3; min-height: var(--wb-feature-height, 0); box-sizing: border-box; }
+.is-ready .wb-stories.is-measuring .wb-story { grid-area: 1 / 1; align-self: start; visibility: hidden; }
+.is-ready .wb-stories:not(:has(.is-row)) .wb-story { grid-row: auto; }
+.wb-cover { display: block; border-block-end: 1px solid #203129; background: var(--bg); }
+.wb-cover:hover { filter: brightness(1.12); }
+.wb-viewer .wb-cover:focus-visible { outline-offset: -3px; }
+.wb-cover .editorial-cover { aspect-ratio: 1200 / 535; }
+.wb-cover .cover-series { display: none; }
+.wb-cover .cover-headline { top: 48%; width: 62%; }
+.wb-cover .cover-symbol { top: 48%; max-height: 74%; }
+.wb-copy { display: flex; flex: 1; flex-direction: column; gap: 15px; padding: 19px 22px; }
+.wb-copy > * { margin: 0; }
+.wb-title { font: 680 1rem/1.25 system-ui, sans-serif; letter-spacing: normal; color: var(--text); overflow-wrap: break-word; }
+.wb-story:not(.is-row, .is-tile) .wb-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.wb-summary, .wb-description { font: 400 clamp(.95rem, 1.6vw, 1.04rem)/1.65 system-ui, sans-serif; color: #bacbc6; max-width: 64ch; overflow-wrap: break-word; }
+.wb-story:not(.is-row, .is-tile) .wb-summary, :is(.is-row, .is-tile) :is(.wb-description, .wb-actions, .wb-app svg, .wb-app-label) { display: none; }
+.wb-app { display: flex; align-items: center; gap: 8px; color: var(--wb-soft); font-size: 12px; line-height: 1.4; }
+.wb-app svg { color: var(--wb-jade); }
+.wb-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-block-start: auto; }
+.wb-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 14px; border: 1px solid #3a6b51; border-radius: 4px; color: var(--wb-jade); font-size: 13px; line-height: 1.4; text-align: center; }
+.wb-actions .wb-read { border-color: var(--wb-jade); background: var(--wb-jade); font-weight: 700; }
+.wb-actions .wb-read:hover { background: #a8f0c8; }
+.wb-read .pub-action { margin: 0; color: #0a1710; font-size: inherit; }
+.wb-open:hover { background: #192e24; }
+
+/* A row, and a tile: the whole surface is one button. */
+.wb-select { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 4px; background: none; }
+.wb-viewer .wb-select:focus-visible { outline-offset: -3px; }
+:is(.is-row, .is-tile) { transition: border-color .15s, background .15s; }
+:is(.is-row, .is-tile):hover { border-color: #609c7e; background: #11201b; }
+:is(.is-row, .is-tile) .wb-cover { visibility: hidden; }
+:is(.is-row, .is-tile) .editorial-cover { visibility: visible; }
+:is(.is-row, .is-tile) .cover-headline { display: none; }
+:is(.is-row, .is-tile) .wb-summary { color: #9fb2ad; }
+:is(.is-row, .is-tile) .wb-app { color: var(--wb-jade); font-size: 11px; }
+.is-row { display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: center; gap: 13px; padding: 11px 13px; }
+.is-row .wb-cover { border: 0; border-radius: 3px; overflow: hidden; }
+.is-row .editorial-cover { aspect-ratio: 1; }
+.is-row .editorial-cover::before { background-size: cover; }
+.is-row .cover-symbol { inset: 50% auto auto 50%; width: 74%; max-height: 74%; transform: translate(-50%, -50%); }
+.is-row .wb-copy { gap: 0; padding: 0; }
+.is-row .wb-title { font-size: clamp(.93rem, 1.4vw, 1.1rem); line-height: 1.22; margin-block-end: 7px; }
+.is-row .wb-summary { font-size: .85rem; line-height: 1.42; }
+.is-row .wb-app { margin-block-start: 9px; }
+.is-tile .editorial-cover { aspect-ratio: 1.95; border-block-end: 1px solid #22362c; }
+.is-tile .cover-symbol { inset: 50% auto auto 50%; width: 40%; max-height: 76%; transform: translate(-50%, -50%); }
+.is-tile .wb-copy { gap: 8px; padding: 13px 12px; }
+.is-tile .wb-title { line-height: 1.3; }
+.is-tile .wb-summary { font-size: .83rem; line-height: 1.4; }
+.is-tile .wb-app { margin-block-start: auto; padding-block-start: 5px; }
+.is-tile:has([aria-current]) { border-color: var(--wb-jade); }
+
+.wb-search { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-block-end: 18px; }
+.wb-search label { display: flex; align-items: center; gap: 9px; box-sizing: border-box; width: min(100%, 535px); min-height: 44px; padding: 0 13px; border: 1px solid #344842; border-radius: 5px; background: var(--panel); color: var(--muted); }
+.wb-search label:focus-within { outline: 2px solid var(--wb-jade); outline-offset: 2px; }
+/* 16 px, or Safari on iPhone zooms the page when the field is focused. */
+.wb-search input { flex: 1; min-width: 0; min-height: 42px; border: 0; outline: none; background: none; color: var(--text); font: 16px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.wb-search input::placeholder { color: #839892; font-size: 13px; opacity: 1; }
+.wb-search .wb-muted { white-space: nowrap; }
+.wb-empty { margin: 0; padding: 48px 16px; border: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+
+/* While the Roller turns. The strip is one layer, moved by its transform. */
+.wb-film { position: absolute; overflow: hidden; pointer-events: none; }
+.wb-strip { position: absolute; inset: 0; will-change: transform; }
+.is-ready .wb-strip .wb-stories { position: absolute; inset: 0; }
+.is-rolling > .wb-stories:not(:has(.wb-lane:not([hidden]))), .is-rolling > .wb-stories > .wb-story:not(.is-row, .is-tile) { opacity: 0; }
+
+@media (max-width: 1050px) {
+  .is-ready .wb-stories { column-gap: 14px; }
+  .is-ready .wb-stories.is-landscape { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .is-row { grid-template-columns: 57px minmax(0, 1fr); gap: 10px; padding: 11px; }
+}
+@media (max-width: 780px) {
+  .wb-stories, .is-ready .wb-stories { grid-template: none / minmax(0, 1fr); gap: 8px; }
+  .is-ready .wb-stories.is-landscape { grid-template: none / repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .is-ready .wb-story:not(.is-row, .is-tile) { grid-row: auto; }
+  .wb-cover .editorial-cover { aspect-ratio: 1200 / 630; }
+  .wb-cover .cover-headline { font-size: 5.2cqw; }
+  .wb-copy { gap: 13px; padding: 16px; }
+  .is-row { grid-template-columns: 72px minmax(0, 1fr); min-height: 96px; padding: 10px 13px; }
+  .is-row .wb-title { font-size: 1rem; margin-block-end: 4px; }
+  .is-row .wb-app { margin-block-start: 6px; }
+  .wb-lane { padding-block: 8px 6px; }
+  .wb-lane .wb-pager { flex-direction: column-reverse; gap: 7px; }
+  .wb-lane .wb-turns { justify-content: center; width: 100%; }
+  .wb-lane .wb-turns button { flex: 0 1 112px; justify-content: center; }
+  .wb-lane .wb-place { display: flex; gap: 12px; text-align: center; }
+}
+@media (max-width: 520px) {
+  /* One side margin on a phone, not two. */
+  .publication-library:has(.wb-viewer) { padding-inline: 0; }
+  .wb-segments button { gap: 5px; padding: 7px 8px; font-size: 12px; }
+  .wb-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 7px; }
+  .wb-actions a { padding: 9px 7px; font-size: 12px; }
+  .wb-actions a:only-child { grid-column: 1 / -1; }
+  .is-row { grid-template-columns: 63px minmax(0, 1fr); gap: 10px; padding: 10px; }
+  .is-tile .wb-copy { gap: 6px; padding: 10px; }
+  .is-tile .wb-title { font-size: .92rem; }
+  .is-tile .wb-summary { font-size: .8rem; }
+}
+@media (max-width: 350px) {
+  .is-ready .wb-stories.is-landscape, .wb-actions { grid-template-columns: minmax(0, 1fr); }
+  .wb-turns button { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { :is(.is-row, .is-tile) { transition: none; } }
+@media print { .wb-bar, .wb-search { display: none; } }

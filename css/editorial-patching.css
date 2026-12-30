@@ -118,7 +118,7 @@
 .board-measures { margin-top: 18px; padding-top: 14px; border-top: 1px solid #5d492e; font-size: 14px; }
 .article-reading .ec-article-body .board-measures ul { margin: 8px 0 14px; padding-inline-start: 1.3em; }
 .article-reading .ec-article-body .board-measures li { margin-bottom: 4px; }
-.article-reading .ec-article-body .board-decision .board-exit { padding: 11px 12px; border-radius: 3px; background: #221b12; color: var(--amber); }
+.article-reading .ec-article-body .board-decision .board-exit { margin-top: 14px; padding: 11px 12px; border-radius: 3px; background: #221b12; color: var(--amber); }
 
 @container (max-width: 560px) {
   .evidence-row { grid-template-columns: 64px minmax(0, 1fr); gap: 8px 10px; }

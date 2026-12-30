@@ -1,0 +1,1145 @@
+{
+ "version": 1,
+ "statement": "Online is the expression of my accumulated experience, judgement, curiosity, craftsmanship and ability to turn ideas into working outcomes.",
+ "expression": "Rooted in experience. Grown with intent.",
+ "supporting": "Shaped over time.",
+ "trunk": {
+  "title": "Edwardcher",
+  "summary": "Strategic thinking and pragmatic engineering, connected from decision to evidence.",
+  "url": "/manifesto/"
+ },
+ "roots": [
+  {
+   "title": "Experience",
+   "summary": "The career behind the work.",
+   "url": "/resume/"
+  },
+  {
+   "title": "Principles",
+   "summary": "What I stand for.",
+   "url": "/manifesto/"
+  },
+  {
+   "title": "Evidence",
+   "summary": "Talks, interviews and articles published elsewhere.",
+   "url": "/references/"
+  },
+  {
+   "title": "Judgement",
+   "summary": "What I sign, and how to check it.",
+   "url": "/signing/"
+  }
+ ],
+ "branches": [
+  {
+   "id": "identity-trust",
+   "title": "Identity & Trust",
+   "summary": "Who someone is, what proves it, and how long that proof should last."
+  },
+  {
+   "id": "security-assurance",
+   "title": "Security & Assurance",
+   "summary": "How systems fail, how damage is contained, and what evidence justifies confidence."
+  },
+  {
+   "id": "trusted-autonomy",
+   "title": "Trusted Autonomy",
+   "summary": "Letting software act for us while someone remains accountable."
+  },
+  {
+   "id": "engineering-craft",
+   "title": "Engineering & Craft",
+   "summary": "Small tools, a keyboard, and work that can be repeated."
+  },
+  {
+   "id": "strategy-decisions",
+   "title": "Strategy & Decisions",
+   "summary": "Turning technical reality into a decision someone can own."
+  },
+  {
+   "id": "human-agency",
+   "title": "Human Agency",
+   "summary": "The person on the other side of the system: what it sees, and what it should leave alone."
+  }
+ ],
+ "entries": [
+  {
+   "id": "password-is-a-vulnerability",
+   "kind": "publication",
+   "title": "The password is a vulnerability",
+   "summary": "An old vulnerability in a new threat landscape.",
+   "url": "/identity/password-is-a-vulnerability/",
+   "series": "Fidelity",
+   "branch": "identity-trust",
+   "since": "2026-11-19"
+  },
+  {
+   "id": "authentication-is-not-identity",
+   "kind": "publication",
+   "title": "Authentication Is Not Identity",
+   "summary": "Establishing trust in the person behind the credential.",
+   "url": "/identity/authentication-is-not-identity/",
+   "series": "Fidelity",
+   "branch": "identity-trust",
+   "since": "2026-12-09"
+  },
+  {
+   "id": "a-valid-certificate-is-not-enough",
+   "kind": "publication",
+   "title": "A Valid Certificate Is Not Enough",
+   "summary": "Understanding the difference between cryptographic validity, identity assurance and trust.",
+   "url": "/identity/a-valid-certificate-is-not-enough/",
+   "series": "Workbench",
+   "branch": "identity-trust",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "passkeys-post-quantum",
+   "kind": "publication",
+   "title": "Passkeys in a post-quantum world",
+   "summary": "Are we investing in an authentication technology that quantum computing could make obsolete?",
+   "url": "/identity/passkeys-post-quantum/",
+   "series": "Foresight",
+   "branch": "identity-trust",
+   "since": "2026-12-10"
+  },
+  {
+   "id": "the-case-for-smart-cards",
+   "kind": "publication",
+   "title": "The Case for Smart Cards",
+   "summary": "The work moves. The credential moves with it.",
+   "url": "/identity/the-case-for-smart-cards/",
+   "series": "Fidelity",
+   "branch": "identity-trust",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "unfolding-the-smart-card",
+   "kind": "publication",
+   "title": "Unfolding the Smart Card",
+   "summary": "Two bytes. An unfamiliar card. An investigation.",
+   "url": "/workbench/unfolding-the-smart-card/",
+   "series": "Workbench",
+   "branch": "identity-trust",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "security-key-enrollment-browser-ux",
+   "kind": "publication",
+   "title": "Making Security-Key Enrollment Less Painful in Modern Browsers",
+   "summary": "A pragmatic look at reducing friction in FIDO2 security-key and smart-card enrollment, with Safari as a reference and a hands-on WebAuthn lab.",
+   "url": "/identity/security-key-enrollment-browser-ux/",
+   "series": "Workbench",
+   "branch": "identity-trust",
+   "since": "2026-11-20"
+  },
+  {
+   "id": "security-key-first-webauthn-lab",
+   "kind": "publication",
+   "title": "Security-Key-First WebAuthn Lab",
+   "summary": "An interactive FIDO2 registration and authentication experiment for security keys and compatible smart cards, hosted entirely on GitHub Pages.",
+   "url": "/experiments/security-key-first-webauthn-lab/",
+   "series": "Workbench",
+   "branch": "identity-trust",
+   "since": "2026-11-20"
+  },
+  {
+   "id": "jwtpp-debugging-beyond-decoding",
+   "kind": "publication",
+   "title": "JWT++ Debugging. Beyond Decoding.",
+   "summary": "Why I built JWT++ Debugger: a practical JWT and OpenID Connect workbench that helps you inspect tokens, analyze claims, review configuration, and identify the next troubleshooting step.",
+   "url": "/identity/jwtpp-debugging-beyond-decoding/",
+   "series": "Workbench",
+   "branch": "identity-trust",
+   "since": "2026-11-22"
+  },
+  {
+   "id": "edwardcher-fido-mds-explorer",
+   "kind": "publication",
+   "title": "Beyond the AAGUID: Making Sense of FIDO Authenticator Assurance",
+   "summary": "From raw metadata to meaningful engineering decisions: why I built the MDS Explorer.",
+   "url": "/identity/edwardcher-fido-mds-explorer/",
+   "series": "Workbench",
+   "branch": "security-assurance",
+   "since": "2026-11-21"
+  },
+  {
+   "id": "java4shell-identity-compromise",
+   "kind": "publication",
+   "title": "Java4Shell: When a JVM Vulnerability Threatens Identity and Access",
+   "summary": "Why the 2026 OpenJDK Base64 memory-corruption vulnerability matters to authentication, workload identity and credential exposure.",
+   "url": "/identity/java4shell-identity-compromise/",
+   "series": "Field Notes",
+   "branch": "security-assurance",
+   "since": "2026-11-20"
+  },
+  {
+   "id": "java4shell-identity-exposure-lab",
+   "kind": "publication",
+   "title": "Java4Shell Lab: JVM Exposure Triage and Executive Reporting",
+   "summary": "A terminal-first Java4Shell assessment for authorized pentesters: runtime inventory, AVX-512 prerequisites, identity-risk analysis and management-ready reporting.",
+   "url": "/experiments/java4shell-identity-exposure-lab/",
+   "series": "Field Notes",
+   "branch": "security-assurance",
+   "since": "2026-11-20"
+  },
+  {
+   "id": "the-next-shell",
+   "kind": "publication",
+   "title": "The Next Shell",
+   "summary": "The race for execution. The fight for containment.",
+   "url": "/identity/the-next-shell/",
+   "series": "Security",
+   "branch": "security-assurance",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "patching-in-the-age-of-agentic-attacks",
+   "kind": "publication",
+   "title": "Patching in the age of agentic attacks",
+   "summary": "The race is not only to fix the flaw. It is to contain the consequence.",
+   "url": "/identity/patching-in-the-age-of-agentic-attacks/",
+   "series": "Security",
+   "branch": "security-assurance",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "seeing-the-invisible-signal",
+   "kind": "publication",
+   "title": "Seeing the Invisible Signal",
+   "summary": "A door can open for a badge three rooms away. I built a small building where you can watch it happen, and decide what to do.",
+   "url": "/workbench/seeing-the-invisible-signal/",
+   "series": "Workbench",
+   "branch": "security-assurance",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "what-can-a-ciso-safely-ignore",
+   "kind": "publication",
+   "title": "Signal Beyond the Noise",
+   "summary": "471 records. 15 signals. Five weaknesses that matter.",
+   "url": "/workbench/what-can-a-ciso-safely-ignore/",
+   "series": "Workbench",
+   "branch": "security-assurance",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "arsenal",
+   "kind": "publication",
+   "title": "Arsenal — A security framework for the agentic age",
+   "summary": "Security knowledge, executable campaigns and reproducible evidence — with or without AI.",
+   "url": "/workbench/arsenal/",
+   "series": "Workbench",
+   "branch": "security-assurance",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "who-authenticates-the-agent",
+   "kind": "publication",
+   "title": "Who Authenticates the Agent?",
+   "summary": "From machine identity to accountable autonomy.",
+   "url": "/identity/who-authenticates-the-agent/",
+   "series": "Foresight",
+   "branch": "trusted-autonomy",
+   "since": "2026-12-10"
+  },
+  {
+   "id": "terminal-first-philosophy",
+   "kind": "publication",
+   "title": "Terminal First: The Command Line Still Makes Us More Productive",
+   "summary": "Why the Unix philosophy still matters in a world of graphical applications, cloud platforms, and AI-assisted engineering.",
+   "url": "/blog/terminal-first-philosophy/",
+   "series": "Field Notes",
+   "branch": "engineering-craft",
+   "since": "2026-11-19"
+  },
+  {
+   "id": "terminal-first-principle",
+   "kind": "publication",
+   "title": "Terminal First: Five Principles to Follow",
+   "summary": "Productivity, acceleration, focus, automation, and canonicality: why I keep the keyboard at the center of everyday work.",
+   "url": "/blog/terminal-first-principle/",
+   "series": "Field Notes",
+   "branch": "engineering-craft",
+   "since": "2026-11-19"
+  },
+  {
+   "id": "terminal-first-workflow",
+   "kind": "publication",
+   "title": "Terminal First: Basic Workflows",
+   "summary": "A practical keyboard-centered macOS workflow connecting Unix tools, Alfred, AppleScript, native applications, and AI-assisted development.",
+   "url": "/blog/terminal-first-workflow/",
+   "series": "Field Notes",
+   "branch": "engineering-craft",
+   "since": "2026-11-19"
+  },
+  {
+   "id": "terminal-first-consistent-workflow",
+   "kind": "publication",
+   "title": "Terminal First: The Advantage of a Consistent Workflow",
+   "summary": "Why consistent Vim-style navigation, Alfred workflows and the Unix shell make everyday work on macOS more efficient.",
+   "url": "/blog/terminal-first-consistent-workflow/",
+   "series": "Field Notes",
+   "branch": "engineering-craft",
+   "since": "2026-11-20"
+  },
+  {
+   "id": "windowing-emacs-tmux-zellij",
+   "kind": "publication",
+   "title": "Windows Within Windows: Emacs, Zellij, and Why I Returned to tmux",
+   "summary": "After exploring Emacs, Zellij, and tmux, I returned to tmux for a practical reason: its relationship with iTerm2 and the rest of my Mac.",
+   "url": "/experiments/windowing-emacs-tmux-zellij/",
+   "series": "Field Notes",
+   "branch": "engineering-craft",
+   "since": "2026-11-19"
+  },
+  {
+   "id": "yazi-primary-finder",
+   "kind": "publication",
+   "title": "Yazi Became My Finder in the Terminal",
+   "summary": "Why a fast, Vim-driven visual file manager has become my preferred way to move from finding a file to acting on it.",
+   "url": "/experiments/yazi-primary-finder/",
+   "series": "Field Notes",
+   "branch": "engineering-craft",
+   "since": "2026-11-19"
+  },
+  {
+   "id": "helix-editing-api-workflow",
+   "kind": "publication",
+   "title": "Helix: Making Editing Fun Again",
+   "summary": "After years with Vim and Emacs, exploring Helix for Rust, Python, Elixir, API experiments, and AI-assisted work—without leaving the shell behind.",
+   "url": "/experiments/helix-editing-api-workflow/",
+   "series": "Field Notes",
+   "branch": "engineering-craft",
+   "since": "2026-11-19"
+  },
+  {
+   "id": "helix-hurl-rust-hid-fido-lab",
+   "kind": "publication",
+   "title": "Helix, Hurl, and Rust: A Terminal-First Approach to API Testing",
+   "summary": "Edit with Helix, test with Hurl, and automate with Rust: a reproducible identity API lab using OAuth, SCIM, and FIDO device binding.",
+   "url": "/experiments/helix-hurl-rust-hid-fido-lab/",
+   "series": "Field Notes",
+   "branch": "engineering-craft",
+   "since": "2026-11-20"
+  },
+  {
+   "id": "terminal-first-helix-hexai-ollama",
+   "kind": "publication",
+   "title": "Terminal First: Helix, Hexai and Ollama",
+   "summary": "Wiring local AI into a Rust and Elixir development environment.",
+   "url": "/experiments/terminal-first-helix-hexai-ollama/",
+   "series": "Field Notes",
+   "branch": "engineering-craft",
+   "since": "2026-12-10"
+  },
+  {
+   "id": "arsenal-cli",
+   "kind": "publication",
+   "title": "Arsenal CLI",
+   "summary": "Find a check, run it against an authorised target and reproduce the evidence.",
+   "url": "/toolbox/arsenal-cli/",
+   "series": "Workbench",
+   "branch": "engineering-craft",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "keyunfold-cli",
+   "kind": "publication",
+   "title": "KeyUnfold CLI",
+   "summary": "Investigate a simulated credential from the terminal, judge it against a need and reproduce the evidence.",
+   "url": "/toolbox/keyunfold-cli/",
+   "series": "Workbench",
+   "branch": "engineering-craft",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "identity-globe",
+   "kind": "publication",
+   "title": "Identity Globe: From Threat Signals to Business Priorities",
+   "summary": "Explore the Identity Exposure Observatory: a live-source experiment in identity intelligence, evidence quality, and risk-based prioritization.",
+   "url": "/identity/identity-globe/",
+   "series": "Workbench",
+   "branch": "strategy-decisions",
+   "since": "2026-11-19"
+  },
+  {
+   "id": "the-cost-of-doing-nothing",
+   "kind": "publication",
+   "title": "The Cost of Doing Nothing",
+   "summary": "The economics of inaction and the discipline of architectural resilience.",
+   "url": "/identity/the-cost-of-doing-nothing/",
+   "series": "Strategy",
+   "branch": "strategy-decisions",
+   "since": "2026-12-14"
+  },
+  {
+   "id": "online-fingerprinting",
+   "kind": "publication",
+   "title": "How much can a website learn about you without you ever signing in?",
+   "summary": "Explore browser fingerprinting, device signals, network context and the limits of identity attribution.",
+   "url": "/identity/online-fingerprinting/",
+   "series": "Workbench",
+   "branch": "human-agency",
+   "since": "2026-11-25"
+  },
+  {
+   "id": "even-your-mouse-has-a-personality",
+   "kind": "publication",
+   "title": "Even Your Mouse Has a Personality",
+   "summary": "What our everyday interactions reveal about us, and where behavioural evidence fits into digital trust.",
+   "url": "/identity/even-your-mouse-has-a-personality/",
+   "series": "Workbench",
+   "branch": "human-agency",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "mechanical-time",
+   "kind": "publication",
+   "title": "Learning to Appreciate Mechanical Time",
+   "summary": "A personal reflection on watchmaking, thoughtful design, and what a long career in technology has taught me to appreciate.",
+   "url": "/beyond/mechanical-time/",
+   "branch": "human-agency",
+   "since": "2026-11-20"
+  },
+  {
+   "id": "mds-explorer",
+   "kind": "capability",
+   "title": "MDS Explorer",
+   "summary": "Discover and compare FIDO authenticators.",
+   "url": "/fido-mds-explorer/",
+   "status": "released",
+   "branch": "security-assurance",
+   "since": "2026-11-21"
+  },
+  {
+   "id": "jwt-debugger",
+   "kind": "capability",
+   "title": "JWT++ Debugger",
+   "summary": "Inspect tokens, claims and OpenID Connect evidence.",
+   "url": "/toolbox/jwt-workbench/",
+   "status": "released",
+   "branch": "identity-trust",
+   "since": "2026-11-22"
+  },
+  {
+   "id": "certificate-inspector",
+   "kind": "capability",
+   "title": "Certificate Trust Inspector",
+   "summary": "Trace a certificate chain and see where trust ends.",
+   "url": "/toolbox/certificate-inspector/",
+   "status": "released",
+   "branch": "identity-trust",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "security-key-test",
+   "kind": "capability",
+   "title": "Security Key Test",
+   "summary": "Register and use a security key, and watch the ceremony.",
+   "url": "/toolbox/security-key-test/",
+   "status": "released",
+   "branch": "identity-trust",
+   "since": "2026-11-22"
+  },
+  {
+   "id": "keyunfold-reader",
+   "kind": "capability",
+   "title": "KeyUnfold Reader",
+   "summary": "Investigate a simulated credential and decide what it is good for.",
+   "url": "/workbench/keyunfold/",
+   "status": "released",
+   "branch": "identity-trust",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "the-invisible-signal",
+   "kind": "capability",
+   "title": "The Invisible Signal",
+   "summary": "Watch how far a radio signal reaches, and decide what to specify.",
+   "url": "/workbench/invisible-signal/",
+   "status": "released",
+   "branch": "security-assurance",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "ai-attack-radar",
+   "kind": "capability",
+   "title": "AI Attack Radar",
+   "summary": "See which AI attacks matter, and whether they reach you.",
+   "url": "/workbench/ai-attack-radar/",
+   "status": "released",
+   "branch": "security-assurance",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "openssl-companion",
+   "kind": "capability",
+   "title": "OpenSSL Companion",
+   "summary": "Practical commands and recipes for certificates.",
+   "url": "/toolbox/openssl-companion/",
+   "status": "released",
+   "branch": "engineering-craft",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "browser-footprint",
+   "kind": "capability",
+   "title": "Browser Footprint",
+   "summary": "See what a website can learn before you sign in.",
+   "url": "/toolbox/browser-footprint/",
+   "status": "released",
+   "branch": "human-agency",
+   "since": "2026-11-25"
+  },
+  {
+   "id": "behavioral-stroke",
+   "kind": "capability",
+   "title": "Behavioral Stroke",
+   "summary": "Compare how you type with how someone else does.",
+   "url": "/labs/behavioral-stroke/",
+   "status": "released",
+   "branch": "human-agency",
+   "since": "2026-12-02"
+  },
+  {
+   "id": "identity-exposure-observatory",
+   "kind": "capability",
+   "title": "Identity Exposure Observatory",
+   "summary": "Turn live threat signals into priorities. A proof of concept.",
+   "url": "/labs/identity-globe/",
+   "status": "released",
+   "branch": "strategy-decisions",
+   "since": "2026-11-19"
+  },
+  {
+   "id": "briefcase",
+   "kind": "capability",
+   "title": "Briefcase",
+   "summary": "Five executive views of one identity decision.",
+   "url": "/briefcase/",
+   "status": "preview",
+   "branch": "strategy-decisions",
+   "since": "2026-11-26"
+  },
+  {
+   "id": "boardroom",
+   "kind": "capability",
+   "title": "The Boardroom",
+   "summary": "Map technology capabilities around an organisation.",
+   "url": "/boardroom/",
+   "status": "preview",
+   "branch": "strategy-decisions",
+   "since": "2026-11-28"
+  }
+ ],
+ "links": [
+  [
+   "a-valid-certificate-is-not-enough",
+   "authentication-is-not-identity"
+  ],
+  [
+   "a-valid-certificate-is-not-enough",
+   "edwardcher-fido-mds-explorer"
+  ],
+  [
+   "a-valid-certificate-is-not-enough",
+   "the-invisible-signal"
+  ],
+  [
+   "a-valid-certificate-is-not-enough",
+   "the-next-shell"
+  ],
+  [
+   "ai-attack-radar",
+   "arsenal"
+  ],
+  [
+   "ai-attack-radar",
+   "what-can-a-ciso-safely-ignore"
+  ],
+  [
+   "arsenal",
+   "arsenal-cli"
+  ],
+  [
+   "arsenal",
+   "edwardcher-fido-mds-explorer"
+  ],
+  [
+   "authentication-is-not-identity",
+   "behavioral-stroke"
+  ],
+  [
+   "authentication-is-not-identity",
+   "passkeys-post-quantum"
+  ],
+  [
+   "authentication-is-not-identity",
+   "password-is-a-vulnerability"
+  ],
+  [
+   "authentication-is-not-identity",
+   "the-cost-of-doing-nothing"
+  ],
+  [
+   "authentication-is-not-identity",
+   "who-authenticates-the-agent"
+  ],
+  [
+   "behavioral-stroke",
+   "even-your-mouse-has-a-personality"
+  ],
+  [
+   "briefcase",
+   "the-cost-of-doing-nothing"
+  ],
+  [
+   "browser-footprint",
+   "even-your-mouse-has-a-personality"
+  ],
+  [
+   "browser-footprint",
+   "online-fingerprinting"
+  ],
+  [
+   "edwardcher-fido-mds-explorer",
+   "mds-explorer"
+  ],
+  [
+   "edwardcher-fido-mds-explorer",
+   "security-key-enrollment-browser-ux"
+  ],
+  [
+   "even-your-mouse-has-a-personality",
+   "online-fingerprinting"
+  ],
+  [
+   "helix-editing-api-workflow",
+   "helix-hurl-rust-hid-fido-lab"
+  ],
+  [
+   "helix-editing-api-workflow",
+   "terminal-first-helix-hexai-ollama"
+  ],
+  [
+   "helix-editing-api-workflow",
+   "yazi-primary-finder"
+  ],
+  [
+   "helix-hurl-rust-hid-fido-lab",
+   "terminal-first-helix-hexai-ollama"
+  ],
+  [
+   "identity-exposure-observatory",
+   "identity-globe"
+  ],
+  [
+   "identity-exposure-observatory",
+   "patching-in-the-age-of-agentic-attacks"
+  ],
+  [
+   "java4shell-identity-compromise",
+   "java4shell-identity-exposure-lab"
+  ],
+  [
+   "java4shell-identity-compromise",
+   "the-next-shell"
+  ],
+  [
+   "java4shell-identity-exposure-lab",
+   "the-next-shell"
+  ],
+  [
+   "keyunfold-cli",
+   "keyunfold-reader"
+  ],
+  [
+   "keyunfold-cli",
+   "security-key-enrollment-browser-ux"
+  ],
+  [
+   "keyunfold-reader",
+   "unfolding-the-smart-card"
+  ],
+  [
+   "mds-explorer",
+   "passkeys-post-quantum"
+  ],
+  [
+   "passkeys-post-quantum",
+   "password-is-a-vulnerability"
+  ],
+  [
+   "passkeys-post-quantum",
+   "the-cost-of-doing-nothing"
+  ],
+  [
+   "passkeys-post-quantum",
+   "who-authenticates-the-agent"
+  ],
+  [
+   "password-is-a-vulnerability",
+   "the-cost-of-doing-nothing"
+  ],
+  [
+   "password-is-a-vulnerability",
+   "who-authenticates-the-agent"
+  ],
+  [
+   "patching-in-the-age-of-agentic-attacks",
+   "the-cost-of-doing-nothing"
+  ],
+  [
+   "patching-in-the-age-of-agentic-attacks",
+   "the-next-shell"
+  ],
+  [
+   "patching-in-the-age-of-agentic-attacks",
+   "what-can-a-ciso-safely-ignore"
+  ],
+  [
+   "patching-in-the-age-of-agentic-attacks",
+   "who-authenticates-the-agent"
+  ],
+  [
+   "security-key-enrollment-browser-ux",
+   "security-key-first-webauthn-lab"
+  ],
+  [
+   "security-key-first-webauthn-lab",
+   "security-key-test"
+  ],
+  [
+   "seeing-the-invisible-signal",
+   "the-case-for-smart-cards"
+  ],
+  [
+   "seeing-the-invisible-signal",
+   "the-invisible-signal"
+  ],
+  [
+   "seeing-the-invisible-signal",
+   "unfolding-the-smart-card"
+  ],
+  [
+   "terminal-first-consistent-workflow",
+   "terminal-first-principle"
+  ],
+  [
+   "terminal-first-philosophy",
+   "terminal-first-principle"
+  ],
+  [
+   "terminal-first-philosophy",
+   "terminal-first-workflow"
+  ],
+  [
+   "terminal-first-principle",
+   "yazi-primary-finder"
+  ],
+  [
+   "the-case-for-smart-cards",
+   "unfolding-the-smart-card"
+  ],
+  [
+   "the-cost-of-doing-nothing",
+   "who-authenticates-the-agent"
+  ],
+  [
+   "what-can-a-ciso-safely-ignore",
+   "who-authenticates-the-agent"
+  ]
+ ],
+ "storylines": [
+  {
+   "id": "from-passwords-to-agents",
+   "title": "From passwords to agents",
+   "summary": "Remove the shared secret, and a harder question appears: who is really acting?",
+   "steps": [
+    {
+     "id": "password-is-a-vulnerability",
+     "why": "A secret that can be shared can be stolen."
+    },
+    {
+     "id": "authentication-is-not-identity",
+     "why": "A stronger credential still has to belong to the right person."
+    },
+    {
+     "id": "a-valid-certificate-is-not-enough",
+     "why": "Valid cryptography does not decide whom to trust."
+    },
+    {
+     "id": "edwardcher-fido-mds-explorer",
+     "why": "Assurance depends on knowing which authenticator was used."
+    },
+    {
+     "id": "mds-explorer",
+     "why": "Look up the evidence yourself."
+    },
+    {
+     "id": "passkeys-post-quantum",
+     "why": "Every credential must one day be retired."
+    },
+    {
+     "id": "who-authenticates-the-agent",
+     "why": "Now the one signing in may not be a person."
+    }
+   ]
+  },
+  {
+   "id": "the-credential-in-your-hand",
+   "title": "The credential in your hand",
+   "summary": "Pick up a card or a key, and find out what it can prove.",
+   "steps": [
+    {
+     "id": "the-case-for-smart-cards",
+     "why": "Why a credential you can carry still matters."
+    },
+    {
+     "id": "unfolding-the-smart-card",
+     "why": "Two bytes begin an investigation."
+    },
+    {
+     "id": "keyunfold-reader",
+     "why": "Run the same investigation in the browser."
+    },
+    {
+     "id": "keyunfold-cli",
+     "why": "Repeat it from the terminal and keep the evidence."
+    },
+    {
+     "id": "security-key-enrollment-browser-ux",
+     "why": "Good hardware still fails at a bad enrolment."
+    },
+    {
+     "id": "security-key-first-webauthn-lab",
+     "why": "See the registration ceremony step by step."
+    },
+    {
+     "id": "security-key-test",
+     "why": "Try it with your own key."
+    }
+   ]
+  },
+  {
+   "id": "contain-then-prove",
+   "title": "Contain, then prove",
+   "summary": "A vulnerability is public. What you do before the patch matters most.",
+   "steps": [
+    {
+     "id": "java4shell-identity-compromise",
+     "why": "One flaw in a runtime reaches identity and access."
+    },
+    {
+     "id": "java4shell-identity-exposure-lab",
+     "why": "Find out whether you are exposed."
+    },
+    {
+     "id": "the-next-shell",
+     "why": "Assume execution, and design for containment."
+    },
+    {
+     "id": "patching-in-the-age-of-agentic-attacks",
+     "why": "Decide what is safe to do while the fix is being tested."
+    },
+    {
+     "id": "what-can-a-ciso-safely-ignore",
+     "why": "Decide which attacks deserve that effort."
+    },
+    {
+     "id": "ai-attack-radar",
+     "why": "Check which of them could reach you."
+    },
+    {
+     "id": "arsenal",
+     "why": "Turn the lesson into a check that can be repeated."
+    },
+    {
+     "id": "arsenal-cli",
+     "why": "Run that check and reproduce the evidence."
+    }
+   ]
+  },
+  {
+   "id": "how-far-authority-reaches",
+   "title": "How far authority reaches",
+   "summary": "A badge, a process and an agent can each act further away than anyone intended.",
+   "steps": [
+    {
+     "id": "seeing-the-invisible-signal",
+     "why": "A genuine badge opens a door three rooms away."
+    },
+    {
+     "id": "the-invisible-signal",
+     "why": "Walk the building and set the limit yourself."
+    },
+    {
+     "id": "a-valid-certificate-is-not-enough",
+     "why": "Correct cryptography, and still the wrong decision."
+    },
+    {
+     "id": "the-next-shell",
+     "why": "A process carries authority too. Give it a boundary."
+    },
+    {
+     "id": "patching-in-the-age-of-agentic-attacks",
+     "why": "Reduce that reach while the fix is being tested."
+    },
+    {
+     "id": "who-authenticates-the-agent",
+     "why": "Software now acts for people. The limit must travel with it."
+    }
+   ]
+  },
+  {
+   "id": "what-a-machine-can-know",
+   "title": "What a machine can know about you",
+   "summary": "Signals can inform a decision. They cannot say who you are.",
+   "steps": [
+    {
+     "id": "online-fingerprinting",
+     "why": "A website learns something before you sign in."
+    },
+    {
+     "id": "browser-footprint",
+     "why": "See your own signals."
+    },
+    {
+     "id": "even-your-mouse-has-a-personality",
+     "why": "Behaviour is evidence, not identity."
+    },
+    {
+     "id": "behavioral-stroke",
+     "why": "Ask someone else to imitate you."
+    },
+    {
+     "id": "authentication-is-not-identity",
+     "why": "What it takes to establish a person."
+    }
+   ]
+  },
+  {
+   "id": "from-signal-to-decision",
+   "title": "From signal to decision",
+   "summary": "Evidence only helps when someone can act on it and own the result.",
+   "steps": [
+    {
+     "id": "identity-globe",
+     "why": "Thousands of signals, and only a few matter to you."
+    },
+    {
+     "id": "identity-exposure-observatory",
+     "why": "Rank them by risk."
+    },
+    {
+     "id": "patching-in-the-age-of-agentic-attacks",
+     "why": "Some decisions cannot wait for certainty."
+    },
+    {
+     "id": "the-cost-of-doing-nothing",
+     "why": "Waiting is a decision too, and it has a price."
+    },
+    {
+     "id": "briefcase",
+     "why": "Put the case in front of five executives."
+    }
+   ]
+  },
+  {
+   "id": "the-craft-of-the-terminal",
+   "title": "The craft of the terminal",
+   "summary": "Small habits and small tools, until identity work itself becomes repeatable.",
+   "steps": [
+    {
+     "id": "terminal-first-philosophy",
+     "why": "Why the command line still earns its place."
+    },
+    {
+     "id": "terminal-first-principle",
+     "why": "Five principles to work by."
+    },
+    {
+     "id": "yazi-primary-finder",
+     "why": "From finding a file to acting on it."
+    },
+    {
+     "id": "helix-editing-api-workflow",
+     "why": "An editor that stays out of the way."
+    },
+    {
+     "id": "helix-hurl-rust-hid-fido-lab",
+     "why": "The same habits, applied to an identity API."
+    },
+    {
+     "id": "terminal-first-helix-hexai-ollama",
+     "why": "Local AI joins the toolset."
+    }
+   ]
+  }
+ ],
+ "directions": [
+  {
+   "id": "briefcase-preview",
+   "stage": "cultivating",
+   "branch": "strategy-decisions",
+   "title": "Briefcase",
+   "summary": "Usable today as a development preview, and still being refined.",
+   "disclosed": "/briefcase/"
+  },
+  {
+   "id": "boardroom-preview",
+   "stage": "cultivating",
+   "branch": "strategy-decisions",
+   "title": "The Boardroom",
+   "summary": "The company directory is open. Research stays offline until its rights are reviewed.",
+   "disclosed": "/boardroom/"
+  },
+  {
+   "id": "systems-authentication",
+   "stage": "emerging",
+   "branch": "identity-trust",
+   "title": "Authentication",
+   "summary": "A service that establishes trust. In development at Systems.",
+   "disclosed": "/systems/"
+  },
+  {
+   "id": "systems-passkey-assurance",
+   "stage": "emerging",
+   "branch": "security-assurance",
+   "title": "Passkey Assurance",
+   "summary": "Keeping confidence in a passkey after it is issued. In development at Systems.",
+   "disclosed": "/systems/"
+  },
+  {
+   "id": "systems-risk-intelligence",
+   "stage": "emerging",
+   "branch": "human-agency",
+   "title": "Risk Intelligence",
+   "summary": "Weighing signals without mistaking them for a person. In development at Systems.",
+   "disclosed": "/systems/"
+  },
+  {
+   "id": "question-retiring-trust",
+   "stage": "horizon",
+   "branch": "identity-trust",
+   "title": "How do we stop trusting an old credential without losing what made the new one worthwhile?",
+   "disclosed": "/identity/passkeys-post-quantum/"
+  },
+  {
+   "id": "question-before-the-patch",
+   "stage": "horizon",
+   "branch": "security-assurance",
+   "title": "What can a business safely do before the patch is ready?",
+   "disclosed": "/identity/patching-in-the-age-of-agentic-attacks/"
+  },
+  {
+   "id": "question-agent-authority",
+   "stage": "horizon",
+   "branch": "trusted-autonomy",
+   "title": "How much authority should an intelligent machine hold, and where must it stop?",
+   "disclosed": "/identity/who-authenticates-the-agent/"
+  },
+  {
+   "id": "question-shared-manual",
+   "stage": "horizon",
+   "branch": "engineering-craft",
+   "title": "Can a person and an agent learn a tool from the same evidence?",
+   "disclosed": "/toolbox/arsenal-cli/"
+  },
+  {
+   "id": "question-sound-waiting",
+   "stage": "horizon",
+   "branch": "strategy-decisions",
+   "title": "What must stay true for waiting to be a sound decision?",
+   "disclosed": "/identity/the-cost-of-doing-nothing/"
+  },
+  {
+   "id": "question-inference",
+   "stage": "horizon",
+   "branch": "human-agency",
+   "title": "How much may a system infer about a person before it should ask?",
+   "disclosed": "/identity/even-your-mouse-has-a-personality/"
+  }
+ ],
+ "snapshots": [
+  {
+   "id": "2026-11-19",
+   "title": "First release",
+   "note": "The roots are much older than the site.",
+   "present": false,
+   "shape": {
+    "identity-trust": 0.12,
+    "security-assurance": 0,
+    "trusted-autonomy": 0,
+    "engineering-craft": 0.493,
+    "strategy-decisions": 0.28,
+    "human-agency": 0
+   }
+  },
+  {
+   "id": "2026-11-26",
+   "title": "First tools and the manifesto",
+   "note": "",
+   "present": false,
+   "shape": {
+    "identity-trust": 0.53,
+    "security-assurance": 0.461,
+    "trusted-autonomy": 0,
+    "engineering-craft": 0.566,
+    "strategy-decisions": 0.309,
+    "human-agency": 0.347
+   }
+  },
+  {
+   "id": "2026-12-05",
+   "title": "The Toolbox fills out",
+   "note": "",
+   "present": false,
+   "shape": {
+    "identity-trust": 0.622,
+    "security-assurance": 0.461,
+    "trusted-autonomy": 0,
+    "engineering-craft": 0.666,
+    "strategy-decisions": 0.33,
+    "human-agency": 0.511
+   }
+  },
+  {
+   "id": "2026-12-14",
+   "title": "Longer arguments",
+   "note": "",
+   "present": false,
+   "shape": {
+    "identity-trust": 0.726,
+    "security-assurance": 0.461,
+    "trusted-autonomy": 0.137,
+    "engineering-craft": 0.692,
+    "strategy-decisions": 0.456,
+    "human-agency": 0.511
+   }
+  },
+  {
+   "id": "2026-12-29",
+   "title": "Today",
+   "note": "",
+   "present": true,
+   "shape": {
+    "identity-trust": 0.805,
+    "security-assurance": 0.773,
+    "trusted-autonomy": 0.137,
+    "engineering-craft": 0.73,
+    "strategy-decisions": 0.456,
+    "human-agency": 0.511
+   }
+  }
+ ],
+ "intended": {
+  "identity-trust": 0.964,
+  "security-assurance": 0.959,
+  "trusted-autonomy": 0.571,
+  "engineering-craft": 0.866,
+  "strategy-decisions": 0.945,
+  "human-agency": 0.911
+ }
+}

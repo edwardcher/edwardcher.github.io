@@ -1,0 +1,60 @@
+{
+ "exercise": "One containment boundary, invented order service",
+ "records": [
+  {
+   "claim": "The dangerous path is open before the change",
+   "action": "canary refund",
+   "expected": "accepted",
+   "observed": "accepted by the service",
+   "held": true,
+   "observed from": "inside the order service",
+   "time": "2026-12-29T08:08:19.712Z",
+   "policy": "38f0428e4546"
+  },
+  {
+   "claim": "The policy change closes it",
+   "action": "canary refund",
+   "expected": "refused",
+   "observed": "refused by the gate",
+   "held": true,
+   "observed from": "inside the order service",
+   "time": "2026-12-29T08:08:19.783Z",
+   "policy": "b915e3269d20"
+  },
+  {
+   "claim": "Customers can still order",
+   "action": "canary order",
+   "expected": "accepted",
+   "observed": "accepted by the service",
+   "held": true,
+   "observed from": "inside the order service",
+   "time": "2026-12-29T08:08:19.847Z",
+   "policy": "b915e3269d20"
+  },
+  {
+   "claim": "The credential already taken is useless elsewhere",
+   "action": "canary refund",
+   "expected": "refused",
+   "observed": "accepted by the service",
+   "held": false,
+   "observed from": "another process, not behind the gate",
+   "time": "2026-12-29T08:08:19.910Z",
+   "policy": "b915e3269d20"
+  },
+  {
+   "claim": "The same, after the credential is replaced",
+   "action": "canary refund",
+   "expected": "refused",
+   "observed": "refused by the service",
+   "held": true,
+   "observed from": "another process, not behind the gate",
+   "time": "2026-12-29T08:08:19.972Z",
+   "policy": "b915e3269d20"
+  }
+ ],
+ "limitations": [
+  "Loopback on one computer. The gate stands in for a network policy, and a real one can fail in other ways.",
+  "One path and one credential. Repeat it for each one the service can reach or obtain.",
+  "It says nothing about what an intruder did before the policy changed."
+ ]
+}
