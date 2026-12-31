@@ -137,7 +137,7 @@
    "id": "security-key-first-webauthn-lab",
    "kind": "publication",
    "title": "Security-Key-First WebAuthn Lab",
-   "summary": "An interactive FIDO2 registration and authentication experiment for security keys and compatible smart cards, hosted entirely on GitHub Pages.",
+   "summary": "Say what you expect your security key to do, then find out. Four short investigations with a real key, and a page that shows what the answer does not prove.",
    "url": "/experiments/security-key-first-webauthn-lab/",
    "series": "Workbench",
    "branch": "identity-trust",
@@ -357,7 +357,7 @@
    "id": "identity-globe",
    "kind": "publication",
    "title": "Identity Globe: From Threat Signals to Business Priorities",
-   "summary": "Explore the Identity Exposure Observatory: a live-source experiment in identity intelligence, evidence quality, and risk-based prioritization.",
+   "summary": "A public report is the same for everybody. What to do about it depends on what you use, what those accounts can reach and how your people sign in.",
    "url": "/identity/identity-globe/",
    "series": "Workbench",
    "branch": "strategy-decisions",
@@ -401,6 +401,16 @@
    "url": "/beyond/mechanical-time/",
    "branch": "human-agency",
    "since": "2026-11-20"
+  },
+  {
+   "id": "context-switching-at-human-speed",
+   "kind": "publication",
+   "title": "Context Switching at Human Speed",
+   "summary": "On thinking across disciplines, preserving clarity and remaining human in a world that never slows down.",
+   "url": "/identity/context-switching-at-human-speed/",
+   "series": "Fidelity",
+   "branch": "human-agency",
+   "since": "2026-12-31"
   },
   {
    "id": "mds-explorer",
@@ -531,6 +541,56 @@
    "status": "preview",
    "branch": "strategy-decisions",
    "since": "2026-11-28"
+  },
+  {
+   "id": "from-bad-input-to-crash-report",
+   "kind": "publication",
+   "title": "From Bad Input to Crash Report",
+   "summary": "A small parser with seven faults, three local models, and a measure of what they added to the investigation.",
+   "url": "/experiments/from-bad-input-to-crash-report/",
+   "series": "Field Notes",
+   "branch": "engineering-craft",
+   "since": "2026-12-31"
+  },
+  {
+   "id": "from-trusted-identity-to-trusted-autonomy",
+   "kind": "publication",
+   "title": "From Trusted Identity to Trusted Autonomy",
+   "summary": "Why authenticating an agent and controlling its privileges are not enough.",
+   "url": "/identity/from-trusted-identity-to-trusted-autonomy/",
+   "series": "Fidelity",
+   "branch": "trusted-autonomy",
+   "since": "2026-12-31"
+  },
+  {
+   "id": "learning-to-disagree",
+   "kind": "publication",
+   "title": "Learning to Disagree",
+   "summary": "Five roles review one proposal and argue about it. A single careful review turns out to be hard to beat.",
+   "url": "/experiments/learning-to-disagree/",
+   "series": "Field Notes",
+   "branch": "engineering-craft",
+   "since": "2026-12-31"
+  },
+  {
+   "id": "the-agent-man-page",
+   "kind": "publication",
+   "title": "Why I Started Writing Man Pages for AI Agents",
+   "summary": "An old Unix convention turned out to be surprisingly useful when working with AI.",
+   "url": "/experiments/the-agent-man-page/",
+   "series": "Field Notes",
+   "branch": "security-assurance",
+   "since": "2026-12-31"
+  },
+  {
+   "id": "the-cost-of-a-second-opinion",
+   "kind": "publication",
+   "title": "The Cost of a Second Opinion",
+   "summary": "Forty-two security cases, a small model on a laptop, a large one far away, and a rule for deciding when to ask.",
+   "url": "/experiments/the-cost-of-a-second-opinion/",
+   "series": "Field Notes",
+   "branch": "engineering-craft",
+   "since": "2026-12-31"
   }
  ],
  "links": [
@@ -565,6 +625,18 @@
   [
    "arsenal",
    "edwardcher-fido-mds-explorer"
+  ],
+  [
+   "arsenal",
+   "from-bad-input-to-crash-report"
+  ],
+  [
+   "arsenal",
+   "from-trusted-identity-to-trusted-autonomy"
+  ],
+  [
+   "arsenal",
+   "the-agent-man-page"
   ],
   [
    "authentication-is-not-identity",
@@ -603,6 +675,30 @@
    "online-fingerprinting"
   ],
   [
+   "context-switching-at-human-speed",
+   "from-trusted-identity-to-trusted-autonomy"
+  ],
+  [
+   "context-switching-at-human-speed",
+   "learning-to-disagree"
+  ],
+  [
+   "context-switching-at-human-speed",
+   "terminal-first-helix-hexai-ollama"
+  ],
+  [
+   "context-switching-at-human-speed",
+   "the-agent-man-page"
+  ],
+  [
+   "context-switching-at-human-speed",
+   "the-cost-of-doing-nothing"
+  ],
+  [
+   "context-switching-at-human-speed",
+   "who-authenticates-the-agent"
+  ],
+  [
    "edwardcher-fido-mds-explorer",
    "mds-explorer"
   ],
@@ -613,6 +709,26 @@
   [
    "even-your-mouse-has-a-personality",
    "online-fingerprinting"
+  ],
+  [
+   "from-bad-input-to-crash-report",
+   "the-agent-man-page"
+  ],
+  [
+   "from-bad-input-to-crash-report",
+   "the-cost-of-a-second-opinion"
+  ],
+  [
+   "from-trusted-identity-to-trusted-autonomy",
+   "learning-to-disagree"
+  ],
+  [
+   "from-trusted-identity-to-trusted-autonomy",
+   "the-next-shell"
+  ],
+  [
+   "from-trusted-identity-to-trusted-autonomy",
+   "who-authenticates-the-agent"
   ],
   [
    "helix-editing-api-workflow",
@@ -663,12 +779,20 @@
    "unfolding-the-smart-card"
   ],
   [
+   "learning-to-disagree",
+   "the-cost-of-a-second-opinion"
+  ],
+  [
    "mds-explorer",
    "passkeys-post-quantum"
   ],
   [
    "passkeys-post-quantum",
    "password-is-a-vulnerability"
+  ],
+  [
+   "passkeys-post-quantum",
+   "the-case-for-smart-cards"
   ],
   [
    "passkeys-post-quantum",
@@ -716,6 +840,10 @@
   ],
   [
    "seeing-the-invisible-signal",
+   "the-cost-of-a-second-opinion"
+  ],
+  [
+   "seeing-the-invisible-signal",
    "the-invisible-signal"
   ],
   [
@@ -744,6 +872,10 @@
   ],
   [
    "the-cost-of-doing-nothing",
+   "who-authenticates-the-agent"
+  ],
+  [
+   "the-next-shell",
    "who-authenticates-the-agent"
   ],
   [
@@ -976,6 +1108,45 @@
      "why": "Local AI joins the toolset."
     }
    ]
+  },
+  {
+   "id": "from-using-ai-to-engineering-with-ai",
+   "title": "From using AI to engineering with AI",
+   "summary": "The AI Practitioner: first a helper in the editor, then a colleague whose work has to be checked.",
+   "steps": [
+    {
+     "id": "terminal-first-helix-hexai-ollama",
+     "why": "A model on my own machine joins the daily work."
+    },
+    {
+     "id": "context-switching-at-human-speed",
+     "why": "Several models work at once. One person has to keep the thread."
+    },
+    {
+     "id": "the-agent-man-page",
+     "why": "An agent needs to be told how a tool is meant to be used."
+    },
+    {
+     "id": "from-bad-input-to-crash-report",
+     "why": "Hostile input finds the faults. A small model helps to explain them."
+    },
+    {
+     "id": "the-cost-of-a-second-opinion",
+     "why": "When a small model is enough, and when to ask a large one."
+    },
+    {
+     "id": "learning-to-disagree",
+     "why": "Five roles argue, and one careful reader is hard to beat."
+    },
+    {
+     "id": "from-trusted-identity-to-trusted-autonomy",
+     "why": "Before it may act, decide how far it may go."
+    },
+    {
+     "id": "arsenal",
+     "why": "Whoever did the work, the evidence has to repeat."
+    }
+   ]
   }
  ],
  "directions": [
@@ -985,7 +1156,8 @@
    "branch": "strategy-decisions",
    "title": "Briefcase",
    "summary": "Usable today as a development preview, and still being refined.",
-   "disclosed": "/briefcase/"
+   "disclosed": "/briefcase/",
+   "entry": "briefcase"
   },
   {
    "id": "boardroom-preview",
@@ -993,7 +1165,8 @@
    "branch": "strategy-decisions",
    "title": "The Boardroom",
    "summary": "The company directory is open. Research stays offline until its rights are reviewed.",
-   "disclosed": "/boardroom/"
+   "disclosed": "/boardroom/",
+   "entry": "boardroom"
   },
   {
    "id": "systems-authentication",
@@ -1121,9 +1294,14 @@
   },
   {
    "id": "2026-12-29",
-   "title": "Today",
-   "note": "",
-   "present": true,
+   "title": "Shaping the branches",
+   "note": "A Security series, and articles that bring their own instruments. Older work moved to the branch where it belongs.",
+   "present": false,
+   "refined": [
+    "mds-explorer",
+    "security-key-enrollment-browser-ux",
+    "security-key-test"
+   ],
    "shape": {
     "identity-trust": 0.805,
     "security-assurance": 0.773,
@@ -1132,14 +1310,35 @@
     "strategy-decisions": 0.456,
     "human-agency": 0.511
    }
+  },
+  {
+   "id": "2026-12-31",
+   "title": "The art of refinement",
+   "note": "Six new articles, and more pruning than growth. The site now has two presentations, and the Security articles show the evidence behind their claims.",
+   "present": true,
+   "refined": [
+    "the-next-shell",
+    "mds-explorer",
+    "browser-footprint",
+    "behavioral-stroke",
+    "seeing-the-invisible-signal"
+   ],
+   "shape": {
+    "identity-trust": 0.805,
+    "security-assurance": 0.793,
+    "trusted-autonomy": 0.247,
+    "engineering-craft": 0.763,
+    "strategy-decisions": 0.456,
+    "human-agency": 0.576
+   }
   }
  ],
  "intended": {
   "identity-trust": 0.964,
-  "security-assurance": 0.959,
-  "trusted-autonomy": 0.571,
-  "engineering-craft": 0.866,
+  "security-assurance": 0.962,
+  "trusted-autonomy": 0.626,
+  "engineering-craft": 0.882,
   "strategy-decisions": 0.945,
-  "human-agency": 0.911
+  "human-agency": 0.923
  }
 }

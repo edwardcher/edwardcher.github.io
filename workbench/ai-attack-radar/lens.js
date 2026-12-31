@@ -14,16 +14,16 @@ const scatter = (i) => {
   return x - Math.floor(x);
 };
 
-/** rows is records.json. Each becomes { id, date, name, source, kind, signal }, oldest first. */
+/** rows is records.json. Each becomes { id, date, name, source, kind, signal }, oldest first. A computed snapshot adds why, url and state. */
 export function readRecords(rows, sources) {
-  return rows.map(([id, date, name, source, kind, signal]) => ({ id, date, name, source: sources[source].name, atlas: source === 1, kind, signal }));
+  return rows.map(([id, date, name, source, kind, signal, why, url, state]) => ({ id, date, name, source: sources[source].name, atlas: !why && source === 1, kind, signal, why, url, state }));
 }
 
 export function createLens(records, signals) {
   const order = [...signals].sort((a, b) => a.age - b.age).map((s) => s.id),
     n = records.length;
   /** The height of a signal's line. Heights run from 0, at the top, to 1. */
-  const row = (id) => 0.07 + (order.indexOf(id) / (order.length - 1)) * 0.5;
+  const row = (id) => 0.07 + (order.indexOf(id) / Math.max(1, order.length - 1)) * 0.5;
   /** The leading signals leave their lines and spread out at the end. */
   const lead = (id, top) => 0.09 + (order.filter((x) => top.includes(x)).indexOf(id) / Math.max(1, top.length - 1)) * 0.46;
   /** turn counts passes through the lens: at 1 the whole snapshot has been replayed once. */
@@ -47,11 +47,13 @@ export function createLens(records, signals) {
 
 /** Why a record is not one of the signals: what the snapshot can support, and nothing more. */
 export function whyNot(record) {
+  if (record.why) return record.why + ".";
   return record.atlas
     ? "This case is about AI, and it did not make the final list. That was an editorial choice. No separate reason was recorded for it."
     : "It is not about AI, or it did not make the final list. The snapshot keeps that rule. No separate reason was recorded for this flaw.";
 }
 export function stillMatters(record) {
+  if (record.why) return "That is an answer about AI, and not about safety. If you run the product, follow the advice of its maker.";
   return record.atlas ? "It stays here for reference." : "If you run the product, fix it. CISA lists this flaw because attackers are using it.";
 }
 

@@ -1,0 +1,306 @@
+/* MDS Explorer in the Boardroom: Jade Professional. Written by hand; it follows the generated /css/boardroom/mds-explorer.css.
+   Every rule is scoped to html[data-view=boardroom], so the Terminal presentation cannot be reached from here.
+   It changes colour, borders, shadow and the fading of side cards. It sets no geometry of the carousel and no behaviour. */
+/* tokens */
+html[data-view=boardroom] { --bg: #f5f7f5; --panel: #fff; --border: #7d9a8c; --muted: #415c50; --green: #005b46;
+  --m-page: #f5f7f5; --m-mist: #e0ece5; --m-stage: #ecf3ef; --m-paper: #fff; --m-soft: #b6d2c4; --m-row: #f1f6f3;
+  --m-jade: #005b46; --m-deep: #10392f; --m-ink: #102820; --m-text: #415c50; --m-gold: #90671f; --m-gold-ink: #75510f; --m-gold-soft: #f8f1e1;
+  --m-line: #b3c8bd; --m-edge: #6f8d7f; --m-red: #9a1f2a; --m-red-soft: #fbeceb; --m-neutral: #4c6459;
+  --c-inset: #0a2720; --c-lift: #1b4b3e; --c-line: #6b9a87; --c-text: #d0ded5; --c-on: #d0ded5; --c-focus: #a9e6cd;
+  --c-search: #fff; --c-filter: #ecf3ef; --c-button: #245043; --c-button-line: #8db8a6; --c-active: #a9d1bf; --c-quiet: #3f5a4f;
+  --m-shadow: 0 1px 2px #10392f1f, 0 6px 16px #10392f1f; }
+html[data-view=boardroom] body { background: var(--m-page); color: var(--m-ink); }
+html[data-view=boardroom] main :focus-visible, html[data-view=boardroom] dialog :focus-visible, html[data-view=boardroom] #selection-drawer :focus-visible { outline-color: var(--m-jade); }
+
+/* Workspace: heading, provenance, search and filters */
+html[data-view=boardroom] .intro p { color: var(--m-text); }
+html[data-view=boardroom] #source-dot { color: var(--m-jade) !important; }
+html[data-view=boardroom] .workspace > .source, html[data-view=boardroom] .source-meta-item > span, html[data-view=boardroom] .source-meta-item::before { color: var(--m-text); }
+html[data-view=boardroom] .workspace > .source .static-cache-note { opacity: 1; }
+html[data-view=boardroom] .source-meta-item strong { color: var(--m-ink); }
+html[data-view=boardroom] .source-disclosure { background: var(--m-paper); border-color: var(--m-edge); color: var(--m-ink); box-shadow: var(--m-shadow); }
+/* The console. From here down the page goes from dark to warm to light: controls on forest green, discovery on jade, reading on white. */
+html[data-view=boardroom] .mds-workbench { background: var(--m-deep); box-shadow: inset 0 0 0 1px #0a2a22, var(--m-shadow); color: #fff; color-scheme: dark; }
+/* What is typed into is white, what narrows is mist, the selection is silver. A button that is off is green, and the one that is on is jade. */
+html[data-view=boardroom] .mds-workbench :is(.search, .selection-trigger, .mds-select-grid select, #algorithm-summary) { border-color: var(--c-button-line); color: var(--m-deep); color-scheme: light; }
+html[data-view=boardroom] .mds-workbench .search { background-color: var(--c-search); }
+html[data-view=boardroom] .mds-workbench :is(.mds-select-grid select, #algorithm-summary) { background-color: var(--c-filter); }
+html[data-view=boardroom] .mds-workbench .selection-trigger { background-color: var(--c-on); }
+html[data-view=boardroom] .mds-workbench .mds-select-grid select option { background-color: #fff; color: var(--m-deep); }
+html[data-view=boardroom] .mds-workbench :is(.selection-trigger, .mds-select-grid select, #algorithm-summary):hover { background-color: #fff; border-color: #fff; }
+html[data-view=boardroom] .mds-workbench .search:focus-within { border-color: var(--c-focus); box-shadow: 0 0 0 2px var(--c-focus); }
+html[data-view=boardroom] .mds-workbench .search input { color: var(--m-deep); }
+html[data-view=boardroom] .mds-workbench .search input::placeholder { color: var(--c-quiet); opacity: 1; }
+html[data-view=boardroom] .mds-workbench .search kbd { color: var(--c-quiet); border-color: var(--m-edge); background: transparent; }
+html[data-view=boardroom] .mds-workbench #selection-badge { background: var(--m-deep); color: #fff; }
+html[data-view=boardroom] .mds-workbench :is(.mds-types, .mds-discover-row .mode) button { background: var(--c-button); color: #fff; box-shadow: inset 0 0 0 1px var(--c-button-line); }
+html[data-view=boardroom] .mds-workbench .mds-types button .filter-count { color: var(--c-text); }
+html[data-view=boardroom] .mds-workbench :is(.mds-types, .mds-discover-row .mode) button:hover { background: #2f6655; box-shadow: inset 0 0 0 1px #fff; }
+html[data-view=boardroom] .mds-workbench :is(.mds-types button.active, .mds-discover-row .mode button.selected) { background: var(--c-active); color: var(--m-deep); box-shadow: inset 0 0 0 1px #fff, 0 1px 4px #04150f80; }
+html[data-view=boardroom] .mds-workbench :is(.mds-types button.active, .mds-discover-row .mode button.selected):hover { background: #bcdece; }
+html[data-view=boardroom] .mds-workbench :is(button, select):disabled:not(#_) { background: transparent; border-color: #4c7565; color: #9db8ab; box-shadow: inset 0 0 0 1px #4c7565; cursor: not-allowed; }
+html[data-view=boardroom] .mds-workbench .mds-types button.active .filter-count { color: var(--m-deep); }
+html[data-view=boardroom] .mds-workbench .mds-discover-row { border-top-color: #3a6d5b; }
+html[data-view=boardroom] .mds-workbench .discover-label strong { color: #fff; }
+html[data-view=boardroom] .mds-workbench #guide-open { background: var(--c-inset); border-color: var(--c-line); color: #fff; }
+html[data-view=boardroom] .mds-workbench #guide-open:hover { background: var(--c-lift); border-color: var(--c-text); }
+html[data-view=boardroom] .mds-workbench #reset-workspace { color: var(--c-text); }
+html[data-view=boardroom] .mds-workbench #reset-workspace:is(:hover, :focus-visible) { border-color: var(--c-line); color: #fff; background: var(--c-lift); }
+html[data-view=boardroom] .mds-workbench :focus-visible:not(#_) { outline-color: var(--c-focus); }
+html[data-view=boardroom] .mds-workbench .selection-trigger svg { color: var(--m-deep); }
+html[data-view=boardroom] .matching-count { color: var(--m-text); }
+html[data-view=boardroom] .restored-notice { color: var(--m-text); }
+html[data-view=boardroom] .restored-notice button { background: var(--m-paper); border-color: var(--m-edge); color: var(--m-jade); }
+
+/* Algorithm filter: part of the console */
+html[data-view=boardroom] .mds-workbench .algorithm-summary-state { color: var(--c-quiet); }
+html[data-view=boardroom] .mds-workbench .algorithm-panel { background: var(--c-inset); border-color: var(--c-line); color: #fff; box-shadow: 0 14px 30px #04150f80; }
+html[data-view=boardroom] .mds-workbench .algorithm-family { background: var(--m-deep); border-color: #3a6d5b; }
+html[data-view=boardroom] .mds-workbench :is(.algorithm-family h4, .algorithm-panel-head p, #algorithm-options label) { color: #fff; }
+html[data-view=boardroom] .mds-workbench :is(.algorithm-key-help, #algorithm-selected-count, #algorithm-options small, #algorithm-options [data-algorithm-count]) { color: var(--c-text); }
+html[data-view=boardroom] .mds-workbench :is(.algorithm-panel-head button, .algorithm-family h4 button) { background: var(--c-lift); border-color: var(--c-line); color: #fff; }
+html[data-view=boardroom] .mds-workbench :is(.algorithm-panel-head button, .algorithm-family h4 button):hover { background: #2a6452; }
+html[data-view=boardroom] .mds-workbench #algorithm-options label:is(:hover, :focus-within) { background: var(--c-lift); }
+html[data-view=boardroom] .mds-workbench #algorithm-options label:has(input:checked) { background: var(--c-on); border-radius: 5px; }
+html[data-view=boardroom] .mds-workbench #algorithm-options label:has(input:checked), html[data-view=boardroom] .mds-workbench #algorithm-options label:has(input:checked) :is(span, small, [data-algorithm-count]) { color: var(--m-deep); }
+html[data-view=boardroom] .mds-workbench #algorithm-options input { accent-color: var(--m-jade); }
+html[data-view=boardroom] .mds-workbench .algorithm-chip { background: var(--c-on); border-color: #fff; color: var(--m-deep); }
+html[data-view=boardroom] .mds-workbench .algorithm-chips > [data-clear-algorithms] { color: var(--c-text); }
+html[data-view=boardroom] .mds-workbench .algorithm-chips > [data-clear-algorithms]:hover { color: #fff; }
+html[data-view=boardroom] .mds-workbench #algorithm-options input:checked { color-scheme: light; }
+html[data-view=boardroom] .mds-workbench .algorithm-capability-boundary { background: #2c2a17; border-left-color: #d9ad5c; color: #f6e7c4; }
+
+/* Carousel. The script sets each card's place, scale and opacity; only the fading is lightened here. A leaving card (opacity 0) still leaves. */
+html[data-view=boardroom] .stage { background: linear-gradient(180deg, #f3f8f5, var(--m-stage) 38%, #d9e5de 88%, #d0ded5); box-shadow: inset 0 0 0 1px #a5c0b2; }
+html[data-view=boardroom] .device-card { background: var(--m-paper); border-color: var(--m-edge); box-shadow: 0 1px 2px #10392f24, 0 8px 18px #10392f26; color: var(--m-ink); }
+html[data-view=boardroom] .device-card:not(.center)[style*="opacity: 0.8"] { opacity: .97 !important; }
+html[data-view=boardroom] .device-card:not(.center)[style*="opacity: 0.6"] { opacity: .92 !important; }
+html[data-view=boardroom] .device-card:not(.center)[style*="opacity: 0.4"] { opacity: .84 !important; }
+html[data-view=boardroom] .device-card:not(.center)[style*="opacity: 0.2"], html[data-view=boardroom] .device-card:not(.center)[style*="opacity: 0.1"] { opacity: .74 !important; }
+html[data-view=boardroom] .device-card:hover { border-color: var(--m-jade); }
+html[data-view=boardroom] .device-card.center { background: var(--m-paper); border-color: var(--m-jade); box-shadow: 0 0 0 3px #005b4626, 0 4px 8px #10392f26, 0 18px 34px #10392f4d; }
+html[data-view=boardroom] .device-card h3 { color: var(--m-ink); }
+html[data-view=boardroom] .device-card .type, html[data-view=boardroom] .device-card .identity-hint { color: var(--m-text); }
+html[data-view=boardroom] .verification-signal { background: var(--m-mist); border-color: var(--m-line); color: var(--m-deep); }
+html[data-view=boardroom] .device-card.in-selection:not(.center) { border-color: var(--m-jade); }
+html[data-view=boardroom] .device-card .selection-card-mark { background: var(--m-jade); color: #fff; box-shadow: 0 1px 3px #10392f59; }
+html[data-view=boardroom] .stage :is(.stage-heading small, .deck-foot, .deck-foot span) { color: var(--m-deep); }
+html[data-view=boardroom] .stage-heading.carousel-navigation .carousel-controls button:is(#shuffle, #prev, #next) { background: var(--m-paper); color: var(--m-jade); box-shadow: inset 0 0 0 1px var(--m-edge); }
+html[data-view=boardroom] .stage-heading.carousel-navigation .carousel-controls button:is(#shuffle, #prev, #next):hover { background: var(--m-jade); color: #fff; }
+html[data-view=boardroom] .filter-empty:not([hidden]) { background: var(--m-paper); border-color: var(--m-edge); color: var(--m-ink); box-shadow: var(--m-shadow); }
+
+html[data-view=boardroom] .vendor-logo.hid { background: #1461b2; color: #fff; } /* the plate as the Explorer draws it */
+
+/* Status colours follow the status classes the Explorer already sets */
+html[data-view=boardroom] .badge { color: var(--m-neutral); border-color: var(--m-edge); background: var(--m-paper); }
+html[data-view=boardroom] :is(.badge, .status-cell).status-neutral { color: var(--m-neutral); border-color: var(--m-edge); background: #eef3f0; }
+html[data-view=boardroom] .badge.fido { color: var(--m-jade); border-color: var(--m-jade); background: #eaf4ef; font-weight: 650; }
+html[data-view=boardroom] .badge.fips, html[data-view=boardroom] .device-card .badge.supplementary, html[data-view=boardroom] :is(.badge, .status-cell).status-advisory { color: var(--m-gold-ink); border-color: var(--m-gold); background: var(--m-gold-soft); }
+html[data-view=boardroom] :is(.badge, .status-cell).status-adverse { color: var(--m-red); border-color: var(--m-red); background: var(--m-red-soft); }
+html[data-view=boardroom] .device-card.status-adverse { background: linear-gradient(180deg, var(--m-red-soft), #fff 45%); border-color: var(--m-red); }
+html[data-view=boardroom] .device-card.status-adverse.center { border-color: var(--m-red); box-shadow: 0 0 0 3px #9a1f2a26, 0 18px 34px #10392f4d; }
+html[data-view=boardroom] .status-notice-adverse { background: var(--m-red-soft); border-color: var(--m-red); color: var(--m-ink); }
+html[data-view=boardroom] .status-notice-adverse strong { color: var(--m-red); }
+html[data-view=boardroom] .status-notice-advisory { background: var(--m-gold-soft); border-color: var(--m-gold); color: var(--m-ink); }
+
+/* Hybrid table: the focused record is filled and barred; a record in the selection is pale and carries its tick */
+html[data-view=boardroom] .stream { background: var(--m-paper); border-color: var(--m-edge); box-shadow: var(--m-shadow); }
+html[data-view=boardroom] .stream h2 { color: var(--m-ink); }
+html[data-view=boardroom] .stream-heading span, html[data-view=boardroom] #page-label { color: var(--m-text); }
+html[data-view=boardroom] .stream th { background: var(--m-mist); color: var(--m-deep); border-bottom-color: var(--m-edge); }
+html[data-view=boardroom] .stream td { border-bottom-color: #cddbd3; }
+html[data-view=boardroom] .stream td small { color: var(--m-text); }
+html[data-view=boardroom] .stream td .row-supplementary { color: var(--m-gold-ink); }
+html[data-view=boardroom] #rows tr:nth-child(even) { background: #f7faf8; }
+html[data-view=boardroom] #rows tr:hover { background: var(--m-mist); }
+html[data-view=boardroom] #rows tr.in-selection { background: #ecf4f0; box-shadow: inset 3px 0 #8fb3a2; }
+html[data-view=boardroom] #rows tr.in-selection:hover { background: #dfebe5; }
+html[data-view=boardroom] #rows tr.active, html[data-view=boardroom] #rows tr.in-selection.active { background: var(--m-soft); box-shadow: inset 5px 0 var(--m-jade); }
+html[data-view=boardroom] #rows tr.active td small { color: #28463a; }
+html[data-view=boardroom] #rows tr.active td .row-supplementary { color: #5c3f08; }
+html[data-view=boardroom] #rows tr:focus-visible { outline: 2px solid var(--m-jade); outline-offset: -2px; }
+html[data-view=boardroom] #rows .row-selection-mark { color: var(--m-jade); font-weight: 800; }
+html[data-view=boardroom] #rows tr.status-adverse td { background: var(--m-red-soft); }
+html[data-view=boardroom] #rows tr.status-adverse.active td { background: #f3d3d1; }
+html[data-view=boardroom] #rows tr.status-adverse td:first-child { box-shadow: inset 3px 0 var(--m-red); }
+html[data-view=boardroom] .pager button { background: var(--m-paper); border-color: var(--m-edge); color: var(--m-jade); }
+html[data-view=boardroom] .pager button:hover:not(:disabled) { background: var(--m-mist); border-color: var(--m-jade); }
+
+/* Inspector */
+html[data-view=boardroom] #details { background: var(--m-paper); border-color: var(--m-edge); box-shadow: var(--m-shadow); }
+html[data-view=boardroom] .detail-head h2 { color: var(--m-ink); }
+html[data-view=boardroom] :is(.detail-device-type, .detail-identifier) { color: var(--m-text); }
+html[data-view=boardroom] .detail-identifier code { color: var(--m-deep); }
+html[data-view=boardroom] .product-page-link { background: var(--m-paper); border-color: var(--m-jade); color: var(--m-jade); }
+html[data-view=boardroom] .tabs { border-bottom: 1px solid var(--m-jade); }
+html[data-view=boardroom] .tabs button { background: var(--m-mist); color: var(--m-deep); }
+html[data-view=boardroom] .tabs button:hover { background: var(--m-soft); }
+html[data-view=boardroom] .tabs button.active { background: var(--m-jade); color: #fff; font-weight: 700; }
+html[data-view=boardroom] .detail-section { border-bottom-color: var(--m-line); }
+html[data-view=boardroom] .detail-section h3, html[data-view=boardroom] .assurance-heading h3, html[data-view=boardroom] .uv-heading { color: var(--m-deep); }
+html[data-view=boardroom] .detail-section p { color: var(--m-ink); }
+html[data-view=boardroom] .kv dt { color: var(--m-text); }
+html[data-view=boardroom] .kv dd { color: var(--m-ink); }
+html[data-view=boardroom] .kv:nth-of-type(even) { background: var(--m-row); box-shadow: -6px 0 var(--m-row), 6px 0 var(--m-row); }
+html[data-view=boardroom] :is(.kv-note, .enrichment-accountability, .note) { color: var(--m-text); }
+html[data-view=boardroom] .assurance-panel { background: #e5eee9; border-color: #a5c0b2; }
+html[data-view=boardroom] .assurance-heading span, html[data-view=boardroom] .assurance-label, html[data-view=boardroom] .assurance-tile small { color: var(--m-text); }
+html[data-view=boardroom] .assurance-label { color: var(--m-ink); font-weight: 600; }
+html[data-view=boardroom] .assurance-tile { background: var(--m-paper); box-shadow: inset 0 0 0 1px var(--m-line); }
+html[data-view=boardroom] .assurance-tile :is(.assurance-icon, strong) { color: var(--m-neutral); }
+html[data-view=boardroom] .assurance-tile:is(.fido, .reported) :is(.assurance-icon, strong) { color: var(--m-jade); }
+html[data-view=boardroom] .assurance-tile:is(.supplementary, .advisory) :is(.assurance-icon, strong) { color: var(--m-gold-ink); }
+html[data-view=boardroom] .assurance-tile.unknown :is(.assurance-icon, strong) { color: var(--m-neutral); }
+html[data-view=boardroom] .assurance-tile.adverse { background: var(--m-red-soft); box-shadow: inset 0 0 0 1px var(--m-red); }
+html[data-view=boardroom] .assurance-tile.adverse :is(.assurance-icon, strong) { color: var(--m-red); }
+html[data-view=boardroom] .assurance-disclosure > summary { color: var(--m-jade); font-weight: 600; }
+html[data-view=boardroom] .assurance-evidence { background: var(--m-paper); border-color: var(--m-gold); color: var(--m-ink); }
+html[data-view=boardroom] .assurance-evidence strong { color: var(--m-gold-ink); }
+html[data-view=boardroom] .assurance-evidence span { color: var(--m-text); }
+html[data-view=boardroom] .assurance-evidence a { color: var(--m-jade); }
+html[data-view=boardroom] .assurance-disclaimer { color: var(--m-text) !important; }
+html[data-view=boardroom] :is(.uv-panel, .developer-actions, .deployment-note) { background: var(--m-row); border-color: var(--m-line); color: var(--m-ink); }
+html[data-view=boardroom] .uv-help { color: var(--m-text) !important; }
+html[data-view=boardroom] :is(.uv-operator, .uv-and, .uv-group-label, .uv-empty) { color: var(--m-text); }
+html[data-view=boardroom] .uv-chip { color: var(--m-ink); }
+html[data-view=boardroom] .uv-chip svg { color: var(--m-jade); }
+html[data-view=boardroom] .deployment-note summary { color: var(--m-jade); }
+html[data-view=boardroom] .deployment-note summary small { color: var(--m-text); }
+html[data-view=boardroom] .deployment-nfc { background: #d5e4dc; }
+html[data-view=boardroom] .deployment-note[open] summary { border-bottom-color: var(--m-line); }
+html[data-view=boardroom] #selection-toggle { background: var(--m-jade); border-color: var(--m-deep); color: #fff; }
+html[data-view=boardroom] #selection-toggle:hover { background: var(--m-deep); }
+html[data-view=boardroom] .developer-actions > summary { color: var(--m-jade); }
+html[data-view=boardroom] .inspection-select button { background: var(--m-paper); border-color: var(--m-edge); color: var(--m-ink); }
+html[data-view=boardroom] .inspection-select button span, html[data-view=boardroom] .inspection-panel p { color: var(--m-text); }
+html[data-view=boardroom] .inspection-select button[aria-pressed=true] { background: #d5e4dc; border-color: var(--m-jade); box-shadow: inset 0 0 0 1px var(--m-jade); }
+html[data-view=boardroom] .inspection-select [data-inspection=enrichment][aria-pressed=true] { background: var(--m-gold-soft); border-color: var(--m-gold); box-shadow: inset 0 0 0 1px var(--m-gold); }
+html[data-view=boardroom] .inspection-select [data-inspection=enrichment] .inspection-icon, html[data-view=boardroom] .inspection-panel[data-source=enrichment] .inspection-icon { color: var(--m-gold); }
+html[data-view=boardroom] .inspection-panel { background: var(--m-paper); box-shadow: inset 0 0 0 1px var(--m-line); }
+html[data-view=boardroom] .inspection-panel dl { border-top-color: var(--m-line); color: var(--m-text); }
+html[data-view=boardroom] .inspection-panel[data-source=enrichment] .inspection-open { background: var(--m-gold-soft); border-color: var(--m-gold); color: var(--m-gold-ink); }
+
+/* Selection drawer */
+html[data-view=boardroom] #selection-backdrop:not([hidden]) { background: #10392f73; }
+html[data-view=boardroom] #selection-drawer { background: var(--b-mist); border-left-color: var(--m-edge); color: var(--m-ink); box-shadow: -18px 0 50px #10392f40; }
+html[data-view=boardroom] .selection-head { border-bottom-color: #8fb3a2; }
+html[data-view=boardroom] .selection-kicker, html[data-view=boardroom] .selection-head h2 span { color: var(--m-jade); }
+html[data-view=boardroom] .selection-head h2 { color: var(--m-ink); }
+html[data-view=boardroom] .selection-head p, html[data-view=boardroom] .selection-bottom p, html[data-view=boardroom] .selection-collection label { color: var(--m-text); }
+html[data-view=boardroom] .selection-head button, html[data-view=boardroom] .selection-group-row :is(select, button) { background-color: var(--m-paper); border-color: var(--m-edge); color: var(--m-deep); }
+html[data-view=boardroom] .selection-collection { border-bottom-color: #8fb3a2; }
+html[data-view=boardroom] #selection-drawer .selection-swipe-hint { background: transparent; border-bottom-color: #8fb3a2; color: var(--m-text); }
+html[data-view=boardroom] .selection-item { background: var(--m-paper); border-color: #8fb3a2; }
+html[data-view=boardroom] .selection-item-icon { background: var(--m-row); box-shadow: inset 0 0 0 1px var(--m-line); }
+html[data-view=boardroom] .selection-item-body strong { color: var(--m-ink); }
+html[data-view=boardroom] .selection-item-body small { color: var(--m-text); }
+html[data-view=boardroom] .selection-item-body code { color: var(--m-deep); }
+html[data-view=boardroom] .selection-remove { background: #d5e4dc; color: var(--m-deep); }
+html[data-view=boardroom] .selection-remove:hover { background: var(--m-soft); }
+html[data-view=boardroom] #selection-drawer .selection-bottom { background: var(--b-mist); border-top-color: #8fb3a2; box-shadow: none; }
+html[data-view=boardroom] :is(.selection-item, .entra-item).status-adverse { background: var(--m-red-soft); box-shadow: inset 3px 0 var(--m-red); }
+
+/* Dialogs: the mist jade of the windows of the site (--b-mist, static/css/view-control.css), with the reading surfaces of the Explorer in it */
+html[data-view=boardroom] dialog { background: var(--b-mist) !important; border-color: var(--m-edge) !important; color: var(--m-ink); box-shadow: 0 24px 60px #10392f59; }
+html[data-view=boardroom] dialog::backdrop { background: #10392f8c !important; }
+html[data-view=boardroom] dialog h2, html[data-view=boardroom] dialog h3 { color: var(--m-ink); }
+html[data-view=boardroom] dialog p, html[data-view=boardroom] :is(.entra-note, .about-data-content p) { color: var(--m-text); }
+html[data-view=boardroom] dialog p strong { color: var(--m-ink); }
+html[data-view=boardroom] :is(#entra-dialog, #raw-dialog, #about-data-dialog, #explorer-guide, #group-dialog, #selection-limit, #reset-dialog) button:not(.primary, .active, [aria-pressed=true]) { background: var(--m-paper); border-color: var(--m-edge); color: var(--m-deep); }
+html[data-view=boardroom] :is(#entra-dialog, #raw-dialog, #about-data-dialog, #explorer-guide, #group-dialog, #selection-limit, #reset-dialog) button:not(.primary, .active, [aria-pressed=true]):hover:not(:disabled) { background: var(--m-mist); border-color: var(--m-jade); }
+html[data-view=boardroom] :is(dialog, #selection-drawer) button.primary { background: var(--m-jade); border-color: var(--m-deep); color: #fff; }
+html[data-view=boardroom] :is(dialog, #selection-drawer) button.primary:hover:not(:disabled) { background: var(--m-deep); }
+html[data-view=boardroom] dialog:not(#_) :is(input:not([type=radio]), select) { background-color: var(--m-paper); border-color: var(--m-edge); color: var(--m-ink); }
+html[data-view=boardroom] #reset-dialog #reset-confirm { background: var(--m-red); border-color: #74141d; color: #fff; }
+html[data-view=boardroom] #reset-dialog #reset-confirm:hover { background: #74141d; }
+html[data-view=boardroom] #aaguid-notice .aaguid-notice-ok { background: var(--m-jade); border-color: var(--m-deep); color: #fff; }
+html[data-view=boardroom] #selection-limit { border-color: var(--m-gold) !important; }
+
+/* Export */
+html[data-view=boardroom] .export-destinations label { background: var(--m-paper); border-color: var(--m-edge); }
+html[data-view=boardroom] .export-destinations label:has(input:checked) { background: var(--m-mist); border-color: var(--m-jade); box-shadow: inset 0 0 0 1px var(--m-jade); }
+html[data-view=boardroom] .export-destinations input { accent-color: var(--m-jade); }
+html[data-view=boardroom] .export-destinations small { color: var(--m-text); }
+html[data-view=boardroom] .entra-items { background: var(--m-paper); border-color: var(--m-edge); }
+html[data-view=boardroom] .entra-item { border-color: var(--m-line); }
+html[data-view=boardroom] .entra-item small { color: var(--m-text); }
+html[data-view=boardroom] .export-exclusions { background: var(--m-red-soft); border-color: var(--m-red); color: var(--m-ink); }
+html[data-view=boardroom] .export-exclusions.export-exclusions-info { background: var(--m-gold-soft); border-color: var(--m-gold); color: var(--m-ink); }
+
+/* JSON inspection. The dark screen is shared: "Technical inspection" in view-control.css. */
+html[data-view=boardroom] #raw-dialog .json-view-switch { background: var(--m-mist); border-color: var(--m-edge); }
+html[data-view=boardroom] #raw-dialog .json-view-switch button:not(.active) { background: transparent; border-color: transparent; }
+html[data-view=boardroom] #raw-dialog .json-view-switch button.active { background: var(--m-jade); border-color: var(--m-deep); color: #fff; }
+html[data-view=boardroom] #raw-dialog .json-source-switch [data-json-source=base][aria-pressed=true] { background: #d5e4dc; border-color: var(--m-jade); color: var(--m-deep); box-shadow: inset 0 0 0 1px var(--m-jade); }
+html[data-view=boardroom] #raw-dialog .json-source-switch [data-json-source=enrichment][aria-pressed=true] { background: var(--m-gold-soft); border-color: var(--m-gold); color: var(--m-gold-ink); box-shadow: inset 0 0 0 1px var(--m-gold); }
+html[data-view=boardroom] .json-help, html[data-view=boardroom] .json-toolbar #json-count { color: var(--m-text); }
+html[data-view=boardroom] .json-help kbd { background: var(--m-paper); border-color: var(--m-edge); color: var(--m-deep); }
+html[data-view=boardroom] .json-footer #json-path { color: var(--m-jade); }
+html[data-view=boardroom] .json-empty-assurance { background: var(--m-paper); border-color: var(--m-edge); }
+
+/* About: figures, lineage, verification record */
+html[data-view=boardroom] .about-overview > p, html[data-view=boardroom] .about-data-content section, html[data-view=boardroom] .about-footer { border-color: #8fb3a2; }
+html[data-view=boardroom] .about-stats { background: var(--m-mist); box-shadow: 0 0 0 10px var(--m-mist), 0 0 0 11px #a5c0b2; border-radius: 2px; margin-block: 22px 14px; }
+html[data-view=boardroom] .about-stats strong { color: var(--m-deep); }
+html[data-view=boardroom] .about-stats span { color: var(--m-text); }
+html[data-view=boardroom] #about-data-dialog .about-pass { color: var(--m-jade); }
+html[data-view=boardroom] #about-data-dialog .about-fail { color: var(--m-red); }
+html[data-view=boardroom] .about-warnings { background: var(--m-gold-soft); border-left-color: var(--m-gold); color: var(--m-ink); }
+html[data-view=boardroom] .about-flow-stage { background: var(--m-paper); box-shadow: inset 0 0 0 1px #a5c0b2; border-radius: 10px; }
+html[data-view=boardroom] .about-flow-stage span { color: var(--m-text); }
+html[data-view=boardroom] .about-engine { background: var(--m-deep); border-color: var(--m-deep); }
+html[data-view=boardroom] .about-engine :is(strong, span, small, .about-icon) { color: #fff; }
+html[data-view=boardroom] .about-flow-arrow .about-icon { color: var(--m-jade); }
+html[data-view=boardroom] .about-lineage-input { color: var(--m-gold-ink); }
+html[data-view=boardroom] :is(.about-topic, .about-technical) { background: var(--m-paper); border-color: var(--m-edge); }
+html[data-view=boardroom] :is(.about-topic, .about-technical) > summary { background: var(--m-mist); color: var(--m-ink); }
+html[data-view=boardroom] :is(.about-topic, .about-technical) > summary:hover { background: #d5e4dc; }
+html[data-view=boardroom] :is(.about-topic, .about-technical)[open] > summary { background: var(--m-soft); color: var(--m-deep); border-radius: 8px 8px 0 0; }
+html[data-view=boardroom] :is(.about-checks, .about-technical-facts) > div, html[data-view=boardroom] .about-evidence-row { border-bottom-color: var(--m-line); }
+html[data-view=boardroom] :is(.about-checks, .about-technical-facts) > div:nth-child(even), html[data-view=boardroom] .about-evidence-row:nth-of-type(even) { background: var(--m-row); box-shadow: -6px 0 var(--m-row), 6px 0 var(--m-row); }
+html[data-view=boardroom] :is(.about-checks, .about-technical-facts) dt { color: var(--m-text); }
+html[data-view=boardroom] :is(.about-checks, .about-technical-facts) dd, html[data-view=boardroom] .about-evidence-row code { color: var(--m-ink); }
+html[data-view=boardroom] .about-contribution-actions a { color: var(--m-jade); font-weight: 600; }
+html[data-view=boardroom] .about-footer { color: var(--m-text); }
+
+/* Explorer guide */
+html[data-view=boardroom] #explorer-guide .guide-toolbar { background: var(--b-mist); }
+html[data-view=boardroom] #explorer-guide .guide-topic { background: var(--m-paper); border-color: var(--m-line); }
+html[data-view=boardroom] #explorer-guide .guide-topic summary { background: var(--m-mist); color: var(--m-deep); }
+html[data-view=boardroom] #explorer-guide .guide-topic summary:hover { background: #d5e4dc; }
+html[data-view=boardroom] #explorer-guide .guide-topic[open] { background: var(--m-paper); border-color: var(--m-edge); }
+html[data-view=boardroom] #explorer-guide .guide-topic[open] summary { background: var(--m-soft); border-radius: 7px 7px 0 0; }
+html[data-view=boardroom] #explorer-guide .guide-topic summary::after { border-color: var(--m-jade); }
+html[data-view=boardroom] #explorer-guide .guide-topic-icon { color: var(--m-jade); }
+html[data-view=boardroom] #explorer-guide .guide-content { color: var(--m-ink); }
+html[data-view=boardroom] #explorer-guide .guide-content p { color: var(--m-ink); }
+html[data-view=boardroom] #explorer-guide .guide-content a { color: var(--m-jade); }
+html[data-view=boardroom] #explorer-guide .guide-footer { border-top-color: #8fb3a2; }
+html[data-view=boardroom] .guide-nav { color: var(--m-text); }
+html[data-view=boardroom] .guide-keys dd { color: var(--m-text); }
+html[data-view=boardroom] .guide-keys kbd { background: var(--m-mist); border-color: var(--m-edge); color: var(--m-deep); }
+
+/* Contributing to MDS Explorer */
+html[data-view=boardroom] .article-reading.post-page:has(.mds-guide) { --guide-text: #102820; --guide-muted: #415c50; --guide-jade: #005b46; --guide-amber: #75510f; --guide-line: #a5c0b2; --guide-panel: #fff; }
+html[data-view=boardroom] .mds-guide :is(.mds-contribution-primary, .mds-example-actions) :is(a, button) { background: #fff; border-color: #6f8d7f; color: #005b46; }
+html[data-view=boardroom] .mds-guide :is(.mds-contribution-primary, .mds-example-actions) :is(a, button):hover { background: #e5eee9; }
+html[data-view=boardroom] .mds-guide .mds-contribution-primary a { background: #005b46; border-color: #10392f; color: #fff; }
+html[data-view=boardroom] .mds-guide .mds-contribution-primary a .mds-guide-icon { color: #fff; }
+html[data-view=boardroom] .mds-guide .mds-contribution-primary a:hover { background: #10392f; }
+html[data-view=boardroom] .article-reading .post-body .mds-contribution-categories li { box-shadow: 0 1px 2px #10392f1f, 0 5px 14px #10392f14; }
+html[data-view=boardroom] .article-reading .post-body .mds-contribution-flow { background: var(--b-mist); }
+html[data-view=boardroom] .mds-flow-stage { background: #fff; border-radius: .5rem; box-shadow: inset 0 0 0 1px #6f8d7f; }
+html[data-view=boardroom] .mds-flow-tool { background: #10392f; border-color: #10392f; }
+html[data-view=boardroom] .mds-flow-tool :is(strong, span, .mds-guide-icon) { color: #fff; }
+html[data-view=boardroom] .mds-flow-diagram .mds-flow-arrow { color: #005b46; }
+html[data-view=boardroom] .mds-flow-enrichment { color: #5c3f08; }
+html[data-view=boardroom] .article-reading .post-body .mds-contribution-flow figcaption { border-top-color: #8fb3a2; color: #28463a; }
+html[data-view=boardroom] .mds-contribution-detail summary { background: #e5eee9; }
+html[data-view=boardroom] .mds-contribution-detail summary:hover { background: #d5e4dc; }
+html[data-view=boardroom] .mds-contribution-detail[open] summary { background: #b6d2c4; border-radius: .6rem .6rem 0 0; }
+html[data-view=boardroom] .article-reading .post-body .mds-field-table:not(#_) thead th { background: #e0ece5; color: #10392f; }
+html[data-view=boardroom] .article-reading .post-body .mds-field-table:not(#_) tbody tr:nth-child(even) :is(td, th) { background: #f1f6f3; }
+html[data-view=boardroom] .mds-detail-body code { color: #10392f; background: transparent; }
+html[data-view=boardroom] .article-reading .post-body .mds-machines { background: #e5eee9; }
+html[data-view=boardroom] .mds-machine-resources a:hover { background: #d0e1d8; }
+html[data-view=boardroom] .article-reading .post-body .mds-guide p.mds-machines-note { opacity: 1; }

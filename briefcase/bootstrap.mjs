@@ -2,7 +2,7 @@ const app=document.getElementById('app');
 const fallback=document.getElementById('app-fallback');
 const loading=document.getElementById('app-loading');
 try {
- await import('./executive.mjs?v=2.1.162');
+ await import('./executive.mjs?v=2.1.163');
  if (!app.hasChildNodes()) throw new Error('Empty application');
  fallback.hidden=true;
 } catch(error) {

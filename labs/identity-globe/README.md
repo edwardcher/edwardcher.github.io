@@ -1,9 +1,9 @@
-# Identity Exposure Observatory — integrated application
+# Identity Exposure Observatory
 
-Source: user-supplied `index(1).html`, copied into `static/labs/identity-globe/index.html` without modifying application logic.
+One page with a canvas globe. It asks Have I Been Pwned, MyRecon and Ransomwhere from the browser; a refusal (CORS, limits, outage) is shown.
 
-The Zola article at `content/identity/identity-globe.md` embeds the app using a relative URL, with a separate wide-screen link. The article stylesheet contains a full-bleed iframe wrapper.
+- `index.html`: globe, sources and list. The colour of a report says only what it lists: passwords or tokens, a breach without them, or an unconfirmed claim. No priority is computed.
+- `assess.mjs`: what is reported, claimed, inferred and unknown, then up to three questions about the reader's own business and the next useful action. No score and no verdict. Also the three invented examples.
+- MyRecon entries that HIBP already has are left out. Two HIBP breaches of one organisation stay two reports.
 
-The app performs client-side requests to HIBP, MyRecon and Ransomwhere. Browser CORS, provider availability, and rate limits can prevent live data loading. A production service should proxy and cache approved sources server-side, apply provenance and deduplication rules, and avoid embedding API secrets in browser JavaScript.
-
-Test locally with `zola serve`, including the standalone route and embedded iframe; then validate on the deployed GitHub Pages base URL.
+Checks: `node --test tests/identity-globe.test.mjs`.

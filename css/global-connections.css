@@ -3,19 +3,21 @@
 .journey-map{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;-webkit-mask:linear-gradient(#0000,#000 17% 83%,#0000);mask:linear-gradient(#0000,#000 17% 83%,#0000)}
 #about :is(.eyebrow,h2,h3,p,.journey){text-shadow:0 1px 4px #000,0 0 7px #000,0 0 12px #000}
 #about .tag{background:rgba(4,11,8,.85)}
-.journey{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:28px;font-size:12px;line-height:1.2}
+/* The caption stays while the places fade. One row where there is room, and the caption above the line where there is not.
+   Amber joins the caption to Singapore, where every journey starts. */
+.journey{--origin:#dcb473;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:48px;font-size:12px;line-height:1.2}
 #about .journey p{margin:0}
-.journey-caption{color:#8aa99c}
+.journey-caption{color:var(--origin);font-size:13px}
 #about .journey-line{display:flex;align-items:center;gap:12px;min-width:0;text-transform:uppercase}
-.journey-from{color:#86ab9b;letter-spacing:.06em;white-space:nowrap}
-.journey-from::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#00d58e;box-shadow:0 0 8px #007b51;vertical-align:1px}
-.journey-arrow{color:#43d69b;font-size:18px;line-height:1}
+.journey-from{color:var(--origin);letter-spacing:.06em;white-space:nowrap}
+.journey-from::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--origin);vertical-align:1px}
+.journey-arrow{color:var(--origin);font-size:18px;line-height:1}
 .journey-target{display:grid;gap:3px;width:clamp(178px,20vw,245px);padding-left:12px;border-left:1px solid #286a4e;overflow:hidden}
 .journey-place{color:#e6f2eb;font-size:clamp(13px,1.15vw,16px);font-weight:700;letter-spacing:.075em}
 .journey-country{min-height:1.2em;color:#72cda7;font-size:11px;letter-spacing:.08em}
 .journey-target span{opacity:var(--shown,1);filter:brightness(var(--glow,1))}
 .journey-target.roll span{animation:journey-roll .24s cubic-bezier(.2,.7,.2,1) both}
 @keyframes journey-roll{from{transform:translateY(5px)}}
-@media(max-width:650px){.journey{flex-direction:column-reverse;align-items:flex-end;gap:12px;margin-top:20px}.journey-caption{align-self:flex-start}#about .journey-line{gap:9px}.journey-target{width:min(48vw,220px);padding-left:9px}.journey-country{letter-spacing:.03em}}
+@media(max-width:650px){.journey{flex-direction:column;align-items:flex-start;gap:8px;margin-top:22px}#about .journey-line{gap:9px}.journey-target{width:min(48vw,220px);padding-left:9px}.journey-country{letter-spacing:.03em}}
 @media(prefers-reduced-motion:reduce){.journey-target.roll span{animation:none}}
 @media print{.journey-map,.journey{display:none}}

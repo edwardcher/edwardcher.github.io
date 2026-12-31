@@ -1,7 +1,7 @@
 /* Edwardcher.online — read-only JSON Inspector, adapted from FIDO MDS Explorer. */
 (() => {
   'use strict';
-  const stylesheet = new URL('json-inspector.css?v=2.1.363', document.currentScript.src).href;
+  const stylesheet = new URL('json-inspector.css?v=2.1.364', document.currentScript.src).href;
   let instance;
   /* Without a place, the inspector is a modal dialog. With one, it stands in the page. */
   function create(place) {

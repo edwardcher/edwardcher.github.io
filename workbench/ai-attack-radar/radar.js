@@ -4,7 +4,9 @@ import { readSnapshot, freshness, recordUrl, when } from "./model.js";
 import { createExposure, LEVELS, and } from "./exposure.js";
 import { createBriefs, low } from "./brief.js";
 import { writePdf, enc } from "./pdf.js";
+import { createPreview } from "./pdfview.js";
 import { createStream } from "./stream.js";
+import { createReports } from "./reports.js";
 import { AREAS, SECTORS, RINGS, TURN as T, radius } from "./layout.js";
 
 const $ = (i) => document.getElementById(i),
@@ -16,6 +18,7 @@ const HUB = {
   updates: ["Unchecked", "downloads"],
   identity: ["Borrowed", "identity"],
   exits: ["Open", "exits"],
+  unstated: ["Way in", "unknown"],
 };
 const doc = JSON.parse($("radar-json").textContent),
   model = readSnapshot(doc),
@@ -36,6 +39,8 @@ let m = "b",
   open = null,
   W = 0,
   ang = {},
+  off = {},
+  most = Infinity /* the largest dot that touches no other */,
   raf = 0,
   ex = engine.clean(null);
 const load = (k) => {
@@ -105,15 +110,55 @@ function place(mode) {
             a[q] = Math.min(hi, Math.max(lo, a[q] - z));
           }
         }
-    g.forEach((x, j) => (out[x.id] = a[j]));
+    g.forEach((x, j) => (out[x.id] = { a: a[j], lo, hi, r: rad(x.age) * Q }));
   });
-  return out;
+  /* Many events of the same weeks share one narrow band. If dots touch, each takes the nearest free place inside its own ring and sector. */
+  const all = S.map((x) => {
+      const o = out[x.id],
+        i = x.age <= 3 ? 0 : x.age <= 12 ? 1 : 2;
+      o.r0 = o.r;
+      o.in = Math.min(o.r, i ? RR[i - 1] * Q + 5 : hubR() + 11);
+      o.out = Math.max(o.r, RR[i] * Q - 2);
+      return o;
+    }),
+    at = (a, r) => [Math.sin(a) * r, Math.cos(a) * r],
+    gap = (p, others) => Math.min(...others.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1]))),
+    apart = small() ? 22 : 26,
+    spots = all.map((o) => at(o.a, o.r));
+  most = Infinity;
+  if (spots.some((p, i) => gap(p, spots.filter((_, j) => j !== i)) < apart)) {
+    let best = null;
+    for (let first = 0; first < all.length && !(best?.room >= apart); first++) {
+      const put = [];
+      let room = Infinity;
+      for (const o of [...all.slice(first), ...all.slice(0, first)]) {
+        const home = at(o.a, o.r);
+        let pick = null;
+        for (let i = 0; i <= 40; i++)
+          for (let j = 0; j <= 8; j++) {
+            const a = o.lo + ((o.hi - o.lo) * i) / 40,
+              r = o.in + ((o.out - o.in) * j) / 8,
+              p = at(a, r),
+              free = put.length ? Math.min(gap(p, put.map((q) => q.p)), apart) : apart,
+              way = Math.hypot(p[0] - home[0], p[1] - home[1]);
+            if (!pick || free > pick.free || (free === pick.free && way < pick.way)) pick = { o, a, r, p, free, way };
+          }
+        room = Math.min(room, pick.free);
+        put.push(pick);
+      }
+      if (!best || room > best.room) best = { room, put };
+    }
+    if (best.room < apart) most = best.room / 2 - 1.8; /* its outline and halo of light need the rest */
+    best.put.forEach(({ o, a, r }) => Object.assign(o, { a, r }));
+  }
+  off = Object.fromEntries(Object.entries(out).map(([id, o]) => [id, (o.r - o.r0) / Q]));
+  return Object.fromEntries(Object.entries(out).map(([id, o]) => [id, o.a]));
 }
 const xy = (a, r) => {
     const { C, Q } = geo();
     return [C + Math.sin(a) * r * Q, C - Math.cos(a) * r * Q];
   },
-  pos = (s) => xy(ang[s.id], rad(s.age));
+  pos = (s) => xy(ang[s.id], rad(s.age) + (off[s.id] || 0));
 function frame() {
   const { p, C, Q } = geo(),
     o = [],
@@ -171,15 +216,20 @@ function frame() {
   v.setAttribute("viewBox", `0 0 ${W} ${W}`);
   v.setAttribute("height", W);
   v.innerHTML = o.join("");
+  marks = Object.fromEntries([...v.querySelectorAll("g[data-b]")].map((e) => [e.dataset.b, e]));
   glow = {};
 }
 /* the living radar: one canvas under the dots draws the disc, the noise and the motion */
 const cv = $("cv"),
   cx = cv.getContext("2d"),
   /* one turn of the sweep, and one ripple, in milliseconds */
-  SW = 18000,
-  RP = 15000;
+  SW = 6000,
+  RP = 9000,
+  /* the pass over the left-out records when the page opens, and the turn between the two views */
+  OPENING = 1500,
+  TURNING = 600;
 let NP = [],
+  marks = {},
   glow = {},
   fx = null,
   base = performance.now(),
@@ -247,11 +297,8 @@ function draw(now) {
   if (fx) {
     const u = (now - fx.t0) / fx.D;
     if (u >= 1) {
-      intro = fx.intro;
       fx = null;
       base = now;
-      if (intro) introEnd();
-      intro = false;
     } else {
       ang0 = u * T;
       intro = fx.intro;
@@ -336,9 +383,8 @@ function draw(now) {
     const o = (Math.round((TG.sweep || fx ? 0.12 + 0.75 * l : 0.25) * 20) / 20).toFixed(2);
     if (glow[s.id] !== o) {
       glow[s.id] = o;
-      e.querySelector(".gl").style.opacity = o;
+      e.firstChild.nextSibling.style.opacity = o;
     }
-    if (intro) e.style.opacity = a <= ang0 ? 1 : 0;
   }
 }
 const angNow = (s) => ang[s.id] || 0;
@@ -350,7 +396,8 @@ function loop(now) {
     return;
   }
   requestAnimationFrame(loop);
-  if (now - lastDraw < (fx ? 15 : 30)) return;
+  /* every frame of a 60 hertz screen, and every second one of a 120 hertz screen */
+  if (now - lastDraw < 12) return;
   lastDraw = now;
   draw(now);
 }
@@ -374,24 +421,11 @@ const paint = () => {
     ? `Snapshot of ${f.taken}, now ${f.days} days old. Check the sources before you act on it.`
     : `Snapshot of ${f.taken}. Next check due ${f.recheck}.`;
 }
-/* opening: every record is bright, then one pass leaves only what matters */
-function introEnd() {
-  S.forEach((s) => {
-    const e = G(s.id);
-    if (e) e.style.opacity = "";
-  });
-  document.body.classList.remove("intro");
-  web(true);
-  hub();
-  cap();
-}
+/* opening: one pass dims the records that were left out. The threats, their names and the list are there from the start. */
 function begin() {
   if (still || tab !== "radar" || !W) return;
-  document.body.classList.add("intro");
-  fx = { t0: performance.now(), D: 2300, intro: true };
+  fx = { t0: performance.now(), D: OPENING, intro: true };
   wake();
-  hub();
-  cap();
 }
 /* links: the centre names a way in, and lines join the threats that used it */
 let li = 0,
@@ -404,7 +438,7 @@ const ways = () => {
 };
 const linkW = () => {
   if (wk) return wk;
-  if (!TG.links || document.body.classList.contains("intro")) return null;
+  if (!TG.links) return null;
   if (sel) return by(sel).w;
   if (lw && webSet().some((s) => s.w === lw)) return lw;
   const g = ways();
@@ -504,7 +538,7 @@ function hub() {
     if (nu || e.classList.contains("nl")) {
       e.classList.toggle("nl", !!i);
       if (!e.classList.contains("num") || i) e.querySelector(".no").textContent = i || "";
-      d.setAttribute("r", i ? Math.max(+d.dataset.r, small() ? 8 : 8.5) : d.dataset.r);
+      d.setAttribute("r", i ? Math.min(most, Math.max(+d.dataset.r, small() ? 8 : 8.5)) : d.dataset.r);
     }
   });
   list();
@@ -517,14 +551,12 @@ function cap() {
     n = pool().length;
   const nm = L.slice(0, 2).map((s) => s.n),
     more = L.length - nm.length;
-  const [a, b] = document.body.classList.contains("intro")
-    ? [`Filtering ${TOTAL} records`, "Keeping what matters"]
-    : w
+  const [a, b] = w
       ? [
           more ? `${nm[0]} and ${more + 1} more` : nm.join(" + "),
-          `${L.length > 1 ? "Same way in" : "Way in"}: ${wo(w).n[0] === "A" && wo(w).n[1] === "I" ? wo(w).n : low(wo(w).n)}`,
+          w === "unstated" ? "Way in not published" : `${L.length > 1 ? "Same way in" : "Way in"}: ${wo(w).n[0] === "A" && wo(w).n[1] === "I" ? wo(w).n : low(wo(w).n)}`,
         ]
-      : [`${TOTAL} records in, ${n} to know`, `${NOISE.length} left out`];
+      : [`${TOTAL.toLocaleString("en")} records in, ${n} to know`, `${model.summary.noise_removed.toLocaleString("en")} left out`];
   e.innerHTML = `<strong>${t ? "<i>&gt;</i> " : ""}${esc(a)}</strong><span>${esc(b)}</span>`;
   ways_(w);
   e.disabled = !w;
@@ -626,7 +658,7 @@ const mineTop = () => {
     n = I[0]?.lv;
   return I.filter((o) => o.lv === n).map((o) => o.s.id);
 };
-const G = (i) => document.querySelector(`g[data-b=${i}]`),
+const G = (i) => marks[i],
   lit = (s) => (wk ? s.w === wk : view === "mine" ? mineTop().includes(s.id) : (m === "b" ? s.tb : s.tt) === 1),
   grp = () =>
     pool()
@@ -653,7 +685,7 @@ function mark() {
     const g = G(s.id),
       vis = L.includes(s),
       nn = N.includes(s.id),
-      r = nn ? (tiny() ? 7.6 : W < 345 ? 8.2 : 9) : (small() ? 6 : 7.5) + Math.min(3, s.ids.length * 0.5);
+      r = Math.min(most, nn ? (tiny() ? 7.6 : W < 345 ? 8.2 : 9) : (small() ? 6 : 7.5) + Math.min(3, s.ids.length * 0.5));
     g.setAttribute("class", `b ${s.real ? "real" : "demo"} ${lit(s) ? "" : "dim"} ${s.id === sel ? "on" : ""} ${nn ? "num" : ""}`);
     g.querySelector(".dot").setAttribute("r", r);
     g.querySelector(".dot").dataset.r = r;
@@ -675,7 +707,7 @@ function mark() {
   const hit = (b) =>
     box.reduce((n, q) => n + Math.max(0, Math.min(b[2], q[2]) - Math.max(b[0], q[0])) * Math.max(0, Math.min(b[3], q[3]) - Math.max(b[1], q[1])), 0);
   const named = [],
-    clash = (b) => tiny() && named.some((q) => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3]);
+    clash = (b) => small() && named.some((q) => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3]);
   if (N.length) {
     hub();
     cap();
@@ -711,15 +743,23 @@ function mark() {
         [14, -32, "start"],
         [-14, -32, "end"],
         [14, 40, "start"],
+        [-14, 48, "end"],
+        [14, 56, "start"],
+        [-14, -46, "end"],
+        [14, -46, "start"],
       ]) {
         const l = an === "start" ? x + dx : an === "end" ? x + dx - w : x - w / 2,
           b = [l - 2, y + dy - 12, l + w + 2, y + dy + 4],
           near = (X, Y) => Math.hypot(Math.max(b[0] - X, 0, X - b[2]), Math.max(b[1] - Y, 0, Y - b[3])),
           own = near(x, y),
           wrong = L.some((o) => o !== s && near(...pos(o)) < own + 2),
-          c = hit(b) + (wrong ? 400 : 0) + (clash(b) ? 900 : 0) + own * 2 + (b[0] < 1 || b[2] > W - 1 || b[1] < 22 || b[3] > W - 22 ? 1e5 : 0);
+          c = hit(b) + (wrong ? 400 : 0) + (clash(b) ? 5000 : 0) + own * 2 + (b[0] < 1 || b[2] > W - 1 || b[1] < 22 || b[3] > W - 22 ? 1e5 : 0);
         if (!best || c < best.c - 1) best = { c, dx, dy, an, b, far: wrong || own > 13 };
       }
+      /* On a phone, a name without a free place is left to the list below. It would cover the centre or another name. */
+      const over = small() && (clash(best.b) || L.some((o) => { const [X, Y] = pos(o); return o !== s && X > best.b[0] && X < best.b[2] && Y > best.b[1] - 3 && Y < best.b[3] + 3; }) || (Math.min(best.b[2], C + H) - Math.max(best.b[0], C - H) > 6 && Math.min(best.b[3], C + H) - Math.max(best.b[1], C - H) > 4));
+      G(s.id).classList.toggle("mute", over);
+      if (over) return;
       if (lit(s)) named.push(best.b);
       t.setAttribute("x", best.dx);
       t.setAttribute("y", best.dy);
@@ -735,6 +775,7 @@ function mark() {
   cap();
   paint();
 }
+const kindOf = (s) => doc.kinds.find((k) => k.id === s.kind);
 /* references */
 const A_ = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`,
   recs = (L) => L.map((i) => A_(recordUrl(i), i)).join(""),
@@ -752,7 +793,7 @@ function detail(s, share) {
   );
 }
 const row = (s, i) =>
-  `<li><button data-b="${s.id}">${full() ? `<b class="${s.real ? "" : "h"}">${i + 1}</b>` : `<i class="d ${s.real ? "" : "h"}"></i>`}<strong>${esc(s.n)}</strong><time>${when(s.d)}</time><small>${esc(m === "t" ? s.ent : s.why)}</small></button></li>`;
+  `<li><button data-b="${s.id}">${full() ? `<b class="${s.real ? "" : "h"}">${i + 1}</b>` : `<i class="d ${s.real ? "" : "h"}"></i>`}<strong>${esc(s.n)}</strong><time>${when(s.d)}</time><small><em class="kd k-${s.kind}">${esc(kindOf(s).name)}</em> ${esc(m === "t" ? s.ent : s.why)}</small></button></li>`;
 function panel() {
   const b = m === "b",
     P = $("pan"),
@@ -762,12 +803,12 @@ function panel() {
     const s = by(sel),
       w = wo(s.w),
       nw = S.filter((x) => x.w === s.w).length;
-    P.innerHTML = `<div class="ph0"><button class="bk" data-w="${wk || ""}">${b ? "← " : "../"}${wk ? esc(w.n) : "Top five"}</button><button class="outline tp" data-sh="${s.id}">Share</button></div>${wk && g.length > 1 ? `<div class="sib" role="group" aria-label="Linked threats">${g.map((x, i) => `<button data-b="${x.id}" class="${x.real ? "" : "h"}" aria-pressed="${x.id === sel}" aria-label="${esc(x.n)}">${i + 1}</button>`).join("")}</div>` : ""}<h2>${esc(s.n)}</h2>${detail(s)}${!wk && nw > 1 ? `<button class="bk more" data-more="${w.id}">${nw - 1} more got in the same way</button>` : ""}`;
+    P.innerHTML = `<div class="ph0"><button class="bk" data-w="${wk || ""}">${b ? "← " : "../"}${wk ? esc(w.n) : "Top five"}</button><button class="outline tp" data-sh="${s.id}">Share</button></div>${wk && g.length > 1 ? `<div class="sib" role="group" aria-label="Linked threats">${g.map((x, i) => `<button data-b="${x.id}" class="${x.real ? "" : "h"}" aria-pressed="${x.id === sel}" aria-label="${esc(x.n)}">${i + 1}</button>`).join("")}</div>` : ""}<h2>${esc(s.n)}</h2>${detail(s)}${!wk && nw > 1 && w.id !== "unstated" ? `<button class="bk more" data-more="${w.id}">${nw - 1} more got in the same way</button>` : ""}`;
   } else if (wk) {
     const w = wo(wk);
-    P.innerHTML = `<button class="bk" data-w="">${b ? "← All five weaknesses" : "../weaknesses"}</button><h2>${esc(w.n)}</h2><p class="lead">${g.length > 1 ? `Why these ${g.length} connect: ` : ""}${esc(w.y)}</p><ol class="rows gap">${g.map(row).join("")}</ol><div class="fx"><h3 class="sub">${b ? "What cuts the lines" : "cut the lines"}</h3><p>${esc(b ? w.bf : w.tf)}</p></div>`;
+    P.innerHTML = `<button class="bk" data-w="">${b ? `← All ${WK.length === 5 ? "five" : WK.length} weaknesses` : "../weaknesses"}</button><h2>${esc(w.n)}</h2><p class="lead">${g.length > 1 ? `Why these ${g.length} connect: ` : ""}${esc(w.y)}</p><ol class="rows gap">${g.map(row).join("")}</ol><div class="fx"><h3 class="sub">${b ? "What cuts the lines" : "cut the lines"}</h3><p>${esc(b ? w.bf : w.tf)}</p></div>`;
   } else if (!full())
-    P.innerHTML = `<ol class="rows top5">${g.map(row).join("")}</ol><button class="bk more" data-show="all">All 15, and what connects them</button>`;
+    P.innerHTML = `<ol class="rows top5">${g.map(row).join("")}</ol><button class="bk more" data-show="all">All ${S.length}, and what connects them</button>`;
   else
     P.innerHTML = `<h2>${
       b
@@ -791,7 +832,7 @@ function panel() {
                 "fourteen",
                 "fifteen",
               ];
-            return L.length > k ? `Fix ${N[k]} thing${k > 1 ? "s" : ""}, not ${N[L.length]}` : "Where to start";
+            return L.length > k ? `Fix ${N[k]} thing${k > 1 ? "s" : ""}, not ${N[L.length] || L.length}` : "Where to start";
           })()
         : "root causes"
     }</h2><p class="lead">Threats connect when they got in the same way. Tap one to see the lines.</p><div class="rows wk gap">${WK.map((w) => {
@@ -977,16 +1018,23 @@ function text() {
         : "<i>&gt;</i> signal stream<i>_</i>"
       : view === "top"
         ? b
-          ? `${n} threats to know.`
-          : `<i>&gt;</i> ${n} to know<i>_</i>`
+          ? `${n} AI threats to know.`
+          : `<i>&gt;</i> ${n} AI threats to know<i>_</i>`
         : 0
           ? ""
           : b
-            ? `${n} ${M ? "reach you." : "threats."} ${k} weakness${k === 1 ? "" : "es"}.`
-            : `<i>&gt;</i> ${n} ${M ? "reach you" : "signals"}, ${k} cause${k === 1 ? "" : "s"}<i>_</i>`;
+            ? `${n} ${M ? "reach you." : "AI threats."} ${k} weakness${k === 1 ? "" : "es"}.`
+            : `<i>&gt;</i> ${n} ${M ? "reach you" : "AI signals"}, ${k} cause${k === 1 ? "" : "s"}<i>_</i>`;
   $("ob").hidden = $("mode").hidden = xp;
   $("h").className = tab === "radar" && full() ? "lo" : "";
   $("state").textContent = xp ? "Your answers stay in this browser" : tab === "stream" ? "" : view === "mine" ? "What your answers matched" : ro ? "Real attacks only" : "";
+  /* what the threats on show are, by the kind of evidence behind them */
+  $("kinds").innerHTML = doc.kinds
+    .map((k) => [k, L.filter((s) => s.kind === k.id).length])
+    .filter((x) => x[1])
+    .map(([k, c]) => `<li><b>${c}</b> <strong class="k-${k.id}">${esc(k.name)}</strong> <span>${esc(k.means)}</span></li>`)
+    .join("");
+  $("what").hidden = tab !== "radar";
   $("lead5").innerHTML = S.filter((s) => (m === "b" ? s.tb : s.tt) === 1)
     .map((s) => `<li>${esc(s.n)}</li>`)
     .join("");
@@ -1028,9 +1076,17 @@ function redo() {
   }
   if (tab === "stream") stream();
   lens.show(tab === "stream");
+  if (tab === "stream") reports.load();
   if (tab === "exposed") expo();
 }
 function go(t, top = true) {
+  if (document.body.classList.contains("go")) {
+    /* a turn that is still running belongs to the tab being left */
+    cancelAnimationFrame(raf);
+    document.body.classList.remove("go");
+    fx = null;
+    ang = place(m);
+  }
   tab = t;
   for (const v of ["radar", "stream", "exposed"]) $("v-" + v).hidden = v !== t;
   hash(t === "radar" && sel ? sel : t);
@@ -1056,7 +1112,9 @@ function flip(to) {
   save("ai-radar-view", m);
   li = 0;
   const from = ang,
-    goal = W ? place(m) : {};
+    near0 = off,
+    goal = W ? place(m) : {},
+    near1 = off;
   cancelAnimationFrame(raf);
   if (!W) {
     redo();
@@ -1075,13 +1133,14 @@ function flip(to) {
   panel();
   const start = { ...from };
   ang = { ...start };
+  off = { ...near0 };
   frame();
   mark();
   const mp = document.querySelector(".map");
   mp.style.opacity = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => (mp.style.opacity = 1)));
   move();
-  const D = 1500,
+  const D = TURNING,
     t0 = performance.now();
   fx = { t0, D };
   wake();
@@ -1092,11 +1151,13 @@ function flip(to) {
         q = Math.min(1, Math.max(0, (u - (a / T) * D * 0.6) / (D * 0.4))),
         e = q < 0.5 ? 4 * q ** 3 : 1 - (-2 * q + 2) ** 3 / 2;
       ang[s.id] = a + ((((goal[s.id] - a) % T) + T) % T) * e;
+      off[s.id] = (near0[s.id] || 0) * (1 - e) + near1[s.id] * e;
     });
     move();
     if (u < D) raf = requestAnimationFrame(f);
     else {
       ang = goal;
+      off = near1;
       document.body.classList.remove("go");
       move();
       mark();
@@ -1257,7 +1318,8 @@ document.addEventListener("click", (e) => {
 let au = "lead",
   what = null;
 const noted = () => $("note").value.trim(),
-  current = () => briefs.brief(what, au, ex);
+  today = () => new Date().toLocaleDateString("en-CA"),
+  current = () => briefs.brief(what, au, ex, today());
 /* the phone's own share sheet where there is one, a normal download elsewhere. Nothing is sent to a server. */
 async function saveFile(filename, data, type) {
   const f = new File([data], filename, { type });
@@ -1276,30 +1338,49 @@ async function saveFile(filename, data, type) {
   setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
   return true;
 }
+/* The file is made once for what the sheet shows. The preview draws it, and Share PDF sends the same bytes. */
+let file = null,
+  later = 0;
+const preview = createPreview({ $ });
+function make() {
+  clearTimeout(later);
+  later = 0;
+  const b = current(),
+    n = noted();
+  file = { name: b.file + ".pdf", bytes: writePdf(b, n || (au === "team" ? b.open : ""), S), odd: [...n].some((c) => c !== "\n" && !enc(c)) };
+  $("pv").textContent = briefs.message(b, n);
+  preview.show(file.bytes, b.title);
+}
 function sheet() {
-  $("dt").textContent = what === "plan" ? "Share my plan" : by(what).n;
-  document.querySelectorAll(".au button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.au === au));
-  $("pv").textContent = briefs.message(current(), noted());
+  $("dt").textContent = what === "plan" ? "Share my brief" : by(what).n;
+  document.querySelectorAll("[data-au]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.au === au));
   $("ss").textContent = "";
+  make();
 }
 function share(id) {
   what = id;
   au = m === "b" || tab === "exposed" ? "lead" : "team";
   $("note").value = "";
-  sheet();
   $("dg").showModal();
+  preview.start();
+  sheet();
   $("dg").scrollTop = 0;
-  $("pv").scrollTop = 0;
 }
 /* the file that agents read, in the site's own JSON viewer. The full reference is the page at data/. */
 const inspectJson = () => window.EdwardcherJSONInspector.open(doc, "signals.json", { filename: "signals.json" });
-$("note").addEventListener("input", sheet);
+$("note").addEventListener("input", () => {
+  $("ss").textContent = "";
+  clearTimeout(later);
+  later = setTimeout(make, 250);
+});
 $("dx").addEventListener("click", () => $("dg").close());
 $("dg").addEventListener("click", (e) => {
   if (e.target === $("dg")) $("dg").close();
 });
 $("dc").addEventListener("click", () => {
+  if (later) make();
   const no = () => {
+    preview.as("text");
     getSelection().selectAllChildren($("pv"));
     $("ss").textContent = "Copying was blocked. The message is selected, so copy it from there.";
   };
@@ -1310,10 +1391,9 @@ $("dc").addEventListener("click", () => {
   }
 });
 $("dp").addEventListener("click", async () => {
-  const b = current(),
-    n = noted(),
-    odd = [...n].some((c) => c !== "\n" && !enc(c));
-  const done = await saveFile(b.file + ".pdf", writePdf(b, n || (au === "team" ? b.open : ""), S), "application/pdf");
+  if (later) make();
+  const { name, bytes, odd } = file,
+    done = await saveFile(name, bytes, "application/pdf");
   $("ss").textContent = !done
     ? "Not saved."
     : odd
@@ -1325,9 +1405,27 @@ $("q").addEventListener("input", () => {
   stream();
   lens.search($("q").value);
 });
+/* j and k move through whatever list the tab shows. gg and G go to its ends, as elsewhere on this site. */
+const lines_ = () => (tab === "exposed" ? $("v-exposed").querySelectorAll(".tl") : document.activeElement.closest?.("#hs") ? $("hs").querySelectorAll("[data-row]") : $("st").querySelectorAll("button[data-o]"));
+function walk(to) {
+  if (tab === "radar") {
+    const L = pool();
+    return to === "first" ? L.length && show({ s: L[0].id }) : to === "last" ? L.length && show({ s: L.at(-1).id }) : step(to);
+  }
+  const L = [...lines_()], i = L.indexOf(document.activeElement.closest?.("[data-row],[data-o],.tl"));
+  const at = to === "first" ? 0 : to === "last" ? L.length - 1 : i < 0 ? (to > 0 ? 0 : L.length - 1) : Math.min(L.length - 1, Math.max(0, i + to));
+  L[at]?.focus();
+}
+let g = 0;
 document.addEventListener("keydown", (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName) || $("dg").open || $("od").open) return;
-  const k = e.key;
+  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || document.querySelector("dialog[open], .ec-app-menu[open]")) return;
+  const k = e.key, twice = k === "g" && e.timeStamp - g < 700;
+  g = k === "g" && !twice ? e.timeStamp : 0;
+  if (k === "j" || k === "k" || k === "G" || twice) {
+    e.preventDefault();
+    return void walk(k === "j" ? 1 : k === "k" ? -1 : k === "G" ? "last" : "first");
+  }
+  if (k === "Enter" && e.target.matches?.("[data-row]")) return void e.target.querySelector("a")?.click();
   if ((k === "Enter" || k === " ") && e.target.closest?.("g[data-b]")) {
     e.preventDefault();
     show({ s: e.target.closest("g").dataset.b });
@@ -1336,13 +1434,17 @@ document.addEventListener("keydown", (e) => {
   } else if (k === "y") inspectJson();
   else if (tab === "stream") {
     if (k === "p") lens.toggle();
+    else if (k === "Escape" && open) {
+      const was = open;
+      open = null;
+      stream();
+      $("st").querySelector(`[data-o=${was}]`)?.focus();
+    }
   } else if (tab === "radar") {
     if (k === "ArrowRight" || k === "ArrowLeft") {
       e.preventDefault();
       turnTo(k === "ArrowRight" ? 1 : -1);
-    } else if (k === "j") step(1);
-    else if (k === "k") step(-1);
-    else if (k === "n") toggle("noise");
+    } else if (k === "n") toggle("noise");
     else if (k === "s") toggle("sweep");
     else if (k === "l") toggle("links");
     else if (k === "c") toggle("list");
@@ -1410,6 +1512,7 @@ const lens = createStream({
     e.focus({ preventScroll: true });
   },
 });
+const reports = createReports({ $, esc, link: A_, model, saved: load("ai-radar-reports"), keep: (v) => save("ai-radar-reports", v) });
 layers();
 route();
 begin();
@@ -1419,7 +1522,7 @@ quiet.addEventListener("change", () => {
   if (still) {
     TG.sweep = false;
     fx = null;
-    document.body.classList.remove("intro", "go");
+    document.body.classList.remove("go");
   }
   layers();
   redo();

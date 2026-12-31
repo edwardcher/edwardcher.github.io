@@ -1,0 +1,60 @@
+/* The Boardroom application in the Boardroom view: what cannot be decided by rule. The colours of everything else are built from the
+   application's own styles into boardroom/boardroom-app.css. One application, one set of data; nothing here moves or hides a control.
+   The Terminal view does not read this file: every rule starts with the view. */
+html[data-view=boardroom]{--b-bar:linear-gradient(104deg,#1a5040,var(--b-forest) 58%);--b-flat:0 1px 1px #10251d12,1px 2px 6px -2px #10251d24;--b-rest:0 1px 2px #10251d1f,3px 9px 18px -11px #10251d5c;
+  --b-window:0 1px 3px #10251d2e,4px 12px 26px -14px #10251d52,10px 44px 70px -34px #10251d80;--b-lift:0 2px 4px #10251d33,8px 26px 56px -16px #10251d85}
+
+/* The masthead of the product: forest, with the brand bar above it as one piece. */
+html[data-view=boardroom] .boardroom-header{background:var(--b-bar);border-bottom:0;box-shadow:var(--b-rest);position:relative;z-index:3}
+html[data-view=boardroom] .boardroom-header :is(h1,.hero-tagline){color:#fff}
+html[data-view=boardroom] .boardroom-header .terminal-cursor{color:#8fe3bb}
+html[data-view=boardroom] .boardroom-header small{color:#a9dcc3}
+html[data-view=boardroom] .boardroom-header .subtitle{color:#d5e6dd}
+html[data-view=boardroom] #viewNav :is(button,#matrixBtn){background:transparent;color:#e8f3ed;border-color:transparent!important}
+html[data-view=boardroom] #viewNav button .ui-icon{color:#a9dcc3}
+html[data-view=boardroom] #viewNav button:hover:not(:disabled){background:#ffffff1f}
+html[data-view=boardroom] #viewNav :is(button[aria-pressed=true],#matrixBtn[aria-expanded=true]){background:#fff;color:var(--b-forest);border-color:#fff!important;box-shadow:var(--b-rest)}
+html[data-view=boardroom] #viewNav :is(button[aria-pressed=true],#matrixBtn[aria-expanded=true]) .ui-icon{color:var(--b-accent)}
+html[data-view=boardroom] #viewNav :focus-visible{outline-color:#8fe3bb}
+
+/* Three kinds of thing stand beside each other: the context that you set, the landscape that you explore, and what is known about one company. */
+html[data-view=boardroom] #workspaceLeft{background:var(--b-surface);border:1px solid var(--b-hair);border-radius:10px;box-shadow:var(--b-flat)}
+html[data-view=boardroom] #workspaceRight{background:var(--b-surface);border:1px solid var(--b-hair);border-top:3px solid var(--b-forest);border-radius:10px;box-shadow:var(--b-rest)}
+html[data-view=boardroom] .workflow-label{color:var(--b-forest);font-weight:700}
+html[data-view=boardroom] #workspaceLeft [data-perspective][aria-pressed=true]{background:var(--b-tint);border-left-color:var(--b-forest)}
+html[data-view=boardroom] #workspaceCompany :is(h2,h3){color:var(--b-ink)}
+html[data-view=boardroom] #workspaceCompany>h3{padding-top:10px;border-top:1px solid var(--b-line)}
+/* What is provisional says so in amber, wherever it stands. What is supported is set in ink. */
+html[data-view=boardroom] :is(.research-baseline,.position-evidence>small:last-of-type,.compare-caveat){color:var(--b-amber)!important}
+html[data-view=boardroom] #workspaceLeft .sidebar-evidence{border-top:1px solid var(--b-line)}
+html[data-view=boardroom] .position-evidence{background:var(--b-sunken);border:1px solid var(--b-line);border-left:3px solid var(--b-amber);border-radius:6px;padding:12px 14px}
+
+/* The room. Daylight, panelling, brushed metal and a matte table; the wall that the projection is read against stays dark. */
+html[data-view=boardroom] #scene{background:#13251e!important;border-color:#0d2a22;box-shadow:var(--b-window)}
+html[data-view=boardroom] #scene:not(.space):before{background-image:url("/assets/boardroom/executive-room.svg")!important;opacity:1}
+html[data-view=boardroom] #scene.portrait-room:not(.space):before{background-image:url("/assets/boardroom/executive-room-portrait.svg")!important}
+html[data-view=boardroom] #scene.space{background:#020705!important}
+html[data-view=boardroom] #scene .tag{background:#0c1a14e0;color:#f2f7f4;border-color:#a9bdb34d;box-shadow:0 2px 6px #0006}
+html[data-view=boardroom] #scene .sun{color:#ffe3a0}
+html[data-view=boardroom] #scene #tools{background:#0f1f19e6;border-top:1px solid #a9bdb340}
+html[data-view=boardroom] #scene:not(.space) #liveMonitors{background:#101f19c4;border-radius:8px}
+@media(min-width:1300px){html[data-view=boardroom] #scene:not(.space) #liveMonitors{left:13.5%;right:13.5%;background:none}}
+html[data-view=boardroom] #scene #hint{color:#d8e5dd}
+
+/* A company: its planet stays in the dark of the projection, and its briefing is a page. */
+html[data-view=boardroom] #planetDialog{background:var(--b-surface);border-color:var(--b-frame);box-shadow:var(--b-lift)}
+html[data-view=boardroom] #planetContent{background:var(--b-surface);scrollbar-color:#8ba497 var(--b-sunken)}
+html[data-view=boardroom] #planetContent>.brief-actions{background:var(--b-surface);border-bottom-color:var(--b-hair)}
+html[data-view=boardroom] :is(#planetContent .brief-actions,#matrix,#workspaceRight,#mapSelection,.compare-tray) .primary-action:not(:disabled),html[data-view=boardroom] :is(#mapCompareNow,#compareNow,#matrix .compare-learn):not(:disabled){background:var(--b-forest);color:#fff;border-color:var(--b-forest)}
+html[data-view=boardroom] #planetContent .brief-relevance{background:var(--b-sunken);border:0;border-left:3px solid var(--b-forest);padding:14px 16px;border-radius:0 6px 6px 0}
+
+/* The analysis stands on paper and each comparison is one sheet. */
+html[data-view=boardroom] :is(body[data-view=compare] #workspaceAnalysis,#matrix .compare-selectors,#matrix .compare-scroll,#matrix thead,#matrix thead tr,#matrix thead th){background:transparent!important}
+html[data-view=boardroom] body[data-view=compare] #workspaceAnalysis>#matrix{background:var(--b-surface);border:1px solid var(--b-hair);border-radius:10px;box-shadow:var(--b-rest);padding:clamp(14px,2.4vw,30px)}
+html[data-view=boardroom] #matrix tr.compare-group th:first-child{color:var(--b-forest)!important;border-bottom:2px solid var(--b-frame)!important}
+html[data-view=boardroom] #matrix input[type=checkbox]{accent-color:var(--b-forest);background:var(--b-surface)}
+html[data-view=boardroom] body[data-view=reports] #workspaceAnalysis{background:transparent;border-color:transparent;box-shadow:none}
+html[data-view=boardroom] body[data-view=reports] #workspaceAnalysis .research-home{background:var(--b-surface);border:1px solid var(--b-hair);border-radius:10px;box-shadow:var(--b-rest)}
+html[data-view=boardroom] :is(#forgetWorkspaceDialog,.search-results){box-shadow:var(--b-lift)}
+html[data-view=boardroom] #forgetWorkspaceDialog .forget-header{background:var(--b-bar);color:#dcebe3;border-bottom-color:var(--b-forest)}html[data-view=boardroom] #forgetWorkspaceDialog .forget-header button{background:transparent;color:#fff;border-color:#7fa899}
+html[data-view=boardroom] #forgetWorkspaceDialog #forgetWorkspaceConfirm{background:var(--b-blush);color:var(--b-red);border-color:var(--b-red)}

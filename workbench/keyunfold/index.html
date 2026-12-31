@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <script src="/js/view.js?v=7"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -12,6 +13,7 @@
 <link rel="stylesheet" href="/css/site-search.css?v=3"><link rel="stylesheet" href="/css/application-brand.css?v=2.1.364"><link rel="stylesheet" href="/css/quick-actions.css?v=2.1.212"><link rel="stylesheet" href="/css/minted-footer.css?v=344">
 <link rel="stylesheet" href="keyunfold.css">
 <script src="/js/application-brand.js?v=2.1.361"></script>
+  <link rel="stylesheet" href="/css/view-control.css?v=9">
 </head>
 <body>
 <a class="skip" href="#investigation">Skip to the investigation</a>
@@ -34,7 +36,7 @@
 
   <section class="order-head" aria-labelledby="order-title" hidden>
     <h1 id="order-title">What should you order next?</h1>
-    <p>Keep, set up, add or replace? Start from what you have, name what it must do, and see where the evidence stops.</p>
+    <p>Say what people need to do and what they carry today. The plan says what can stay, what needs setting up, what to check first, and what really needs a purchase.</p>
   </section>
 
   <section class="workspace" id="workspace" aria-label="Workspace">
@@ -50,11 +52,13 @@
     <section id="reproduce" class="reproduce" aria-label="Commands that reproduce this" hidden></section>
     <div class="work" id="order" hidden>
       <section id="choices" aria-labelledby="choices-title">
-        <header><h2 id="choices-title">Your situation</h2><button type="button" id="order-reset">Start again</button></header>
+        <header><h2 id="choices-title">Your situation</h2><button type="button" id="order-reset">Start with my own</button></header>
+        <div id="examples" role="group" aria-label="Example situations"></div>
+        <p id="situation" class="quiet" role="status"></p>
         <form id="questions"></form>
       </section>
       <section id="advice" aria-labelledby="advice-title">
-        <header><h2 id="advice-title">Decision</h2></header>
+        <header><h2 id="advice-title">Plan</h2></header>
         <div id="result" aria-live="polite"></div>
       </section>
     </div>
@@ -83,6 +87,6 @@
 </main>
 <footer class="wrap"><p>Every credential, name and value here is simulated. No card reader is used, and nothing you type or open leaves this page.</p><p><kbd>z</kbd> zooms the workspace · <span id="release"></span></p></footer>
 <footer class="ec-minted-footer" aria-label="Workbench context"><div class="ec-minted-line"><strong><span aria-hidden="true">&gt;_</span> Workbench</strong><a href="/identity/workbench/">More from the Workbench →</a></div><p>Independent personal initiative. Views are my own and do not represent my employer or any other organisation. References do not imply endorsement, sponsorship or certification. Materials are provided for information, education and evaluation, as is, without warranty to the extent permitted by law. Third-party rights and applicable terms remain in force. <a href="/legal/?from=%2Fworkbench%2Fkeyunfold%2F">Publication &amp; use notice</a>.</p></footer>
-<script src="core/catalog.js"></script><script src="core/codec.js"></script><script src="core/device.js"></script><script src="core/engine.js"></script><script src="keyunfold.js"></script><script defer src="/js/site-search.js?v=207"></script><script defer src="/js/quick-actions.js?v=2.1.363"></script>
+<script src="core/catalog.js"></script><script src="core/codec.js"></script><script src="core/device.js"></script><script src="core/plan.js"></script><script src="core/engine.js"></script><script src="keyunfold.js"></script><script defer src="/js/site-search.js?v=211"></script><script defer src="/js/quick-actions.js?v=2.1.365"></script>
 </body>
 </html>

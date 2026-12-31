@@ -1,0 +1,16 @@
+# JWT++ OIDC trace v1
+# title: Case: after the fix
+# subtitle: The application uses its own registration
+# actors: Browser | Application | Identity provider | Authenticator
+STEP | Application | Browser | Start the login | 302 GET /authorize | The application now has its own registration and its own client ID.
+DATA | {"client_id":"demo-client","response_type":"code","scope":"openid","state":"<random>","code_challenge":"<S256>"}
+STEP | Browser | Identity provider | The person signs in | GET /authorize | This works. The provider knows the person, and it knows this client ID.
+DATA | {"authentication":"successful"}
+STEP | Identity provider | Browser | Return the code | 302 GET /callback | The callback address belongs to this registration.
+DATA | {"code":"<one-time-code>","state":"<original-state>"}
+STEP | Application | Identity provider | Redeem the code | POST /token | The same client ID goes along.
+DATA | {"client_id":"demo-client","grant_type":"authorization_code","code_verifier":"<verifier>"}
+STEP | Identity provider | Application | Return the ID token | 200 JSON | The token is for demo-client.
+DATA | {"iss":"https://mock.identity-workbench.example/issuer","aud":"demo-client"}
+STEP | Application | Browser | Open the session | 200 session created | The audience is the one the application expects. What the person may do is the next question.
+DATA | {"expected_audience":"demo-client","received_audience":"demo-client"}

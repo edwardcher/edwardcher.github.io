@@ -4,7 +4,7 @@
 
 ## Edwardcher AI Attack Radar
 
-471 public attack records read, 422 removed as noise, 15 signals kept. A snapshot of 29 December 2026, not a live feed. Check the references again after 2027-01-05. No match does not mean safe.
+61855 public records from the last 90 days, 1458 selected by rule, 684 signals, 13 of them drawn. Computed, and reviewed by nobody. A snapshot of 31 December 2026, not a live feed. Check the references again after 2027-01-07. No match does not mean safe.
 
 - [signals.json](https://edwardcher.online/workbench/ai-attack-radar/signals.json): signals, evidence classes, affected versions, checks, fixes, stop rules for agents, references and limits. It holds everything the page shows.
 - [signals.schema.json](https://edwardcher.online/workbench/ai-attack-radar/signals.schema.json): the JSON Schema it is checked against.

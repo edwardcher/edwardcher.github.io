@@ -1,5 +1,6 @@
-/* Patching in the age of agentic attacks: the response-window lab.
-   The engine is pure and deterministic, has no network access, and is tested by tests/response-window.test.cjs. */
+/* Patching in the age of agentic attacks: the illustrations, and the engine of the earlier response-window lab.
+   The article no longer uses that engine. PatchWindow and its record, edwardcher.response-window/1, were published, so they stay as they were.
+   New work uses js/instruments/interlock. Tested by tests/response-window.test.cjs. */
 (function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.PatchWindow=api})(typeof self!=="undefined"?self:this,function(){
   "use strict";
   const presets={
@@ -30,7 +31,6 @@
 (() => {
   "use strict";
   if (typeof document === "undefined") return;
-
   // Each illustration traces its paths once. The drawings are complete without it.
   const visuals = document.querySelectorAll("[data-reveal-visual]");
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -39,48 +39,4 @@
     }, { threshold: .2 });
     visuals.forEach(v => seen.observe(v));
   }
-
-  const lab = document.getElementById("response-lab");
-  if (!lab) return;
-  const $ = id => document.getElementById(id), { presets, evaluate } = window.PatchWindow;
-  const fields = ["harm", "contain", "patch", "contained", "available", "prior", "continuity"];
-  const buttons = [...lab.querySelectorAll("[data-preset]")];
-  const press = name => buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.preset === name)));
-  const say = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
-  let last;
-
-  function calculate() {
-    const p = {};
-    for (const k of fields) { const el = $(k); p[k] = el.type === "checkbox" ? el.checked : el.type === "range" ? Number(el.value) : el.value; }
-    $("contain").disabled = !p.contained;
-    $("patch").disabled = !p.available;
-    for (const [id, active] of [["harm", true], ["contain", p.contained], ["patch", p.available]]) {
-      say(id + "-value", active ? p[id] + " h" : "Unavailable");
-      say("time-" + id, active ? p[id] + "h" : "—");
-      $("lane-" + id).style.setProperty("--at", p[id] / 24 * 100 + "%");
-      $("lane-" + id).parentElement.classList.toggle("unavailable", !active);
-    }
-    last = evaluate(p);
-    $("lab-result").dataset.state = last.state;
-    say("verdict", last.title);
-    say("result-detail", last.detail);
-    say("continuity-result", last.continuityText);
-    say("gate-text", last.gate);
-  }
-
-  function choose(name) {
-    for (const k of fields) { const el = $(k); if (el.type === "checkbox") el.checked = presets[name][k]; else el.value = presets[name][k]; }
-    press(name);
-    calculate();
-  }
-
-  buttons.forEach(b => b.addEventListener("click", () => choose(b.dataset.preset)));
-  fields.forEach(k => $(k).addEventListener("input", () => { press(null); calculate(); }));
-  $("receipt").addEventListener("click", () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(last, null, 2) + "\n"], { type: "application/json" }));
-    const a = document.createElement("a");
-    a.href = url; a.download = "response-window-decision.json"; a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
-  choose("delay");
 })();

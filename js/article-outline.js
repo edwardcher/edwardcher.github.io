@@ -33,3 +33,16 @@ for (const layout of document.querySelectorAll(".ec-article-layout")) {
   addEventListener("resize", later);
   mark();
 }
+
+/* A link to an entry of the evidence register opens the part it is folded in, and the entry takes the focus. */
+const reveal = () => {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!target?.matches(".evidence-case")) return;
+  const folded = target.closest("details");
+  if (folded) folded.open = true;
+  target.scrollIntoView({ block: "start", behavior: "instant" });
+  target.focus({ preventScroll: true });
+};
+addEventListener("hashchange", reveal);
+document.addEventListener("click", e => { if (e.target.closest?.('a[href^="#evidence-"]')?.hash === location.hash) reveal(); });
+reveal();

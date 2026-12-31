@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en">
+
+<html lang="en" data-views="terminal boardroom">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -31,23 +32,27 @@
   }</script>
   
   <meta name="theme-color" content="#0a0f12">
+  <script src="/js/view.js?v=7"></script>
   <title>JWT++ Debugging. Beyond Decoding. | Edwardcher</title>
-  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=360">
-  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=147">
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=367">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=148">
   
   
   
-  <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=125">
-  <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=342">
+  <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=126">
+  <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=343">
 <link rel="stylesheet" href="/css/site-search.css?v=3">
-<link rel="stylesheet" href="/css/signature-focus.css?v=279">
+<link rel="stylesheet" href="/css/signature-focus.css?v=280">
 <script defer src="/js/analytics.js?v=160"></script>
-<link rel="icon" href="/favicon.ico?v=219" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png?v=219"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=219"><link rel="icon" href="/favicon.svg?v=219" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=219"><link rel="stylesheet" href="/css/trust-current.css?v=331"><link rel="stylesheet" href="/css/publication-cover.css?v=317"></head>
+<link rel="icon" href="/favicon.ico?v=219" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png?v=219"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=219"><link rel="icon" href="/favicon.svg?v=219" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=219"><link rel="stylesheet" href="/css/trust-current.css?v=331"><link rel="stylesheet" href="/css/publication-cover.css?v=323"><link rel="stylesheet" href="/css/site-nav.css?v=8"><link rel="stylesheet" href="/css/view-control.css?v=9"><link rel="stylesheet" href="/css/boardroom.css?v=10"><link rel="stylesheet" href="/css/boardroom-scenes.css?v=22"></head>
 <body id="site-top">
 <header class="ec-shell"><div class="wrap nav">
   <a class="brand ec-brand" href="/" aria-label="Edwardcher Online home"><span class="ec-wordmark">&gt; Edwardcher™<span aria-hidden="true">▌</span></span><small>Strategic thinking. Pragmatic engineering.</small></a>
   
-<button type="button" data-site-search aria-label="Search website" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="ss-key">/</span></button><nav class="ec-platforms" aria-label="Edwardcher platforms"><a href="/" aria-current="page"><strong>Online</strong></a><a href="/systems/"><strong>Systems</strong></a></nav></div></header>
+<button type="button" data-site-search aria-label="Search website" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="ss-key">/</span></button></div></header>
+
+<nav class="site-nav" aria-label="Online navigation"><div class="site-nav-row"><details class="site-menu"><summary><svg class="header-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"/></svg><span>Business</span><svg class="site-menu-more" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><div class="menu-panel"><div class="menu-row"><a class="menu-item" href="/boardroom/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 3 2 4-4"/></svg><span>Boardroom</span></a></div><div class="menu-row menu-parent"><a class="menu-item" href="/briefcase/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"/></svg><span>Briefcase</span></a><button class="menu-more" type="button" aria-expanded="false" aria-controls="menu-briefcase" aria-label="Briefcase: Executive perspectives"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg></button><div class="menu-sub" id="menu-briefcase" role="group" aria-label="Executive perspectives"><a class="menu-item" href="/briefcase/identity-threat/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6zM12 8v5M12 16h.01"/></svg><span>Identity Threat<small>CISO · Protect</small></span></a><a class="menu-item" href="/briefcase/identity-assurance/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg><span>Identity Assurance<small>CIO · Design</small></span></a><a class="menu-item" href="/briefcase/auth-economics/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16l5-5 4 2 5-7M16 6h5v5"/></svg><span>Authentication Economics<small>CFO · Invest</small></span></a><a class="menu-item" href="/briefcase/identity-risk/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M3 7h18M6 7l-4 8h8zM18 7l-4 8h8z"/></svg><span>Identity Risk<small>CRO · Challenge</small></span></a><a class="menu-item" href="/briefcase/identity-outlook/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></svg><span>Identity Outlook<small>CEO · Decide</small></span></a></div></div><div class="menu-row"><a class="menu-item" href="/council/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19v-1a5.5 5.5 0 0 1 11 0v1M15.5 14.2a4.5 4.5 0 0 1 6 4.3v.5"/></svg><span>Council</span><span class="menu-status">In development</span></a></div></div></details><details class="site-menu" id="toolbox"><summary><svg class="header-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a5 5 0 0 0-6.4 6.4L3 18a2.1 2.1 0 0 0 3 3l5.1-5.1a5 5 0 0 0 6.4-6.4l-3 3-3-3z"/></svg><span>Technology</span><svg class="site-menu-more" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><div class="menu-panel"><div class="menu-row menu-parent"><a class="menu-item" href="/toolbox/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v11H3zM3 14h18M8 9V5h8v4M10 13v2h4v-2"/></svg><span>Toolbox</span></a><button class="menu-more" type="button" aria-expanded="false" aria-controls="menu-toolbox" aria-label="Toolbox: The five tools"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg></button><div class="menu-sub" id="menu-toolbox" role="group" aria-label="The five tools"><a class="menu-item" href="/toolbox/browser-footprint/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 0-7 3-7 7v3M12 6c-2.5 0-4 1.5-4 4v4M12 9c-1 0-1.5.7-1.5 2v5M15 10v3c0 3-1 6-3 8M18 11v3c0 3-1 5-2 7M5 17c1 1 2 2 3 2"/></svg><span>Browser Footprint</span></a><a class="menu-item" href="/fido-mds-explorer/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg><span>MDS Explorer</span></a><a class="menu-item" href="/toolbox/security-key-test/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="4"/><path d="m11 12 9 9m-4-4 2-2m-4 0 2-2"/></svg><span>Security Key Test</span></a><a class="menu-item" href="/toolbox/jwt-workbench/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7M16 5l5 7-5 7M14 4l-4 16"/></svg><span>JWT++ Debugger</span></a><a class="menu-item" href="/toolbox/certificate-inspector/"><svg class="menu-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="20" height="25" rx="3"/><path d="M10 9h10M10 14h10M10 19h5"/><circle cx="23" cy="23" r="5"/><path d="m27 27 3 3"/></svg><span>Certificate Trust Inspector</span></a></div></div><div class="menu-row"><a class="menu-item" href="/systems/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg><span>Systems</span><span class="menu-status">In development</span></a></div><div class="menu-row"><a class="menu-item" href="/arsenal/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5M12.5 17H19"/></svg><span>Arsenal</span><span class="menu-status">In development</span></a></div></div></details><a href="/identity/"><svg class="header-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4 3 4v14.5c4 0 7 .8 9 2.5 2-1.7 5-2.5 9-2.5V4c-4 0-7 .8-9 2.5zM12 6.5V21"/></svg><span>Writing</span></a><a href="/identity/workbench/"><svg class="header-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M5 10v10M19 10v10M8 10V6h8v4M8 15h8"/></svg><span>Workbench</span></a><a href="/resume/"><svg class="header-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 17v-1a3.5 3.5 0 0 1 7 0v1M15 9h3M15 13h3"/></svg><span>Profile</span></a></div></nav>
+
 <main class="wrap">
 
 
@@ -68,23 +73,21 @@
 
 <h1 class="cover-title">JWT++ Debugging. Beyond Decoding.</h1>
 
-<link rel="stylesheet" href="/css/workbench-cover.css?v=1">
+<link rel="stylesheet" href="/css/workbench-cover.css?v=3">
 <figure class="publication-cover" data-motion="token"><span class="editorial-cover" data-cover-series="Workbench">
 <span class="cover-series">Workbench</span>
 <span class="cover-headline">JWT++ Debugging. Beyond Decoding.</span>
 <svg class="cover-symbol" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M44 34c-16 0-16 12-16 23s0 23-14 23c14 0 14 12 14 23s0 23 16 23M116 34c16 0 16 12 16 23s0 23 14 23c-14 0-14 12-14 23s0 23-16 23"/><path d="M56 60h48"/><path d="M56 80h48"/><path class="cover-slash" d="M56 100h28"/><path class="cover-slash" d="m92 100 5 5 9-11"/></svg></span>
 <button type="button" class="cover-replay" aria-label="Replay the banner illustration" hidden><span aria-hidden="true">↻</span> Replay</button><script defer src="/js/workbench-cover.js?v=1"></script></figure>
 
+
 <p class="summary">Why I built JWT++ Debugger: a practical JWT and OpenID Connect workbench that helps you inspect tokens, analyze claims, review configuration, and identify the next troubleshooting step.</p>
 <figure class="article-opening-visual"><img src="/assets/articles/jwt-workbench-opening.svg" alt="Token inspection, configuration review and application validation." width="720" height="230" decoding="async"><figcaption>Decoding is only the first step; configuration, cryptographic evidence and application policy matter.</figcaption></figure>
 
 
+<link rel="stylesheet" href="/css/flagship.css?v=370">
 
-
-<link rel="stylesheet" href="/css/flagship.css?v=324">
-<script defer src="/js/editorial-consolidation.js?v=299"></script>
-
-<link rel="stylesheet" href="/css/article-outline.css?v=2"><link rel="stylesheet" href="/css/article-panels.css?v=1"><script defer src="/js/article-outline.js?v=2"></script>
+<link rel="stylesheet" href="/css/article-outline.css?v=2"><link rel="stylesheet" href="/css/article-panels.css?v=1"><script defer src="/js/article-outline.js?v=3"></script>
 
 <div class="ec-article-layout ec-article-layout--outlined"><nav class="ec-article-outline" aria-label="On this page">
   <details class="ec-article-outline__details">
@@ -93,6 +96,10 @@
       
       
         <li><a href="#why-i-built-jwt-debugger">Why I built JWT++ Debugger</a>
+        
+        </li>
+      
+        <li><a href="#the-login-works-the-application-says-no">The login works. The application says no.</a>
         
         </li>
       
@@ -117,14 +124,28 @@
 <p>My objective was to bring token inspection, contextual analysis, and OpenID Connect troubleshooting into a single workspace, following a natural progression: <strong>Inspect. Analyze. Review. Act.</strong></p>
 <aside class="app-intro" aria-label="Companion application"><img src="/assets/articles/thumbnails/jwt-workbench.svg" alt="" width="60" height="50"><div><p class="app-intro-name"><a href="/toolbox/jwt-workbench/">JWT++ Debugger</a></p><p>Inspect a token beside its OpenID Connect configuration, and find the validation step that failed.</p></div></aside>
 
-<p>JWT++ starts with the token, but goes beyond displaying decoded claims. It brings related configuration and diagnostics into context, including an OIDC workflow view that helps connect protocol exchanges with the information being examined.</p>
+<p>JWT++ starts with the token, but goes beyond displaying decoded claims. It checks the signature against the keys of a provider that you name, compares the token with what your application expects, and draws the login that produced it.</p>
 <p>I also wanted to retain something from my Terminal First approach. The interface remains straightforward for occasional users, while Vim-style keyboard navigation provides a faster workflow for those who prefer it.</p>
-<p>The result is a practical browser-based workbench designed to reduce unnecessary switching between tools and make the next troubleshooting step easier to identify.</p>
+<h2 id="the-login-works-the-application-says-no">The login works. The application says no.</h2>
+<p>Take a case that a decoder will not solve. A new application goes live. People sign in without a problem, and then the application answers <code>401 invalid_token</code>. Every other application at the same provider works.</p>
+<p>Decode the token, and it looks fine. So ask it one question at a time:</p>
+<table><thead><tr><th>Question</th><th>What the token says</th><th></th></tr></thead><tbody>
+<tr><td>Is the signature good?</td><td>It matches the public key of the provider</td><td>Yes</td></tr>
+<tr><td>Is it still valid?</td><td>It has not expired</td><td>Yes</td></tr>
+<tr><td>Is it from the right provider?</td><td>The issuer is the one we trust</td><td>Yes</td></tr>
+<tr><td>Is it for this application?</td><td><code>aud</code> is <code>other-application</code>, and we are <code>demo-client</code></td><td><strong>No</strong></td></tr>
+</tbody></table>
+<p>The token is genuine, and it is meant for somebody else. The application is right to refuse it.</p>
+<p>Now look at the login instead of the token. The very first request already carries the wrong client ID. Somebody had added the new callback address to the registration of an older application and copied its ID along with it. The provider did exactly what it was asked.</p>
+<p>The quick fix is to accept the other audience as well. Then the message disappears, and so does the check: a token for the old application now opens the new one. The real fix is a registration of its own.</p>
+<p>After that the person is in, and there is one question left. May they approve a payment? The token says <code>viewer</code>. The signature is good, the audience is right, and the answer is still no. No provider decides that for you. Your application does.</p>
+<p>You can <a href="/toolbox/jwt-workbench/#case">solve the case yourself</a>, with test tokens and a test key. The two logins are small <code>.oidcflow</code> files, so you can also open them, change them and draw your own.</p>
 <h2 id="what-i-would-verify-before-trusting-a-token">What I would verify before trusting a token</h2>
-<p>For an application owner, the useful outcome is knowing which validation step failed. A readable payload is not evidence of authenticity. Check the signature against a trusted issuer configuration, enforce the intended audience and token lifetime, and apply the application’s authorization policy. An ID token and an access token serve different purposes. Never let an unverified token choose its own trust anchor.</p>
+<p>Take the expected issuer, the keys and the audience from your own configuration, and never from the token in front of you. A token that may choose its own trust anchor will always pass. And keep the two kinds apart: an ID token tells the application who signed in, and an access token is for the API.</p>
 <p>The relevant protocol references are <a rel="external" href="https://www.rfc-editor.org/rfc/rfc8725">RFC 8725</a> and <a rel="external" href="https://openid.net/specs/openid-connect-core-1_0.html">OpenID Connect Core</a>.</p>
 <h2 id="try-jwt-debugger">Try JWT++ Debugger</h2>
-<p><a href="/toolbox/jwt-workbench/">JWT++</a> is a diagnostic workbench, not a substitute for application-side token validation. Use test or sanitized credentials when investigating authentication flows.</p>
+<p><a href="/toolbox/jwt-workbench/">JWT++</a> helps you find the reason. It does not replace the validation in your application. Use test or sanitized credentials when you investigate a login.</p>
+<p class="verdict flagship-closing">A decoder shows you what a token says. The useful question is whether it was meant for you.</p>
 </div></div>
 
 <nav class="reading-end signature-nav" aria-label="Article navigation"><div class="signature-actions"><a href="/identity/workbench/">← Workbench</a><a href="#site-top">↑ Back to top</a></div></nav>
@@ -132,14 +153,14 @@
 </article>
 
 <footer class="ec-footer ec-footer-balanced">
-  <div class="ec-footer-line"><span class="ec-footer-copyright">© 2026 Edwardcher™</span><a href="/help/">Help &amp; navigation</a><a href="/privacy/">Privacy &amp; analytics</a></div>
+  <div class="ec-footer-line"><span class="ec-footer-copyright">© 2026 Edwardcher™</span><a href="/help/" data-navigation-help>Help &amp; navigation</a><a href="/privacy/">Privacy &amp; analytics</a></div>
   <div class="ec-footer-legal"><p>Independent personal initiative. Views are my own and do not represent my employer or any other organisation. References do not imply endorsement, sponsorship or certification. Materials are provided for information, education and evaluation, as is, without warranty to the extent permitted by law. Third-party rights and applicable terms remain in force. <a href="/legal/">Publication &amp; use notice</a>.</p></div>
   <p class="ec-footer-signature">Built with Rust · Helix · Zola · Markdown · Git</p>
 </footer>
 </main>
-<script src="https://edwardcher.online/js/helix.js?v=360" defer></script>
+<script src="https://edwardcher.online/js/helix.js?v=373" defer></script>
 
-<script src="/js/home-menus.js?v=2.1.219" defer></script>
+<script src="/js/home-menus.js?v=6" defer></script>
 <dialog id="reading-dialog" class="signature-help" aria-labelledby="signature-title">
   <div class="signature-bar"><span>Help</span><form method="dialog"><button aria-label="Close navigation help" autofocus>×</button></form></div>
   <div class="signature-body"><p class="signature-kicker">TERMINAL FIRST / NAVIGATION</p><h2 id="signature-title">Navigate your way.</h2><p>Move. Find. Focus. Use the keyboard when you want to move faster.</p><div class="experience-pillars" aria-label="Three experience pillars">
@@ -148,14 +169,16 @@
   <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="54" height="54" rx="4" opacity=".18"/><path d="M17 24v-9h9m12 0h9v9M17 40v9h9m12 0h9v-9 M24 26h16m-16 6h16m-16 6h11"/><path d="M24 43h4" stroke-width="3"/></svg><strong>03 / Focus.</strong><p><kbd>z</kbd></p><p>Open focus mode.</p></section>
 </div>
 <p class="experience-focus-note">Reader · <code>less</code> / Manual · <code>man</code>. Focus is optional on Writing, Identity &amp; Cybersecurity Experiment and Beyond the Terminal articles, and the <a href="/resume/">profile</a>.</p>
+
+<div class="view-setting" role="group" aria-label="Presentation" data-view-control hidden><span class="view-title">Presentation</span><button type="button" data-view-choice="boardroom" aria-pressed="false">Boardroom</button><button type="button" data-view-choice="terminal" aria-pressed="true">Terminal</button><kbd>Shift+T</kbd></div>
 <button type="button" data-focus-toggle hidden>⛶ Toggle Focus <kbd>z</kbd></button>
-  <h3 class="signature-shortcut-heading">Keyboard shortcuts</h3><dl><dt><kbd>z</kbd></dt><dd>Toggle Focus on supported pages</dd><dt><kbd>q</kbd></dt><dd>Quit Focus</dd><dt><kbd>n</kbd> / <kbd>N</kbd></dt><dd>Next / previous heading in Focus</dd><dt><kbd>Space</kbd></dt><dd>Page down in Focus; Shift+Space pages up</dd><dt><kbd>Ctrl+C</kbd></dt><dd>Quit Manual Focus when no text is selected</dd><dt><kbd>/</kbd></dt><dd>Signature Search · Readline editing</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Scroll down / up; select applications in open Toolbox or Briefcase</dd><dt><kbd>Ctrl+D</kbd></dt><dd>Scroll down half a page</dd><dt><kbd>Ctrl+U</kbd></dt><dd>Scroll up half a page</dd><dt><kbd>g</kbd> <kbd>g</kbd></dt><dd>Beginning of page</dd><dt><kbd>G</kbd></dt><dd>End of page</dd><dt><kbd>h</kbd></dt><dd>Parent collection</dd><dt><kbd>H</kbd></dt><dd>Home</dd><dt><kbd>f</kbd></dt><dd>Toggle link selection</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next / previous control in link mode</dd><dt><kbd>l</kbd> / <kbd>Enter</kbd></dt><dd>Open selected link or control</dd><dt><kbd>Tab</kbd></dt><dd>Standard keyboard navigation</dd><dt><kbd>?</kbd></dt><dd>Navigation help</dd><dt><kbd>q</kbd></dt><dd>Close help</dd><dt><kbd>Esc</kbd></dt><dd>Close menu or help / exit link mode; otherwise exit Focus</dd></dl>
+  <h3 class="signature-shortcut-heading">Keyboard shortcuts</h3><dl><dt><kbd>z</kbd></dt><dd>Toggle Focus on supported pages</dd><dt><kbd>q</kbd></dt><dd>Quit Focus</dd><dt><kbd>n</kbd> / <kbd>N</kbd></dt><dd>Next / previous heading in Focus</dd><dt><kbd>Space</kbd></dt><dd>Page down in Focus; Shift+Space pages up</dd><dt><kbd>Ctrl+C</kbd></dt><dd>Quit Manual Focus when no text is selected</dd><dt><kbd>Shift+T</kbd></dt><dd>Hide or show the Boardroom | Terminal switch in the masthead</dd><dt><kbd>/</kbd></dt><dd>Signature Search · Readline editing</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Scroll down / up; move through an open Business or Technology menu</dd><dt><kbd>Ctrl+D</kbd></dt><dd>Scroll down half a page</dd><dt><kbd>Ctrl+U</kbd></dt><dd>Scroll up half a page</dd><dt><kbd>g</kbd> <kbd>g</kbd></dt><dd>Beginning of page</dd><dt><kbd>G</kbd></dt><dd>End of page</dd><dt><kbd>h</kbd></dt><dd>Parent collection</dd><dt><kbd>H</kbd></dt><dd>Home</dd><dt><kbd>f</kbd></dt><dd>Toggle link selection</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next / previous control in link mode</dd><dt><kbd>l</kbd> / <kbd>Enter</kbd></dt><dd>Open selected link or control</dd><dt><kbd>Tab</kbd></dt><dd>Standard keyboard navigation</dd><dt><kbd>?</kbd></dt><dd>Navigation help</dd><dt><kbd>q</kbd></dt><dd>Close help</dd><dt><kbd>Esc</kbd></dt><dd>Close menu, selector or help / exit link mode; otherwise exit Focus</dd></dl>
   <nav aria-label="Quick destinations"><span class="workspace-label">QUICK NAVIGATION / WORKSPACES</span><a href="/" data-workspace="1"><kbd>1</kbd> Home</a><a href="/all-writing/" data-workspace="2"><kbd>2</kbd> All Writing</a><a href="/identity/" data-workspace="3"><kbd>3</kbd> Identity</a><a href="/identity/workbench/" data-workspace="4"><kbd>4</kbd> Workbench</a><a href="/resume/" data-workspace="5"><kbd>5</kbd> Profile</a></nav><p><a href="/developer-resources/">Developer resources · reusable UI components</a></p><p class="signature-note"><a href="/help/">Full user guide →</a> · Keyboard shortcuts are optional. Standard browser navigation always works.</p></div>
 </dialog>
 
-<script src="https://edwardcher.online/js/vim-scroll.js" defer></script><script src="https://edwardcher.online/js/reading-navigation.js?v=269" defer></script>
+<script src="https://edwardcher.online/js/vim-scroll.js" defer></script><script src="https://edwardcher.online/js/reading-navigation.js?v=271" defer></script>
 <dialog id="site-search" aria-label="Signature Search"><div class="ss-line"><span class="ss-prompt" aria-hidden="true">❯</span><input type="text" role="combobox" aria-label="Jump or search" aria-autocomplete="list" aria-expanded="true" aria-controls="ss-options" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Go anywhere…"><button type="button" class="ss-close" aria-label="Close search">esc</button></div><p role="status" aria-live="polite"></p><div id="ss-options" role="listbox" aria-label="Search results"></div><div class="ss-footer"><span>^P ^N Navigate · ↵ Open · ^G Close</span><button type="button" class="ss-all" hidden>View all results →</button></div></dialog>
 
-<script src="/js/site-search.js?v=207" defer></script>
-<script src="/js/signature-focus.js?v=280" defer></script>
+<script src="/js/site-search.js?v=211" defer></script>
+<script src="/js/signature-focus.js?v=282" defer></script>
 </body></html>

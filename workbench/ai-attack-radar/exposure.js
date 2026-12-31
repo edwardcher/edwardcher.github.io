@@ -85,7 +85,7 @@ export function createExposure(model) {
         { do: "Ask each team which AI tools and accounts it uses.", why: "Tools nobody listed are how a real match gets missed.", owner: "IT or security lead" },
         { do: by.breakin ? by.breakin.chk + "." : "Compare public addresses with your list of owners.", why: "Forgotten public systems are what automated attackers look for.", owner: "Infrastructure lead" },
       ],
-      unknown: ["Tools in use that nobody has listed.", "Attacks that neither source recorded. No match is not proof of safety."],
+      unknown: ["Tools in use that nobody has listed.", `Attacks that ${model.doc.computed ? "the sources did not record" : "neither source recorded"}. No match is not proof of safety.`],
     };
     const now = at(1), direct = now.filter((o) => !o.cond), shown = now.length ? now : found.filter((o) => o.lv === top.lv);
     const reach = Object.keys(assets).filter((k) => shown.some((o) => (o.h.length ? o.h : o.s.can).includes(k)));
@@ -113,7 +113,7 @@ export function createExposure(model) {
         ...open.filter((o) => !byProduct(o)).map((o) => cap(o.cond.replace(/^if /, "whether ")) + "."),
         "Your versions, patches and controls. You named tools, and nothing was scanned.",
         ...(unowned.length ? [`Who runs ${unowned.length === answers.use.length && unowned.length > 1 ? "these tools" : and(unowned.map((t) => low(t.name)))}.`] : []),
-        "Attacks that neither source recorded. No match is not proof of safety.",
+        `Attacks that ${model.doc.computed ? "the sources did not record" : "neither source recorded"}. No match is not proof of safety.`,
       ],
       counts: { direct: direct.length, conditional: now.length - direct.length, check: at(2).length, watch: at(3).length },
     };

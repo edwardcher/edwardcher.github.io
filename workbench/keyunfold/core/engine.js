@@ -1,4 +1,4 @@
-(function(root,factory){if(typeof module!=="undefined"&&module.exports)module.exports=factory(require("./catalog"),require("./codec"),require("./device"));else root.KUEngine=factory(root.KUCatalog,root.KUCodec,root.KUDevice)})(globalThis,function(catalog,C,D){
+(function(root,factory){if(typeof module!=="undefined"&&module.exports)module.exports=factory(require("./catalog"),require("./codec"),require("./device"),require("./plan"));else root.KUEngine=factory(root.KUCatalog,root.KUCodec,root.KUDevice,root.KUPlan)})(globalThis,function(catalog,C,D,Plan){
 "use strict";
 const LIMIT=128,SCHEMA="keyunfold.passport.v4",OLD="keyunfold.passport.v3",RULES=catalog.order.rules;
 const stable=o=>JSON.stringify(o,null,2);
@@ -173,7 +173,8 @@ async function rebuild(input,api){
  /* From this release, everything must agree. From another, the exchanges and findings must; its verdicts are set aside and reached again under today's rules. */
  const agrees=same?stable(output)===stable(input):stable(output.trace)===stable(input.trace)&&stable(output.card)===stable(input.card)&&Array.isArray(input.findings)&&output.findings.every(f=>{const g=input.findings.find(g=>g?.id===f.id);return g?stable(g)===stable(f):f.status==="Not asked"})&&input.findings.every(g=>output.findings.some(f=>f.id===g?.id));
  if(!agrees)throw differs("The passport does not match what its exchanges produce");return {session:s,output}}
-const replay=async(input,api)=>input?.schema===ORDER?replayOrder(input,api):(await rebuild(input,api)).output;
+const refuse=input=>{throw Error(`This plan is ${input.schema}. This release reads ${planner.ORDER}, because the questions changed. Answer them again; the passports inside the file still open on their own.`)};
+const replay=async(input,api)=>input?.schema===planner.ORDER?(await planner.rebuildOrder(input,api)).output:/^keyunfold\.order\./.test(input?.schema)?refuse(input):(await rebuild(input,api)).output;
 async function restore(ctx,input,api){const {session}=await rebuild(input,api);ctx.id=session.profile.id;ctx.session=session;return ctx}
 
 /* A proof as a file. It can be checked without this engine: ECDSA P-256, SHA-256, signature as r followed by s. */
@@ -189,108 +190,6 @@ async function verifyProof(d,api){const names=["schema","release","mode","card",
  const verified=checks.every(c=>c.passed);return result({verified,checks,publishedTestKey:d.publicKey===card("enterprise").objects.find(o=>o.id==="credential").hexValue,limitation:"Not evidence about hardware, a person or an issuer."},[verified?"Verified":"Not verified","",...checks.map(c=>"  "+pad(c.passed?"Pass":"Fail",6)+c.check),"","This does not show hardware custody, a person or an issuer."].join("\n"),verified?0:1)}
 function restart(s){if(s.connected)throw Error("Duplicate connection in passport");connect(s)}
 
-/* The next card order. It adds no second judgement about cards: each job is put to a simulated example of what the
-   organisation uses, with the same assess() as above. What the site has in place is the buyer's own statement and is
-   kept apart from what a credential can do. There is no score. The first rule that applies decides, and the options
-   follow from the same facts. */
-const ORDER="keyunfold.order.v2",DECISION=catalog.order.decision,P=catalog.order,LISTS={today:P.today,jobs:P.jobs,must:P.must,why:P.why,have:P.site,lack:P.site};
-const RANK=[REJECTED,ABSENT,OPEN,REACH,READY];
-function readIntent(words){const intent={today:[],jobs:[],must:[],why:[],have:[],lack:[]};
- for(const w of words){const [name,list,...more]=w.split("=");if(!own(intent,name)||!list||more.length)throw Error("Use: order today=… jobs=… Type order to see the choices");
-  for(const id of list.split(",")){if(!LISTS[name].some(x=>x.id===id))throw Error("Unknown choice for "+name+": "+id+". Try: "+LISTS[name].map(x=>x.id).join(", "));if(!intent[name].includes(id))intent[name].push(id)}}
- return tidy(intent)}
-/* One order for every list, so the same choices always give the same result and the same command. */
-function tidy(raw){const intent={};if(!raw||typeof raw!=="object"||Object.keys(raw).length!==6)throw Error("Unsupported choices");
- for(const k of Object.keys(LISTS)){if(!Array.isArray(raw[k])||!raw[k].every(id=>LISTS[k].some(x=>x.id===id)))throw Error("Unsupported choices");intent[k]=LISTS[k].filter(x=>raw[k].includes(x.id)).map(x=>x.id)}
- if(!intent.today.length||!intent.jobs.length)throw Error("Say what you use today and what it must do. Example: order today=number jobs=doors");
- if(intent.have.some(id=>intent.lack.includes(id)))throw Error("The same thing cannot be both in place and missing");
- if(intent.today.includes("none")&&intent.today.length>1)throw Error("“Nothing yet” cannot be combined with cards you use");
- if(intent.jobs.length<2)intent.must=intent.must.filter(m=>m!=="one");if(!intent.jobs.includes("doors"))intent.must=intent.must.filter(m=>m!=="copy");
- return intent}
-const orderCommand=i=>"order "+Object.keys(LISTS).filter(k=>i[k].length).map(k=>k+"="+i[k].join(",")).join(" ");
-/* What decided it, in one sentence. The evidence itself stays with each requirement. */
-const shown=a=>{const d=a.requirements.find(r=>r.id===a.decidedBy);return d?P.because[d.because]:"Every requirement was met by evidence."};
-const strict=i=>i.must.includes("copy")||(i.why.includes("copied")&&i.jobs.includes("doors"));
-const needsOf=i=>P.jobs.filter(j=>i.jobs.includes(j.id)).map(j=>({job:j.id,label:j.id==="doors"&&strict(i)?"Open doors only for the genuine card":j.label,need:j.id==="doors"&&strict(i)?j.strict:j.need,later:!!j.later}));
-const siteOf=i=>P.site.filter(x=>needsOf(i).some(n=>x.needs.includes(n.need)));
-async function order(raw,api,sessionFor=id=>context(id)){const i=tidy(raw),jobs=needsOf(i),contexts=[];
- for(const t of P.today)if(i.today.includes(t.id)&&t.card){let ctx=sessionFor(t.card);if(!await finish(ctx,api)){setCard(ctx,t.card);await finish(ctx,api)}contexts.push({kind:t,ctx})}
- return plan(i,jobs,contexts)}
-function plan(i,jobs,contexts){
- const judge=(job,c)=>c?{...job,credential:c.ctx.id,kind:c.kind.label,assessment:assess(c.ctx.session,job.need)}:{...job,credential:null,kind:i.today.includes("none")?"Nothing yet":"Not identified",assessment:null};
- const rank=x=>x.assessment?RANK.indexOf(x.assessment.verdict):i.today.includes("none")?1:2,best=list=>list.reduce((a,b)=>rank(b)>rank(a)?b:a),none=i.today.includes("none");
- /* An unidentified card is a candidate too. It never beats one that is known to do the job, and never counts against it. */
- const pool=[...contexts,...(i.today.some(t=>t==="unsure"||t==="none")?[null]:[])];
- const together=i.must.includes("one"),sets=pool.map(c=>jobs.map(j=>judge(j,c))),worst=set=>Math.min(...set.filter((x,k)=>!jobs[k].later||jobs.every(j=>j.later)).map(rank));
- const chosen=together?sets.reduce((a,b)=>worst(b)>worst(a)?b:a):jobs.map((j,k)=>best(sets.map(s=>s[k])));
- /* Each requirement keeps its own state and reason, so the gap can be seen and not only named. */
- const B=P.because,S=P.states,stateOf=r=>r.result==="Met"?S.met:r.setup?S.setup:r.result==="Unknown"?S.unverified:S.absent;
- const gaps=x=>need(x.need).requirements.map((r,k)=>{const a=x.assessment?.requirements[k],why=none?"no-credential":"not-identified";return a?{id:a.id,label:a.label,state:stateOf(a),evidence:a.status,basis:a.basis,why:a.result==="Met"?null:B[a.because]}:{id:r.id,label:r.label,state:none?S.absent:S.unverified,evidence:"Not asked",basis:B[why],why:null}});
- const technical=chosen.map(x=>{const v=x.assessment?.verdict??(none?ABSENT:OPEN);return {job:x.job,label:x.label,need:x.need,credential:x.credential,kind:x.kind,result:v,verdict:x.assessment?.verdict??null,because:x.assessment?shown(x.assessment):none?B["no-credential"]:B["not-identified"],requirements:gaps(x),next:x.assessment?.next??(v===ABSENT?"Ask suppliers for samples that meet this need.":"Put one card in a reader, or ask whoever issued it. Do not assume it is like any example here.")}});
- const readiness=siteOf(i).map(x=>{const answer=i.have.includes(x.id)?"In place":i.lack.includes(x.id)?"Missing":"Not known";return {id:x.id,label:x.label,kind:x.kind,jobs:jobs.filter(j=>x.needs.includes(j.need)).map(j=>j.job),answer,action:answer==="Missing"?x.no:answer==="Not known"?x.unknown:null}});
- /* A change of algorithm is a job for later. Until a credential shows it can do it, it adds a question. It never adds a reason to replace. */
- const laterJobs=new Set(jobs.filter(j=>j.later).map(j=>j.job)),pending=technical.find(x=>laterJobs.has(x.job)&&x.result!==READY),present=technical.filter(x=>x!==pending),around=readiness.filter(x=>!pending||x.jobs.some(j=>j!==pending.job));
- const T=(...r)=>present.find(x=>r.some(y=>x.result===y)),open=T(OPEN),short=T(REJECTED)??T(ABSENT),setup=T(REACH),R=(a,kind)=>around.find(x=>x.answer===a&&(!kind||x.kind===kind)),unknown=R("Not known"),system=R("Missing","system"),service=R("Missing","service"),missing=system??service;
- const group=i.why.includes("group"),few=" Start with the people who have high-risk access.",lower=t=>t[0].toLowerCase()+t.slice(1),one=together&&technical.length>1?" You asked for one credential to do every job, so each job is judged on the same one.":"";
- let outcome,reason,next,rule;
- if(short&&!unknown&&open){rule="gap-with-open-capability";outcome="investigate";reason="What you have does not do this: "+lower(short.label)+". "+short.because+" It is also not established for this: "+lower(open.label)+".";next=open.next}
- else if(open&&!short){rule="capability-open";outcome="investigate";const cannot=sets.map(s=>s[technical.indexOf(open)]).filter(x=>x.assessment?.verdict===REJECTED).map(x=>x.kind);reason=(cannot.length?cannot.join(" and ")+" cannot do this: "+lower(open.label)+". Whether "+lower(open.kind)+" can is not established. ":"It is not established that what you have can do this: "+lower(open.label)+". ")+open.because;next=open.next}
- else if(short&&unknown){rule="gap-with-unknown-site";outcome="investigate";reason="What you have does not do this: "+lower(short.label)+". "+short.because+" You need something different, but one thing it depends on is not known: "+lower(unknown.label)+".";next=unknown.action}
- else if(short&&missing){rule="gap-with-missing-site";outcome="stage";reason="What you have does not do this: "+lower(short.label)+". "+short.because+" New credentials alone would not fix it, because this is missing: "+lower(missing.label)+".";next=missing.action+(group?few:"")}
- else if(short){rule="gap-with-ready-site";outcome=group?"stage":"pilot";reason="What you have does not do this: "+lower(short.label)+". "+short.because+" You say that everything it depends on is in place."+(group?" Only a few people carry the high risk, so not everyone has to move at once.":"");next="Ask suppliers for samples that meet the need, and try them "+(group?"with the people who have high-risk access first.":"with one team or one site.")}
- else if(system){rule="site-missing";outcome="stage";reason="The credentials can do these jobs. The systems around them cannot yet. Missing: "+lower(system.label)+".";next=system.action+(group?few:"")}
- else if(service){rule="service-missing";outcome="provision";reason="The credentials can do these jobs, but nobody can run them yet. Missing: "+lower(service.label)+".";next=service.action}
- else if(unknown){rule="site-unknown";outcome="investigate";reason="Nothing rules out what you have. One thing it depends on is not known: "+lower(unknown.label)+".";next=unknown.action}
- else if(setup){rule="setup";outcome="provision";reason="What you have can do this once it is set up: "+lower(setup.label)+". "+setup.because;next=setup.next}
- else if(pending&&none){rule="agility-open";outcome="investigate";reason="You have no credential to judge yet. Ask this of every supplier before the first order, while the answer can still change your choice.";next=readiness.find(x=>x.id==="inventory")?.action??pending.next}
- else if(pending){const list=readiness.find(x=>x.id==="inventory");rule="agility-open";outcome="investigate";reason=(present.length?"What you have does the other jobs you named. ":"")+"Nothing shows that it can move to post-quantum signatures. "+pending.because+" That is a question to settle, not a reason to replace cards that work.";next=list?.action??pending.next}
- else{rule="all-met";outcome="retain";reason="An example of what you have does every job you named, and you say that what it depends on is in place.";next="Check it with your own cards: take one from each batch, at one reader or computer of each type."}
- /* The five options, always all of them. Each says where it stands and why, from the facts above and nothing else. */
- const say=(list,f=x=>x.label)=>[...new Set(list.map(x=>lower(f(x))))].join("; "),shorts=present.filter(x=>x.result===REJECTED||x.result===ABSENT),opens=present.filter(x=>x.result===OPEN),setups=present.filter(x=>x.result===REACH);
- const lacking=around.filter(x=>x.answer==="Missing"),unclear=[...opens,...around.filter(x=>x.answer==="Not known"),...(pending?[pending]:[])],addable=shorts.length>0&&shorts.every(x=>x.result===ABSENT),swap=!none&&shorts.length>0&&(together&&jobs.length>1||shorts.some(x=>x.job==="doors")),spare=shorts.filter(x=>x.job!=="doors");
- const facts={gap:say(shorts),spare:say(spare),kind:[...new Set(shorts.map(x=>x.kind))].join(" and "),setup:say(setups),missing:say(lacking),unknown:say(unclear)},YES="Recommended",MAY="Possible",DEPENDS="Depends",LEAVES="Leaves a gap",IDLE="Not needed",OUT="Ruled out",STILL="Still needed";
- const direct=outcome==="retain"?"keep":outcome==="investigate"?"investigate":!short?"configure":swap?"replace":"augment";
- const stand={
-  keep:none?[IDLE,"none"]:outcome==="retain"?[YES,"met"]:short||setup?[LEAVES,"gap"]:lacking.length?[DEPENDS,"site"]:[MAY,"wait"],
-  configure:none?[IDLE,"none"]:setup?[MAY,"setup"]:short?(addable?[DEPENDS,"add"]:[OUT,"never"]):lacking.length?[MAY,"site"]:open?[DEPENDS,"open"]:pending&&!present.length?pending.result===REJECTED?[OUT,"never"]:[DEPENDS,"add"]:[IDLE,"done"],
-  augment:none?[shorts.length?MAY:DEPENDS,shorts.length?"none":"open"]:together&&jobs.length>1?[OUT,"one"]:swap?(spare.length?[MAY,"some"]:[IDLE,"same"]):shorts.length?[MAY,"gap"]:open?[DEPENDS,"open"]:[IDLE,"done"],
-  replace:none?[IDLE,"none"]:shorts.length?(together&&jobs.length>1?[MAY,"one"]:swap?[MAY,"gap"]:addable?[DEPENDS,"open"]:[MAY,"some"]):open?[DEPENDS,"open"]:pending?[DEPENDS,"later"]:[IDLE,"done"],
-  investigate:outcome==="investigate"?[YES,"open"]:[STILL,"own"]};
- const options=P.options.map(x=>{const [standing,why]=stand[x.id],gap=facts.gap||facts.setup;return {id:x.id,label:x.label,standing:x.id===direct?YES:standing,reason:x.reasons[why].replace(/\{(\w+)\}/g,(m,k)=>k==="gap"?gap:facts[k])}});
- /* Two statements, never one. A suitable credential says nothing about the deployment around it. */
- const level=[REJECTED,ABSENT,OPEN,REACH,READY].find(r=>technical.some(x=>x.result===r)),held=technical.filter(x=>x.result===level),sites=a=>readiness.filter(x=>x.answer===a);
- const suitability={credential:{result:level,basis:level===READY?"On simulated evidence, for every job you named.":"For this: "+say(held)+"."},
-  deployment:sites("Missing").length?{result:"Not ready",basis:"Missing: "+say(sites("Missing"))+"."+(sites("Not known").length?" Not known: "+say(sites("Not known"))+".":"")}:sites("Not known").length?{result:"Not known",basis:"Nobody has checked: "+say(sites("Not known"))+"."}:{result:"Ready, as you said",basis:"You said that everything on the list is in place. Nobody checked it, and a list is not a test."}};
- const has=(k,id)=>i[k].includes(id),uniq=a=>[...new Set(a)],o=P.outcomes[outcome];
- const unknowns=uniq([...technical.filter(x=>x.result===OPEN).map(x=>x.label+": not established."),...readiness.filter(x=>x.answer==="Not known").map(x=>x.label+": not known."),...(has("today","unsure")&&contexts.length?["Some of your cards are not identified."]:[]),"Whether your own cards behave like the simulated examples.",...(has("why","audit")?["The exact wording of the audit or insurance requirement. Get it in writing."]:[])]);
- const residual=uniq([...jobs.map(j=>P.residual[j.need]),...(together?["One lost card stops every job it does, until it is replaced."]:[])]);
- const supplier=uniq([...jobs.flatMap(j=>P.supplier[j.need]),...(has("why","supply")?["How long will you supply the current type? Is a small bridging order possible?"]:[]),...(has("why","audit")?["Which independent evidence shows that you meet our requirement?"]:[])]);
- /* What no example can settle. Each comes from a requirement that was not met by evidence, in the need's own words. */
- const verify=uniq([...chosen.flatMap((x,k)=>need(x.need).requirements.flatMap((r,n)=>technical[k].requirements[n].state===S.unverified?[r.next.unknown]:[])),...technical.filter(x=>x.result===REACH).map(x=>x.next),none?"Test a sample of each candidate at one reader or computer of each type.":"Take one of your own cards from each batch, and check it at one reader or computer of each type."]);
- const deployment=uniq([...readiness.filter(x=>x.action).map(x=>x.action),...jobs.flatMap(j=>need(j.need).confirm)]);
- const notes=[...(has("why","copied")&&has("jobs","doors")&&!has("must","copy")?["Cards have been copied or shared, so this treats a copy as unacceptable at the door. A key stops copying. It does not stop sharing."]:[]),...(has("why","many")&&jobs.length>1&&!together?["Carrying fewer credentials is a convenience here, not a requirement. Separate credentials for separate jobs are acceptable."]:[]),...(pending&&present.length&&short?["Whatever you order next, put the post-quantum questions to its supplier. It costs nothing to ask before you sign."]:[]),...(jobs.length===1&&jobs[0].job==="doors"?["You asked for doors only. Nothing here needs a card that also signs in to computers."]:[])];
- return {schema:ORDER,release:catalog.release,rules:DECISION,mode:"synthetic-reference-only",intent:i,outcome:{id:outcome,title:o.title,order:o.order,rule,reason:reason+one,next},suitability,technical,readiness,options,unknowns,residual,notes,assumptions:P.assumptions,checklist:{verify,supplier,deployment},evidence:contexts.map(c=>passport(c.ctx.session)),
- limitations:["The credentials are simulated examples. Your own cards were not examined.","What is in place at your site is what you said. Nothing checked it.","No price, supplier or product is recommended."]}}
-/* The same jobs put to every type in the list, before anyone chooses. The verdicts are assess() again, never a table of claims. */
-async function compare(api,sessionFor=id=>context(id)){const kinds=P.today.filter(t=>t.card),jobs=P.jobs.filter(j=>!j.later).flatMap(j=>j.strict?[{label:j.label,need:j.need},{label:"Open doors only for the genuine card",need:j.strict}]:[{label:j.label,need:j.need}]),contexts=[];
- for(const t of kinds){let ctx=sessionFor(t.card);if(!await finish(ctx,api)){setCard(ctx,t.card);await finish(ctx,api)}contexts.push(ctx)}
- return {schema:"keyunfold.comparison.v1",release:catalog.release,rules:RULES,mode:"synthetic-reference-only",kinds:kinds.map((t,k)=>({id:t.id,label:t.label,credential:t.card,results:jobs.map(j=>{const a=assess(contexts[k].session,j.need);return {need:j.need,result:a.verdict,because:shown(a)}})})),jobs,limitations:[OUTSIDE,"The credentials are simulated examples. Your own cards were not examined."]}}
-const OUTSIDE="Trust is decided outside the card. Someone must issue it, check it and cancel it, and a better card does not bring that with it.";
-function compareText(c){return ["What each type can do  (simulated examples)",...c.kinds.flatMap(k=>["",k.label+"  ("+k.credential+")",...k.results.map((r,i)=>"  "+pad(r.result,19)+c.jobs[i].label)]),"",wrap(c.limitations.join(" "))].join("\n")}
-/* An order file carries its evidence. Each passport is run again, then the same rules must reach the same outcome. */
-async function replayOrder(input,api){return (await rebuildOrder(input,api)).output}
-async function rebuildOrder(input,api){if(input?.schema!==ORDER||input.release!==catalog.release||input.rules!==DECISION||!Array.isArray(input.evidence)||input.evidence.length>P.today.length)throw Error("Unsupported order file, or one from another release. Its evidence can still be opened card by card");
- const i=tidy(input.intent),kinds=P.today.filter(t=>i.today.includes(t.id)&&t.card);if(kinds.length!==input.evidence.length)throw differs("The order file does not hold the evidence for its choices");
- const contexts=[];for(const [k,kind] of kinds.entries()){const {session}=await rebuild(input.evidence[k],api);if(session.profile.id!==kind.card)throw differs("The order file does not hold the evidence for its choices");contexts.push({kind,ctx:{id:session.profile.id,session}})}
- const output=plan(i,needsOf(i),contexts);if(stable(output)!==stable(input))throw differs("The order file does not match what its evidence produces");return {output,contexts:contexts.map(c=>c.ctx)}}
-const choices=()=>({today:P.today.map(({id,label})=>({id,label})),jobs:P.jobs.map(({id,label})=>({id,label})),must:P.must.map(({id,label})=>({id,label})),why:P.why.map(({id,label})=>({id,label})),site:P.site.map(({id,label,needs})=>({id,label,needs}))});
-const orderHelp=()=>[["today","What you use now"],["jobs","What it must do"],["must","What you cannot compromise on"],["why","Why you are looking again"],["have or lack","What is in place at your site, or missing"]].flatMap(([k,h])=>["",pad(k,14)+h,...(LISTS[k.split(" ")[0]]).map(x=>"  "+pad(x.id,12)+x.label)]).slice(1).join("\n")+"\n\nExample: order today=number jobs=doors must=copy lack=readers";
-function orderText(o){const list=(h,a)=>a.length?["",h,...a.map(x=>wrap(x,4,"  - "))]:[];
- const sites=x=>o.readiness.filter(r=>r.jobs.includes(x.job)),two=(n,label,x)=>"  "+pad(label,17)+wrap(x.result+". "+x.basis,19).trimStart();
- return [o.outcome.title,wrap(o.outcome.order),"",wrap(o.outcome.reason),"","Next",wrap(o.outcome.next,2),"","Two separate questions",two(0,"The credential",o.suitability.credential),two(0,"The deployment",o.suitability.deployment),
-  "","From today to what you need  (simulated examples, and your site as you said)",...o.technical.flatMap(x=>["","  "+x.kind+" -> "+x.label,"    "+pad(x.result,17)+(x.credential?"ku assess "+x.credential+" "+x.need:x.because),...x.requirements.map((r,k)=>"      "+pad(r.state,15)+r.label+(r.state===P.states.met||r.basis===x.requirements[k-1]?.basis?"":"\n"+wrap((r.basis+". "+(r.why??"")).replace(/\.\. ?/,". "),21))),...sites(x).map(r=>"      "+pad(r.answer,15)+r.label+"  (site)")]),
-  "","Your options",...o.options.map(x=>"  "+pad(x.standing,17)+x.label+"\n"+wrap(x.reason,19)),
-  ...list("Notes",o.notes),...list("Not known",o.unknowns),...list("Risk that remains",o.residual),...list("Verify before you order",o.checklist.verify),...list("Ask the supplier",o.checklist.supplier),...list("Check before you deploy",o.checklist.deployment),...list("Assumptions",o.assumptions),"",wrap(o.limitations.join(" ")),"","Rule: "+o.outcome.rule+" ("+o.rules+")","$ ku "+orderCommand(o.intent)].join("\n")}
 /* Where a question continues. A link belongs to a credential and a need, so it is offered only where it helps. */
 const related=(cardId,needId)=>catalog.related.links.filter(l=>l.cards.includes(cardId)&&(!needId||l.needs.includes(needId)));
 /* The model number of an authenticator, from the reader's own bytes or as written. Never from a simulated key, and never guessed. */
@@ -396,7 +295,7 @@ async function execute(ctx,command,api){
  if(key==="app explain"&&rest.length<2){const p=card(arg||ctx.id);return result({card:p.id,standard:p.standard,roles:p.roles,layers:p.layers,boundary:p.boundary,references:catalog.sources.filter(x=>p.sources.includes(x.id))},[p.name,p.standard,"",...p.roles.map(([r,m])=>pad(r,28)+m),"",...p.layers.map(l=>pad(l.name,28)+l.standardConcept),"",p.boundary].join("\n"))}
  if(key==="keys prove"&&rest.length<2){if(arg)await inspect(ctx,arg,api);apdu();if(!api?.getRandomValues)throw Error("No random source available");const r=await send(ctx.session,D.challengeCommand(api.getRandomValues(new Uint8Array(32))),api),f=ctx.session.findings[proofOf(ctx.session)[0]];return result(f??r,exchange(r)+"\n"+(f?f.status+": "+f.value:"Select the application first"),f?.status==="Verified"?0:1)}
  if((key==="door read"||key==="door challenge")&&!arg){if(s.profile.kind!=="tag")throw Error("This card does not only send a number. Try: use proximity");const r=askDoor(s,noun==="challenge");return result(r,(noun==="challenge"?"> a new random challenge":"> power")+"\n< "+r.answer+(noun==="challenge"?"\nThe same number again. No proof was given.":""))}
- if(verb==="order"){if(!noun)return result(choices(),orderHelp());if(noun==="compare"&&t.length===2){const c=await compare(api);return result(c,compareText(c))}const o=await order(readIntent(t.slice(1)),api);return result(o,orderText(o))}
+ if(verb==="order"){if(!noun)return result(planner.choices(),planner.orderHelp());if(noun==="compare"&&t.length===2){const c=await planner.compare(api);return result(c,planner.compareText(c))}const o=await planner.order(planner.readIntent(t.slice(1)),api);return result(o,planner.orderText(o))}
  if(key==="fido model"&&arg){const m=modelOf(rest.join(""));return result(m,"AAGUID  "+m.aaguid+"\n"+catalog.related.base+m.href+"\n"+wrap(m.limitation))}
  if(key==="fido info"&&!arg){if(s.profile.kind!=="ctap")throw Error("This is not a security key. Try: use fido");const r=getInfo(s);return result(r,"> 04\n< "+cut(r.response)+"\nversions  "+r.decoded.versions.join(", ")+"\noptions   "+Object.entries(r.decoded.options).map(([k,v])=>k+"="+v).join("  "))}
  if(key==="wallet inspect"&&!arg){if(s.profile.kind!=="wallet")throw Error("This is not a digital claim. Try: use wallets");const r=readClaim(s);return result(r,Object.entries(r).map(([k,v])=>pad(k,14)+v).join("\n"))}
@@ -411,5 +310,7 @@ async function execute(ctx,command,api){
  throw Error("Unknown command. Type help");
  }catch(e){return {ok:false,data:{error:String(e.message||e)},text:String(e.message||e),code:2}}
 }
-return {brief,standing,scope:SCOPE,wrap,catalog,card,need,context,setCard,connect,send,findings,anatomy,evidence,meaning,assess,assessments,passport,inspect,finish,order,orderText,orderCommand,compare,compareText,related,modelOf,trustNote:OUTSIDE,readIntent,replay,restore,rebuildOrder,proof,verifyProof,execute,nextStep,conclusion,stable,commands,investigation,report,summary,exchange,help,manuals};
+/* The planner only reads findings through assess(). See plan.js. */
+const planner=Plan({catalog,assess,finish,context,setCard,passport,rebuild,stable,differs,wrap,pad});
+return {brief,standing,scope:SCOPE,wrap,catalog,card,need,context,setCard,connect,send,findings,anatomy,evidence,meaning,assess,assessments,passport,inspect,finish,...planner,related,modelOf,replay,restore,proof,verifyProof,execute,nextStep,conclusion,stable,commands,investigation,report,summary,exchange,help,manuals};
 });

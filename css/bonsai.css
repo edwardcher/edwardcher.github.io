@@ -97,7 +97,7 @@
 .bonsai-time strong{font-weight:600;color:#e6efeb}
 .bonsai-new{padding:0 0 16px 28px;font-size:15px}
 .bonsai-new p{font-size:14px;color:var(--quiet);margin-bottom:6px}
-.bonsai-new ul{display:grid;gap:6px}
+.bonsai-new ul{display:grid;gap:6px}.bonsai-new ul+p{margin-top:12px}
 .bonsai.is-ready .bonsai-new{display:none}
 .bonsai.is-ready .bonsai-time:has(input:checked) .bonsai-new{display:block}
 .bonsai-about{border-top:1px solid var(--rule);color:#c8d5d0;font-size:15px}

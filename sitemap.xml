@@ -7,6 +7,9 @@
         <loc>https://edwardcher.online/all-writing/</loc>
     </url>
     <url>
+        <loc>https://edwardcher.online/arsenal/</loc>
+    </url>
+    <url>
         <loc>https://edwardcher.online/beyond/</loc>
     </url>
     <url>
@@ -42,7 +45,14 @@
         <loc>https://edwardcher.online/bonsai/data/</loc>
     </url>
     <url>
+        <loc>https://edwardcher.online/council/</loc>
+    </url>
+    <url>
         <loc>https://edwardcher.online/experiments/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/experiments/from-bad-input-to-crash-report/</loc>
+        <lastmod>2026-12-31</lastmod>
     </url>
     <url>
         <loc>https://edwardcher.online/experiments/helix-editing-api-workflow/</loc>
@@ -57,12 +67,24 @@
         <lastmod>2026-11-20</lastmod>
     </url>
     <url>
+        <loc>https://edwardcher.online/experiments/learning-to-disagree/</loc>
+        <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
         <loc>https://edwardcher.online/experiments/security-key-first-webauthn-lab/</loc>
         <lastmod>2026-11-19</lastmod>
     </url>
     <url>
         <loc>https://edwardcher.online/experiments/terminal-first-helix-hexai-ollama/</loc>
         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/experiments/the-agent-man-page/</loc>
+        <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/experiments/the-cost-of-a-second-opinion/</loc>
+        <lastmod>2026-12-31</lastmod>
     </url>
     <url>
         <loc>https://edwardcher.online/experiments/windowing-emacs-tmux-zellij/</loc>
@@ -91,6 +113,9 @@
         <loc>https://edwardcher.online/identity/authentication-is-not-identity/</loc>
     </url>
     <url>
+        <loc>https://edwardcher.online/identity/context-switching-at-human-speed/</loc>
+    </url>
+    <url>
         <loc>https://edwardcher.online/identity/edwardcher-fido-mds-explorer/</loc>
     </url>
     <url>
@@ -104,6 +129,9 @@
     </url>
     <url>
         <loc>https://edwardcher.online/identity/foresight/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/identity/from-trusted-identity-to-trusted-autonomy/</loc>
     </url>
     <url>
         <loc>https://edwardcher.online/identity/identity-globe/</loc>
@@ -170,6 +198,12 @@
     </url>
     <url>
         <loc>https://edwardcher.online/signing/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/systems/</loc>
+    </url>
+    <url>
+        <loc>https://edwardcher.online/toolbox/</loc>
     </url>
     <url>
         <loc>https://edwardcher.online/toolbox/arsenal-cli/</loc>

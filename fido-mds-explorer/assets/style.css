@@ -634,6 +634,7 @@ dialog :is(button:not(:disabled),summary):active{box-shadow:inset 0 0 0 2px #5bd
 .kv-note,.enrichment-accountability{font-size:12px;color:#a9bdb9;line-height:1.45;margin:8px 0 0}
 .restored-notice{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0 4px 8px;font-size:12px;color:#f1d878}
 .restored-notice[hidden]{display:none}
+.form-notice{justify-content:space-between;flex-wrap:nowrap;align-items:flex-start;color:#a9c3b9;line-height:1.45}.form-notice span{max-width:92ch}.form-notice button{flex:none}
 .restored-notice button{font:inherit;color:#e8fff2;background:#123829;border:1px solid #275640;border-radius:6px;padding:3px 8px;cursor:pointer}
 .restored-notice button:focus-visible{outline:2px solid #6ce7ab;outline-offset:2px}
 .export-exclusions{margin:10px 0;padding:10px 12px;border:1px solid #ff5f6d;border-radius:9px;background:#3a1015;color:#ffd1d5;font-size:13px;line-height:1.45}

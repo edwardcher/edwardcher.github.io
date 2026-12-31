@@ -1,0 +1,323 @@
+/* The Boardroom view, where a rule for one colour is not enough: light, frames and shadows. The rest is built by
+   scripts/build-boardroom.py, which also explains the three kinds of surface. Everything here is under html[data-view=boardroom].
+   The light comes from above and a little to the left, as in the picture of the desk. */
+html[data-view=boardroom]{
+  --b-chrome:linear-gradient(#e3e9e4,#cbd5ce);                             /* the bar of a window */
+  --b-bar:linear-gradient(104deg,#1a5040,var(--b-forest) 58%);              /* the bar of a professional window */
+  --b-page:linear-gradient(168deg,var(--b-surface) 55%,#f8faf6);           /* a reading surface in that light */
+  /* Five levels. The page is the first and has no shadow. Each shadow is two: a short one where the thing touches, and a soft one that falls
+     away from the light, down and a little to the right. Nothing takes a level because it looks good, only because of what it is. */
+  --b-flat:0 1px 1px #10251d12,1px 2px 6px -2px #10251d24;               /* 2  an ordinary surface with content */
+  --b-rest:0 1px 2px #10251d1f,3px 9px 18px -11px #10251d5c;             /* 3  a raised card, an instrument */
+  --b-window:0 1px 3px #10251d2e,4px 12px 26px -14px #10251d52,10px 44px 70px -34px #10251d80; /* 4  a window that floats on the page */
+  --b-lift:0 2px 4px #10251d33,8px 26px 56px -16px #10251d85;             /* 5  a menu, a dialog: above everything */
+}
+html[data-view=boardroom] body{background:var(--b-paper)}
+html[data-view=boardroom] .ec-shell{background:var(--b-forest);border-bottom-color:var(--b-forest);color:#eef5f1}
+html[data-view=boardroom] .ec-shell :is(.ec-wordmark,.brand,.ec-brand){color:#6fe3ae}html[data-view=boardroom] .ec-shell :is(.brand,.ec-brand) small{color:#c2d5cc}
+html[data-view=boardroom] .ec-shell .ec-wordmark>span{color:#6fe3ae!important}html[data-view=boardroom] .ec-shell :is([data-site-search],[data-site-search] *){color:#dcebe3}html[data-view=boardroom] .ec-shell :focus-visible{outline-color:#8fe0bb}
+html[data-view=boardroom] .site-nav{background:var(--b-surface);box-shadow:0 1px 0 var(--b-line)}
+html[data-view=boardroom] :is(.site-nav-row>a,.site-menu>summary,.site-nav-help){color:var(--b-ink)}
+html[data-view=boardroom] :is(.site-nav-row>a,.site-menu>summary)>.header-nav-icon{color:var(--b-jade)}
+html[data-view=boardroom] :is(.site-nav-row>a,.site-menu>summary):is(:hover,[aria-current],[data-here])>span,html[data-view=boardroom] .site-menu[open]>summary>span{text-decoration-color:var(--b-jade);text-decoration-thickness:2px}
+html[data-view=boardroom] .site-nav :is(.menu-panel,.menu-sub){border-color:var(--b-frame);background:var(--b-surface);box-shadow:var(--b-lift)}
+html[data-view=boardroom] .site-nav:not([data-sub=beside]) .menu-sub{border:0;box-shadow:none}
+html[data-view=boardroom] .site-nav .menu-item{color:var(--b-ink)}html[data-view=boardroom] .menu-icon{color:var(--b-jade)}html[data-view=boardroom] .site-nav .menu-more{color:var(--b-muted)}html[data-view=boardroom] .menu-more::before{background:var(--b-line)}
+html[data-view=boardroom] .site-nav :is(.menu-item,.menu-more):hover{background:var(--b-tint);color:var(--b-ink)}
+html[data-view=boardroom] .site-nav .menu-more[aria-expanded=true],html[data-view=boardroom] .site-nav .menu-item[aria-current]{background:var(--b-forest);color:var(--b-on)}
+html[data-view=boardroom] .menu-item[aria-current] :is(.menu-icon,small,.menu-status){color:#a9e8cb}html[data-view=boardroom] .menu-item:is([aria-current],[data-here])::after{background:var(--b-jade)}html[data-view=boardroom] .menu-item[aria-current]::after{background:#6fe3ae}
+html[data-view=boardroom] :focus-visible{outline-color:var(--b-accent)}html[data-view=boardroom] .menu-item[aria-current]:focus-visible{outline-color:#6fe3ae}
+
+/* ---- Frames ---- A panel that somebody works in has an edge of 2px, drawn half outside so that no size changes; the instrument that
+   an article is built around has 3px. Rules between rows and sections stay light, so that the frames are what the eye finds. */
+html[data-view=boardroom] :is(.session,.chest){box-shadow:0 0 0 1px var(--b-frame),var(--b-rest)}html[data-view=boardroom] .session{border-color:var(--b-frame)}html[data-view=boardroom] .chest{border-radius:14px 14px 8px 8px}
+html[data-view=boardroom] .post-body>.panel:has([data-instrument]){border-color:var(--b-edge)}
+
+/* ---- Type ---- The proportional face for prose is set by scripts/build-boardroom.py, so that it can never reach an instrument.
+   The introduction takes the measure of a proportional line, and with it the height that it has in the Terminal view. */
+html[data-view=boardroom] .dna-note,html[data-view=boardroom] .dna-note :is(p,h2,button){font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* The hero has the geometry of the Terminal hero, which the helix, its note and the desk were made for. Letters of different width would break
+   the introduction into another number of lines, so each paragraph takes the height that it has there. The copy is never shown or read out. */
+html[data-view=boardroom] .hero-copy [data-same]{display:grid}html[data-view=boardroom] .hero-copy [data-same]>span,html[data-view=boardroom] .hero-copy [data-same]::after{grid-area:1/1;min-width:0}
+html[data-view=boardroom] .hero-copy [data-same]::after{content:attr(data-same)/"";visibility:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+html[data-view=boardroom] .hero-copy .intro>span{font-size:17px;line-height:1.6;max-width:33em}@media(max-width:760px){html[data-view=boardroom] .hero-copy .intro>span{font-size:16px;line-height:1.5}}
+
+/* ---- Instruments: a near-black interior in a forest frame, resting on the page ---- */
+html[data-view=boardroom] :is(.error-shell,a.terminal-feature,.code,.terminal,.console){border-color:var(--b-frame);box-shadow:0 0 0 1px var(--b-frame),var(--b-rest)}
+html[data-view=boardroom] :is(.error-top,.terminal-feature-chrome,.code>header,.terminal>header){background:var(--b-chrome);border-bottom-color:var(--b-frame);color:var(--b-body)}
+html[data-view=boardroom] a.terminal-feature{color:#e1e2e5}
+html[data-view=boardroom] :is(.error-dots i,.terminal-feature-chrome span){box-shadow:inset 0 0 0 1px #0000002e}
+html[data-view=boardroom] :is(pre,.syntax):where(:not(pre pre,dialog pre,.code pre,.terminal pre,.man-shell pre,.hello-shell pre,[data-instrument] pre)){box-shadow:0 0 0 2px var(--b-frame),var(--b-rest)}
+/* The ground of a laboratory is drawn around it, so nothing moves when the view changes. */
+html[data-view=boardroom] [data-instrument]:not([data-adapts]){background:#070b0a!important;color:#d0d9d4;border-radius:9px;box-shadow:0 0 0 14px #070b0a,0 0 0 17px var(--b-frame),0 16px 6px -2px #10251d2e,0 30px 34px -16px #10251d8c}
+
+/* ---- Overlays: the same instrument, above the page ---- */
+
+/* An instrument made for both views: the same instrument in the colours of the page. */
+html[data-view=boardroom] [data-instrument][data-adapts]{--tone:var(--b-accent);--i-ground:var(--b-surface);--i-sun:#d99a3c;--second:#8a5a12;--i-body:var(--b-body);--i-body2:var(--b-muted);--i-head:var(--b-ink);--i-quiet:var(--b-muted);--i-on:#fff;--i-edge:var(--b-edge);--i-line:var(--b-line);--i-panel:var(--b-sunken);--i-good:var(--b-accent);--i-bad:var(--b-red);--i-chosen:var(--b-tint);color:var(--b-body);background:var(--b-surface);border-radius:9px;box-shadow:0 0 0 14px var(--b-surface),0 0 0 16px var(--b-frame),0 24px 34px -18px #10251d4d}
+/* Inside a panel, the panel is already the sheet and the frame. */
+html[data-view=boardroom] .panel>[data-instrument][data-adapts]{background:none;box-shadow:none}
+/* What the roles of an instrument are here (static/js/instruments/instrument.mjs): the sheet is white, what is drawn on it stands on mist, and a
+   part of the drawing that can be worked is white again. The meanings keep their hues: amber for time and for the old, red for a way in, blue and
+   violet for what is only another kind. The deep value of each is for words and lines, the wash for the ground behind them. */
+html[data-view=boardroom] [data-instrument][data-adapts]{--i-tone:var(--tone);--i-act:var(--b-accent);--i-choice:var(--b-surface);--i-choice-ink:var(--b-ink);--i-choice-edge:var(--b-edge);
+  --i-plan:var(--b-mist);--i-card:var(--b-surface);--i-wash:var(--b-mist);--i-grid:#005c430d;--i-frame:var(--b-silver-line);--i-wire:var(--b-edge);--i-tone-edge:var(--tone);--i-off:#80928a;--i-knob:#fff;
+  --i-warn:var(--b-amber);--i-warn-wash:var(--b-warm);--i-good-wash:var(--b-leaf);--i-stop:#c23b2e;--i-flood:#f2c6bf;--i-shut:#8a6d1f;--i-coral:#b23f22;--i-amber:#8f5700;color-scheme:light;--i-leaf:#2f7d3c;--i-sky:#1669a5;--i-stone:#6f675b;
+  --i-violet:var(--b-violet);--i-violet-line:#472f8659;--i-old-wash:#f6dfb8;--i-new-wash:#cfe7ea;--i-night:#d5ddf1;--i-dusk:#d5ddf100}
+html[data-view=boardroom] [data-instrument=desk][data-adapts]{--tone:var(--b-blue)}
+html[data-view=boardroom] [data-instrument=signature][data-adapts]{--tone:#96412a}
+html[data-view=boardroom] [data-instrument=overlap][data-adapts]{--tone:#0e6470}
+html[data-view=boardroom] :is([data-instrument=routes],[data-instrument=interlock],[data-instrument=mandate],[data-instrument=crossover])[data-adapts]{--tone:var(--b-amber)}
+html[data-view=boardroom] [data-instrument=reach][data-adapts]{--tone:var(--security-accent);--i-plan:#fff;--i-card:#fff;--i-grid:#981c2b0a;--i-frame:#d9b3b8;--i-wire:#a5747b;--i-line:#dfc0c4;--i-edge:#a5747b;--i-seg:#fff;--i-seg-ink:#4a2a30;--i-seg-edge:#a5747b;--i-hover:var(--security-silver);--i-picked:var(--security-tag-ink);--i-picked-ink:#fff;--i-switch:var(--security-tag-ink);--i-switch-knob:#fff;--i-choice:var(--security-accent);--i-choice-ink:#fff;--i-choice-rest:var(--security-tag-ink);--i-choice-edge:#a5747b;--i-result:var(--security-silver);--i-off:#8a7478}
+html[data-view=boardroom] [data-instrument=routes][data-adapts]{--i-coral:#cf6a42;--i-amber:#b27e14;--i-violet-line:#472f8640} /* here they fill whole blocks and carry no words */
+
+/* ---- Professional windows ---- The manual of the profile and the page behind it: the same words in the same places, in a window with a forest
+   bar and a light page. What is typed or is a label stays in monospace; what is read is set in the face of the articles. */
+html[data-view=boardroom] :is(.man-shell,.hello-shell){background:var(--b-window-reading);border-color:var(--b-frame);box-shadow:var(--b-window)}
+html[data-view=boardroom] :is(.man-toolbar,.hello-topline){background:var(--b-bar);border-bottom-color:var(--b-forest);color:#dcebe3}
+html[data-view=boardroom] .hello-topline{margin:calc(-1*clamp(18px,4vw,42px)) calc(-1*clamp(18px,4vw,42px)) clamp(18px,3vw,30px);padding:13px clamp(18px,4vw,42px);border-radius:13px 13px 0 0}
+html[data-view=boardroom] .man-leds i,html[data-view=boardroom] .man-leds i:nth-child(3){background:#3ccf83}html[data-view=boardroom] .man-leds i:first-child{background:#ff695e}html[data-view=boardroom] .man-leds i:nth-child(2){background:#ffbf4d}
+html[data-view=boardroom] .hello-topline .hello-green{color:#6fe3ae}html[data-view=boardroom] .hello-dots{color:#8fb5a6}
+html[data-view=boardroom] .man-content h2{color:var(--b-forest)}html[data-view=boardroom] .man-content h2::after{content:"";display:block;width:34px;height:2px;margin-top:7px;background:var(--b-accent-line)}
+html[data-view=boardroom] .man-content :is(p,li,td){font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15.5px;line-height:1.7;color:var(--b-body)}
+html[data-view=boardroom] .man-content :is(code,pre,th){font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}html[data-view=boardroom] .man-content strong{color:var(--b-ink)}
+html[data-view=boardroom] .man-content pre{background:var(--b-card-support);color:var(--b-ink);border-left-color:var(--b-accent);box-shadow:none}
+html[data-view=boardroom] .hello-shell>p,html[data-view=boardroom] .hello-shell :is(.hello-intro,.hello-section,.hello-offers) p:not(.hello-command,.hello-kicker){font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+html[data-view=boardroom] .hello-shell>p.hello-command{font-family:inherit}
+/* The ground of these windows, and of help, search and the notices, and the two colours of cards: static/css/view-control.css. */
+html[data-view=boardroom] .man-content :is(th,td,h3,hr){border-color:var(--b-silver-line)}html[data-view=boardroom] :is(.man-bottomline,.hello-section){border-color:var(--b-silver-line)}
+html[data-view=boardroom] .aux-shell:not(#_) :is(.aux-top,.aux-section,details){border-color:var(--b-silver-line)}
+html[data-view=boardroom] :is(.hello-intro,.hello-offers>div){background:var(--b-card-support);border-color:var(--b-silver-line);box-shadow:var(--b-flat)}
+html[data-view=boardroom] .hello-shell>.hello-intro{background:var(--b-card-featured);border-color:var(--b-silver-edge)}
+html[data-view=boardroom] .hello-portrait{background:#000;box-shadow:0 0 0 1px var(--b-hair),0 1px 2px #10251d14,0 10px 24px -10px #10251d3d}
+/* The code to scan stays black on white, with a margin of its own, and nothing is laid over it. */
+html[data-view=boardroom] .hello-donate img{background:#fff;border-radius:0;outline:12px solid #fff;margin:13px;clip-path:inset(2px round 11px)}
+html[data-view=boardroom] .hello-secret #hello-origin-story{background:var(--b-card-support);border-color:var(--b-edge)}
+
+/* ---- The sheet ---- Everything that is written to be read lies on one, as the manifesto does. It is drawn behind the page and wider than it,
+   so no line of text moves, and the two views break their lines where they always did. */
+html[data-view=boardroom] .manifesto-page{background:var(--b-page);border:1px solid var(--b-hair);border-radius:10px;box-shadow:var(--b-window)}
+html[data-view=boardroom]:not(.signature-focus) .article-reading.post-page{position:relative;isolation:isolate}
+html[data-view=boardroom]:not(.signature-focus) .article-reading.post-page::before{content:"";display:block!important;width:auto;height:auto;position:absolute;z-index:-1;inset:16px max(-34px,calc((100% - 100vw)/2 + 10px)) 12px max(-14px,calc((100% - 100vw)/2 + 10px));background:var(--b-page);border:1px solid var(--b-hair);border-radius:10px;box-shadow:var(--b-window);pointer-events:none}
+html[data-view=boardroom]:not(.signature-focus) .article-reading .trust-rail{top:16px}
+@media(max-width:760px){html[data-view=boardroom]:not(.signature-focus) .article-reading.post-page::before{inset:8px -10px 0;border-radius:7px;box-shadow:var(--b-flat)}}
+@media print{html[data-view=boardroom] .article-reading.post-page::before{display:none!important}}
+
+/* ---- Focus ---- A page of a publication, and nothing around it. The bar at the bottom is the one piece of the site that stays. */
+html[data-view=boardroom].signature-focus body{background:var(--b-paper)}
+html[data-view=boardroom] .focus-status{background:var(--b-bar);border-top:1px solid var(--b-forest);color:#dcebe3;--manual-green:#dcebe3}
+/* ---- The profile ---- The manual page as an executive document. Weight follows what a chief executive looks for: who this is (the forest
+   panel), then what the role carries, what experience stands behind it and where the expertise lies (forest headers on silver jade). Public
+   references are the evidence and are set as a ledger on white. Options and working style are detail, on mist. Prose stays on white.
+   The markup is a run of headings and paragraphs, so a frame is made of neighbours without a gap; text keeps one left edge because frames
+   reach outwards by --reach. Only /resume/ has [data-focus-manual]; Focus keeps its own plain page. */
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content{--reach:clamp(14px,3.3vw,32px);--deep:#10392f}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content h2{margin-top:56px;scroll-margin-top:20px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :is(p,li,td){font-size:16px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content>:where(p){max-width:760px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content h2#name{margin:0 calc(-1*var(--reach));padding:26px var(--reach) 0;background:var(--deep);color:#b9d6c8;font-size:13px;letter-spacing:.16em;border-radius:12px 12px 0 0}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content h2#name::after{background:#5fa588}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #name+p{position:relative;max-width:none;margin:0 calc(-1*var(--reach));padding:calc(var(--name)*1.15 + 26px) var(--reach) 32px;background:var(--deep);color:#d5e6dd;font-size:17px;line-height:1.65;border-radius:0 0 12px 12px;box-shadow:0 16px 28px -18px #10392f99;--name:clamp(30px,6.4vw,54px);--role:clamp(15px,2.75vw,22px)}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #name+p strong{position:absolute;top:18px;left:var(--reach);right:var(--reach);color:#fff;font-size:var(--name);line-height:1.15;font-weight:750;letter-spacing:-.035em}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #name+p::before{content:"";float:right;width:calc(100% - var(--role)*20.4);height:1px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #name+p::first-line{color:#fff;font-size:var(--role);font-weight:650;line-height:2}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #introduction+p{max-width:none;margin-bottom:20px;color:var(--b-ink);font-size:clamp(18px,2.4vw,21px);line-height:1.6;letter-spacing:-.006em}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content pre{margin:20px calc(-1*var(--reach)) 0;padding:20px var(--reach)}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content h2:is(#current-role,#experience,#selected-technical-domains){margin:60px calc(-1*var(--reach)) 0;padding:15px var(--reach);background:var(--deep);color:#fff;border-radius:12px 12px 0 0}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content h2:is(#current-role,#experience,#selected-technical-domains)::after{content:none}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :is(:where(#current-role~:not(#options,#options~*)),:where(#experience~:not(#selected-technical-domains,#selected-technical-domains~*)),:where(#selected-technical-domains~:not(#selected-public-references,#selected-public-references~*))){max-width:none;margin:0 calc(-1*var(--reach));padding:0 calc(var(--reach) - 1px);background:var(--b-card-featured);border:solid var(--b-silver-edge);border-width:0 1px;color:var(--b-ink)}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :is(:where(#current-role~:not(#options,#options~*)),:where(#experience~:not(#selected-technical-domains,#selected-technical-domains~*)),:where(#selected-technical-domains~:not(#selected-public-references,#selected-public-references~*))) li{color:var(--b-ink)}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :is(#current-role,#experience,#selected-technical-domains)+p{padding-top:26px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :is(:where(#current-role~:not(#options,#options~*)),:where(#experience~:not(#selected-technical-domains,#selected-technical-domains~*)),:where(#selected-technical-domains~:not(#selected-public-references,#selected-public-references~*))):has(+h2){padding-bottom:28px;border-bottom-width:1px;border-radius:0 0 12px 12px;box-shadow:0 16px 28px -20px #10392f80}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :is(#current-role,#experience)+p>strong{display:block;color:var(--deep);font-size:clamp(19px,2.6vw,23px);line-height:1.35;letter-spacing:-.015em;text-wrap:balance}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #current-role+p br{display:none}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #current-role+p em{display:block;margin-top:5px;color:#0b4a3a;font-style:normal;font-weight:600;font-size:15px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #current-role~ul:has(+#options){padding-top:18px;padding-left:calc(var(--reach) + 20px)}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #current-role~ul:has(+#options) li{margin:0;padding:7px 0 7px 6px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #current-role~ul:has(+#options) li::marker{color:#1f7a5c}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #experience+p>strong{margin-bottom:10px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #experience+p+p{padding-top:18px;font-weight:650;color:var(--deep)}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #experience+p+p+ul{list-style:none;padding-top:10px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :is(#experience+p+p+ul>li,:where(#selected-technical-domains~:not(#selected-public-references,#selected-public-references~*))){display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:4px 26px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #experience+p+p+ul>li{margin:0;padding:12px 0;border-top:1px solid var(--b-silver-line)}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :is(#experience+p+p+ul>li,:where(#selected-technical-domains~:not(#selected-public-references,#selected-public-references~*)))>strong{color:var(--deep)}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #experience+p+p+ul+p{padding-top:14px;font-size:14px;line-height:1.6}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #experience+p+p+ul+p em{color:#2b3d35}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :where(#selected-technical-domains~:not(#selected-public-references,#selected-public-references~*)){padding-bottom:18px}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :where(#selected-technical-domains~:not(#selected-public-references,#selected-public-references~*))+p{padding-top:18px;background:linear-gradient(var(--b-silver-line),var(--b-silver-line)) 50% 0/calc(100% - 2*var(--reach)) 1px no-repeat var(--b-card-featured)}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content table{margin:20px calc(-1*var(--reach)) 0;width:auto;padding:8px calc(var(--reach) - 1px) 12px;background:var(--b-card-support);border:1px solid var(--b-silver-line);border-radius:12px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content td{font-size:15px}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content tr:last-child td{border-bottom:0}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content td code{white-space:nowrap;font-weight:600}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #selected-public-references~ul:has(+#philosophy){list-style:none;padding:0;margin:22px 0 0;border-top:3px solid var(--deep)}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #selected-public-references~ul:has(+#philosophy) li{margin:0;padding:16px 0;border-bottom:1px solid var(--b-silver-line)}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #selected-public-references~ul:has(+#philosophy) li p{margin:0;font-size:15px;color:var(--b-muted)}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #selected-public-references~ul:has(+#philosophy) strong{display:block;font-size:17px;line-height:1.5;color:var(--deep);font-variant-numeric:tabular-nums}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :where(#working-style~:not(#beyond-work,#beyond-work~*)){max-width:none;margin:0 calc(-1*var(--reach));padding:9px calc(var(--reach) - 1px);display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:2px 26px;background:var(--b-card-support);border:solid var(--b-silver-line);border-width:0 1px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #working-style+p{margin-top:20px;padding-top:20px;border-top-width:1px;border-radius:12px 12px 0 0}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :where(#working-style~:not(#beyond-work,#beyond-work~*)):has(+h2){padding-bottom:20px;border-bottom-width:1px;border-radius:0 0 12px 12px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :where(#working-style~:not(#beyond-work,#beyond-work~*)) code{font-weight:600}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #experience~p:has(+#selected-technical-domains){padding-top:16px;background:linear-gradient(var(--b-silver-edge),var(--b-silver-edge)) 50% 0/calc(100% - 2*var(--reach)) 1px no-repeat var(--b-card-featured);font-size:15.5px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #experience~p:has(+#selected-technical-domains)>strong{color:var(--deep)}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #experience+p+p+ul+p{padding-bottom:18px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content .see-also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px calc(-1*var(--reach)) 0}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content .see-also li{margin:0;display:grid}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content .see-also a{grid-template-columns:22px minmax(0,1fr) 14px;align-content:start;align-items:center;gap:8px 12px;padding:18px 18px 17px;border:1px solid var(--b-silver-line);border-radius:10px;background:var(--b-card-support);box-shadow:0 1px 2px #10392f14;color:var(--deep);transition:border-color .15s,box-shadow .15s}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content .see-also li:first-child a{background:var(--b-card-featured);border-color:var(--b-silver-edge)}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content .see-also a:hover{border-color:var(--b-accent);box-shadow:0 4px 12px -4px #10392f4d}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content .see-also a:focus-visible{outline:3px solid var(--b-accent);outline-offset:3px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content .see-also svg{display:block}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content .see-also .see-icon{width:22px;height:22px}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content .see-also .see-arrow{grid-column:3;grid-row:1;width:13px;height:13px}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content .see-also b{font:650 17px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--b-ink);text-decoration:none}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content .see-also span{grid-column:1/-1;font:15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#33463d}
+html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content .see-more{max-width:none;margin:22px 0 0;padding-top:16px;border-top:1px solid var(--b-silver-line);font-size:15px}
+@media(max-width:640px){html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :is(#experience+p+p+ul>li,:where(#selected-technical-domains~:not(#selected-public-references,#selected-public-references~*)),:where(#working-style~:not(#beyond-work,#beyond-work~*))){grid-template-columns:minmax(0,1fr)}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content .see-also{grid-template-columns:minmax(0,1fr)}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content h2{margin-top:44px}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content h2:is(#current-role,#experience,#selected-technical-domains){margin-top:48px}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content h2#name{margin-top:0}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content #name+p{font-size:14.5px;padding-bottom:26px}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :is(tr,td){display:block}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content th{display:inline-block}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content td{padding-right:0;font-size:15.5px}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content td:first-child{border-bottom:0;padding-bottom:0}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content td+td{padding-top:3px}}
+@media print{html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :is(h2,#name+p,:is(:where(#current-role~:not(#options,#options~*)),:where(#experience~:not(#selected-technical-domains,#selected-technical-domains~*)),:where(#selected-technical-domains~:not(#selected-public-references,#selected-public-references~*))),:where(#working-style~:not(#beyond-work,#beyond-work~*)),table,pre){print-color-adjust:exact;-webkit-print-color-adjust:exact}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content :is(li,tr){break-inside:avoid}html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content h2{break-after:avoid}}
+@media(prefers-reduced-motion:reduce){html[data-view=boardroom]:not(.focus-manual) [data-focus-manual] .man-content .see-also a{transition:none}}
+/* ---- End of the profile ---- */
+html[data-view=boardroom] .focus-status .focus-mode{color:#8fe3bb}html[data-view=boardroom] .focus-status progress{appearance:none;-webkit-appearance:none;border:0;border-radius:3px;background:#ffffff33;overflow:hidden;accent-color:#8fe3bb}html[data-view=boardroom] .focus-status progress::-webkit-progress-bar{background:#ffffff33}html[data-view=boardroom] .focus-status progress::-webkit-progress-value{background:#8fe3bb}html[data-view=boardroom] .focus-status progress::-moz-progress-bar{background:#8fe3bb}html[data-view=boardroom] .focus-status button{background:#ffffff14;border:1px solid #7fa899;border-radius:5px;color:#fff}html[data-view=boardroom] .focus-status button:hover{background:#ffffff26}html[data-view=boardroom] .focus-status :focus-visible{outline-color:#8fe3bb}html[data-view=boardroom].focus-manual{color-scheme:light;--manual-green:var(--b-body);--manual-bright:var(--b-accent);--manual-red:var(--b-forest)}html[data-view=boardroom].focus-manual .man-shell{background:transparent;border-color:transparent;box-shadow:none}
+html[data-view=boardroom].focus-manual .man-content :is(strong,b,em){color:var(--b-ink)}
+html[data-view=boardroom].focus-manual .man-content :is(th,td){border-color:var(--b-line)}
+html[data-view=boardroom].focus-reader .article-reading .post-body{color:var(--b-body)}
+html[data-view=boardroom].focus-reader .article-reading .editorial-cover{display:grid;align-content:center;min-height:clamp(200px,27vw,290px);padding:clamp(24px,4vw,46px) 30% clamp(24px,4vw,46px) clamp(22px,4.4vw,50px);box-shadow:var(--b-rest)}
+html[data-view=boardroom].focus-reader .article-reading .editorial-cover::before{opacity:.8}
+html[data-view=boardroom].focus-reader .article-reading .cover-symbol{right:5%;width:19%;max-height:170px}
+
+/* ---- The featured story ---- One dark surface on the page, and only while the viewer shows one story in front: the same drawing, in
+   the colours that it has on a dark ground. The stories beside it stay light. */
+html[data-view=boardroom] .is-ready .wb-story:not(.is-row,.is-tile) .editorial-cover{--cover-pattern:url('/assets/signatures/workbench.svg')}
+html[data-view=boardroom] .wb-story{border-color:var(--b-hair);box-shadow:var(--b-rest)}html[data-view=boardroom] .wb-story .wb-title{color:var(--b-ink)}
+html[data-view=boardroom] .wb-segments button[aria-pressed=true]{border-color:var(--b-forest);background:var(--b-forest);color:var(--b-on)}
+
+/* ---- The Workbench ball ---- The same ball, the same size, the same turn: polished forest green, in a ring of brushed silver. */
+html[data-view=boardroom] .ed-roller{background:none}
+html[data-view=boardroom] .ed-roller-ball{border-color:#8f9d95;background:radial-gradient(circle closest-side,#0a241c 78%,#06170f 82%,#54665c 83.5%,transparent 85%),conic-gradient(from 20deg,#f4f6f4,#b9c3bc 9%,#eef1ee 19%,#a5b1a9 31%,#dfe5e0 43%,#96a39b 55%,#e6ebe7 68%,#aab6ae 81%,#f0f3f0 92%,#f4f6f4);box-shadow:0 1px 2px #10251d40,0 9px 16px -8px #10251d80}
+html[data-view=boardroom] .ed-roller-ball::before{background:var(--b-forest);box-shadow:0 calc(var(--_size) - 8px) 0 #5d7267}
+html[data-view=boardroom] .ed-roller-ball canvas{background:radial-gradient(circle at 34% 24%,#4d9a7a 0,#1f6049 24%,#0f3f30 56%,#082219 100%);box-shadow:0 0 0 1px #0a2a20}
+html[data-view=boardroom] .ed-roller-ball:hover{border-color:var(--b-accent)}
+html[data-view=boardroom] .ed-roller-ball:focus-visible{outline-color:var(--b-accent);outline-offset:4px}
+
+/* ---- The homepage desk by day: a desk of its own, in morning light. Terminal keeps the photograph ---- */
+html[data-view=boardroom] .hero-reference{background:none}
+html[data-view=boardroom] .hero-reference .hero-photo{background-color:transparent;background-image:url('/assets/desk-day.webp?v=4')}
+html[data-view=boardroom] .hero-reference .hero-photo:after{display:none}
+html[data-view=boardroom] :is(.hero-bonsai:hover,.hero-bonsai:focus-visible) img{filter:brightness(1.12)}
+/* On a phone the desk runs past the edge of the page. It fades there instead of being cut. */
+@media(max-width:760px){html[data-view=boardroom] .hero-reference .hero-photo{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 89%);mask-image:linear-gradient(90deg,#000 80%,transparent 89%)}}
+/* ---- Covers ---- The approved drawings and waves on a ground of their own, so that a cover is the strongest thing in its section.
+   Fidelity and Foresight, the flagships, stand on forest, in the colours that the same drawing has on black. Every other series stands on
+   a light tint with its own ink: green for Strategy and Workbench, red for Security. The wave is cropped to the shorter shape, never squeezed.
+   A plate is one set of values: ground, words and ink are always given together, in one rule, and nothing else gives a cover a ground. So white
+   words can never be left on a light plate. scripts/test-boardroom.py checks this. */
+html[data-view=boardroom] .editorial-cover{background:var(--ground);border-radius:6px;--ground:linear-gradient(118deg,#e9f1ec,#dcebe3);--cover-text:var(--b-ink);--cover-ink:var(--b-accent)}
+html[data-view=boardroom] .editorial-cover::before{background-size:cover}
+html[data-view=boardroom] .editorial-cover :is(.cover-series,.cover-symbol){color:var(--cover-ink);text-shadow:none!important}
+html[data-view=boardroom] .editorial-cover .cover-headline{color:var(--cover-text)}
+html[data-view=boardroom] .editorial-cover[data-cover-series=Security]{--ground:linear-gradient(118deg,#fbeeec,#f5dedb);--cover-text:var(--b-ink);--cover-ink:var(--b-red)}
+html[data-view=boardroom] :is(.editorial-cover:is([data-cover-series=Fidelity],[data-cover-series=Foresight]),.is-ready .wb-story:not(.is-row,.is-tile) .editorial-cover){--ground:linear-gradient(118deg,#0d3228,var(--b-forest) 62%,#174a3c);--cover-text:#fff;--cover-ink:#8fe3bb}
+html[data-view=boardroom] .editorial-cover[data-cover-series=Fidelity]{--cover-pattern:url('/assets/signatures/fidelity.svg')}
+html[data-view=boardroom] .editorial-cover[data-cover-series=Foresight]{--cover-pattern:url('/assets/signatures/foresight.svg')}
+html[data-view=boardroom] .editorial-cover:is([data-cover-series=Fidelity],[data-cover-series=Foresight]) .cover-slash{stroke:#e8bc75}
+html[data-view=boardroom] :is(.pub-signature,.pub-cover) .editorial-cover :is(.cover-headline,.cover-series){left:6%}
+html[data-view=boardroom] :is(.pub-signature,.pub-cover) .editorial-cover{aspect-ratio:1200/560}
+html[data-view=boardroom] :is(.pub-signature,.pub-cover) .editorial-cover .cover-headline{width:58%}
+html[data-view=boardroom] #writing .home-flagships .pub-signature .cover-series{left:6%;top:9%;opacity:1;font-weight:600}
+html[data-view=boardroom] :is(#strategy,#security).series-panel .pub-cover .editorial-cover{aspect-ratio:auto;height:clamp(150px,17vw,200px)}
+html[data-view=boardroom] #about :is(.eyebrow,h2,h3,p,.journey){text-shadow:0 0 4px var(--b-paper),0 0 8px var(--b-paper)}
+html[data-view=boardroom] #about .tag{background:#ffffffe6}
+html[data-view=boardroom] .journey{--origin:var(--b-amber)}
+html[data-view=boardroom] .journey-place{color:var(--b-ink)}
+html[data-view=boardroom] .journey-country{color:var(--b-jade)}
+
+/* ---- Bonsai by day ---- The tree brings its own contact shadow and cast shadow, so nothing is added under the pot. Every name is forest
+   ink on clear ground, which static/bonsai/bonsai.js finds for it, with a thin outline in the light of the page. A name that has to stand on
+   leaves (data-over) is warm white with a dark outline. No plates. */
+html[data-view=boardroom] .bonsai-stage :is(button,.hint,.bonsai-caption,.bonsai-divide){--halo:#fbfcf9;--b-outline:1px 0 var(--halo),-1px 0 var(--halo),0 1px var(--halo),0 -1px var(--halo),1px 1px var(--halo),-1px -1px var(--halo),1px -1px var(--halo),-1px 1px var(--halo),0 0 3px var(--halo),0 0 5px var(--halo)}
+html[data-view=boardroom] .bonsai-labels :is(button,.hint){color:var(--b-forest);background:none;text-shadow:var(--b-outline)}
+html[data-view=boardroom] .bonsai-labels [data-over]{--halo:#0b2a20;color:#fff8e8}
+html[data-view=boardroom] .bonsai-labels button:is(:hover,[aria-pressed=true]){color:var(--b-accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}html[data-view=boardroom] .bonsai-labels button[data-over]:is(:hover,[aria-pressed=true]){color:#b9f5d6}
+html[data-view=boardroom] .bonsai-labels .number{background:var(--b-forest);color:#fff;box-shadow:0 0 0 2px var(--b-surface)}
+html[data-view=boardroom] .bonsai-labels .number[data-on]{background:var(--b-amber);color:#fff}
+html[data-view=boardroom] .bonsai-labels .hint{border-color:transparent;font-weight:600}
+html[data-view=boardroom] :is(.bonsai-caption,.bonsai-divide::before,.bonsai-divide::after){text-shadow:var(--b-outline)}
+html[data-view=boardroom] .bonsai-divide{background:var(--b-muted)}
+html[data-view=boardroom] .bonsai-views a:hover{border-bottom-color:var(--b-edge)}
+html[data-view=boardroom] .bonsai-fruit li::before{background:#b4680c}
+html[data-view=boardroom] .bonsai-fruit li[data-status=preview]::before,html[data-view=boardroom] .bonsai-stage-group[data-group=cultivating] h3::before{background:#66801f}
+html[data-view=boardroom] .bonsai-stage-group[data-group=emerging] h3::before{background:#93ad3f}
+html[data-view=boardroom] .bonsai-stage-group[data-group=horizon] h3::before{background:none;box-shadow:inset 0 0 0 1.5px #66801f}
+html[data-view=boardroom] .bonsai-panel ol li::before{background:var(--b-forest);color:#fff}
+
+/* ---- The Toolbox by day ---- A painted steel chest: a darker tone than the page, with paper labels. */
+html[data-view=boardroom] .chest{--metal:#cdd5cf;--edge:#7b8d83;--lip:#a9b6ae;--tray:#f4f6f3}
+html[data-view=boardroom] .chest-lid{background:linear-gradient(#dde4de,#cdd5cf)}html[data-view=boardroom] .chest-lid span{color:var(--b-body)}
+html[data-view=boardroom] .drawer{background:var(--metal)}html[data-view=boardroom] .drawer summary{box-shadow:inset 0 1px 0 #ffffff80}
+html[data-view=boardroom] .drawer-label{background:var(--b-raised);box-shadow:inset 0 1px 2px #10251d26}html[data-view=boardroom] .drawer-pull{background:linear-gradient(var(--b-raised),#a3b0a8 55%,#5f7168);box-shadow:0 7px 9px -4px #10251d80}
+html[data-view=boardroom] .tray{background:var(--tray);box-shadow:inset 0 14px 16px -14px #10251d66,inset 0 -1px 0 var(--lip)}
+html[data-view=boardroom] .drawer-deep>p,html[data-view=boardroom] .drawer-deep li>span{color:#33443c}
+
+/* A print is always on paper, whichever view is on the screen. */
+@media print{html[data-view=boardroom] body{background:#fff}html[data-view=boardroom] :is(pre,.man-shell,.hello-shell,dialog,.editorial-cover,[data-instrument]){box-shadow:none}}
+/* ---- The Security series ---- One set of values, read by the hero of an article, by the listing and by the accents beside the text. An article
+   joins by its series alone. The dark hero belongs to the article page only: a cover in a list or on the homepage stays light. Colours that carry
+   meaning inside a figure, a model or a lab are not taken from here. */
+html[data-view=boardroom]{--security-hero-from:#481219;--security-hero-to:#701d29;--security-hero-ink:#ffffff;--security-hero-label:#e99a9e;--security-hero-line:#f0a9a6;--security-hero-soft:#c9747d;--security-hero-gold:#e8bc75;--security-mist:#f8e9e8;--security-silver:#eed5d7;--security-accent:#981c2b;--security-tag-ink:#701d29}
+html[data-view=boardroom] .article-reading[data-series=Security] .publication-cover .editorial-cover{--ground:linear-gradient(118deg,var(--security-hero-from),var(--security-hero-to));--cover-text:var(--security-hero-ink);--cover-ink:var(--security-hero-label);--cover-pattern:url('/assets/signatures/security.svg')}
+html[data-view=boardroom] .article-reading[data-series=Security] .publication-cover .editorial-cover[data-cover=patching]{--cover-pattern:url('/assets/signatures/security-patching.svg')}
+html[data-view=boardroom] .article-reading[data-series=Security] .cover-symbol{color:var(--security-hero-line)}
+html[data-view=boardroom] .article-reading[data-series=Security] .cover-symbol [stroke="#f0757d"]{stroke:var(--security-hero-line)}
+html[data-view=boardroom] .article-reading[data-series=Security] .cover-symbol :is([stroke="#36232a"],[stroke="#ad4657"]){stroke:var(--security-hero-soft)}
+html[data-view=boardroom] .article-reading[data-series=Security] .cover-symbol [stop-color="#a83b50"]{stop-color:var(--security-hero-soft)}
+html[data-view=boardroom] .article-reading[data-series=Security] .cover-symbol :is([stroke="#eab96b"],[stroke="#e6b66e"]){stroke:var(--security-hero-gold)}
+html[data-view=boardroom] .article-reading[data-series=Security] .cover-symbol :is([fill="#0a0506"],[fill="#0c100e"]){fill:var(--security-hero-from)}
+html[data-view=boardroom] .publication-library[data-series=Security] .editorial-cover{--ground:linear-gradient(118deg,var(--security-mist),var(--security-silver));--cover-text:var(--b-ink);--cover-ink:var(--security-accent)}
+html[data-view=boardroom] .publication-library[data-series=Security] :is(.publication-series-heading h1,.series-link,.pub-action){color:var(--security-accent)}
+html[data-view=boardroom] .article-reading[data-series=Security]{--closing-accent:var(--security-accent)}
+html[data-view=boardroom] .article-reading[data-series=Security] .article-topic{background:var(--security-silver);color:var(--security-tag-ink)}
+html[data-view=boardroom] .article-reading[data-series=Security] :is(.article-path a,.ec-article-outline__title,.ec-article-outline a[aria-current],.related-reading>h2,.related-arrow,.signature-actions a[href$="/identity/security/"]){color:var(--security-accent)}
+html[data-view=boardroom] .article-reading[data-series=Security] :is(.ec-article-outline a[aria-current],.post-body>blockquote,.post-body>.lede){border-inline-start-color:var(--security-accent)}
+html[data-view=boardroom] .article-reading[data-series=Security] .article-topic{box-shadow:none}
+html[data-view=boardroom] .article-reading[data-series=Security] .ec-article-body .panel:is([data-kind=model],[data-kind=lab]){--accent:var(--security-accent);--tint:var(--security-mist);--edge:#d9b3b8;background:var(--security-mist);border-color:#d9b3b8;border-inline-start-color:var(--security-accent)}
+html[data-view=boardroom] .article-reading[data-series=Security] .ec-article-body .panel:is([data-kind=model],[data-kind=lab])>h2{border-bottom-color:#d9b3b8;color:var(--security-accent)}
+html[data-view=boardroom] .article-reading[data-series=Security] .ec-article-body .panel:is([data-kind=model],[data-kind=lab])>h2::before{background:var(--security-accent)}
+html[data-view=boardroom] .article-reading[data-series=Security] .ec-article-body .panel:is([data-kind=model],[data-kind=lab]) table th{color:var(--security-tag-ink)}
+html[data-view=boardroom] .article-reading[data-series=Security] .ec-article-body .panel:is([data-kind=model],[data-kind=lab]) table :is(th,td){border-color:#d9b3b8}
+html[data-view=boardroom] .article-reading[data-series=Security] .ec-article-body .panel[data-kind=lab] :not(pre)>code{color:var(--security-tag-ink)}
+html[data-view=boardroom] .article-reading[data-series=Security] .lab-figure{background:#fff;border-color:#d9b3b8}
+html[data-view=boardroom] .article-reading[data-series=Security] .lab-cell{background:var(--security-silver)}
+html[data-view=boardroom] .article-reading[data-series=Security] .lab-cell h4{color:var(--security-tag-ink)}
+html[data-view=boardroom] .article-reading[data-series=Security] .trust-rail{background:var(--security-silver)}
+html[data-view=boardroom] .article-reading[data-series=Security] .trust-pulse{background:linear-gradient(transparent,var(--security-accent),transparent);box-shadow:0 0 12px #981c2b4d}
+/* Homepage article strips: sage for Strategy, rose for Security. */
+html[data-view=boardroom] a.article-strip{--strip:#e1ece4;--strip-ink:var(--b-ink);--strip-soft:#33443c;--accent:var(--b-jade)}
+html[data-view=boardroom] a.article-strip[data-strip=Security]{--strip:#f3dedc;--strip-soft:#523634;--accent:var(--b-red)}
+html[data-view=boardroom] .post-page>.hero-conviction{color:var(--b-amber);font-family:system-ui,sans-serif}
+/* The laptop's screen, in the pixels of the photograph. One entrance, then only the cursor moves. */
+.desk-screen{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.ds-words text{font:600 25px system-ui,sans-serif;letter-spacing:-.01em}.ds-lines text{font:600 27px ui-monospace,Menlo,monospace;white-space:pre}
+.ds-reveal{stroke-dasharray:1 1.2}
+.is-waiting .ds-bars path{transform:scaleY(0)}.is-waiting .ds-reveal{stroke-dashoffset:1.1}.is-waiting .ds-lines text{opacity:0}
+.ds-bars path{transform-box:fill-box;transform-origin:50% 100%}
+.is-starting .ds-bars path{animation:ds-rise .9s cubic-bezier(.2,.7,.2,1) both}
+.is-starting .ds-bars path:nth-child(2){animation-delay:.12s}.is-starting .ds-bars path:nth-child(3){animation-delay:.24s}.is-starting .ds-bars path:nth-child(4){animation-delay:.36s}.is-starting .ds-bars path:nth-child(5){animation-delay:.48s}
+.is-starting .ds-reveal{animation:ds-draw 1.5s .8s cubic-bezier(.45,.05,.3,1) both}
+.is-starting .ds-lines text{animation:ds-show .18s 1.5s linear both}
+.is-starting .ds-lines text:nth-child(2){animation-delay:2s}.is-starting .ds-lines text:nth-child(3){animation-delay:2.5s}.is-starting .ds-lines text:nth-child(4){animation-delay:3.05s}.is-starting .ds-lines text:nth-child(5){animation-delay:3.5s}
+.is-ready .ds-cursor{animation:ds-blink 1.3s steps(1,end) infinite}.is-paused .ds-cursor{animation:none}
+@keyframes ds-rise{from{transform:scaleY(0)}}@keyframes ds-draw{from{stroke-dashoffset:1.1}to{stroke-dashoffset:0}}@keyframes ds-show{from{opacity:0}}@keyframes ds-blink{50%{opacity:0}}
+@media(max-width:760px){.ds-words{display:none}.ds-head{transform:translate(-8px,-2px)}}
+@media(prefers-reduced-motion:reduce){.desk-screen *{animation:none!important}}
+/* The card and the key on the desk are links. Nothing marks them until a pointer or the keyboard is on them. The places are shares of the
+   photograph, which fills the width of the desk and stands at its foot, so they follow it at every size. */
+.desk-finds{position:absolute;z-index:3;inset:auto 0 0;aspect-ratio:2400 / 767;pointer-events:none}
+.desk-find{position:absolute;left:calc(var(--x)/24*1%);top:calc(var(--y)/7.67*1%);width:calc(var(--w)/24*1%);height:calc(var(--h)/7.67*1%);pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.desk-find-card{--x:1380;--y:658;--w:226;--h:62}.desk-find-key{--x:1552;--y:684;--w:146;--h:48}
+.desk-find svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.desk-find path{fill:#b88b35;fill-opacity:0;stroke:#b88b35;stroke-opacity:0;stroke-width:4;stroke-linejoin:round;transition:fill-opacity .2s,stroke-opacity .2s}
+.desk-find:is(:hover,:focus-visible) path{fill-opacity:.12;stroke-opacity:1}
+.desk-find:focus-visible{outline:2px solid #005c43;outline-offset:3px;border-radius:4px}
+/* A finger needs more room than the drawing gives. The two areas meet at the left edge of the key and never overlap. */
+.desk-find::before{content:"";position:absolute;top:50%;translate:0 -50%;height:max(100%,44px)}
+.desk-find-card::before{right:23.9%;width:max(76.1%,44px)}.desk-find-key::before{left:0;width:max(100%,44px)}
+.desk-find>span{position:absolute;bottom:calc(100% + 7px);left:50%;translate:-50% 0;padding:5px 9px;border-radius:5px;background:#103b30;color:#fff;font:500 12px/1.3 system-ui,sans-serif;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .2s;pointer-events:none}
+.desk-find:is(:hover,:focus-visible)>span{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){.desk-find :is(path,span){transition:none}}
+
+/* Many Worlds, One Mind: forest ink on silver jade. The lines are the same as in Terminal; these tones are chosen, not converted. */
+html[data-view=boardroom] figure.worlds { --w-ground: #e4ece6; --w-solid: #a9c4b4; --w-sage: #c9d9ce; --w-paper: #fbfaf5; --w-dark: #123e30; --w-coat: #005c43; --w-skin: #f3ead9; --w-hair: #17352a; --w-line: #0f4a37; --w-strand: #3d7a62; --w-gold: #b88b35; --w-screen: #0b1f18; --w-code: #8fdcb7; }
+/* Council: the seats share one neutral line. It is pale before a seat speaks, jade while it does, and grey-green afterwards. */
+html[data-view=boardroom] .council [data-seat]{--seat:#8aa698}html[data-view=boardroom] .council [data-seat][data-speaking]{--seat:#0f5a40}html[data-view=boardroom] .council .session [data-waiting][data-turn]{border-color:#d3ddd7}

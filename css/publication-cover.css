@@ -31,3 +31,6 @@
 
 .editorial-cover[data-cover="patching"]{--cover-pattern:url('/assets/signatures/security-patching.svg')}
 .editorial-cover[data-cover="patching"] .cover-headline{text-wrap:balance}
+
+/* An article may state its conviction beneath the cover, before the subtitle. */
+.trust-current-article.post-page>.hero-conviction{margin:22px 0 14px;font-size:clamp(1.15rem,2.6vw,1.6rem);line-height:1.3;font-weight:500;letter-spacing:-.01em;color:#e6b86b}

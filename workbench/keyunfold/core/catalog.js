@@ -1,6 +1,6 @@
 (function(root){const catalog={
   "schema": "keyunfold.catalog.v3",
-  "release": "0.4.0-alpha.3",
+  "release": "0.5.0-alpha.1",
   "sources": [
     {
       "id": "piv",
@@ -589,231 +589,433 @@
   ],
   "order": {
     "rules": "keyunfold.rules.v2",
-    "decision": "keyunfold.decision.v1",
+    "decision": "keyunfold.decision.v2",
     "today": [
       {
         "id": "number",
         "label": "Cards that send a number",
-        "hint": "Most proximity cards",
+        "hint": "Most proximity cards. The reader looks the number up.",
+        "short": "Number-only cards",
         "card": "proximity"
       },
       {
         "id": "keyed",
-        "label": "Access cards that hold a key",
-        "hint": "Secure contactless cards",
+        "label": "Door cards that hold a key",
+        "hint": "Secure contactless cards.",
+        "short": "Door cards with a key",
         "card": "access"
       },
       {
         "id": "blank",
         "label": "Smart cards nobody set up",
-        "hint": "Certificate-capable, not enrolled",
+        "hint": "They have a chip for certificates, and nothing on it.",
+        "short": "Smart cards, not set up",
         "card": "unknown"
       },
       {
         "id": "certificate",
         "label": "Smart cards with staff certificates",
-        "hint": "Used to sign in to computers",
+        "hint": "People sign in to computers with them.",
+        "short": "Staff smart cards",
         "card": "enterprise"
       },
       {
         "id": "converged",
         "label": "One card for doors and computers",
-        "hint": "Two applications on one card",
+        "hint": "Two applications on one card.",
+        "short": "Combined cards",
         "card": "converged"
       },
       {
         "id": "fido",
         "label": "Security keys",
-        "hint": "FIDO2 passkeys",
+        "hint": "FIDO2 keys that hold passkeys.",
+        "short": "Security keys",
         "card": "fido"
       },
       {
         "id": "unsure",
-        "label": "I am not sure",
-        "hint": "No supplier record",
+        "label": "Cards nobody can identify",
+        "hint": "No paperwork, no supplier.",
+        "short": "Unidentified cards",
         "card": null
       },
       {
         "id": "none",
         "label": "Nothing yet",
-        "hint": "A new site or team",
+        "hint": "A new site or team.",
+        "short": "Nothing yet",
         "card": null
       }
     ],
     "jobs": [
       {
         "id": "doors",
-        "label": "Open doors and gates",
+        "label": "Open doors",
+        "hint": "Offices, gates, a plant room.",
+        "verb": "open doors",
+        "strictVerb": "open doors only for a genuine card",
         "need": "door",
-        "strict": "door-key"
+        "strict": "door-key",
+        "place": "one door reader of each type",
+        "buy": {
+          "id": "door-cards",
+          "what": "door cards that hold a key",
+          "plain": "door cards of the type your readers accept"
+        }
       },
       {
         "id": "computers",
-        "label": "Sign in to computers with a certificate",
-        "need": "workstation"
+        "label": "Sign in to work computers",
+        "hint": "Desks, shared workstations, laptops.",
+        "verb": "sign in to computers",
+        "need": "workstation",
+        "place": "one computer of each type",
+        "buy": {
+          "id": "smart-cards",
+          "what": "smart cards for certificate sign-in"
+        }
       },
       {
         "id": "web",
-        "label": "Sign in to web and cloud services without a password",
-        "need": "passkey"
-      },
-      {
-        "id": "quantum",
-        "label": "Be ready to change cryptography, including post-quantum",
-        "need": "post-quantum",
-        "later": true
+        "label": "Sign in to web and cloud services",
+        "hint": "Mail, finance, administration, without a password.",
+        "verb": "sign in to web services",
+        "need": "passkey",
+        "place": "the sign-in service and one device of each type",
+        "buy": {
+          "id": "security-keys",
+          "what": "security keys"
+        }
       }
     ],
     "must": [
       {
         "id": "copy",
         "label": "A copied card must not open a door",
+        "hint": "The reader has to check a key, not only a number.",
         "needs": "doors"
       },
       {
         "id": "one",
-        "label": "One credential must do all of these",
-        "needs": null
-      }
-    ],
-    "why": [
-      {
-        "id": "copied",
-        "label": "Cards were copied or shared"
+        "label": "People may carry only one credential",
+        "hint": "One loss then stops everything it does.",
+        "needs": "two"
       },
-      {
-        "id": "audit",
-        "label": "An audit or insurer asked for more"
-      },
-      {
-        "id": "supply",
-        "label": "Cards are running out or being discontinued"
-      },
-      {
-        "id": "many",
-        "label": "People carry too many credentials"
-      },
-      {
-        "id": "group",
-        "label": "A few people have high-risk access"
-      }
-    ],
-    "site": [
       {
         "id": "readers",
-        "label": "Door readers check a card key",
-        "needs": [
-          "door-key"
-        ],
-        "kind": "system",
-        "no": "Replace or reconfigure the readers at the doors that matter most.",
-        "unknown": "Ask your access system supplier whether each reader checks a key or only reads a number."
-      },
-      {
-        "id": "formats",
-        "label": "Door readers accept this type of card",
-        "needs": [
-          "door"
-        ],
-        "kind": "system",
-        "no": "Find out which card types the readers accept before you choose a card.",
-        "unknown": "Try a sample at one reader of each type."
-      },
-      {
-        "id": "controller",
-        "label": "The access system can enrol these cards",
-        "needs": [
-          "door-key"
-        ],
-        "kind": "system",
-        "no": "Plan the access system change before the card order.",
-        "unknown": "Ask the access system supplier which credentials it can enrol."
-      },
-      {
-        "id": "keys",
-        "label": "You control the card keys",
-        "needs": [
-          "door-key"
-        ],
-        "kind": "service",
-        "no": "Agree in writing who holds the keys and how you would leave the supplier.",
-        "unknown": "Ask the supplier who holds the keys, and whether they are unique to you."
-      },
-      {
-        "id": "issuer",
-        "label": "Someone can issue, renew and revoke certificates",
-        "needs": [
-          "workstation"
-        ],
-        "kind": "service",
-        "no": "Set up a certificate issuer, or buy that service, before you enrol cards.",
-        "unknown": "Find out who runs your certificate authority."
-      },
-      {
-        "id": "computers",
-        "label": "Computers have card readers and accept certificates",
-        "needs": [
-          "workstation"
-        ],
-        "kind": "system",
-        "no": "Equip and configure one group of computers first.",
-        "unknown": "Test sign-in on one managed computer of each type."
-      },
-      {
-        "id": "provider",
-        "label": "Your sign-in service accepts passkeys",
-        "needs": [
-          "passkey"
-        ],
-        "kind": "system",
-        "no": "Enable passkeys in the sign-in service, or plan its replacement, first.",
-        "unknown": "Ask who runs your sign-in service whether it accepts FIDO2 security keys."
-      },
-      {
-        "id": "recovery",
-        "label": "Staff can recover safely if they lose a key",
-        "needs": [
-          "passkey"
-        ],
-        "kind": "service",
-        "no": "Design recovery before you give out keys. It must not be weaker than the key.",
-        "unknown": "Write down what happens today when someone loses their way in."
-      },
-      {
-        "id": "inventory",
-        "label": "You know which systems use which algorithms",
-        "needs": [
-          "post-quantum"
-        ],
-        "kind": "service",
-        "no": "List the systems that check these credentials, and the algorithm each one uses, before you ask about cards.",
-        "unknown": "Find out who keeps the list of certificates and algorithms. If nobody does, start it."
+        "label": "The door readers cannot change this year",
+        "hint": "Budget, listed building, somebody else’s lease.",
+        "needs": "doors"
       },
       {
         "id": "agile",
-        "label": "Certificate authority and computers can use new signatures",
-        "needs": [
-          "post-quantum"
-        ],
-        "kind": "system",
-        "no": "Ask when your certificate authority and computers will accept ML-DSA. A new card cannot be used before then.",
-        "unknown": "Ask the suppliers of your certificate authority and computers which post-quantum signatures they accept."
+        "label": "It must be able to change cryptography later",
+        "hint": "Including post-quantum signatures.",
+        "needs": null
+      }
+    ],
+    "mix": {
+      "ask": "Do the same people carry more than one of these?",
+      "hint": "Somebody with a badge and a security key needs less than two people with one each.",
+      "answers": [
+        {
+          "id": "same",
+          "label": "The same people"
+        },
+        {
+          "id": "split",
+          "label": "Different people"
+        }
+      ]
+    },
+    "site": [
+      {
+        "id": "formats",
+        "layer": "reader",
+        "node": "Door reader",
+        "job": "doors",
+        "strict": false,
+        "fix": "configure",
+        "ask": "Do the door readers accept these cards?",
+        "hint": "A card that opens the doors today already answers this.",
+        "no": "Find out which card types the readers accept, before choosing a card",
+        "check": "Try a sample at one door reader of each type",
+        "proof": "The sample opens the door, and a cancelled sample does not.",
+        "change": "A reader that refuses the card turns a card order into a reader order."
+      },
+      {
+        "id": "readers",
+        "layer": "reader",
+        "node": "Door reader",
+        "job": "doors",
+        "strict": true,
+        "fix": "buy",
+        "buy": "door readers that check a key",
+        "ask": "Can the door readers check a key on the card?",
+        "hint": "Many read only a number, even from a secure card. The model on the back of the reader settles it.",
+        "no": "Reconfigure or replace the readers, starting with the doors that matter most",
+        "check": "Ask the access system supplier which readers check a key, and which only read a number",
+        "proof": "A card with the right number and the wrong key is refused at each type of reader.",
+        "change": "Readers that only see a number make every card behave like a number-only card."
+      },
+      {
+        "id": "controller",
+        "layer": "application",
+        "node": "Access system",
+        "job": "doors",
+        "strict": true,
+        "fix": "configure",
+        "ask": "Can the access system enrol cards with keys?",
+        "hint": "The software that decides who may open which door.",
+        "no": "Upgrade or reconfigure the access system, before the card order",
+        "check": "Ask the access system supplier which credentials it can enrol",
+        "proof": "One sample card is enrolled, opens a door, is cancelled and is refused.",
+        "change": "A system that cannot enrol the card stops the plan here, whatever the card can do."
+      },
+      {
+        "id": "keys",
+        "layer": "service",
+        "node": "Card keys and issue",
+        "job": "doors",
+        "strict": true,
+        "fix": "configure",
+        "ask": "Do you know who holds the keys on the cards?",
+        "hint": "You, the installer or the card supplier.",
+        "no": "Agree in writing who holds the card keys, and how you would leave the supplier",
+        "check": "Ask the supplier who holds the keys, and whether they are unique to you",
+        "proof": "A written answer that names the key holder and the way out.",
+        "change": "Keys held only by a supplier make every later order an order from that supplier."
+      },
+      {
+        "id": "slots",
+        "layer": "reader",
+        "node": "Card reader",
+        "job": "computers",
+        "route": "card",
+        "fix": "buy",
+        "buy": "card readers for the computers",
+        "ask": "Do the computers have a smart card reader?",
+        "hint": "Built in, in the keyboard, or plugged in.",
+        "no": "Equip one group of computers with card readers, and learn from it",
+        "check": "Look at one computer of each type for a card reader",
+        "proof": "The computer sees the card when it is inserted.",
+        "change": "Readers for every desk can cost more than the cards."
+      },
+      {
+        "id": "computers",
+        "layer": "application",
+        "node": "Computer sign-in",
+        "job": "computers",
+        "route": "card",
+        "fix": "configure",
+        "ask": "Is sign-in set up to accept a certificate?",
+        "hint": "A setting in the directory and on each managed computer.",
+        "no": "Set up certificate sign-in for one group of computers",
+        "check": "Test certificate sign-in on one managed computer of each type",
+        "proof": "A test account signs in with a card, and fails with a revoked one.",
+        "change": "If sign-in cannot take certificates, a passkey route may be the shorter one."
+      },
+      {
+        "id": "issuer",
+        "layer": "service",
+        "node": "Certificate service",
+        "job": "computers",
+        "route": "card",
+        "fix": "configure",
+        "ask": "Can someone issue, renew and cancel certificates?",
+        "hint": "A certificate authority of your own, or a service you buy.",
+        "no": "Set up a certificate service, or buy one, before anyone enrols a card",
+        "check": "Find out who runs your certificate authority",
+        "proof": "A certificate is issued, and its cancellation reaches the computers.",
+        "change": "Without an issuer the cards stay blank, however capable they are."
+      },
+      {
+        "id": "ports",
+        "layer": "reader",
+        "node": "People’s devices",
+        "job": "web",
+        "route": "card",
+        "fix": "configure",
+        "ask": "Can people plug in or tap a security key?",
+        "hint": "A USB port or contactless on every device they sign in from.",
+        "no": "Allow security keys on the devices people sign in from, or choose a key that fits them",
+        "check": "Try one key on each type of device people sign in from",
+        "proof": "The same key signs in from a computer and from a phone.",
+        "change": "Closed ports or phones without contactless decide which key fits, or whether one does."
+      },
+      {
+        "id": "provider",
+        "layer": "application",
+        "node": "Sign-in service",
+        "job": "web",
+        "route": "any",
+        "fix": "configure",
+        "ask": "Does the sign-in service accept passkeys?",
+        "hint": "The service people meet when they open mail or a cloud application.",
+        "no": "Turn on passkeys in the sign-in service, or plan its replacement",
+        "check": "Ask who runs the sign-in service whether it accepts passkeys, and for which people",
+        "proof": "A test account signs in with a passkey, and the password no longer works for it.",
+        "change": "A service that refuses passkeys makes any key useless there."
+      },
+      {
+        "id": "recovery",
+        "layer": "service",
+        "node": "Account recovery",
+        "job": "web",
+        "route": "any",
+        "fix": "configure",
+        "ask": "Is there a safe way back in after a loss?",
+        "hint": "Safe means no weaker than the key that was lost.",
+        "no": "Design recovery before giving out anything new",
+        "check": "Write down what happens today when someone loses their way in",
+        "proof": "Two people try to recover an account. The owner succeeds and the other one does not.",
+        "change": "Weak recovery lets an attacker walk around the new credential."
+      },
+      {
+        "id": "devices",
+        "layer": "credential",
+        "node": "People’s own work device",
+        "job": "computers,web",
+        "route": "device",
+        "fix": "none",
+        "ask": "Does everybody have a work computer or phone of their own?",
+        "hint": "Not on a ward, a shop floor or a shared desk.",
+        "no": "Leave device sign-in to the people who have a device of their own",
+        "check": "Count the people who share a device, or have none",
+        "proof": "A list of people without a device of their own.",
+        "change": "If everybody has one, a passkey on that device may remove the need to buy anything."
+      },
+      {
+        "id": "builtin",
+        "layer": "application",
+        "node": "Computer sign-in",
+        "job": "computers",
+        "route": "device",
+        "fix": "configure",
+        "ask": "Can the computers sign people in with a built-in passkey or PIN?",
+        "hint": "A key kept in the computer’s own security chip.",
+        "no": "Set up the computers’ built-in sign-in for one group",
+        "check": "Test built-in sign-in on one managed computer of each type",
+        "proof": "A test account signs in without a password, and stops when the computer is reported lost.",
+        "change": "Older or unmanaged computers may not support it."
       },
       {
         "id": "owner",
-        "label": "One team owns issue, loss and return",
-        "needs": [
-          "door",
-          "door-key",
-          "workstation",
-          "passkey",
-          "post-quantum"
-        ],
-        "kind": "service",
-        "no": "Name an owner for issue, loss and return.",
-        "unknown": "Find out who cancels a lost credential, and how fast."
+        "layer": "operations",
+        "node": "Issue, loss and return",
+        "job": "doors,computers,web",
+        "route": "any",
+        "fix": "configure",
+        "ask": "Does one team look after issue, loss and return?",
+        "hint": "Who cancels a lost card on a Friday evening?",
+        "no": "Name an owner for issue, loss and return",
+        "check": "Find out who cancels a lost credential, and how fast",
+        "proof": "A lost credential is reported, and is refused everywhere within the time you promised.",
+        "change": "Without an owner, every other control ages."
       }
     ],
+    "layers": {
+      "credential": "The credential itself",
+      "setup": "How the credential is set up",
+      "reader": "The reader",
+      "application": "The application",
+      "service": "The service behind it",
+      "operations": "Day-to-day running",
+      "people": "Who carries what"
+    },
+    "states": {
+      "shown": "Tested",
+      "assumed": "Assumed",
+      "setup": "Needs setup",
+      "no": "Incompatible",
+      "open": "Not enough evidence",
+      "add": "To add"
+    },
+    "sources": {
+      "tested": "You said this was tested.",
+      "believed": "You believe so. Nobody has tested it.",
+      "missing": "You said this is missing.",
+      "failed": "You tried one, and it did not work.",
+      "unanswered": "Not answered yet.",
+      "example": "A simulated card of this type did it. Yours has not been tried."
+    },
+    "cannot": "This type of card only sends a number. It has no key to prove anything with.",
+    "varies": "The simulated card did not show it. Some products of this type can, and others cannot. The name of the type does not say.",
+    "unknownCard": "Nobody has identified these cards, so nothing can be said about them yet.",
+    "enrol": {
+      "doors": "Enrol the cards you have for the doors",
+      "computers": "Put staff certificates on the cards you have",
+      "web": "Set up the keys you have, with a PIN, and register them"
+    },
+    "enrolDevice": {
+      "computers": "Register each person’s computer for sign-in",
+      "web": "Have each person register a passkey on their own device"
+    },
+    "routes": [
+      {
+        "id": "reuse",
+        "label": "Use what you have",
+        "gain": "Nothing new to carry, issue or pay for.",
+        "cost": "You depend on what the present cards turn out to do."
+      },
+      {
+        "id": "devices",
+        "label": "Use the devices people have",
+        "gain": "No credential to order. Sign-in moves to a key kept in each person’s own device.",
+        "cost": "It does nothing for doors or shared computers, and a lost device is a lost credential."
+      },
+      {
+        "id": "add",
+        "label": "Buy only for the gap",
+        "gain": "What works stays in use, and the order covers only what it cannot do.",
+        "cost": "People may carry two things, and you run two ways of issuing them."
+      },
+      {
+        "id": "one",
+        "label": "Move everyone to one new card",
+        "single": "Replace all of today’s credentials",
+        "gain": "One thing to carry, issue and cancel.",
+        "singleGain": "One type to issue and support.",
+        "cost": "You replace credentials that still work, and one loss stops everything. Old and new overlap until the last system has changed.",
+        "singleCost": "You replace credentials that may still do the job."
+      }
+    ],
+    "combined": "one card for every job you named",
+    "outcomes": {
+      "retain": {
+        "title": "Keep what you have",
+        "order": "Nothing here needs an order."
+      },
+      "check": {
+        "title": "Keep what you have, and check it",
+        "order": "Nothing here needs an order yet."
+      },
+      "device": {
+        "title": "Use the devices people have",
+        "order": "No new credential is needed for sign-in."
+      },
+      "provision": {
+        "title": "Set up what you have",
+        "order": "No new credentials are needed for this."
+      },
+      "investigate": {
+        "title": "Do not order yet",
+        "order": "One answer decides whether you need to buy anything."
+      },
+      "order": {
+        "title": "Order only for the gap",
+        "order": "Order samples first. The full quantity follows the pilot."
+      },
+      "stage": {
+        "title": "Prepare first, then order",
+        "order": "Order after what the credentials depend on is ready."
+      },
+      "hold": {
+        "title": "No card order fixes this yet",
+        "order": "What you ruled out is what the job depends on."
+      }
+    },
     "supplier": {
       "door": [
         "Which number format do these cards send, and will the same format be supplied later?"
@@ -841,37 +1043,15 @@
     "residual": {
       "door": "A copied number would open the same doors.",
       "door-key": "A lost or borrowed card opens the door until it is cancelled. The key proves the card, not the person.",
-      "workstation": "A shared PIN, or a slow revocation, undoes the benefit of the card.",
+      "workstation": "A shared PIN, or a slow cancellation, undoes the benefit of the card.",
       "passkey": "If account recovery is weaker than the key, an attacker will use recovery.",
       "post-quantum": "No finished PIV standard settles post-quantum cards yet. NIST’s 2026 papers are working drafts."
     },
-    "outcomes": {
-      "retain": {
-        "title": "Keep what you have, subject to validation",
-        "order": "A like-for-like order is consistent with these needs."
-      },
-      "provision": {
-        "title": "Set up and validate what you have",
-        "order": "Do not order replacements for this. The credentials can do more once they are set up."
-      },
-      "pilot": {
-        "title": "Run a targeted pilot",
-        "order": "Order enough for a pilot, not the full quantity."
-      },
-      "stage": {
-        "title": "Plan a staged migration",
-        "order": "Order in stages, each after the systems it depends on."
-      },
-      "investigate": {
-        "title": "Investigate before you buy",
-        "order": "Do not place the main order yet."
-      }
-    },
-    "states": {
-      "met": "Met",
-      "setup": "Setup required",
-      "absent": "Absent",
-      "unverified": "Not verified"
+    "agile": {
+      "title": "List the systems that check these credentials, and the algorithm each one uses",
+      "why": "You asked for a credential that can change cryptography later. The systems that check it have to change too.",
+      "proof": "A list that names an owner for each system.",
+      "change": "A supplier who shows a working post-quantum signature that your systems accept."
     },
     "because": {
       "unsupported": "This kind of credential cannot do it.",
@@ -887,70 +1067,100 @@
       "no-credential": "You have no credential for this yet.",
       "not-identified": "Nobody has identified these cards yet."
     },
-    "options": [
+    "examples": [
       {
-        "id": "keep",
-        "label": "Keep what you have",
-        "reasons": {
-          "met": "It does every job you named, and what it depends on is in place.",
-          "wait": "Nothing shows that it must go. Go on using it while you find out.",
-          "site": "The credential can stay, but the systems around it are not ready.",
-          "gap": "As it is, this stays undone: {gap}.",
-          "none": "There is nothing to keep yet."
+        "id": "badges",
+        "label": "A badge was copied",
+        "story": "An office opens its doors with cards that send a number. One was copied. Nobody has looked at the readers.",
+        "intent": {
+          "today": [
+            "number"
+          ],
+          "jobs": [
+            "doors"
+          ],
+          "must": [
+            "copy"
+          ]
         }
       },
       {
-        "id": "configure",
-        "label": "Set up what you have",
-        "reasons": {
-          "setup": "What is missing is setup: {setup}.",
-          "site": "The credential can do it. What is missing is around it: {missing}.",
-          "add": "It depends on the supplier. The missing function may be possible to add to issued cards.",
-          "open": "It depends on what you find out.",
-          "never": "Setup cannot add what this kind of credential does not have.",
-          "done": "Nothing here is waiting for setup.",
-          "none": "There is nothing to set up yet."
+        "id": "drawer",
+        "label": "A drawer of unused smart cards",
+        "story": "Smart cards were bought years ago and never set up. People now need to sign in to computers without a password.",
+        "intent": {
+          "today": [
+            "blank"
+          ],
+          "jobs": [
+            "computers"
+          ],
+          "think": [
+            "slots"
+          ],
+          "lack": [
+            "issuer",
+            "devices"
+          ]
         }
       },
       {
-        "id": "augment",
-        "label": "Add a second credential",
-        "reasons": {
-          "gap": "Leave what you have in use, and cover this with another credential: {gap}.",
-          "none": "Start with samples of a credential that does this: {gap}.",
-          "some": "It could cover this, if people may carry two: {spare}.",
-          "same": "A second credential at the door would simply replace the first.",
-          "one": "You asked for one credential to do every job.",
-          "open": "It depends on what you find out.",
-          "done": "No job is left over for a second credential."
+        "id": "merger",
+        "label": "Two estates after a merger",
+        "story": "One company has number-only badges. The other has staff smart cards. Everybody needs the doors and the computers.",
+        "intent": {
+          "today": [
+            "number",
+            "certificate"
+          ],
+          "jobs": [
+            "doors",
+            "computers"
+          ],
+          "must": [
+            "copy"
+          ],
+          "mix": [
+            "split"
+          ],
+          "have": [
+            "computers",
+            "issuer"
+          ],
+          "think": [
+            "readers"
+          ],
+          "lack": [
+            "devices"
+          ]
         }
       },
       {
-        "id": "replace",
-        "label": "Replace what you have",
-        "reasons": {
-          "gap": "{kind} cannot do this: {gap}. Old and new will be in use together until the last system has changed.",
-          "one": "No credential you have does every job, and you asked for one that does.",
-          "some": "One new credential could do every job, at the cost of replacing one that still works.",
-          "open": "Only if you find out that what you have cannot do it.",
-          "later": "Not for post-quantum alone. Wait until a supplier shows a working signature and your systems can use it.",
-          "done": "What you have can do these jobs. A more capable card would add nothing you asked for.",
-          "none": "There is nothing to replace."
-        }
-      },
-      {
-        "id": "investigate",
-        "label": "Find out more first",
-        "reasons": {
-          "open": "This decides it, and it is not known: {unknown}.",
-          "own": "Your own cards and site were not examined. Do this before the full order."
+        "id": "cloud",
+        "label": "Moving mail and finance to the cloud",
+        "story": "Door cards work well. Web sign-in still uses passwords, and somebody has suggested a new card for everything.",
+        "intent": {
+          "today": [
+            "keyed"
+          ],
+          "jobs": [
+            "doors",
+            "web"
+          ],
+          "have": [
+            "formats"
+          ],
+          "think": [
+            "provider"
+          ]
         }
       }
     ],
     "assumptions": [
-      "Each kind of credential you use is represented by one simulated example. Yours may offer more, or less.",
-      "A missing answer counts as not known, never as in place.",
-      "The jobs, conditions and rules are one published method. Another method could weigh them differently."
+      "Every group of people needs every job you named. Plan them apart if that is not so.",
+      "A simulated card stands for each type you use. Yours may do more, or less.",
+      "No answer counts as not known. It never counts as in place.",
+      "The rules are one published method. Another method could weigh the same facts differently."
     ]
   },
   "related": {

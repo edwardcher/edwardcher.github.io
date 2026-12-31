@@ -145,11 +145,12 @@
         for(const [x,y] of pts.slice(0,-1)){ctx.fillStyle='#cce8dcaa';ctx.beginPath();ctx.arc(ox+x*size,oy+y*size,1.65,0,Math.PI*2);ctx.fill();}
         ctx.font='10px ui-monospace, monospace';ctx.fillStyle='#8eafa0';ctx.fillText('CAPRICORNUS',ox,oy+size*.98);ctx.restore();
     }
-    function hologram(now,progress){if($('scene').classList.contains('space'))return;const x=W/2,y=H*305/400,top=H*.12,spread=W*.47;ctx.save();ctx.beginPath();ctx.rect(0,y-(y-top)*progress,W,H);ctx.clip();
+    function hologram(now,progress){if($('scene').classList.contains('space'))return;const x=W/2,y=H*305/400,top=H*.12,spread=W*.47;ctx.save();ctx.globalAlpha=document.documentElement.dataset.view==='boardroom'?.55:1; // softer light in the Boardroom view
+      ctx.beginPath();ctx.rect(0,y-(y-top)*progress,W,H);ctx.clip();
       // Soft overlapping light shafts, rather than a solid geometric cone.
       for(let i=0;i<24;i++){const q=(i-11.5)/11.5, end=x+q*spread;const g=ctx.createLinearGradient(0,y,0,top);g.addColorStop(0,'rgba(105,255,181,.065)');g.addColorStop(.35,'rgba(65,218,153,.018)');g.addColorStop(1,'rgba(65,218,153,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-4,y);ctx.lineTo(end-spread*.12,top);ctx.lineTo(end+spread*.12,top);ctx.lineTo(x+4,y);ctx.fill();}
       for(let i=0;i<120;i++){const f=(i*.618033+t*.012)%1,q=Math.sin(i*91.7);ctx.fillStyle='rgba(145,255,200,'+(.05+.14*(1-f))+')';ctx.fillRect(x+q*spread*f,y-(y-top)*f,i%9===0?1.6:.7,i%9===0?1.6:.7);}
-      ctx.restore();ctx.save();ctx.translate(x,y);ctx.scale(1,.22);const g=ctx.createRadialGradient(0,0,0,0,0,W*.16);g.addColorStop(0,'#b9ffcfaa');g.addColorStop(.2,'#48ef8955');g.addColorStop(1,'#48ef8900');ctx.fillStyle=g;ctx.fillRect(-W*.16,-W*.16,W*.32,W*.32);ctx.strokeStyle='#a1ffce88';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,W*.055,0,Math.PI*2);ctx.stroke();ctx.restore();}
+      const soft=ctx.globalAlpha;ctx.restore();ctx.save();ctx.globalAlpha=soft;ctx.translate(x,y);ctx.scale(1,.22);const g=ctx.createRadialGradient(0,0,0,0,0,W*.16);g.addColorStop(0,'#b9ffcfaa');g.addColorStop(.2,'#48ef8955');g.addColorStop(1,'#48ef8900');ctx.fillStyle=g;ctx.fillRect(-W*.16,-W*.16,W*.32,W*.32);ctx.strokeStyle='#a1ffce88';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,W*.055,0,Math.PI*2);ctx.stroke();ctx.restore();}
     let hit = [], hovered = null;
     const preview = $('planetPreview');
     function updateWorkspaceCompany(v){if(!v)return;const card=$('workspaceCompany');const explore=el('button','Explore company →');explore.onclick=()=>inspect(v);const add=el('button',shortlist.includes(v.id)?'Remove from comparison':'Add to comparison');add.className='secondary-action';add.onclick=()=>{toggleCompare(v.id);updateWorkspaceCompany(v);};explore.className='primary-action';card.replaceChildren(el('small',v.category),el('h2',v.name),el('p',v.description),el('h3','Portfolio'),el('p',v.portfolio),el('h3','Considerations'),el('p',v.due_diligence),positionEvidence(v),explore,add);}

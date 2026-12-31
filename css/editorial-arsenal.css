@@ -10,7 +10,8 @@
 .operator-graphic[data-mode="human"] .ai-path, .operator-graphic[data-mode="ai"] .human-path { opacity: .28; }
 .operator-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .ec-article-body .operator-status { display: flex; flex-direction: column; gap: 3px; margin-top: 10px; min-block-size: 4.6em; }
-.article-reading .ec-article-body :is(.operator-controls, #mini-campaign) button, #mini-campaign select { min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--edge); border-radius: 4px; background: #000; color: #d5e2db; font: 500 14px/1.4 system-ui, sans-serif; cursor: pointer; }
+.article-reading .ec-article-body :is(.operator-controls, #mini-campaign) button, #mini-campaign select { min-block-size: 36px; padding: 5px 12px; border: 1px solid var(--edge); border-radius: 4px; background: #000; color: #d5e2db; font: 500 14px/1.4 system-ui, sans-serif; cursor: pointer; }
+@media (pointer: coarse), (max-width: 700px) { .article-reading .ec-article-body :is(.operator-controls, #mini-campaign) button, #mini-campaign select { min-block-size: 44px; } }
 .operator-controls button[aria-pressed="true"], #mini-campaign .primary { border-color: var(--accent) !important; color: var(--accent) !important; }
 :is(.operator-controls, #mini-campaign) button:hover:not(:disabled) { border-color: var(--accent); }
 #mini-campaign button:disabled { opacity: .45; cursor: not-allowed; }

@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id), n=navigator, ua=n.userAgent;
-const rows=[
+const read=()=>[
 ['Operating system',n.userAgentData?.platform||n.platform,'navigator.userAgentData?.platform || navigator.platform','Reported platform, not verified OS or exact version.'],
 ['Device',n.maxTouchPoints>0?'Touch-capable device':'No touch points reported','navigator.maxTouchPoints','Input capability is not a device model.'],
 ['Browser / application',ua,'navigator.userAgent','May be reduced or spoofed; embedded browsers may be indistinguishable.'],
@@ -11,9 +11,13 @@ const rows=[
 ['Time zone',Intl.DateTimeFormat().resolvedOptions().timeZone,'Intl.DateTimeFormat().resolvedOptions().timeZone','Configured time zone, not physical location.'],
 ['Network',n.connection?.effectiveType,'navigator.connection?.effectiveType','Estimated connection class, not ISP or physical transport.'],
 ['Pixel ratio',devicePixelRatio,'window.devicePixelRatio','Changes with display or zoom.']];
+const rows=read();
 // Additional browser-reported rendering capabilities; no permission prompts.
 function graphics(){try{const gl=document.createElement('canvas').getContext('webgl');if(!gl)return null;const ext=gl.getExtension('WEBGL_debug_renderer_info');return [ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),gl.getParameter(gl.MAX_TEXTURE_SIZE)].join(' · ');}catch{return null;}}
-rows.push(['Graphics renderer / texture limit',graphics(),'WebGL getParameter(RENDERER, MAX_TEXTURE_SIZE)','May be standardized or masked; not a hardware identifier.'],['Colour gamut',matchMedia('(color-gamut: p3)').matches?'P3 or wider':'sRGB or unspecified','matchMedia("(color-gamut: p3)")','Display and browser dependent.'],['Dynamic range',matchMedia('(dynamic-range: high)').matches?'High':'Standard or unspecified','matchMedia("(dynamic-range: high)")','Not proof of physical display capability.']);
+const more=()=>[['Graphics renderer / texture limit',graphics(),'WebGL getParameter(RENDERER, MAX_TEXTURE_SIZE)','May be standardized or masked; not a hardware identifier.'],['Colour gamut',matchMedia('(color-gamut: p3)').matches?'P3 or wider':'sRGB or unspecified','matchMedia("(color-gamut: p3)")','Display and browser dependent.'],['Dynamic range',matchMedia('(dynamic-range: high)').matches?'High':'Standard or unspecified','matchMedia("(dynamic-range: high)")','Not proof of physical display capability.']];
+rows.push(...more());
+// The comparison in experiment.mjs reads the same signals again.
+window.bfRead=()=>[...read(),...more()].map(([name,value])=>[name,value]);
 const icons=['M3 4h18v13H3z M8 21h8 M12 17v4','M7 3h10v18H7z M10 17h4','M3 4h18v16H3z M3 8h18','M2 4h20v14H2z M8 22h8 M12 18v4','M6 6h12v12H6z M9 9h6v6H9z M9 2v4 M15 2v4 M9 18v4 M15 18v4','M3 7h18v10H3z M7 10v4 M12 10v4 M17 10v4','M3 4h18v13H8l-5 4z','M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M12 7v5l4 2','M3 9q9-8 18 0 M6 13q6-5 12 0 M9 17q3-3 6 0 M12 21h.1','M3 3h18v18H3z M3 12h18 M12 3v18'];
 function friendly(label,value){if(value==null)return label==='Network'?'Connection API unavailable':'Not exposed';if(label==='Operating system')return /Mac/i.test(value)?'macOS (reported platform)':/Win/i.test(value)?'Windows (reported platform)':value;if(label==='Browser / application'){const m=ua.match(/(?:Edg|EdgiOS|EdgA)\/([\d.]+)/)||ua.match(/(?:Chrome|CriOS)\/([\d.]+)/)||ua.match(/(?:Firefox|FxiOS)\/([\d.]+)/)||ua.match(/Version\/([\d.]+).*Safari/);return m?(/Edg/.test(m[0])?'Edge':/Chrome|CriOS/.test(m[0])?'Chrome':/Firefox|FxiOS/.test(m[0])?'Firefox':'Safari')+' '+m[1]: 'Browser reported via user agent';}return String(value);}
 function add(row,i,parent){const [label,value,code,note]=row,d=document.createElement('details'),s=document.createElement('summary'),wrap=document.createElement('span'),b=document.createElement('strong'),v=document.createElement('b'),p=document.createElement('pre'),q=document.createElement('p'),raw=document.createElement('pre');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS(svg.namespaceURI,'path');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');path.setAttribute('d',icons[i]||icons[4]);svg.append(path);b.textContent=label;v.textContent=friendly(label,value);wrap.append(b,v);s.append(svg,wrap);p.textContent=code;raw.textContent='Raw value: '+(value??'Not exposed');q.textContent=note;d.append(s,p,raw,q);parent.append(d);}

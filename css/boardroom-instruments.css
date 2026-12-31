@@ -1,0 +1,77 @@
+/* Browser Footprint in the Boardroom: silver jade. Written by hand; it follows the generated /css/boardroom/browser-footprint.css.
+   Every rule is scoped to html[data-view=boardroom], so the Terminal presentation cannot be reached from here.
+   Colour carries three meanings and no more. Jade: a signal was observed. Grey: it was not available. Antique gold: a value changed.
+   None of them says whether a browser or a person can be trusted. */
+html[data-view=boardroom] { --f-jade: #005c43; --f-deep: #0b3d2d; --f-ink: #10251d; --f-text: #3b4d45; --f-edge: #5d7a6c; --f-line: #a3baad; --f-soft: #eaf2ed;
+  --f-grey: #edefee; --f-grey-ink: #4d5753; --f-grey-edge: #8b9691; --f-gold: #90671f; --f-gold-ink: #694707; --f-gold-soft: #f8f0dc;
+  --f-screen: #080e10; --f-screen-edge: #2f5546; --f-mint: #85f0bd; }
+
+/* Controls */
+html[data-view=boardroom] main button { background: #fff; border-color: var(--f-edge); color: var(--f-deep); }
+html[data-view=boardroom] main button:hover:not(:disabled) { background: var(--f-soft); border-color: var(--f-jade); }
+html[data-view=boardroom] main button:disabled { background: var(--f-grey); border-color: var(--f-grey-edge); color: var(--f-grey-ink); opacity: 1; }
+html[data-view=boardroom] main :is(button, a, summary, [tabindex]):focus-visible { outline: 2px solid var(--f-jade); outline-offset: 3px; }
+html[data-view=boardroom] main details { border-bottom-color: var(--f-line); }
+
+/* The illustration: the same drawing and the same motion, in ink instead of light */
+html[data-view=boardroom] #bf-halo stop { stop-color: #1f7a5c; }
+html[data-view=boardroom] .bf-graphic [stroke="#4cdba4"] { stroke: var(--f-jade); }
+html[data-view=boardroom] .bf-graphic > g:first-of-type > circle { opacity: .42; }
+html[data-view=boardroom] .bf-graphic > g:first-of-type > .bf-ring { opacity: .7; }
+html[data-view=boardroom] .bf-graphic > path[opacity] { stroke: var(--f-deep); stroke-width: 1.5; opacity: 1; }
+html[data-view=boardroom] .bf-graphic > .bf-pulse { stroke: #2fb583; }
+html[data-view=boardroom] .bf-graphic > circle[fill="#8dffca"] { fill: var(--f-deep); stroke: #1f7a5c55; stroke-width: 3; filter: none; }
+html[data-view=boardroom] .bf-graphic [stroke="#67f5b6"] { stroke: var(--f-deep); }
+html[data-view=boardroom] .bf-graphic [fill="#10372c"] { fill: #c9dfd3; }
+html[data-view=boardroom] .bf-graphic .bf-print { stroke: #00402c; stroke-width: 3.6; }
+html[data-view=boardroom] .bf-graphic [stroke="#72edb9"] { stroke: var(--f-deep); }
+html[data-view=boardroom] .bf-graphic text { fill: var(--f-ink); }
+
+/* Fingerprint and coverage: the surface of the display on the homepage desk */
+html[data-view=boardroom] main .stats > .panel { background: var(--b-silver); border-color: var(--b-silver-edge); }
+html[data-view=boardroom] main .stats h2 { color: var(--f-deep); }
+html[data-view=boardroom] main .stats output { color: #004d38; }
+html[data-view=boardroom] main .meter { background: #fff; outline: 1px solid var(--f-edge); }
+html[data-view=boardroom] main .meter i { background: var(--f-jade); }
+
+/* Would it still recognise you? */
+html[data-view=boardroom] #bf-try [aria-pressed=true], html[data-view=boardroom] #bf-try [aria-pressed=true]:hover { background: var(--f-jade); border-color: var(--f-deep); color: #fff; box-shadow: 0 0 0 1px var(--f-deep); }
+html[data-view=boardroom] #bf-again .bf-tag { color: var(--f-text); }
+html[data-view=boardroom] .bf-moved, html[data-view=boardroom] .bf-moved li { border-color: var(--f-line); }
+html[data-view=boardroom] .bf-moved b { color: var(--f-ink); }
+html[data-view=boardroom] .bf-moved span { color: var(--f-text); }
+html[data-view=boardroom] .bf-moved i { color: var(--f-gold); font-weight: 700; }
+html[data-view=boardroom] .bf-moved .now { background: var(--f-gold-soft); box-shadow: 0 0 0 4px var(--f-gold-soft), -6px 0 0 1px var(--f-gold); color: var(--f-gold-ink); font-weight: 600; }
+html[data-view=boardroom] .bf-rules div { background: var(--f-soft); border-top-color: var(--f-edge); box-shadow: 0 0 0 1px var(--f-line); border-radius: 0 0 8px 8px; padding: 12px 14px 14px; }
+html[data-view=boardroom] .bf-rules div:has(.yes) { border-top-color: var(--f-jade); }
+html[data-view=boardroom] .bf-rules div:has(.open) { background: var(--f-grey); border-top-color: var(--f-grey-edge); }
+html[data-view=boardroom] .bf-rules dt { color: var(--f-text); }
+html[data-view=boardroom] .bf-rules dd { color: #22332c; }
+html[data-view=boardroom] .bf-rules dd:is(.yes, .no, .open) { color: var(--f-ink); font-weight: 700; }
+
+/* Captured signals: available or not, and nothing else */
+html[data-view=boardroom] .bf-signal-tile { background: var(--f-soft); border-color: #1f7a5c; color: var(--f-ink); }
+html[data-view=boardroom] .bf-signal-tile svg { stroke: var(--f-jade); }
+html[data-view=boardroom] .bf-signal-tile i { color: var(--f-jade); font-weight: 700; }
+html[data-view=boardroom] .bf-signal-tile.unavailable { background: var(--f-grey); border-color: var(--f-grey-edge); border-style: dashed; color: var(--f-grey-ink); opacity: 1; }
+html[data-view=boardroom] .bf-signal-tile.unavailable svg { stroke: #69736f; }
+html[data-view=boardroom] .bf-signal-tile.unavailable i { color: var(--f-grey-ink); }
+html[data-view=boardroom] .bf-observation-detail > .panel { background: #f7faf8; border-color: var(--f-edge); }
+
+/* The portrait and the record: light falls on dark glass, as in the Terminal */
+html[data-view=boardroom] main #portrait { background: var(--f-screen); }
+html[data-view=boardroom] .bf-api-code, html[data-view=boardroom] .bf-portrait-preview { background: var(--f-soft); border-color: var(--f-edge); }
+html[data-view=boardroom] .legend span:last-child::before { color: #b04a35; }
+html[data-view=boardroom] main .bf-record-tools .active, html[data-view=boardroom] main .bf-record-tools .active:hover { background: var(--f-jade); border-color: var(--f-deep); color: #fff; }
+
+/* What the browser shows, what it protects, and what only a server could know */
+html[data-view=boardroom] .bf-boundary-grid article:nth-child(1) { background: #e6f1ea; border-color: #1f7a5c; box-shadow: inset 0 4px 0 var(--f-jade); }
+html[data-view=boardroom] .bf-boundary-grid article:nth-child(2) { background: #e9eef3; border-color: #6f8496; box-shadow: inset 0 4px 0 #3f5a70; }
+html[data-view=boardroom] .bf-boundary-grid article:nth-child(2) li::before { color: #3f5a70; }
+html[data-view=boardroom] .bf-boundary-grid article:nth-child(2) h3 svg { color: #3f5a70; }
+html[data-view=boardroom] .bf-boundary-grid article.backend-intelligence, html[data-view=boardroom] .bf-boundary-grid article.backend-intelligence:is(:hover, :focus-visible) { background-color: #f4eded; border-color: #987078; box-shadow: inset 0 4px 0 #80535b; }
+html[data-view=boardroom] .bf-boundary-grid article.backend-intelligence::after { background: radial-gradient(ellipse at 75% 10%, #e9dcdd 0%, transparent 70%); }
+html[data-view=boardroom] .bf-boundary-grid article.backend-intelligence h3 svg, html[data-view=boardroom] .bf-boundary-grid article.backend-intelligence li::before { color: #80535b; }
+html[data-view=boardroom] .bf-boundary-grid article.backend-intelligence:is(:hover, :focus-visible) h3 svg, html[data-view=boardroom] .bf-boundary-grid article.backend-intelligence:is(:hover, :focus-visible) li::before { color: #6d434b; }
+html[data-view=boardroom] .bf-boundary-grid article.backend-intelligence:focus-visible { outline-color: #80535b; }
+html[data-view=boardroom] .bf-boundary-note { border-top-color: var(--f-line); }

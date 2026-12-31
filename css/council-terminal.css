@@ -1,0 +1,63 @@
+/* The Council page in the Terminal presentation, and only there: every rule starts with html:not([data-view=boardroom]) .council.
+   Neutral near-black surfaces, and jade for what is active and nothing else. Three lanes: Ask, Deliberate, Decide.
+   Three states of a seat: waiting (grey, says so), speaking (jade bar on a raised ground), spoken (a neutral line).
+   A seat takes one line until it speaks. */
+html:not([data-view=boardroom]) .council{--ink:#f4f7f5;--soft:#b3c2ba;--rule:#2a3531;--jade:#7cf0bd;--c-work:#0a0f0d;--c-head:#141d19;--c-panel:#101614;--c-active:#1a2c24;--c-edge:#43544c;--c-quiet:#9aaba2;color:#dfe7e3}
+html:not([data-view=boardroom]) .council [data-seat]{--seat:#53665d}
+html:not([data-view=boardroom]) .council .council-lead{color:#e8eeeb}
+html:not([data-view=boardroom]) .council .council-line{color:var(--jade)}
+html:not([data-view=boardroom]) .council .product-status{color:var(--soft)}
+/* The console: a header that names the session, then three lanes on one surface */
+html:not([data-view=boardroom]) .council .session{background:var(--c-work);border-color:var(--c-edge);padding:0}
+html:not([data-view=boardroom]) .council .session-bar{background:var(--c-head);border-bottom-color:var(--c-edge);border-radius:11px 11px 0 0;padding:22px 24px 20px}
+html:not([data-view=boardroom]) .council .session-bar p{color:#c6d3cc}
+html:not([data-view=boardroom]) .council .session-table{gap:12px;padding:12px}
+html:not([data-view=boardroom]) .council .session-table>section{background:var(--c-panel);border-top:2px solid var(--rule);border-radius:0 0 8px 8px;padding:0 16px 18px}
+html:not([data-view=boardroom]) .council .session-table h3{padding-top:14px;margin:0;font-size:19px;color:var(--ink)}
+html:not([data-view=boardroom]) .council .session[data-live] section:has([data-speaking]),html:not([data-view=boardroom]) .council .session[data-live] section:has([data-decision]:not([data-waiting])){background:#141c19;border-top-color:var(--jade)}
+html:not([data-view=boardroom]) .council .session-rule{margin-top:4px;min-height:1.45em;color:var(--soft)}
+/* The seats */
+html:not([data-view=boardroom]) .council .session li[data-turn]{margin-top:8px;margin-inline:-8px;padding:7px 10px 7px 12px;border-radius:0 6px 6px 0}
+html:not([data-view=boardroom]) .council .session [data-turn]>p{color:#e9efec}
+html:not([data-view=boardroom]) .council .session [data-waiting]>b{color:var(--c-quiet);font-weight:600}
+html:not([data-view=boardroom]) .council .session [data-waiting][data-turn]{border-left:2px solid var(--rule)}
+html:not([data-view=boardroom]) .council .session [data-speaking]{background:var(--c-active);border-left-color:var(--jade);box-shadow:inset 1px 0 0 var(--jade)}
+html:not([data-view=boardroom]) .council .session [data-speaking]>b{color:var(--jade)}
+html:not([data-view=boardroom]) .council .session [data-speaking]>p{color:#fff}
+/* What Council recommends has a ground, what a person decides has the jade line */
+html:not([data-view=boardroom]) .council .session-result{margin-top:14px;padding:12px 14px;border:0;border-radius:6px;background:var(--c-active)}
+html:not([data-view=boardroom]) .council .session-result[data-waiting][data-turn]{border:0;padding:0;background:none}
+html:not([data-view=boardroom]) .council .session-result li{color:#e2ece7}
+html:not([data-view=boardroom]) .council .session-result li::marker{color:var(--jade)}
+html:not([data-view=boardroom]) .council .session-decision{margin-top:16px;padding:14px 0 0;border-top:2px solid var(--jade)}
+html:not([data-view=boardroom]) .council .session-decision[data-waiting]{border-top:1px solid var(--rule);padding-top:15px}
+html:not([data-view=boardroom]) .council .session-decision h4{color:#fff}
+html:not([data-view=boardroom]) .council .session-decision[data-waiting] h4{color:var(--soft)}
+html:not([data-view=boardroom]) .council .session-record{color:#fff;min-height:4.5em}
+html:not([data-view=boardroom]) .council .session-decision[data-waiting] .session-record{min-height:0}
+/* The buttons: 8 pixels of radius like the panels, one filled action */
+html:not([data-view=boardroom]) .council .session button{min-height:44px;padding:0 16px;border-radius:8px;background:#0d1613;border-color:#6f9684;color:var(--ink)}
+html:not([data-view=boardroom]) .council .session button:not(:disabled):hover{background:var(--c-active);border-color:var(--jade)}
+html:not([data-view=boardroom]) .council .session [data-next]:not(:disabled){background:var(--jade);border-color:var(--jade);color:#04150d}
+html:not([data-view=boardroom]) .council .session [data-next]:not(:disabled):hover{background:#a5f7d3;border-color:#a5f7d3}
+html:not([data-view=boardroom]) .council .session button:disabled{background:transparent;border-color:#33473e;color:var(--c-quiet)}
+html:not([data-view=boardroom]) .council .session-vote button[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:#04150d}
+html:not([data-view=boardroom]) .council :is(a,button,summary):focus-visible{outline:3px solid #d8ffec;outline-offset:3px}
+/* Who is at the table */
+html:not([data-view=boardroom]) .council .seats>p{color:#dfe7e3}
+html:not([data-view=boardroom]) .council .seats dl>div{border-top-color:var(--rule)}
+html:not([data-view=boardroom]) .council .seats dt b{color:#fff}
+html:not([data-view=boardroom]) .council .seats dt span{color:#cbd6d0}
+html:not([data-view=boardroom]) .council .seats dd{color:#dfe7e3}
+html:not([data-view=boardroom]) .council .seats dd strong{color:#fff}
+html:not([data-view=boardroom]) .council .seat-alias{color:var(--jade)}
+html:not([data-view=boardroom]) .council .product-stops{border-color:var(--rule)}
+html:not([data-view=boardroom]) .council .product-stops li{color:#dfe7e3}
+@media(max-width:1020px){
+html:not([data-view=boardroom]) .council .session-bar>div:first-child{padding:20px 20px 0;background:var(--c-head);border-radius:11px 11px 0 0}
+html:not([data-view=boardroom]) .council .session-bar{padding:0}
+html:not([data-view=boardroom]) .council .session-note{padding:0 20px;background:var(--c-head);color:#cfe0d8}
+html:not([data-view=boardroom]) .council .session-controls{margin:0;padding:10px 14px;background:var(--c-head);border-bottom:1px solid var(--c-edge)}
+html:not([data-view=boardroom]) .council .session [data-turn],html:not([data-view=boardroom]) .council .session-decision{max-width:none}
+html:not([data-view=boardroom]) .council .session-record{min-height:3em}
+}

@@ -27,11 +27,13 @@ const kept=new Map(),visit=id=>{if(!kept.has(id))kept.set(id,fresh(E.context(id)
 let now=visit(domains.includes(params.get("card"))?params.get("card"):"unknown");
 let intent=params.get("intent")==="order"?"order":"investigate",wish=blank(),order=null,turn=0,savedOrder=null;
 /* A link may bring a starting point, such as ?intent=order&today=number&jobs=doors. Only known choices are taken, and nothing is written back. */
-for(const [k,list] of [["today","today"],["jobs","jobs"],["must","must"]])wish[k]=(params.get(k)??"").split(",").filter(id=>E.catalog.order[list].some(x=>x.id===id));
+for(const k of ["today","jobs","must"])wish[k]=(params.get(k)??"").split(",").filter(id=>E.catalog.order[k].some(x=>x.id===id));
 if(wish.today.includes("none"))wish.today=["none"];
+/* Without one, the page opens on an example, so that the first thing seen is a plan and not a form. */
+if(!wish.today.length&&!wish.jobs.length)wish=E.fromExample(E.catalog.order.examples[0].id);
 let view=params.get("view")==="terminal"?"terminal":"boardroom",past=[],at=0,busy=false,reproduce=null,support=null;
 
-function blank(){return {today:[],jobs:[],must:[],why:[],have:[],lack:[]}}
+function blank(){return E.blank()}
 const button=(text,cls,act)=>{const b=el("button",cls,text);b.type="button";b.onclick=act;return b};
 const badge=t=>el("span","badge "+slug(t),t);
 async function copy(text,b){const label=b.textContent;try{await navigator.clipboard.writeText(text);b.textContent="Copied"}catch{b.textContent="Select it to copy"}setTimeout(()=>{b.textContent=label},1600)}
@@ -102,71 +104,93 @@ function drawDecision(){const s=now.ctx.session,a=chosen(),asked=s.trace.length>
 /* The next order. The same engine and the same sessions as above: planning finishes the documented questions for each
    example it needs, so its evidence can be opened under Investigate. */
 const plan=E.catalog.order,ready=()=>wish.today.length&&wish.jobs.length;
-const strict=()=>wish.must.includes("copy")||wish.why.includes("copied")&&wish.jobs.includes("doors");
-const relevant=()=>{const needs=plan.jobs.filter(j=>wish.jobs.includes(j.id)).map(j=>j.id==="doors"&&strict()?j.strict:j.need);return plan.site.filter(x=>x.needs.some(n=>needs.includes(n)))};
 /* Evidence already gathered here is reused. The plan says where each piece came from. */
 const kindOf=card=>plan.today.find(t=>t.card===card);
-const planWith=card=>{const k=kindOf(card);if(!wish.today.includes(k.id))wish.today=[...wish.today.filter(x=>x!=="none"),k.id];setIntent("order");decide();scrollTo({top:0,behavior:"instant"})};
+const planWith=card=>{const k=kindOf(card);if(wish.example.length)wish=blank();if(!wish.today.includes(k.id))wish.today=[...wish.today.filter(x=>x!=="none"),k.id];setIntent("order");decide();scrollTo({top:0,behavior:"instant"})};
 const origins=new Map(),originOf=id=>origins.get(id)??"run for this plan";
 async function decide(){const mine=++turn;if(!ready()){order=null;return draw()}
  for(const t of plan.today)if(t.card&&wish.today.includes(t.id)&&!origins.has(t.card)){const v=kept.get(t.card);if(v?.ctx.session.trace.length)origins.set(t.card,v.kept?.how==="Reproduced from file"?"from your file":"from your investigation")}
- try{const o=await E.order(wish,window.crypto,id=>visit(id).ctx);for(const e of o.evidence)if(!origins.has(e.card.id))origins.set(e.card.id,"run for this plan");if(mine===turn){order=o;notify("")}}catch(e){if(mine===turn){order=null;notify(e.message||String(e),true)}}
+ try{const o=await E.order(wish,window.crypto,id=>visit(id).ctx);for(const e of o.evidence)if(!origins.has(e.card.id))origins.set(e.card.id,"run for this plan");if(mine===turn){order=o;wish=structuredClone(o.intent);notify("")}}catch(e){if(mine===turn){order=null;notify(e.message||String(e),true)}}
  if(mine===turn)draw()}
-function pick(list,id,on){wish[list]=on?[...wish[list],id]:wish[list].filter(x=>x!==id);
- if(list==="today"&&on)wish.today=id==="none"?["none"]:wish.today.filter(x=>x!=="none");
- if(!wish.jobs.includes("doors"))wish.must=wish.must.filter(x=>x!=="copy");if(wish.jobs.length<2)wish.must=wish.must.filter(x=>x!=="one");
- const asked=relevant().map(x=>x.id);for(const k of ["have","lack"])wish[k]=wish[k].filter(x=>asked.includes(x));decide()}
-function drawQuestions(){const focus=document.activeElement?.id;
- const box=(list,x,type="checkbox")=>{const i=el("input");i.type=type;i.id=`${list}-${x.id}`;i.checked=wish[list].includes(x.id);i.onchange=()=>pick(list,x.id,i.checked);return el("label","choice",i,el("span",null,x.label,x.hint?el("small",null,x.hint):null))};
- const group=(title,note,...kids)=>el("fieldset",null,el("legend",null,title),note?el("p","quiet",note):null,...kids),grid=(...kids)=>el("div","choices",...kids),parts=[group("What do you use today?","Choose all that apply.",grid(...plan.today.map(x=>box("today",x))))];
- if(wish.today.length){const musts=plan.must.filter(m=>m.id==="copy"?wish.jobs.includes("doors"):wish.jobs.length>1);
-  parts.push(group("What must it do next?",null,grid(...plan.jobs.map(x=>box("jobs",x))),...(musts.length?[el("p","quiet sub","No compromise on this"),grid(...musts.map(x=>box("must",x)))]:[])))}
- if(ready()){
-  parts.push(group("What is in place?","Not known is a useful answer.",...relevant().map(x=>{const now=wish.have.includes(x.id)?"have":wish.lack.includes(x.id)?"lack":"";
-   const row=el("div","site",el("span",null,x.label)),set=el("div","answers");row.setAttribute("role","radiogroup");row.setAttribute("aria-label",x.label);
-   for(const [v,t] of [["have","In place"],["lack","Missing"],["","Not known"]]){const i=el("input");i.type="radio";i.name="site-"+x.id;i.id=`site-${x.id}-${v||"unknown"}`;i.checked=now===v;i.onchange=()=>{for(const k of ["have","lack"])wish[k]=wish[k].filter(y=>y!==x.id);if(v)wish[v]=[...wish[v],x.id];decide()};set.append(el("label",null,i,el("span",null,t)))}
-   row.append(set);return row})));
-  parts.push(group("Why are you looking again?","Optional.",grid(...plan.why.map(x=>box("why",x)))))}
+/* Any answer of your own makes the situation yours. An example says so until then. */
+const own=()=>{wish.example=[];wish.route=[]};
+const setList=(list,id,on)=>{wish[list]=wish[list].filter(x=>x!==id);if(on)wish[list].push(id)};
+function pick(list,id,on){own();setList(list,id,on);if(list==="today"&&on)wish.today=id==="none"?["none"]:wish.today.filter(x=>x!=="none");decide()}
+function reply(key,value){own();const [type,...rest]=key.split(":"),id=rest.join(":");
+ if(type==="mix")wish.mix=value?[value]:[];
+ else for(const k of type==="cred"?["works","fails"]:["have","think","lack"])setList(k,id,k===value);
+ decide()}
+const REPLIES={site:[["have","Yes, tested"],["think","I think so"],["lack","No"],["","Not known"]],cred:[["works","It worked"],["fails","It did not"],["","Not tried"]],mix:[...plan.mix.answers.map(x=>[x.id,x.label]),["","Not known"]]};
+const given=key=>{const [type,...rest]=key.split(":"),id=rest.join(":");return type==="mix"?wish.mix[0]??"":(type==="cred"?["works","fails"]:["have","think","lack"]).find(k=>wish[k].includes(id))??""};
+/* One question, wherever it is asked. The same answers in the same order. */
+function replies(key,label,where){const set=el("div","answers");set.setAttribute("role","radiogroup");set.setAttribute("aria-label",label);
+ for(const [v,t] of REPLIES[key.split(":")[0]]){const i=el("input");i.type="radio";i.name=where+"-"+key;i.id=`${where}-${key.replaceAll(":","-")}-${v||"unknown"}`;i.checked=given(key)===v;i.onchange=()=>reply(key,v);set.append(el("label",null,i,el("span",null,t)))}
+ return set}
+let more=false;
+function drawQuestions(){const focus=document.activeElement?.id,mine=wish.example[0];
+ $("examples").replaceChildren(...plan.examples.map(x=>{const b=button("","example",()=>{wish=E.fromExample(x.id);decide()});b.setAttribute("aria-pressed",String(x.id===mine));b.id="example-"+x.id;b.append(el("strong",null,x.label),el("small",null,x.story));return b}));
+ $("situation").textContent=mine?"This is an invented example. Change any answer and it becomes yours.":ready()?"Your own answers. They stay on this page.":"Start with what people need to do.";
+ const box=(list,x)=>{const i=el("input");i.type="checkbox";i.id=`${list}-${x.id}`;i.checked=wish[list].includes(x.id);i.onchange=()=>pick(list,x.id,i.checked);return el("label","choice",i,el("span",null,x.label,x.hint?el("small",null,x.hint):null))};
+ const group=(title,note,...kids)=>el("fieldset",null,el("legend",null,title),note?el("p","quiet",note):null,...kids),grid=(...kids)=>el("div","choices",...kids);
+ const musts=plan.must.filter(m=>m.needs==="doors"?wish.jobs.includes("doors"):m.needs==="two"?wish.jobs.length>1:true);
+ const parts=[group("What do people need to do?",null,grid(...plan.jobs.map(x=>box("jobs",x)))),group("What do they carry today?","Choose all that apply. Not knowing is an answer.",grid(...plan.today.map(x=>box("today",x))),
+  wish.today.length>1?el("div","site",el("span",null,plan.mix.ask,el("small",null,plan.mix.hint)),replies("mix",plan.mix.ask,"ask")):null)];
+ if(ready())parts.push(group("What cannot be given up?","Leave these out if they do not matter.",grid(...musts.map(x=>box("must",x)))));
+ if(order){const known=order.facts.filter(f=>f.answer!=="Not known").length,d=el("details","around",el("summary",null,"What surrounds the card",el("small",null,`${known} of ${order.facts.length} answered`)),el("p","quiet","Answer only what you know. The plan asks for the one that matters most."),
+   ...order.facts.map(f=>el("div","site",el("span",null,f.ask,el("small",null,plan.site.find(x=>x.id===f.id).hint)),replies("site:"+f.id,f.ask,"ask"))));d.open=more;d.ontoggle=()=>{more=d.open};parts.push(d)}
  $("questions").replaceChildren(...parts);if(focus)$(focus)?.focus({preventScroll:true})}
 function show(card,need){setIntent("investigate");choose(card);now.chosen=now.ctx.session.profile.needs.includes(need)?need:now.chosen;draw();$("investigation-title").scrollIntoView({block:"nearest"})}
-/* What each type can do, for an owner who has not chosen yet. Filled once, from the engine. */
+
+/* What one example of each type shows. Filled once, from the engine. */
 let types=null,details=false;
 async function drawTypes(){const c=types??=await E.compare(window.crypto);const box=$("types");if(!box||box.firstChild)return;
  const table=el("table","types"),head=el("tr",null),wide=el("div","types-wide",table),short={door:"Open doors","door-key":"Refuse a copy at the door",workstation:"Sign in to computers",passkey:"Sign in to web services"};
- for(const t of ["Type",...c.jobs.map(j=>short[j.need]??j.label)]){const h=el("th",null,t);h.scope="col";head.append(h)}table.append(el("caption",null,"What each type can do"),el("thead",null,head));
- const body=el("tbody");for(const k of c.kinds){const h=el("th",null,k.label);h.scope="row";const row=el("tr",null,h);for(const r of k.results){const b=button(r.result,{Suitable:"met","Setup required":"setup","Insufficient evidence":"unknown"}[r.result]??"not-met",()=>show(k.credential,r.need));b.title=r.because;b.setAttribute("aria-label",`${k.label}: ${r.result}. See the evidence`);row.append(el("td",null,b))}body.append(row)}table.append(body);
- wide.tabIndex=0;wide.setAttribute("role","region");wide.setAttribute("aria-label","Comparison of credential types");box.append(wide,el("p","quiet limits","Every answer comes from the simulated examples. Choose one to see its evidence."))}
-function drawResult(){const o=order;if(!o){queueMicrotask(drawTypes);$("result").replaceChildren(el("div","outcome idle",el("p","outcome-name","Nothing decided yet"),el("p",null,wish.today.length?"Now say what the credentials must do.":"Start with what you use today. If you are not sure, that is an answer.")),typesBox(),technical(null));return}
- const list=(title,items)=>items.length?[title?el("h3",null,title):null,el("ul","plain-list",...items.map(x=>el("li",null,x)))]:[],fold=(title,...kids)=>el("details","support",el("summary",null,title),...kids);
- const two=(name,x)=>el("div",null,el("dt",null,name),el("dd",null,el("strong",null,x.result),el("span",null,x.basis)));
- $("result").replaceChildren(el("div","outcome "+o.outcome.id,el("p","outcome-name",o.outcome.title),el("p","order-line",o.outcome.order),el("p",null,o.outcome.reason),el("p",null,el("b",null,"Next. "),o.outcome.next)),
-  ...o.notes.map(n=>el("p","note",n)),
-  el("dl","two",two("The credential",o.suitability.credential),two("The deployment",o.suitability.deployment)),
-  el("h3","part","From today to what you need"),...o.technical.map(lane),
-  el("h3","part","Your options"),el("ul","options",...o.options.map(x=>el("li",slug(x.standing),el("span","mark",x.standing),el("div",null,el("strong",null,x.label),el("small",null,x.reason))))),
-  fold("What is not known, and what risk remains",...list("Not known",o.unknowns),...list("Risk that remains",o.residual)),
-  fold("Before you order",...list("Verify yourself",o.checklist.verify),...list("Ask the supplier",o.checklist.supplier)),
-  fold("Before you deploy",...list("",o.checklist.deployment)),
-  compareFold(),fold("Assumptions",...list("",o.assumptions)),technical(o),el("p","quiet limits",o.limitations.join(" ")))}
-/* One job: the credential of today, what it shows, what the site adds, and the job. The line is solid as far as the evidence goes. */
-const tone={Met:"met","In place":"met","Setup required":"setup",Absent:"not-met",Missing:"not-met"},glyph={met:"✓",setup:"⚙︎","not-met":"✕",unknown:"?"};
-function lane(x){let broken=false;const node=(label,state,why)=>{const t=tone[state]??"unknown",n=el("li",t+(broken?" after":""),el("i",null,glyph[t]),el("strong",null,label),el("span","mark",state),why?el("small",null,why):null);n.firstChild.setAttribute("aria-hidden","true");if(t!=="met")broken=true;return n};
- const sites=order.readiness.filter(r=>r.jobs.includes(x.job)),shown=x.requirements.map((r,k)=>node(r.label,r.state,r.state==="Met"||r.basis===x.requirements[k-1]?.basis?null:r.why??r.basis)),site=sites.map(r=>node(r.label,r.answer)),t={Suitable:"met","Setup required":"setup","Insufficient evidence":"unknown"}[x.result]??"not-met",link=x.credential&&E.related(x.credential,x.need)[0];
- return el("section","lane",el("header",null,el("span",null,x.kind),el("b",null,"→"),el("strong",null,x.label),el("span","mark "+t,x.result)),
-  el("p","quiet","What the credential shows",x.credential?" · simulated"+(/file/.test(originOf(x.credential))?", "+originOf(x.credential):""):""),el("ol","track",...shown),el("p","quiet","What your site needs · as you said"),el("ol","track",...site),
-  el("div","lane-links",x.credential?button("See the evidence","basis",()=>show(x.credential,x.need)):null,link?onward(link):null))}
-/* For whoever has to check the decision: the rule that decided it, and the commands that reach it again. */
+ for(const t of ["Type",...c.jobs.map(j=>short[j.need]??j.label)]){const h=el("th",null,t);h.scope="col";head.append(h)}table.append(el("caption",null,"What one example of each type shows"),el("thead",null,head));
+ const body=el("tbody");for(const k of c.kinds){const h=el("th",null,k.label);h.scope="row";const row=el("tr",null,h);for(const r of k.results){const b=button(r.result,{"Shown by the example":"met","Needs setup":"setup","Not enough evidence":"unknown"}[r.result]??"not-met",()=>show(k.credential,r.need));b.title=r.because;b.setAttribute("aria-label",`${k.label}: ${r.result}. See the evidence`);row.append(el("td",null,b))}body.append(row)}table.append(body);
+ wide.tabIndex=0;wide.setAttribute("role","region");wide.setAttribute("aria-label","Comparison of credential types");box.append(wide,el("p","quiet limits",c.limitations[1]+" Choose an answer to see its evidence."))}
+function typesBox(){const d=el("div");d.id="types";return d}
+function compareFold(){const d=el("details","support",el("summary",null,"Compare the types of credential"),typesBox());d.ontoggle=()=>d.open&&drawTypes();return d}
+
+/* A line from the credential to the people who run it, today and afterwards. It is whole only as far as something was tested or assumed. */
+const ICON={credential:"M3 6h18v12H3zM6 10h5v4H6zM14 14h4",reader:"M7 3h10v18H7zM10 7h4M12 12v.01M9.5 16a4 4 0 0 1 5 0",application:"M3 5h18v13H3zM3 9h18M9 21h6",service:"M4 4h16v6H4zM4 14h16v6H4zM7 7h.01M7 17h.01",operations:"M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c.6-3.6 3.4-6 7-6s6.4 2.4 7 6"};
+const icon=layer=>{const s=document.createElementNS("http://www.w3.org/2000/svg","svg"),p=document.createElementNS(s.namespaceURI,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");p.setAttribute("d",ICON[layer]);s.append(p);return s};
+const NOW={shown:["met","Tested"],assumed:["met","Assumed"],setup:["setup","Not set up"],no:["not-met","Cannot do it"],open:["unknown","Not known"]},THEN={keep:["met","Stays"],verify:["unknown","Check first"],configure:["setup","Set up"],add:["add","New"],gap:["not-met","Not fixed"]};
+function lane(l){const side=(name,nodes,word)=>{const list=el("ol","chain",...nodes.map(n=>{const [tone,text]=word(n);return el("li",tone,icon(n.layer),el("span",null,el("strong",null,n.node),el("small","mark",text)))}));list.setAttribute("aria-label",name);return el("div",null,el("h4",null,name),list)};
+ const missing=n=>n.layer==="credential"&&n.node==="Nothing yet"?["not-met","Nothing"]:n.layer!=="credential"&&n.state==="no"?["not-met","Missing"]:n.layer!=="credential"&&n.state==="setup"?["setup","Missing"]:NOW[n.state];
+ return el("section","lane",el("header",null,el("strong",null,l.label),l.group?el("span",null,l.group):null),el("div","sides",side("Today",l.today,missing),side("After the plan",l.after,n=>THEN[n.change])))}
+
+/* One step: what to do first, and the reasoning one level down. */
+const unfoldedSteps=new Set();
+function step(a){const d=el("details","step",el("summary",null,el("strong",null,a.title),el("small",null,a.layer)),el("dl",null,...[["Why",a.why],["Confirmed by",a.proof],["Could change it",a.change]].flatMap(([k,v])=>[el("dt",null,k),el("dd",null,v)])));
+ if(a.answer)d.append(el("div","reply",el("p","quiet",a.answer.ask),replies(a.answer.key,a.answer.ask,"step")));
+ d.id="plan-"+a.id.replaceAll(":","-");d.open=unfoldedSteps.has(a.id);d.ontoggle=()=>{d.open?unfoldedSteps.add(a.id):unfoldedSteps.delete(a.id)};return d}
+let allChecks=false;
+function bucket(id,title,note){const items=order.plan.filter(a=>a.bucket===id);if(!items.length)return null;const many=id==="verify"&&items.length>4&&!allChecks,shown=many?items.slice(0,3):items;
+ return el("section","bucket "+id,el("h3",null,title,el("small",null,note)),...shown.map(step),many?button(`Show ${items.length-3} more checks`,"basis",()=>{allChecks=true;draw()}):null)}
+function first(){const f=order.first;if(!f)return null;const line=(k,v)=>el("p",null,el("b",null,k+". "),v+".");
+ return el("section","first",el("h3",null,"Settle this first"),el("p","ask",f.ask),el("div","forks",line(f.ifYes,f.yes),line(f.ifNo,f.no)),replies(f.key,f.ask,"first"))}
+function routes(){return el("ul","routes",...order.routes.map(r=>{const on=r.id===order.outcome.route,li=el("li",slug(r.standing).replace(",","")+(on?" shown":""),el("header",null,el("strong",null,r.label),el("span","mark",r.standing)),el("p",null,r.buys.length?"Buys "+r.buys.join(", and ")+".":"Buys nothing.",...r.leaves.map(x=>" "+x)),el("p","quiet",el("b",null,"For. "),r.gain),el("p","quiet",el("b",null,"Against. "),r.cost));
+  if(order.routes.length>1){const b=button(on?"Shown above":"Show this plan","outline",()=>{wish.route=r.standing==="Recommended"?[]:[r.id];decide().then(()=>$("advice-title").scrollIntoView({block:"start",behavior:motion()}))});b.disabled=on;b.setAttribute("aria-label",`${on?"Shown above":"Show this plan"}: ${r.label}`);li.append(b)}return li}))}
+function drawResult(){const o=order;if(!o){$("result").replaceChildren(el("div","outcome idle",el("p","outcome-name","Nothing to plan yet"),el("p",null,wish.jobs.length?"Now say what people carry today. “Nothing yet” and “nobody can identify” both count.":"Say what people need to do, or open one of the examples.")),compareFold(),technical(null));return}
+ const list=(title,items)=>items.length?[title?el("h3",null,title):null,el("ul","plain-list",...items.map(x=>el("li",null,x)))]:[],fold=(title,...kids)=>{const d=el("details","support",el("summary",null,title),...kids);return d};
+ const said=el("ul","requirements wide",...o.credentials.map(c=>el("li",{shown:"met",assumed:"unknown",setup:"setup",no:"not-met",open:"unknown"}[c.state],el("span","mark",plan.states[c.state]),el("div",null,el("strong",null,`${c.label}: ${plan.jobs.find(j=>j.id===c.job).label.toLowerCase()}`),el("small",null,c.why),c.example?button("See the simulated evidence","basis",()=>show(c.example,c.need)):null))));
+ $("result").replaceChildren(...[el("div","outcome "+o.outcome.id,el("p","outcome-name",o.outcome.title),el("p","order-line",o.outcome.order),el("p",null,o.outcome.reason),o.outcome.recommended?null:el("p","quiet","You are looking at another route. It is not the one these answers point to.")),first(),
+  el("h3","part","From today to afterwards"),el("div","lanes",...o.lines.map(lane)),
+  el("h3","part","The plan"),el("div","plan",bucket("keep","Keep","stays in use"),bucket("verify","Check or pilot","before money is spent"),bucket("configure","Set up","with what you have"),bucket("add","Add or replace",o.plan.some(a=>a.bucket==="add"&&a.after.length)?"after the checks and setup above":"samples first")),
+  el("h3","part","Other ways to do it"),routes(),
+  fold("What each credential shows",said,el("p","quiet limits","“Assumed” means that a simulated card of this type did it. Nobody has tried yours.")),compareFold(),
+  fold("Before you order and deploy",...list("Ask the supplier",o.supplier),...list("Check before you deploy",o.confirm)),fold("Assumptions, and the risk that remains",...list("Assumptions",o.assumptions),...list("Risk that remains",o.residual)),
+  technical(o),el("p","quiet limits",o.limitations.join(" "))].filter(Boolean))}
+/* For whoever has to check the plan: the rules that made it, and the commands that reach it again. */
 function technical(o){const act=(id,label,go)=>{const b=button(label,"outline",go);b.id=id;return b},load=act("order-import","Import evidence",()=>$("file").click());
  if(!o)return el("details","support",el("summary",null,"Technical details"),el("p","quiet","Continue from a saved plan, or add a credential you investigated."),el("div","actions",load));
- const d=el("details","support",el("summary",null,"Technical details"),el("p","quiet",`Decided by rule ${o.outcome.rule}, under ${o.rules}.`),...(o.evidence.length?[el("p","quiet","Evidence: "+o.evidence.map(e=>e.card.name+", "+originOf(e.card.id)).join("; ")+".")]:[]),el("div","actions",act("order-export","Export evidence",exportEvidence),load,el("span",savedOrder===E.stable(o)?"safe":"unsafe",savedOrder===E.stable(o)?"Exported":"Not exported")),el("div","reproduce",ran("ku "+E.orderCommand(o.intent),"The same decision in a terminal"),ran("ku lab replay keyunfold-order.json","Run the saved evidence and rules again"),ran("ku order compare","Compare the types of credential")));d.open=details;d.ontoggle=()=>{details=d.open};return d}
-function typesBox(){const d=el("div");d.id="types";return d}
-function compareFold(){const d=el("details","support",el("summary",null,"Compare the other types"),typesBox());d.ontoggle=()=>d.open&&drawTypes();return d}
-function setIntent(name){intent=name;notify("");draw();remember()}
+ const d=el("details","support",el("summary",null,"Technical details"),el("p","quiet",`Made under ${o.rules}.`),...(o.evidence.length?[el("p","quiet","Evidence: "+o.evidence.map(e=>e.card.name+", "+originOf(e.card.id)).join("; ")+".")]:[]),el("div","actions",act("order-export","Export evidence",exportEvidence),load,el("span",savedOrder===E.stable(o)?"safe":"unsafe",savedOrder===E.stable(o)?"Exported":"Not exported")),el("div","reproduce",ran("ku "+E.orderCommand(o.intent),"The same plan in a terminal"),ran("ku lab replay keyunfold-order.json","Run the saved evidence and rules again"),ran("ku order compare","Compare the types of credential")));d.open=details;d.ontoggle=()=>{details=d.open};return d}
+function setIntent(name){intent=name;notify("");draw();remember();if(name==="order"&&!order&&ready())decide()}
 
 /* Exporting, importing and reproducing evidence. */
 const files=()=>({passport:`keyunfold-${now.ctx.id}.passport.json`,report:`keyunfold-${now.ctx.id}-${chosen().need}.txt`});
 const ran=(t,note)=>el("div","ran",el("code",null,t),el("span",null,note),copier("Copy command: "+t,t));
-function drawOrderBar(){$("progress").replaceChildren(order?order.outcome.title:"No decision yet");$("save-assessment").disabled=!order;$("reproduce").hidden=true}
+function drawOrderBar(){$("progress").replaceChildren(order?(order.situation.from==="example"?"Example · ":"")+order.outcome.title:"No plan yet");$("save-assessment").disabled=!order;$("reproduce").hidden=true}
 function drawEvidence(){if(intent==="order")return drawOrderBar();const s=now.ctx.session,id=now.ctx.id,p=s.profile,asked=s.trace.length>0,done=p.steps.filter(x=>s.findings[x.finding]).length,k=now.kept,open=view==="terminal"&&(reproduce??true),need=chosen().need;
  $("progress").replaceChildren(`${done} of ${p.steps.length} answered`,...(asked&&view==="terminal"?[el("span",k?.at===s.trace.length?"safe":"unsafe",k?.at===s.trace.length?k.how:"Evidence not exported")]:[]));
  $("save-evidence").disabled=$("save-assessment").disabled=!asked;
@@ -213,8 +237,8 @@ function save(name,text,type){const url=URL.createObjectURL(new Blob([text],{typ
 
 /* A saved passport is replayed in a session of its own. Only one that reproduces takes its credential's place here. */
 async function openEvidence(file){if(!file)return;try{if(file.size>262144)throw Error("The file is over 256 KiB");let data;try{data=JSON.parse(await file.text())}catch{throw Error("This is not a JSON file")}
-  if(data?.schema==="keyunfold.order.v2"){const {output,contexts}=await E.rebuildOrder(data,window.crypto);turn++;for(const c of contexts){const v=fresh(c);v.kept={at:c.session.trace.length,how:"Reproduced from file"};kept.set(c.id,v);origins.set(c.id,"from your file")}
-   wish=structuredClone(output.intent);order=output;savedOrder=E.stable(output);setIntent("order");notify(`${file.name}: every exchange and rule was run again and gave the same decision. This shows it is consistent, not who made it.`);return}
+  if(data?.schema===E.ORDER){const {output,contexts}=await E.rebuildOrder(data,window.crypto);turn++;for(const c of contexts){const v=fresh(c);v.kept={at:c.session.trace.length,how:"Reproduced from file"};kept.set(c.id,v);origins.set(c.id,"from your file")}
+   wish=structuredClone(output.intent);order=output;savedOrder=E.stable(output);setIntent("order");notify(`${file.name}: every exchange and rule was run again and gave the same plan. This shows it is consistent, not who made it.`);return}
   const ctx=await E.restore(E.context(),data,window.crypto),mine=kindOf(ctx.id);origins.delete(ctx.id);
   /* While planning, a credential the planner compares joins the plan. Any other opens as an investigation. */
   if(intent==="order"&&mine){const v=fresh(ctx);v.kept={at:ctx.session.trace.length,how:"Reproduced from file"};kept.set(ctx.id,v);origins.set(ctx.id,"from your file");wish.today=[...new Set([...wish.today.filter(x=>x!=="none"),mine.id])];await decide();notify(`${file.name} was run again and gave the same result. “${mine.label}” is now part of this plan.`);return}
@@ -234,7 +258,7 @@ $("workspace").ondrop=e=>{if(!e.dataTransfer.files.length)return;e.preventDefaul
 $("file").onchange=e=>{const f=e.target.files[0];e.target.value="";openEvidence(f)};
 $("console-actions").append(copier("Copy the console log",()=>now.log.map(x=>"ku> "+x.command+"\n"+x.text).join("\n\n")));
 for(const b of document.querySelectorAll("button[data-intent]"))b.onclick=()=>{if(!busy)setIntent(b.dataset.intent)};
-$("order-reset").onclick=()=>{wish=blank();decide();$("today-number").focus({preventScroll:true})};
+$("order-reset").onclick=()=>{wish=blank();unfoldedSteps.clear();allChecks=more=false;decide();$("jobs-doors").focus({preventScroll:true})};
 $("questions").onsubmit=e=>e.preventDefault();
 for(const b of document.querySelectorAll("button[data-view]"))b.onclick=()=>{view=b.dataset.view;draw();remember()};
 $("form").onsubmit=async e=>{e.preventDefault();const i=$("input"),c=i.value.trim()||i.placeholder;i.value="";past.push(c);at=past.length;if(c==="clear"){now.log=[];drawConsole()}else await run(c);i.focus({preventScroll:true})};

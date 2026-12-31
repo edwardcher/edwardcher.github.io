@@ -1,0 +1,20 @@
+/* /boardroom/ in the Boardroom view: the introduction of a product, on one forest plate. The words are those of the Terminal view, where
+   nothing of this applies. The prompt lines are part of a terminal window and stay in it. */
+.board-orbit{display:none}.board-orbit .bo-ring{fill:none;stroke:#a9dcc3;stroke-opacity:.6;stroke-width:1.2}.board-orbit .bo-glow{fill:#ffd98a;fill-opacity:.16}.board-orbit .bo-you{fill:#f4c873}.board-orbit .bo-firm{fill:#7fdcb0}
+html[data-view=boardroom] .board-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:clamp(20px,4vw,56px);align-items:center;max-width:1120px;padding:clamp(24px,4.4vw,56px);background:radial-gradient(ellipse at 82% 34%,#2c6b56,transparent 58%),linear-gradient(150deg,#17483a,var(--b-forest) 55%,#0b2d24);border-color:var(--b-forest);border-radius:14px;box-shadow:var(--b-window);color:#dcebe3}
+html[data-view=boardroom] .board-intro :is(.aux-command,.aux-top>span){display:none}
+html[data-view=boardroom] .board-intro .aux-top{grid-column:1/-1;justify-content:flex-start;padding:0;margin:0 0 clamp(18px,3vw,34px);border:0}
+html[data-view=boardroom] .board-intro .aux-top a{color:#b9e4cf}
+html[data-view=boardroom] .board-intro h1{grid-column:1;margin:0 0 14px;color:#fff;font-size:clamp(40px,6vw,68px);line-height:1.04}
+html[data-view=boardroom] .board-intro h1 .aux-accent{color:#8fe3bb}
+html[data-view=boardroom] .board-intro .board-line{grid-column:1;margin:0 0 14px;color:#8fe3bb;font:600 clamp(19px,2.3vw,25px)/1.3 system-ui,-apple-system,sans-serif;letter-spacing:-.015em}
+html[data-view=boardroom] .board-intro .aux-lead{grid-column:1;max-width:33em;margin:0;color:#dcebe3;font-size:18px}
+html[data-view=boardroom] .board-intro .board-orbit{display:block;grid-column:2;grid-row:2/5;width:100%;height:auto}
+html[data-view=boardroom] .board-intro .aux-panel{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 32px;align-items:center;margin-top:clamp(26px,4vw,46px);padding:clamp(20px,3vw,30px);background:var(--b-surface);border:0;border-radius:10px;box-shadow:0 1px 2px #06150f66,4px 18px 34px -14px #06150fb3;color:var(--b-body)}
+html[data-view=boardroom] .board-intro .aux-panel>p{margin:0}html[data-view=boardroom] .board-intro .aux-kicker{color:var(--b-amber);font-weight:600}
+html[data-view=boardroom] .board-intro .aux-panel>p:last-child{grid-column:2;grid-row:1/3}
+html[data-view=boardroom] .board-intro .aux-launch{min-height:52px;padding:12px 26px;border:1px solid var(--b-forest);border-radius:7px;background:var(--b-forest);color:#fff;font:650 17px/1.3 system-ui,-apple-system,sans-serif;box-shadow:var(--b-rest)}
+html[data-view=boardroom] .board-intro .aux-launch:hover{background:var(--b-accent)}
+html[data-view=boardroom] .board-intro .aux-after{grid-column:1/-1;margin:18px 0 0}html[data-view=boardroom] .board-intro .aux-after a{color:#cfe8dc;text-decoration-color:#7fb39c}
+html[data-view=boardroom] .board-intro :focus-visible{outline-color:#8fe3bb}html[data-view=boardroom] .board-intro .aux-panel :focus-visible{outline-color:var(--b-accent)}
+@media(max-width:760px){html[data-view=boardroom] .board-intro{grid-template-columns:minmax(0,1fr)}html[data-view=boardroom] .board-intro .board-orbit{grid-column:1;grid-row:auto;max-width:300px;margin:18px auto 0}html[data-view=boardroom] .board-intro .aux-panel{grid-template-columns:minmax(0,1fr);gap:12px}html[data-view=boardroom] .board-intro .aux-panel>p:last-child{grid-column:1;grid-row:auto}html[data-view=boardroom] .board-intro .aux-launch{width:100%;justify-content:center}}

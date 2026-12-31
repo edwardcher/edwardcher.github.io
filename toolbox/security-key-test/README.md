@@ -10,6 +10,11 @@ Standalone WebAuthn experiment, deployed at `/toolbox/security-key-test/` on `ht
 - Local-only credential registry, progress indicator and browser capabilities.
 - Safari-first UI; Chrome-compatible WebAuthn API usage. Browsers own their prompts and may ignore hints.
 
+- `evidence.js`: after each ceremony, what was asked beside what came back (shown, look here, not proven), and four investigations in which the person says first what they expect. It reads the finished exchange and never answers a browser dialog.
+- A counter that falls back, or a discoverable sign-in without a user handle, is refused.
+
+Checks: `node --test tests/security-key-evidence.test.mjs`.
+
 ## Security limitations
 This is **not a trusted RP**: challenge and public key storage are in the same browser origin, and registration attestation/trust chains are not verified. No server-side sessions, anti-replay guarantee across devices, authenticator policy enforcement, or secure account recovery. Never use it for production login or real account protection. Local browser data may be edited. The same physical key can be used in Safari and Chrome, but the browser-local registry must be independently established; local registrations are RP ID-bound.
 

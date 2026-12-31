@@ -281,7 +281,10 @@ void main(){ vec2 q=vP.xz-vec2(.13,0.); vec2 e=max(abs(q)-vec2(.80,.40),0.); flo
 const SAP_V = COMMON + `layout(location=0) in vec4 aP; layout(location=1) in vec4 aNext; uniform mat4 uCamera; uniform vec2 uSize; uniform float uWide; out float vS, vE;
 void main(){ vec4 a=uCamera*vec4(sway(aP.xyz),1.), b=uCamera*vec4(sway(aNext.xyz),1.); vec2 d=(b.xy/b.w-a.xy/a.w)*uSize; d=length(d)<1e-5?vec2(1.,0.):normalize(d); a.xy+=vec2(-d.y,d.x)*aNext.w*uWide/uSize*a.w*2.; vS=aP.w; vE=aNext.w; gl_Position=a; }`;
 const SAP_F = `#version 300 es
-precision highp float; in float vS, vE; out vec4 o; uniform float uReveal, uFlow, uFaint; void main(){ if(vS>uReveal) discard; float core=exp(-vE*vE*9.), halo=exp(-vE*vE*2.2)*.30; float p=fract(vS*1.6-uFlow); float pulse=exp(-pow((p-.5)*7.,2.)); float a=(core*.85+halo)*(.62+.55*pulse)*uFaint; o=vec4(vec3(.62,1.,.80)*a,a*.55); }`;
+precision highp float; in float vS, vE; out vec4 o; uniform float uReveal, uFlow, uFaint, uDay; void main(){ if(vS>uReveal) discard; float core=exp(-vE*vE*9.), halo=exp(-vE*vE*2.2)*.30; float p=fract(vS*1.6-uFlow); float pulse=exp(-pow((p-.5)*7.,2.)); float a=(core*.85+halo)*(.62+.55*pulse)*uFaint;
+ // By day the route is a bright thread with a dark edge, not a glow, so it reads on the page as well as on the leaves.
+ float e=abs(vE), thread=smoothstep(.46,.30,e), edge=smoothstep(.72,.56,e)*uFaint; vec4 day=vec4(mix(vec3(.01,.21,.14),mix(vec3(.72,.95,.83),vec3(1.),pulse*.6),thread)*edge,edge);
+ o=mix(vec4(vec3(.62,1.,.80)*a,a*.55),day,uDay); }`;
 const DEPTH_F = `#version 300 es
 precision highp float; void main(){}`;
 
@@ -293,6 +296,8 @@ const ortho = (w, h, n, f) => new Float32Array([1 / w, 0, 0, 0, 0, 1 / h, 0, 0, 
 
 export const LOOKS = {
   page: { key: [-.46, .80, .50], keyColour: [3.5, 3.25, 2.85], sky: [.40, .50, .47], earth: [.10, .095, .08], rim: [.34, .62, .52], exposure: .92, grey: 0, pool: 1 },
+  // The same sun on a light page: its own contact shadow and cast shadow are enough, so there is no pool of light under the pot.
+  day: { key: [-.46, .80, .50], keyColour: [3.5, 3.25, 2.85], sky: [.40, .50, .47], earth: [.10, .095, .08], rim: [.20, .30, .26], exposure: .92, grey: 0, pool: 0 },
   // The desk photograph is black and white, lit from above and behind on the right.
   desk: { key: [.34, .86, .22], keyColour: [2.9, 2.9, 2.85], sky: [.20, .23, .23], earth: [.12, .12, .12], rim: [1.0, 1.1, 1.08], exposure: .74, grey: .34, pool: 0 },
 };
@@ -464,7 +469,7 @@ export class Tree {
     const gl = this.gl, { p, u } = program, L = this.look; gl.useProgram(p);
     const f = (k, v) => u[k] && gl.uniform1f(u[k], v), v3 = (k, v) => u[k] && gl.uniform3fv(u[k], v);
     u.uCamera && gl.uniformMatrix4fv(u.uCamera, false, camera); u.uSun && gl.uniformMatrix4fv(u.uSun, false, this.sun);
-    f("uT", this.t); f("uTime", this.time); f("uBreeze", this.breeze); f("uExposure", L.exposure); f("uGrey", L.grey); f("uDim", this.dim); f("uPool", L.pool); f("uFocus", this.focus); f("uFocusOn", this.focusOn);
+    f("uT", this.t); f("uTime", this.time); f("uBreeze", this.breeze); f("uExposure", L.exposure); f("uGrey", L.grey); f("uDim", this.dim); f("uPool", L.pool); f("uFocus", this.focus); f("uFocusOn", this.focusOn); f("uDay", L === LOOKS.day ? 1 : 0);
     v3("uKey", this.key); v3("uEye", this.eye); v3("uKeyColour", L.keyColour); v3("uSky", L.sky); v3("uEarth", L.earth); v3("uRim", L.rim);
     u.uGlow && gl.uniform1fv(u.uGlow, this.glow); if (u.uShadow) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.shadow); gl.uniform1i(u.uShadow, 0); }
     return u;

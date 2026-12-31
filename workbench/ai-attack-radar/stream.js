@@ -4,6 +4,8 @@ import { longDate, recordUrl } from "./model.js";
 import { readRecords, createLens, whyNot, stillMatters, findRecords, GATES } from "./lens.js";
 
 const T = Math.PI * 2;
+/* A computed snapshot also holds records that were selected and stay below the line. */
+const fate = (r) => (r.signal ? "Selected" : r.state === "selected" ? "Selected, not drawn" : r.state === "uncertain" ? "Uncertain" : "Not selected");
 
 export function createStream({ $, esc, link, model, terminal, still, openSignal }) {
   const canvas = $("lc"), g = canvas.getContext("2d"), box = $("rec");
@@ -15,7 +17,7 @@ export function createStream({ $, esc, link, model, terminal, still, openSignal 
     if (records || loading) return;
     loading = true;
     try {
-      records = readRecords(await (await fetch("records.json")).json(), model.doc.data_sources);
+      records = readRecords(await (await fetch("records.json" + model.edition)).json(), model.doc.data_sources);
       lens = createLens(records, model.signals);
       search(query);
       inspect(picked);
@@ -158,7 +160,7 @@ export function createStream({ $, esc, link, model, terminal, still, openSignal 
       return;
     }
     const r = records[i], s = r.signal && model.signals.find((x) => x.id === r.signal);
-    box.innerHTML = `<p class="key ${s ? "in" : "out"}">${s ? "Selected" : "Not selected"}</p><h2>${esc(r.name)}</h2><dl><dt>record</dt><dd>${link(recordUrl(r.id), r.id)}</dd><dt>source</dt><dd>${esc(r.source)}</dd><dt>${r.atlas ? "dated" : "listed"}</dt><dd>${longDate(r.date)}</dd><dt>type</dt><dd>${esc(r.kind)}</dd></dl>${
+    box.innerHTML = `<p class="key ${s ? "in" : "out"}">${fate(r)}</p><h2>${esc(r.name)}</h2><dl><dt>record</dt><dd>${link(r.url || recordUrl(r.id), r.id)}</dd><dt>source</dt><dd>${esc(r.source)}</dd><dt>${r.atlas ? "dated" : "listed"}</dt><dd>${longDate(r.date)}</dd><dt>type</dt><dd>${esc(r.kind)}</dd></dl>${
       s
         ? `<p class="gap">Part of the signal <button type="button" class="bk il" data-signal="${s.id}">${esc(s.n)}</button>. ${esc(s.why)}.</p><p class="lead">${esc(s.lim)}</p>`
         : `<h3 class="sub">Why it is not a signal</h3><p>${esc(whyNot(r))}</p><p class="still">${esc(stillMatters(r))}</p>`
@@ -181,7 +183,7 @@ export function createStream({ $, esc, link, model, terminal, still, openSignal 
           found.length
             ? `<ul class="rows recs">${found
                 .slice(0, 6)
-                .map((r) => `<li><button type="button" data-pick="${records.indexOf(r)}"><i class="d ${r.signal ? "" : "n"}"></i><strong>${esc(r.name)}</strong><time>${esc(r.id)}</time><small>${r.signal ? `Selected, part of ${esc(name(r.signal))}` : "Not selected"}</small></button></li>`)
+                .map((r) => `<li><button type="button" data-pick="${records.indexOf(r)}"><i class="d ${r.signal ? "" : "n"}"></i><strong>${esc(r.name)}</strong><time>${esc(r.id)}</time><small>${r.signal ? `Selected, part of ${esc(name(r.signal))}` : fate(r)}</small></button></li>`)
                 .join("")}</ul>${found.length > 6 ? `<p class="lead">${found.length - 6} more are lit in the stream.</p>` : ""}`
             : ""
         }`;

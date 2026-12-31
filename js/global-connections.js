@@ -1,5 +1,5 @@
-/* The map behind About me: places that have shaped a perspective, shown one at a time.
-   A drawing, not an itinerary or live activity. The places come from data/global-connections-destinations.txt.
+/* The map behind About me: places travelled to, shown one at a time.
+   Personal travels: not customers, business coverage or where anybody is now. A drawing, not an itinerary. The places come from data/global-connections-destinations.txt.
    Without the script, the canvas or the data, the biography reads as before. */
 (() => {
   // Land as dots, 144 by 56, four to a digit, from 82 degrees north to 58 south.
@@ -48,6 +48,12 @@
   let places = [], index = 0, elapsed = TRAVEL, playing = false, last = null, frame = 0, rising = true;
   let visible = false, entered = false, paused = false, w = 0, h = 0, map = {};
 
+  /* The Boardroom view uses the same map in ink that reads on paper. */
+  const COLOURS = {
+    terminal: { land: 'rgba(32,158,108,.29)', place: 'rgba(19,194,126,.4)', route: 'rgba(16,180,121,.24)', signal: 'rgba(57,243,168,.78)', head: '#70efb4', wave: 'rgba(61,225,156,.6)', arrival: '#53e9a4', home: '#50daa0', halo: 'rgba(55,205,141,.38)' },
+    boardroom: { land: 'rgba(40,110,82,.24)', place: 'rgba(14,110,76,.5)', route: 'rgba(14,110,76,.3)', signal: 'rgba(11,101,70,.85)', head: '#0b6546', wave: 'rgba(11,101,70,.55)', arrival: '#0b6546', home: '#85560b', halo: 'rgba(133,86,11,.45)' },
+  };
+  const ink = () => COLOURS[document.documentElement.dataset.view] ?? COLOURS.terminal;
   /* ---- Drawing. The land and the places are drawn once for each size, and only the signal moves. At rest there is only the map. ---- */
   const project = ([lon, lat]) => [map.x + (lon + 180) / 360 * map.w, map.y + (82 - lat) / 140 * map.h];
   const dot = (c, [x, y], r, colour) => { c.fillStyle = colour; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); };
@@ -55,8 +61,8 @@
   const paint = () => {
     const cell = map.w / 144, r = Math.max(.55, Math.min(1.6, cell * .23));
     ground.clearRect(0, 0, w, h);
-    LAND.forEach((row, j) => { for (let i = 0; i < 144; i++) if (parseInt(row[i >> 2], 16) & (8 >> (i % 4))) dot(ground, [map.x + (i + .5) * cell, map.y + (j + .5) * map.h / 56], r, 'rgba(32,158,108,.29)'); });
-    for (const p of places) dot(ground, project(p.at), Math.max(1.2, r * 1.35), 'rgba(19,194,126,.4)');
+    LAND.forEach((row, j) => { for (let i = 0; i < 144; i++) if (parseInt(row[i >> 2], 16) & (8 >> (i % 4))) dot(ground, [map.x + (i + .5) * cell, map.y + (j + .5) * map.h / 56], r, ink().land); });
+    for (const p of places) dot(ground, project(p.at), Math.max(1.2, r * 1.35), ink().place);
     /* The land steps back from the words. The heading and the space between the columns stay black: the veil takes the land and the signal out of them. */
     const home = section.getBoundingClientRect(), box = e => { const b = e.getBoundingClientRect(); return { x: b.left - home.left, y: b.top - home.top, right: b.right - home.left, bottom: b.bottom - home.top }; };
     const [one, two] = [...section.querySelector('.resume').children].map(box), title = box(section.querySelector('h2'));
@@ -86,14 +92,14 @@
     if (playing && elapsed < TRAVEL + ARRIVAL) {
       const landed = Math.max(0, elapsed - TRAVEL) / ARRIVAL, left = 1 - landed;
       ctx.beginPath(); ctx.moveTo(...a); ctx.quadraticCurveTo(...top, ...b);
-      ctx.save(); ctx.globalAlpha = left; ctx.strokeStyle = 'rgba(16,180,121,.24)'; ctx.lineWidth = 1; ctx.setLineDash([3, 5]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.save(); ctx.globalAlpha = left; ctx.strokeStyle = ink().route; ctx.lineWidth = 1; ctx.setLineDash([3, 5]); ctx.stroke(); ctx.setLineDash([]);
       ctx.beginPath(); for (let i = 0; i <= 35; i++) ctx.lineTo(...along(from + (progress - from) * i / 35));
-      ctx.strokeStyle = 'rgba(57,243,168,.78)'; ctx.lineWidth = 1.4; if (from < 1) ctx.stroke();  // the tail runs into the place and is gone
-      dot(ctx, along(progress), 2.4, '#70efb4');
-      if (landed) { ring(b, 3 + landed * 13, 'rgba(61,225,156,.6)'); dot(ctx, b, 2.5, '#53e9a4'); }
+      ctx.strokeStyle = ink().signal; ctx.lineWidth = 1.4; if (from < 1) ctx.stroke();  // the tail runs into the place and is gone
+      dot(ctx, along(progress), 2.4, ink().head);
+      if (landed) { ring(b, 3 + landed * 13, ink().wave); dot(ctx, b, 2.5, ink().arrival); }
       ctx.restore();
     }
-    dot(ctx, a, 3, '#50daa0'); ring(a, 6, 'rgba(55,205,141,.38)');
+    dot(ctx, a, 3, ink().home); ring(a, 6, ink().halo);
     ctx.globalCompositeOperation = 'destination-out'; ctx.drawImage(veil, 0, 0, w, h); ctx.globalCompositeOperation = 'source-over';
   };
   const measure = () => {
@@ -128,6 +134,7 @@
     show(0, false); measure(); new ResizeObserver(measure).observe(section);
     new IntersectionObserver(seen => { visible = seen.at(-1).isIntersecting; if (visible && may()) { start(entered, true); entered = true; } else settle(); }, { threshold: .05 }).observe(section);
     document.addEventListener('visibilitychange', update); reduced.addEventListener?.('change', update);
+    addEventListener('edwardcher:view', measure);
     document.addEventListener('edwardcher:motion', e => { paused = Boolean(e.detail?.paused); update(); });
   }).catch(() => {});
 })();

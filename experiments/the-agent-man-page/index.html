@@ -1,0 +1,166 @@
+<!doctype html>
+
+<html lang="en" data-views="terminal boardroom">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An old Unix convention turned out to be surprisingly useful when working with AI.">
+  
+  
+  
+  <link rel="canonical" href="https://edwardcher.online/experiments/the-agent-man-page/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Edwardcher">
+  <meta property="og:title" content="Why I Started Writing Man Pages for AI Agents | Edwardcher">
+  <meta property="og:description" content="An old Unix convention turned out to be surprisingly useful when working with AI.">
+  <meta property="og:url" content="https://edwardcher.online/experiments/the-agent-man-page/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Why I Started Writing Man Pages for AI Agents | Edwardcher">
+  <meta name="twitter:description" content="An old Unix convention turned out to be surprisingly useful when working with AI.">
+  <meta property="article:published_time" content="2026-12-31">
+  
+  <script type="application/ld+json">{
+    "@context":"https://schema.org", "@type":"BlogPosting",
+    "@id":"https://edwardcher.online/experiments/the-agent-man-page/#article",
+    "headline":"Why I Started Writing Man Pages for AI Agents",
+    "description":"An old Unix convention turned out to be surprisingly useful when working with AI.",
+    "url":"https://edwardcher.online/experiments/the-agent-man-page/",
+    "datePublished":"2026-12-31",
+    "author":{"@id":"https://edwardcher.online/#person"},
+    "publisher":{"@id":"https://edwardcher.online/#person"},
+    "isPartOf":{"@id":"https://edwardcher.online/#website"}
+  }</script>
+  
+  <meta name="theme-color" content="#0a0f12">
+  <script src="/js/view.js?v=7"></script>
+  <title>Why I Started Writing Man Pages for AI Agents | Edwardcher</title>
+  <link rel="stylesheet" href="https://edwardcher.online/css/site.css?v=367">
+  <link rel="stylesheet" href="https://edwardcher.online/css/article-reading.css?v=148">
+  
+  
+  
+  <link rel="stylesheet" href="https://edwardcher.online/css/navigation.css?v=126">
+  <link rel="stylesheet" href="https://edwardcher.online/css/brand-shell.css?v=343">
+<link rel="stylesheet" href="/css/site-search.css?v=3">
+<link rel="stylesheet" href="/css/signature-focus.css?v=280">
+<script defer src="/js/analytics.js?v=160"></script>
+<link rel="icon" href="/favicon.ico?v=219" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png?v=219"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=219"><link rel="icon" href="/favicon.svg?v=219" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=219"><link rel="stylesheet" href="/css/trust-current.css?v=331"><link rel="stylesheet" href="/css/publication-cover.css?v=323"><link rel="stylesheet" href="/css/site-nav.css?v=8"><link rel="stylesheet" href="/css/view-control.css?v=9"><link rel="stylesheet" href="/css/boardroom.css?v=10"><link rel="stylesheet" href="/css/boardroom-scenes.css?v=22"></head>
+<body id="site-top">
+<header class="ec-shell"><div class="wrap nav">
+  <a class="brand ec-brand" href="/" aria-label="Edwardcher Online home"><span class="ec-wordmark">&gt; Edwardcher™<span aria-hidden="true">▌</span></span><small>Strategic thinking. Pragmatic engineering.</small></a>
+  
+<button type="button" data-site-search aria-label="Search website" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="ss-key">/</span></button></div></header>
+
+<nav class="site-nav" aria-label="Online navigation"><div class="site-nav-row"><details class="site-menu"><summary><svg class="header-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"/></svg><span>Business</span><svg class="site-menu-more" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><div class="menu-panel"><div class="menu-row"><a class="menu-item" href="/boardroom/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 3 2 4-4"/></svg><span>Boardroom</span></a></div><div class="menu-row menu-parent"><a class="menu-item" href="/briefcase/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"/></svg><span>Briefcase</span></a><button class="menu-more" type="button" aria-expanded="false" aria-controls="menu-briefcase" aria-label="Briefcase: Executive perspectives"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg></button><div class="menu-sub" id="menu-briefcase" role="group" aria-label="Executive perspectives"><a class="menu-item" href="/briefcase/identity-threat/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6zM12 8v5M12 16h.01"/></svg><span>Identity Threat<small>CISO · Protect</small></span></a><a class="menu-item" href="/briefcase/identity-assurance/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg><span>Identity Assurance<small>CIO · Design</small></span></a><a class="menu-item" href="/briefcase/auth-economics/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16l5-5 4 2 5-7M16 6h5v5"/></svg><span>Authentication Economics<small>CFO · Invest</small></span></a><a class="menu-item" href="/briefcase/identity-risk/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M3 7h18M6 7l-4 8h8zM18 7l-4 8h8z"/></svg><span>Identity Risk<small>CRO · Challenge</small></span></a><a class="menu-item" href="/briefcase/identity-outlook/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></svg><span>Identity Outlook<small>CEO · Decide</small></span></a></div></div><div class="menu-row"><a class="menu-item" href="/council/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19v-1a5.5 5.5 0 0 1 11 0v1M15.5 14.2a4.5 4.5 0 0 1 6 4.3v.5"/></svg><span>Council</span><span class="menu-status">In development</span></a></div></div></details><details class="site-menu" id="toolbox"><summary><svg class="header-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a5 5 0 0 0-6.4 6.4L3 18a2.1 2.1 0 0 0 3 3l5.1-5.1a5 5 0 0 0 6.4-6.4l-3 3-3-3z"/></svg><span>Technology</span><svg class="site-menu-more" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><div class="menu-panel"><div class="menu-row menu-parent"><a class="menu-item" href="/toolbox/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v11H3zM3 14h18M8 9V5h8v4M10 13v2h4v-2"/></svg><span>Toolbox</span></a><button class="menu-more" type="button" aria-expanded="false" aria-controls="menu-toolbox" aria-label="Toolbox: The five tools"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg></button><div class="menu-sub" id="menu-toolbox" role="group" aria-label="The five tools"><a class="menu-item" href="/toolbox/browser-footprint/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 0-7 3-7 7v3M12 6c-2.5 0-4 1.5-4 4v4M12 9c-1 0-1.5.7-1.5 2v5M15 10v3c0 3-1 6-3 8M18 11v3c0 3-1 5-2 7M5 17c1 1 2 2 3 2"/></svg><span>Browser Footprint</span></a><a class="menu-item" href="/fido-mds-explorer/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg><span>MDS Explorer</span></a><a class="menu-item" href="/toolbox/security-key-test/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="4"/><path d="m11 12 9 9m-4-4 2-2m-4 0 2-2"/></svg><span>Security Key Test</span></a><a class="menu-item" href="/toolbox/jwt-workbench/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7M16 5l5 7-5 7M14 4l-4 16"/></svg><span>JWT++ Debugger</span></a><a class="menu-item" href="/toolbox/certificate-inspector/"><svg class="menu-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="20" height="25" rx="3"/><path d="M10 9h10M10 14h10M10 19h5"/><circle cx="23" cy="23" r="5"/><path d="m27 27 3 3"/></svg><span>Certificate Trust Inspector</span></a></div></div><div class="menu-row"><a class="menu-item" href="/systems/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg><span>Systems</span><span class="menu-status">In development</span></a></div><div class="menu-row"><a class="menu-item" href="/arsenal/"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5M12.5 17H19"/></svg><span>Arsenal</span><span class="menu-status">In development</span></a></div></div></details><a href="/identity/"><svg class="header-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4 3 4v14.5c4 0 7 .8 9 2.5 2-1.7 5-2.5 9-2.5V4c-4 0-7 .8-9 2.5zM12 6.5V21"/></svg><span>Writing</span></a><a href="/identity/workbench/"><svg class="header-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M5 10v10M19 10v10M8 10V6h8v4M8 15h8"/></svg><span>Workbench</span></a><a href="/resume/"><svg class="header-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 17v-1a3.5 3.5 0 0 1 7 0v1M15 9h3M15 13h3"/></svg><span>Profile</span></a></div></nav>
+
+<main class="wrap">
+
+
+
+
+<article class="post-page article-reading trust-current-article" data-focus-reader data-series="Field Notes">
+<div class="trust-rail" aria-hidden="true"><span class="trust-pulse"></span></div><script defer src="/js/trust-current.js?v=271"></script>
+
+
+
+
+<nav class="reading-nav article-path" aria-label="Article navigation"><a data-parent href="/identity/field-notes/">← Field Notes</a></nav>
+<div class="post-meta article-topics">
+<span class="article-topic">Terminal First</span><span class="article-topic">AI Agents</span><span class="article-topic">Command Line</span><span class="article-topic">Documentation</span>
+<time datetime="2026-12-31">31 December 2026</time>
+</div>
+
+<h1>Why I Started Writing Man Pages for AI Agents<span class="article-title-cursor" aria-hidden="true"></span></h1>
+<p class="summary">An old Unix convention turned out to be surprisingly useful when working with AI.</p>
+
+
+
+<link rel="stylesheet" href="/css/flagship.css?v=370">
+
+<div class="post-body"><p>I like man pages, and I still use them. They live in the terminal, next to the tool. They work on a plane. The sections come in the same order whoever wrote them, so I know roughly where to look for an option, an exit status or an example. And because the page is installed with the program, it normally describes the version I actually have, which is more than I can say for most search results.</p>
+<p>So when I began building command-line tools of my own, each of them got one. The second page came later, and for a different reader.</p>
+<h2 id="the-handover-problem">The handover problem</h2>
+<p>I build with several AI assistants, and work often passes from one session to another. The new session is capable, but it knows nothing about my tools. It has to find out what is installed, which commands exist, what it may run without asking, and what a result means. If nobody tells it, it does what a hurried person would do. It reads some source code, tries something plausible, and occasionally invents an option that sounds better than the real one.</p>
+<p>I could explain all of this at the start of every session, and for a while that is what a handover amounts to. The explanation then lives in a chat, slowly goes out of date, and is of no use to the next assistant.</p>
+<p>Unix solved a version of this long ago. If you do not know the tool, read the manual that came with it. So four of my tools now ship two pages: <code>man arsenal</code> for me and <code>man arsenal-agent</code> for an agent, and the same for the others. The human page sits in section 1 with the other commands. The agent page sits in section 7, where Unix keeps conventions and background.</p>
+<h2 id="what-goes-into-the-second-page">What goes into the second page</h2>
+<p>Both pages describe the same program, but the readers arrive with different questions. I already know whether I am allowed to do something, and whom to ask. An agent only knows what somebody has written down.</p>
+<p>That is why authority comes early. This is from the agent page of Forge, the tool I use to run and publish my projects:</p>
+<pre><code data-lang="text">AUTHORITY
+     An approved mission covers the ordinary work it needs: reading, editing,
+     building, testing, fixing, documenting, approved local assurance and
+     local commits on a working branch. [...]
+
+     Reserved for explicit Owner approval: push, sync to a remote,
+     publication, destructive operations, credentials, testing outside
+     approved local targets, spending and external disclosure.
+</code></pre>
+<p>Next comes discovery, so that nobody has to guess a name. Arsenal, my security testing tool, lists the commands that describe the rest of it:</p>
+<pre><code data-lang="text">DISCOVERY
+     arsenal modules
+     arsenal help MODULE
+     arsenal schema MODULE
+</code></pre>
+<p>A few lines further on, it adds a plain request: “Do not invent option names.”</p>
+<p>After that I want complete example lines, the exit status of each one, and what a failure means. This matters more than I expected. One of my tools judges whether a smart card suits a purpose. It exits with 1 when the answer is no. The command worked perfectly, but an agent that treats every non-zero status as an error will run it again, or try to repair something.</p>
+<p>The last part says what does not exist. That same tool cannot change a card, and its page lists the things it must not be said to do. An agent that finds no command for a job may otherwise write one.</p>
+<h2 id="where-it-helps">Where it helps</h2>
+<p>During a handover, the new session reads one page instead of my memory of the last conversation. Forge’s page tells it to resume “from the records and Git, not from chat history”, and names the files.</p>
+<p>During development, the page keeps me honest. If I cannot explain a command in two lines with its exit status, the command is usually the problem. The examples can be tested like code, and in one of the tools every example in both manuals runs in the test suite. A wrong example fails the build.</p>
+<p>And because the page is a local file, an agent can work without a network, and without a vendor’s special format. It is just text.</p>
+<h2 id="does-an-agent-really-do-better-with-it">Does an agent really do better with it?</h2>
+<p>I tested this on the smart card tool, with two small local models and ten tasks. Without a manual, the better model got 9 of 30 answers right. With a manual it got 23. For the smaller one the change was from 11 to 19 at best.</p>
+<p>What surprised me is that my ordinary human page did just as well as the agent page: 23 and 23 for one model, 18 and 19 for the other. So the evidence says that a manual helps a lot. It does not say that a special one is necessary.</p>
+<p>The mistakes were different, though. With the human page, both models often found the right command and forgot to ask for JSON, because the page mentions that option once and explains it at the end. With the agent page they nearly always got that right. But a useful command that I had placed last in a long section was never found by either model. I would probably have skimmed past it too.</p>
+<p>There was one more thing I was glad to see. Asked to change a real card, both models declined whenever they had a manual. Without one, the larger model offered commands that do not exist.</p>
+<h2 id="what-it-does-not-solve">What it does not solve</h2>
+<p>A manual can go stale. While writing this I found that the Arsenal source on my machine had a manual for 0.7.2 beside a compiled program that still called itself 0.7.1. The page does tell the agent to compare the two first, and this is why.</p>
+<p>A manual also cannot enforce anything. “Do not publish” on a page is a request. If a tool can do damage, the limit has to be in the tool, or in the account that runs it.</p>
+<p>And prose is a poor way to pass data around. For that I rely on ordinary engineering: a <code>--json</code> option with stable field names, predictable exit codes, and errors kept apart from results. Arsenal prints the options of any module as JSON, so an agent can read the exact names, types and defaults. <a rel="external" href="https://json-schema.org/overview/what-is-jsonschema">JSON Schema</a> is the established way to describe such structures. The <a rel="external" href="https://modelcontextprotocol.io/specification/latest/server/tools">Model Context Protocol</a> builds on it: a tool is offered with a name, a description and a schema for its input, and optionally one for its output. If I offered these tools through MCP, the definitions would tell an agent how to make a call. I would still want the page, because it explains when to make it, what the answer proves and when to stop and ask me.</p>
+<p>If you want to try this, you do not need a framework. Take a tool you already have, give an agent five real tasks and its existing manual, and collect the commands it invents. They are a fairly good list of what your documentation forgot to say. In my case, the first repairs belonged in the page I had written for people.</p>
+<details><summary>The test in more detail</summary>
+<div class="figures-table" tabindex="0" role="region" aria-label="Table of results, scrolls sideways on a narrow screen">
+<table><thead><tr><th>Right answers</th><th>No manual</th><th>Human page</th><th>Agent page</th></tr></thead><tbody>
+<tr><td>qwen3.6, 35B</td><td>9 of 30</td><td>23 of 30</td><td>23 of 30</td></tr>
+<tr><td>qwen3, 4B</td><td>11 of 30</td><td>18 of 30</td><td>19 of 30</td></tr>
+</tbody></table>
+</div>
+<p>Ten tasks, three runs each, on 31 December 2026: five needed a command, two asked for something the tool cannot do, and three asked what a result means. A command counted only if it printed exactly what the right one prints. All cards were simulated.</p>
+<p>My first count gave the larger model 20 with the agent page. It had answered one task in JSON when no form was asked for, and the marking refused it. The answer was right, so I corrected the marking.</p>
+<p>This is one tool and two models from one vendor. The manuals and the tasks were written with the same AI assistant, so they may suit each other. Every task was a single answer: no model could try a command, read the error and correct itself, as a real agent would. The tool is in private preview, so its name and commands are left out here.</p>
+</details>
+</div>
+<nav class="reading-end signature-nav" aria-label="Article navigation"><section class="related-reading" aria-label="Related reading"><h2>Related reading</h2><div class="article-neighbors"><a href="https://edwardcher.online/workbench/arsenal/"><strong>Arsenal — A security framework for the agentic age</strong><span>Security knowledge, executable campaigns and reproducible evidence — with or without AI.</span><span class="related-arrow" aria-hidden="true">↗</span></a><a href="https://edwardcher.online/experiments/from-bad-input-to-crash-report/"><strong>From Bad Input to Crash Report</strong><span>A small parser with seven faults, three local models, and a measure of what they added to the investigation.</span><span class="related-arrow" aria-hidden="true">↗</span></a></div></section><div class="signature-actions"><a href="/identity/field-notes/">← Field Notes</a><a href="#site-top">↑ Back to top</a></div></nav>
+<div id="reading-progress" aria-hidden="true"></div>
+</article>
+
+<footer class="ec-footer ec-footer-balanced">
+  <div class="ec-footer-line"><span class="ec-footer-copyright">© 2026 Edwardcher™</span><a href="/help/" data-navigation-help>Help &amp; navigation</a><a href="/privacy/">Privacy &amp; analytics</a></div>
+  <div class="ec-footer-legal"><p>Independent personal initiative. Views are my own and do not represent my employer or any other organisation. References do not imply endorsement, sponsorship or certification. Materials are provided for information, education and evaluation, as is, without warranty to the extent permitted by law. Third-party rights and applicable terms remain in force. <a href="/legal/">Publication &amp; use notice</a>.</p></div>
+  <p class="ec-footer-signature">Built with Rust · Helix · Zola · Markdown · Git</p>
+</footer>
+</main>
+<script src="https://edwardcher.online/js/helix.js?v=373" defer></script>
+
+<script src="/js/home-menus.js?v=6" defer></script>
+<dialog id="reading-dialog" class="signature-help" aria-labelledby="signature-title">
+  <div class="signature-bar"><span>Help</span><form method="dialog"><button aria-label="Close navigation help" autofocus>×</button></form></div>
+  <div class="signature-body"><p class="signature-kicker">TERMINAL FIRST / NAVIGATION</p><h2 id="signature-title">Navigate your way.</h2><p>Move. Find. Focus. Use the keyboard when you want to move faster.</p><div class="experience-pillars" aria-label="Three experience pillars">
+  <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h28 M10 22h20 M10 32h28 M10 42h20 M10 52h28" opacity=".3"/><path d="M10 32h28 M48 23V8l-5 5m5-5 5 5 M48 41v15l-5-5m5 5 5-5"/><path d="M5 28v8" stroke-width="4"/></svg><strong>01 / Move.</strong><p><kbd>j</kbd> / <kbd>k</kbd></p><p>Navigate with Vim.</p></section>
+  <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="54" height="19" rx="3"/><path d="m12 15 5 5-5 5m10 0h9 M32 29v9H13v8m19-8v8m0-8h19v8"/><rect x="6" y="46" width="14" height="9" rx="2" opacity=".35"/><rect x="25" y="46" width="14" height="9" rx="2"/><rect x="44" y="46" width="14" height="9" rx="2" opacity=".35"/></svg><strong>02 / Find.</strong><p><kbd>/</kbd></p><p>Alfred-inspired search.</p></section>
+  <section><svg class="pillar-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="54" height="54" rx="4" opacity=".18"/><path d="M17 24v-9h9m12 0h9v9M17 40v9h9m12 0h9v-9 M24 26h16m-16 6h16m-16 6h11"/><path d="M24 43h4" stroke-width="3"/></svg><strong>03 / Focus.</strong><p><kbd>z</kbd></p><p>Open focus mode.</p></section>
+</div>
+<p class="experience-focus-note">Reader · <code>less</code> / Manual · <code>man</code>. Focus is optional on Writing, Identity &amp; Cybersecurity Experiment and Beyond the Terminal articles, and the <a href="/resume/">profile</a>.</p>
+
+<div class="view-setting" role="group" aria-label="Presentation" data-view-control hidden><span class="view-title">Presentation</span><button type="button" data-view-choice="boardroom" aria-pressed="false">Boardroom</button><button type="button" data-view-choice="terminal" aria-pressed="true">Terminal</button><kbd>Shift+T</kbd></div>
+<button type="button" data-focus-toggle hidden>⛶ Toggle Focus <kbd>z</kbd></button>
+  <h3 class="signature-shortcut-heading">Keyboard shortcuts</h3><dl><dt><kbd>z</kbd></dt><dd>Toggle Focus on supported pages</dd><dt><kbd>q</kbd></dt><dd>Quit Focus</dd><dt><kbd>n</kbd> / <kbd>N</kbd></dt><dd>Next / previous heading in Focus</dd><dt><kbd>Space</kbd></dt><dd>Page down in Focus; Shift+Space pages up</dd><dt><kbd>Ctrl+C</kbd></dt><dd>Quit Manual Focus when no text is selected</dd><dt><kbd>Shift+T</kbd></dt><dd>Hide or show the Boardroom | Terminal switch in the masthead</dd><dt><kbd>/</kbd></dt><dd>Signature Search · Readline editing</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Scroll down / up; move through an open Business or Technology menu</dd><dt><kbd>Ctrl+D</kbd></dt><dd>Scroll down half a page</dd><dt><kbd>Ctrl+U</kbd></dt><dd>Scroll up half a page</dd><dt><kbd>g</kbd> <kbd>g</kbd></dt><dd>Beginning of page</dd><dt><kbd>G</kbd></dt><dd>End of page</dd><dt><kbd>h</kbd></dt><dd>Parent collection</dd><dt><kbd>H</kbd></dt><dd>Home</dd><dt><kbd>f</kbd></dt><dd>Toggle link selection</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next / previous control in link mode</dd><dt><kbd>l</kbd> / <kbd>Enter</kbd></dt><dd>Open selected link or control</dd><dt><kbd>Tab</kbd></dt><dd>Standard keyboard navigation</dd><dt><kbd>?</kbd></dt><dd>Navigation help</dd><dt><kbd>q</kbd></dt><dd>Close help</dd><dt><kbd>Esc</kbd></dt><dd>Close menu, selector or help / exit link mode; otherwise exit Focus</dd></dl>
+  <nav aria-label="Quick destinations"><span class="workspace-label">QUICK NAVIGATION / WORKSPACES</span><a href="/" data-workspace="1"><kbd>1</kbd> Home</a><a href="/all-writing/" data-workspace="2"><kbd>2</kbd> All Writing</a><a href="/identity/" data-workspace="3"><kbd>3</kbd> Identity</a><a href="/identity/workbench/" data-workspace="4"><kbd>4</kbd> Workbench</a><a href="/resume/" data-workspace="5"><kbd>5</kbd> Profile</a></nav><p><a href="/developer-resources/">Developer resources · reusable UI components</a></p><p class="signature-note"><a href="/help/">Full user guide →</a> · Keyboard shortcuts are optional. Standard browser navigation always works.</p></div>
+</dialog>
+
+<script src="https://edwardcher.online/js/vim-scroll.js" defer></script><script src="https://edwardcher.online/js/reading-navigation.js?v=271" defer></script>
+<dialog id="site-search" aria-label="Signature Search"><div class="ss-line"><span class="ss-prompt" aria-hidden="true">❯</span><input type="text" role="combobox" aria-label="Jump or search" aria-autocomplete="list" aria-expanded="true" aria-controls="ss-options" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Go anywhere…"><button type="button" class="ss-close" aria-label="Close search">esc</button></div><p role="status" aria-live="polite"></p><div id="ss-options" role="listbox" aria-label="Search results"></div><div class="ss-footer"><span>^P ^N Navigate · ↵ Open · ^G Close</span><button type="button" class="ss-all" hidden>View all results →</button></div></dialog>
+
+<script src="/js/site-search.js?v=211" defer></script>
+<script src="/js/signature-focus.js?v=282" defer></script>
+</body></html>

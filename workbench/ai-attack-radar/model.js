@@ -15,14 +15,17 @@ export function freshness(doc, now) {
   return { days, stale: now >= Date.parse(doc.recheck_after + "T00:00:00Z") + 864e5, taken: longDate(doc.as_of), recheck: longDate(doc.recheck_after) };
 }
 
-export const recordUrl = (id) => (id.startsWith("CVE") ? "https://www.cve.org/CVERecord?id=" : "https://atlas.mitre.org/studies/") + id;
+/* A computed snapshot gives every record its address. A reviewed one holds only CVE and ATLAS records, whose address follows from the name. */
+const addresses = new Map();
+export const recordUrl = (id) => addresses.get(id) || (id.startsWith("CVE") ? "https://www.cve.org/CVERecord?id=" : "https://atlas.mitre.org/studies/") + id;
 
 /** Read a snapshot. An unknown version is refused, never guessed at. */
 export function readSnapshot(doc) {
   if (doc?.schema_version !== "1.0") throw new Error("This radar reads version 1.0 of signals.json.");
+  if (doc.computed) for (const s of doc.signals) for (const r of s.references) addresses.set(r.id, r.url);
   const signals = doc.signals.map((s) => ({
     id: s.id, n: s.name, w: s.weakness, d: s.date, dated: s.date_basis,
-    ev: s.evidence, cls: s.evidence_class, real: s.evidence_class !== "demonstrated", lim: s.caveat,
+    ev: s.evidence, cls: s.evidence_class, kind: s.kind, real: s.evidence_class !== "demonstrated", lim: s.caveat,
     hap: s.executive.what_happened, risk: s.executive.at_stake, fig: s.executive.figure, figl: s.executive.figure_means, ask: s.executive.ask_your_supplier,
     ent: s.technologist.way_in, gain: s.technologist.attacker_gains, ver: s.technologist.fixed, chk: s.technologist.check, fix: s.technologist.fix,
     on: s.agent?.before_you || "", stop: s.agent?.stop_and_ask_if || "",
@@ -34,5 +37,7 @@ export function readSnapshot(doc) {
     l: [...(s.references[0].id.startsWith("CVE") ? [["Flaw record", s.references[0].url]] : []), ...s.reports.map((r) => [r.title, r.url])],
   }));
   const weaknesses = doc.weaknesses.map((w) => ({ id: w.id, n: w.name, b: w.what_it_is, bf: w.executive_fix, t: w.technical_view, tf: w.technical_fix, y: w.what_connects_them }));
-  return { doc, signals, weaknesses, summary: doc.summary, rules: doc.exposure_model };
+  /* The replay and the reports are asked for under the name of their snapshot, so an old copy never meets new signals. */
+  const edition = doc.computed ? "?v=" + doc.computed.snapshot : "";
+  return { doc, signals, weaknesses, edition, summary: doc.summary, rules: doc.exposure_model };
 }
