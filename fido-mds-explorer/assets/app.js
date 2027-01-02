@@ -125,15 +125,16 @@ function catalogSource(data,catalogDigestMatches=false){
  const verificationDate=typeof data.verificationTimestamp==='string'?new Date(data.verificationTimestamp):null;
  const hasVerificationTime=Boolean(verificationDate&&!Number.isNaN(verificationDate.getTime()));
  const verified=data.verified===true&&data.signatureValidation==='verified_at_ingestion'&&/^[a-f0-9]{64}$/.test(proof.blobSha256||'')&&/^[a-f0-9]{64}$/.test(proof.rootSha256||'')&&hasVerificationTime&&catalogDigestMatches&&!synced&&!imported;
- const nextDate=/^\d{4}-\d{2}-\d{2}$/.test(data.nextUpdate||'')?new Date(data.nextUpdate+'T23:59:59Z'):null;
- const freshness=nextDate&&!Number.isNaN(nextDate.getTime())?(nextDate<Date.now()?'stale':'current'):'unavailable';
+ // Outdated from the nextUpdate date itself, which is when mdstool stops accepting the source.
+ const nextDate=/^\d{4}-\d{2}-\d{2}$/.test(data.nextUpdate||'')?new Date(data.nextUpdate+'T00:00:00Z'):null;
+ const freshness=nextDate&&!Number.isNaN(nextDate.getTime())?(nextDate<=Date.now()?'stale':'current'):'unavailable';
  const refreshDate=catalogDate(data.cacheBuiltAt||data.fetchedAt||data.catalogRefreshedAt||syncDate?.toISOString());
  const verification=verified?'Verified at ingestion':data.signatureValidation==='not_performed'?'Snapshot · signature not verified':synced||imported?'Snapshot · signature not verified':'Snapshot · verification unavailable';
  const details=[];
  if(data.upstreamPublishedAt&&data.upstreamPublicationEvidence?.authoritative===true&&data.upstreamPublicationEvidence?.source)details.push(['Upstream publication',catalogDate(data.upstreamPublishedAt)]);
  if(synced)details.push(['Last successful sync',syncLabel]);
  if(imported)details.push(['Last imported',syncLabel]);
- details.push(['Catalog refreshed',refreshDate],['Source nextUpdate',catalogDate(data.nextUpdate)],['Freshness',freshness==='current'?'Current (before nextUpdate)':freshness==='stale'?'Stale (nextUpdate has passed)':'Unavailable'],['Original signed BLOB','Not included in this catalog']);
+ details.push(['Catalog refreshed',refreshDate],['Source nextUpdate',catalogDate(data.nextUpdate)],['Freshness',freshness==='current'?'Current (before nextUpdate)':freshness==='stale'?'Outdated (nextUpdate reached)':'Unavailable'],['Original signed BLOB','Not included in this catalog']);
  if(verified)details.push(['Verified at ingestion',verificationDate.toLocaleString()],['Verification scope','Offline signature and certificate-chain verification of the source BLOB when this catalog was built. It is historical evidence, not a current check.'],['Browser check','Served catalog bytes match the published digest manifest. This is an integrity check, not a signature verification.']);
  else details.push(['Signature verification',data.signatureValidation==='not_performed'?'Not performed':'Unavailable']);
  return {
@@ -328,6 +329,7 @@ function renderAboutData(data,source){
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   screen:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4m-3-11 2 2 4-4"/>',
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.01"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   arrow:'<path d="M4 12h15m-5-5 5 5-5 5"/>',
   chevron:'<path d="m6 9 6 6 6-6"/>',
   pass:'<path d="m5 12 4 4L19 6"/>',
@@ -420,7 +422,7 @@ function renderAboutData(data,source){
     ${info.kind==='compact'?`<div><dt>${complete.inspectionSha256?'Public inspection projection · browser digest':'Complete catalog · browser digest'}</dt><dd>${esc(completeIntegrity)}</dd></div>`:''}
     <div><dt>Catalog refreshed</dt><dd>${esc(source.refreshDate)}</dd></div>
     <div><dt>Source nextUpdate</dt><dd>${esc(catalogDate(data.nextUpdate))}</dd></div>
-    <div><dt>Current freshness</dt><dd>${esc(freshness)}</dd></div>
+    <div><dt>Current freshness</dt>${source.freshness==='stale'?`<dd class="about-outdated">${icon('clock')}Snapshot outdated</dd>`:`<dd>${esc(freshness)}</dd>`}</div>
    </dl>
    <details class="about-technical">${summary('terminal','Technical evidence')}
     ${assurance?`<dl class="about-checks">${assurance}</dl>`:''}
@@ -600,7 +602,7 @@ async function load(){
   data.snapshotEvidence.fallback=true;
   $('workspace-status').textContent='Active snapshot unavailable; using the fallback snapshot.';
  }
- state.all=data.entries.map(d=>({...d,name:displayName(d),vendor:vendorLabel(d)}));indexDuplicateNames();state.source=data.source||'sample';state.snapshotInfo=data.snapshotEvidence||null;const source=catalogSource(data,catalogDigestMatches);state.snapshotData=data;state.snapshotSource=source;state.ingestionVerified=source.verified;$('source-label').textContent=source.label;$('source-serial').textContent=data.blobSerial?'BLOB '+data.blobSerial:'';$('source-dot').textContent=source.freshness==='current'&&source.verified?'●':'⚠';$('source-dot').style.color=source.freshness==='current'&&source.verified?'#48ef9a':'#e5b954';const freshnessText=source.freshness==='current'?'Freshness current':source.freshness==='stale'?'Freshness stale':'Freshness unavailable';$('source-dot').title=freshnessText+' · '+source.verification;$('source-dot').setAttribute('aria-label',freshnessText+' · '+source.verification+'; show provenance');$('source-status-details').innerHTML=sourceDisclosure(source);$('source-freshness').textContent=freshnessText;$('source-freshness').setAttribute('aria-label',freshnessText);$('source-freshness').className='source-freshness '+source.freshness;$('sync-time').innerHTML=sourceMarkup(source);$('sync-time').title=source.title;renderAboutData(data,source);progress(76,'Preparing cards and filters…');const params=new URLSearchParams(location.search);workspaceReady=false;renderAlgorithmOptions();restoreWorkspace(readWorkspace());const restoredFilters=hasActiveFilters();
+ state.all=data.entries.map(d=>({...d,name:displayName(d),vendor:vendorLabel(d)}));indexDuplicateNames();state.source=data.source||'sample';state.snapshotInfo=data.snapshotEvidence||null;const source=catalogSource(data,catalogDigestMatches);state.snapshotData=data;state.snapshotSource=source;state.ingestionVerified=source.verified;$('source-label').textContent=source.label;$('source-serial').textContent=data.blobSerial?'BLOB '+data.blobSerial:'';$('source-dot').textContent=source.freshness==='current'&&source.verified?'●':'⚠';$('source-dot').style.color=source.freshness==='current'&&source.verified?'#48ef9a':'#e5b954';const freshnessText=source.freshness==='current'?'Freshness current':source.freshness==='stale'?'Snapshot outdated':'Freshness unavailable';$('source-dot').title=freshnessText+' · '+source.verification;$('source-dot').setAttribute('aria-label',freshnessText+' · '+source.verification+'; show provenance');$('source-status-details').innerHTML=sourceDisclosure(source);$('source-freshness').textContent=freshnessText;$('source-freshness').setAttribute('aria-label',freshnessText);$('source-freshness').className='source-freshness '+source.freshness;$('sync-time').innerHTML=sourceMarkup(source);$('sync-time').title=source.title;renderAboutData(data,source);progress(76,'Preparing cards and filters…');const params=new URLSearchParams(location.search);workspaceReady=false;renderAlgorithmOptions();restoreWorkspace(readWorkspace());const restoredFilters=hasActiveFilters();
  // Deep-link filters are optional and can always be changed in the UI.
  const requestedType=(params.get('type')||params.get('category')||'').trim().toLowerCase();
  const typeAliases={'security-key':'Security key','security key':'Security key','security-keys':'Security key','smart-card':'Smart card','smart card':'Smart card','smart-cards':'Smart card','platform':'Platform','other':'Other','all':'all'};

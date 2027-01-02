@@ -1,0 +1,86 @@
+/* Publication integrity, /signing/ only. It adds to reading-page.css, which the other auxiliary pages share.
+   Both views use the same rules and differ in the tokens below. :not(#_) outranks the general card colours of the Boardroom. */
+.aux-shell{--jade:#65e0a1;--ink:#e7f4eb;--soft:#a9c0b2;--line:#274236;--key:#e9b949;--bad:#ff9f8f;--wash:#14291f;--bad-wash:#3a1a18;
+ --metal:linear-gradient(104deg,#131415,#1a1b1c 18%,#2a2c2d 36%,#1f2122 47%,#161718 63%,#232526 82%,#141516);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='160'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 1.1' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='420' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+ --chamfer:linear-gradient(128deg,#eef1f1,#7d8385 16%,#33373a 38%,#a9afb1 52%,#3a3e40 66%,#25282a 84%,#8e9597);--lit:#ffffff21;--cast:0 1px 2px #000c,0 18px 34px -18px #000;
+ --metal-ink:#f1f3f2;--metal-soft:#c4cac8;--metal-jade:#93dcb6;--engrave:#58b98a;--cut:drop-shadow(0 -.5px 0 #000c) drop-shadow(0 .6px 0 #ffffff3d);--press:0 -1px 0 #000a;--hair:#ffffff26;--sheen:#ffffff1f}
+html[data-view=boardroom] .aux-shell{--jade:#005c43;--ink:var(--b-ink);--soft:var(--b-muted);--line:var(--b-silver-edge);--key:var(--b-amber);--bad:var(--b-red);--wash:#d3e6dc;--bad-wash:#f6dcda;
+ --metal:linear-gradient(104deg,#c3c5c5,#cfd1d1 18%,#e5e6e6 36%,#d6d8d8 47%,#c7c9ca 63%,#dcdede 82%,#c5c7c8);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='160'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 1.1' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .15 0 0 0 0 .15 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='420' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+ --chamfer:linear-gradient(128deg,#fff,#a4a9ab 16%,#eceeee 38%,#7f8587 52%,#f6f7f7 66%,#989d9f 84%,#fff);--lit:#ffffffb3;--cast:0 0 0 .5px #6d7375,0 1px 2px #10251d33,0 16px 28px -18px #10251d8c;
+ --metal-ink:#15201b;--metal-soft:#2f3a36;--metal-jade:#004a36;--engrave:#1c5c46;--cut:drop-shadow(0 -.4px 0 #0006) drop-shadow(0 .7px 0 #fff);--press:0 1px 0 #ffffff8c;--hair:#3c464233;--sheen:#ffffff8c}
+
+/* The card: one plate of satin titanium with a fine polished chamfer. The chamfer is the border, and a single lit hairline
+   inside it marks where the edge turns. Nothing is inset, so the face does not read as a screen. */
+.aux-shell .aux-signature:not(#_):not(#_){isolation:isolate;padding:30px;border:1.5px solid transparent;border-radius:14px;background-image:var(--grain),var(--metal),var(--chamfer);background-origin:padding-box,padding-box,border-box;background-clip:padding-box,padding-box,border-box;background-repeat:repeat,no-repeat,no-repeat;box-shadow:inset 0 0 0 .75px var(--lit),var(--cast);color:var(--metal-soft)}
+.aux-shell .aux-signature>svg:not(#_){border-radius:0;background:none;color:var(--engrave);filter:var(--cut)}
+.aux-shell .aux-signature :is(h2,.aux-headline):not(#_){color:var(--metal-ink);text-shadow:var(--press)}
+.aux-shell .aux-signature .aux-byline:not(#_){color:var(--metal-soft)}
+.aux-shell .aux-signature :is(a,.aux-kicker):not(#_){color:var(--metal-jade)}
+.aux-shell .aux-signature a:not(#_){text-decoration-color:currentColor}
+.aux-shell .aux-signature a:focus-visible:not(#_){outline-color:var(--metal-jade)}
+.aux-shell .aux-signature .aux-seal:not(#_){border-top-color:var(--hair)}
+.aux-shell .aux-signature .aux-facts:not(#_){gap:4px 0}
+.aux-shell .aux-signature .aux-facts li:not(#_){padding:0;border:0;border-radius:0;background:none;color:var(--metal-ink)}
+.aux-shell .aux-signature .aux-facts li:not(:last-child)::after{content:"·";margin:0 10px;color:var(--metal-soft)}
+/* A narrow band of light crosses the face slowly, behind the words, then leaves it still for a long while. */
+.aux-shell .aux-signature:not(#_):not(#_)::after{content:"";position:absolute;z-index:-1;inset:-10% 0;pointer-events:none;background:linear-gradient(90deg,transparent 42%,var(--sheen) 50%,transparent 58%);transform:translateX(-75%) skewX(-24deg);animation:none}
+@media(prefers-reduced-motion:no-preference){.aux-shell .aux-signature:not(#_):not(#_)::after{animation:card-light 16s cubic-bezier(.45,.05,.55,.95) 1s infinite}}
+@keyframes card-light{from{transform:translateX(-75%) skewX(-24deg)}24%,to{transform:translateX(75%) skewX(-24deg)}}
+
+/* The sections below the signing scope stay closed until the reader wants them. */
+.aux-shell .aux-section{border-bottom:0;padding-bottom:20px}
+.aux-shell .fold>summary{padding:15px 0}
+.aux-shell .fold>summary h2{display:inline;margin:0;font-size:20px}
+.aux-shell .fold>summary+*{margin-top:6px}
+
+/* Prepare, sign, publish, verify: one small drawing. Its words are text, so they keep their size on a phone. */
+.aux-shell .flow{max-width:600px;margin:0 auto 20px;color:var(--soft);font-size:14px;line-height:1.45}
+.aux-shell .flow svg{fill:none;stroke:var(--jade);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.aux-shell .flow-art{display:block;width:100%;height:auto;overflow:visible}
+.aux-shell .flow-art :is(path,circle,rect){vector-effect:non-scaling-stroke}
+.aux-shell .flow-art .fill{fill:var(--wash)}
+.aux-shell .flow-art .way{stroke-dasharray:3 5}
+.aux-shell .flow-art .rows{stroke:var(--soft)}
+.aux-shell .flow-art .signal{fill:var(--jade);stroke:none;opacity:0}
+.aux-shell .flow-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 0;padding:0;list-style:none;text-align:center}
+.aux-shell .flow-steps li{margin:0;padding:0 4px}
+.aux-shell .flow-steps strong{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.aux-shell .flow-key{display:flex;align-items:center;justify-content:center;gap:6px;max-width:none;margin:10px 0 0;color:var(--key)}
+.aux-shell .flow-key svg{flex:none;width:18px;height:18px;stroke:var(--key)}
+.aux-shell .flow figcaption{margin:12px 0 0;color:var(--soft);font-size:15px;line-height:1.55;text-wrap:pretty}
+/* A signal passes from my files to the reader, once. At rest the drawing is complete. */
+@media(prefers-reduced-motion:no-preference){.aux-shell .flow[data-play] .signal{animation:flow-signal 3.6s ease-in-out 1}
+ .aux-shell .flow[data-play] .ticks path{animation:flow-tick .5s ease-out 3.1s 1 backwards}
+ .aux-shell .flow[data-play] .ticks path:nth-child(2){animation-delay:3.3s}.aux-shell .flow[data-play] .ticks path:nth-child(3){animation-delay:3.5s}}
+@keyframes flow-signal{0%{opacity:0;transform:translateX(94px)}6%{opacity:1}24%{opacity:1;transform:translateX(140px)}28%{opacity:0;transform:translateX(140px)}36%{opacity:0;transform:translateX(214px)}40%{opacity:1}56%{opacity:1;transform:translateX(260px)}60%{opacity:0;transform:translateX(260px)}68%{opacity:0;transform:translateX(334px)}72%{opacity:1}90%{opacity:1;transform:translateX(380px)}96%,100%{opacity:0;transform:translateX(380px)}}
+@keyframes flow-tick{from{opacity:.15}}
+.aux-shell .meaning{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin:0 0 4px}
+
+/* One word changes everything. The upper bars are the digest in the manifest and the lower ones that of the document, so a match is a mirror image. */
+.aux-shell .demo-doc{margin:0 0 10px;padding-left:14px;border-left:2px solid var(--line);color:var(--ink)}
+.aux-shell .demo-doc p{max-width:none;margin:0;line-height:1.5}
+.aux-shell .demo-doc .demo-label{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:13px}
+.aux-shell .demo mark{padding:1px 5px;border-radius:4px;background:var(--wash);color:var(--jade);font-weight:650}
+.aux-shell .demo-print{margin:14px 0 12px;color:var(--soft);font-size:13px;line-height:1.4}
+.aux-shell .demo-print svg{display:block;width:100%;height:56px;margin:3px 0}
+.aux-shell .demo-print rect{fill:var(--jade);transform-origin:0 60px;transition:transform .45s cubic-bezier(.3,0,.2,1)}
+.aux-shell .demo-says{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:0 0 12px}
+.aux-shell .demo-says p{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 10px;max-width:none;margin:0;color:var(--soft);font-size:14px;line-height:1.5}
+.aux-shell .demo-says svg{grid-row:1/3;width:20px;height:20px;margin-top:2px;fill:none;stroke:var(--jade);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.aux-shell .demo-says .assumed svg{stroke:var(--soft);stroke-width:1.6}
+.aux-shell .demo-says strong{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.aux-shell .demo .no{display:none}
+.aux-shell .demo[data-state=differs] .no{display:inline}.aux-shell .demo[data-state=differs] .yes{display:none}
+.aux-shell .demo[data-state=match] .compared strong{color:var(--jade)}
+.aux-shell .demo[data-state=differs] :is(mark,.compared strong,[data-demo-actual]){color:var(--bad)}
+.aux-shell .demo[data-state=differs] mark{background:var(--bad-wash)}
+.aux-shell .demo[data-state=differs] .compared svg{stroke:var(--bad)}
+.aux-shell .demo[data-state=differs] .demo-print .actual{fill:var(--bad)}
+.aux-shell .demo dl{margin:0;color:var(--ink);font-size:15px}
+.aux-shell .demo dt{color:var(--soft)}
+.aux-shell .demo dd{margin:0 0 10px;overflow-wrap:anywhere}
+.aux-shell .demo>details{margin-bottom:12px}
+.aux-shell .demo>details summary{font-size:15px}
+@media(prefers-reduced-motion:reduce){.aux-shell .demo-print rect{transition:none}}
+@media(max-width:650px){.aux-shell .aux-signature:not(#_):not(#_){padding:22px 18px}.aux-shell :is(.meaning,.demo-says){grid-template-columns:minmax(0,1fr)}
+ .aux-shell .flow{font-size:12.5px}.aux-shell .flow-steps strong{font-size:14px}.aux-shell .flow svg{stroke-width:1.3}.aux-shell .flow-key{font-size:14px}}

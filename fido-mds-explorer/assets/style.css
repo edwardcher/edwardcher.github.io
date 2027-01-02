@@ -254,6 +254,7 @@ img[src$="hid-crescendo-cards.png"],img[src$="hid-crescendo-keys.png"]{mix-blend
 .about-checks dd,.about-technical-facts dd{margin:0;text-align:right;color:#aec3bc;overflow-wrap:anywhere}
 #about-data-dialog .about-pass{color:#62e8af}
 #about-data-dialog .about-fail{color:#ffc19b}
+#about-data-dialog .about-outdated{display:inline-flex;align-items:center;gap:5px;color:#ffd47a;font-weight:650}
 .about-technical[open]{padding:0 8px 8px}
 .about-technical-facts{padding:0 3px}
 .about-evidence-row{display:grid;grid-template-columns:minmax(105px,1fr) minmax(0,2fr) auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #253d36}
@@ -564,8 +565,9 @@ img[src$="hid-crescendo-cards.png"],img[src$="hid-crescendo-keys.png"]{mix-blend
 #source-label{font-weight:650;color:#d9e8e2}
 .source-serial{padding:2px 8px;border:1px solid #315348;border-radius:999px;background:#10261f;color:#aee8c7;font-variant-numeric:tabular-nums;font-size:11px;font-weight:650}
 .source-freshness{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.source-freshness.current{color:#a9edc6;background:#103024;border:1px solid #2c684b}
-.source-freshness.stale,.source-freshness.unavailable{color:#f0cf88;background:#302817;border:1px solid #765b2d}
+/* Only an outdated snapshot takes space: an amber label beside the serial. */
+.source-freshness.stale{position:static!important;display:inline-flex;align-items:center;gap:5px;width:auto;height:auto;margin:0;padding:2px 9px 2px 7px;overflow:visible;clip:auto;border:1px solid #b98a35;border-radius:999px;background:#3a2c10;color:#ffd47a;font-size:11px;font-weight:650;line-height:1.5}
+.source-freshness.stale::before{content:"";flex:none;width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat}
 .source-metadata{white-space:normal;overflow-wrap:anywhere}
 .source-meta-item{display:inline-flex;align-items:baseline;gap:4px;min-width:0;font-size:11px;line-height:1.5}
 .source-meta-item:before{content:"·";color:#668278}

@@ -15,6 +15,8 @@ html[data-view=boardroom] main :focus-visible, html[data-view=boardroom] dialog 
 /* Workspace: heading, provenance, search and filters */
 html[data-view=boardroom] .intro p { color: var(--m-text); }
 html[data-view=boardroom] #source-dot { color: var(--m-jade) !important; }
+html[data-view=boardroom] .source:has(.source-freshness.stale) #source-dot { color: var(--m-gold-ink) !important; }
+html[data-view=boardroom] .source-freshness.stale { background: var(--m-gold-soft); border-color: var(--m-gold); color: var(--m-gold-ink); }
 html[data-view=boardroom] .workspace > .source, html[data-view=boardroom] .source-meta-item > span, html[data-view=boardroom] .source-meta-item::before { color: var(--m-text); }
 html[data-view=boardroom] .workspace > .source .static-cache-note { opacity: 1; }
 html[data-view=boardroom] .source-meta-item strong { color: var(--m-ink); }
@@ -245,6 +247,7 @@ html[data-view=boardroom] .about-stats strong { color: var(--m-deep); }
 html[data-view=boardroom] .about-stats span { color: var(--m-text); }
 html[data-view=boardroom] #about-data-dialog .about-pass { color: var(--m-jade); }
 html[data-view=boardroom] #about-data-dialog .about-fail { color: var(--m-red); }
+html[data-view=boardroom] #about-data-dialog .about-checks .about-outdated { color: var(--m-gold-ink); }
 html[data-view=boardroom] .about-warnings { background: var(--m-gold-soft); border-left-color: var(--m-gold); color: var(--m-ink); }
 html[data-view=boardroom] .about-flow-stage { background: var(--m-paper); box-shadow: inset 0 0 0 1px #a5c0b2; border-radius: 10px; }
 html[data-view=boardroom] .about-flow-stage span { color: var(--m-text); }

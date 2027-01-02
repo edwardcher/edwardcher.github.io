@@ -1,5 +1,5 @@
 /* The check of this website's own signature, as a unit of its own. */
-import { ALGORITHM, ATTEMPTS, FINGERPRINT, SENTENCE, check, findVerifier, noticed } from './rules.mjs';
+import { ALGORITHM, ATTEMPTS, FINGERPRINT, SENTENCE, check, findVerifier, noticed, readList } from './rules.mjs';
 import { base64, makeEvidence } from '../lab.mjs';
 
 export const contract = {
@@ -14,6 +14,11 @@ export const contract = {
   leavesOpen: ['Whether a newer release exists.', 'Whether the article is right.', 'Anything about passkeys, TLS or an organisation’s readiness.'],
   repeat: 'Nothing on the website changes, so choose another step and check again. Outside the page: node scripts/lab.mjs run signature --step sign',
 };
+/* What a signed list says that it covers. Each release has its own scope, so the page never states one of its own. */
+export function coverage(list, result) {
+  const { facts, files } = readList(list), trusted = result?.signature === 'valid' && result.key;
+  return { release: facts.release, scope: facts.scope, files: files.size, text: `${!result ? 'Scope named in this list' : trusted ? `Signed scope of release ${facts.release}` : 'Scope named in this list, not verified'}: ${facts.scope}.` };
+}
 const EXPECT = { none: 'nothing', page: 'page', list: 'signature', sign: 'key', older: 'nothing' };
 
 export async function record({ step, sentence, source, result, original, set, expected = null, made, interpretation }) {
